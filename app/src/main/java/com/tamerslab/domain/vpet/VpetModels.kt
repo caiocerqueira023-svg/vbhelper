@@ -46,7 +46,27 @@ data class VpetPendingRead(
 /** One selectable canonical species for manual mapping of a pending read. */
 data class VpetSpeciesChoice(val canonicalId: String, val name: String, val level: String?)
 
-/** Result of importing one decoded read into Storage as an APP partner (PLAN.md D3). */
+/**
+ * One imported partner that can be sent back to a V-Pet.
+ *
+ * Only partners imported from a decoded read that persisted a [VpetProfile] provenance sidecar
+ * can be candidates, because the profile is the only trustworthy source for the device-side
+ * fields a write frame needs. [displayName] is a display-only label (decoded name, or a
+ * model/species-number fallback) and never replaces [profile].
+ */
+data class VpetWriteCandidate(
+    val individualId: String,
+    val displayName: String,
+    val profile: VpetProfile,
+)
+
+/**
+ * Result of importing one decoded read into Storage as an APP partner (PLAN.md D3).
+ *
+ * [InvalidRead] reports a payload integrity problem, which is distinct from [Failed]: an invalid
+ * read never creates a partner or a mappable pending entry, so the user has to read the device
+ * again instead of retrying the import.
+ */
 sealed class VpetImportOutcome {
     data class Imported(
         val individualId: String,
@@ -55,6 +75,9 @@ sealed class VpetImportOutcome {
     ) : VpetImportOutcome()
 
     data class Pending(val pending: VpetPendingRead) : VpetImportOutcome()
+
+    /** The decoded payload is incomplete or failed its integrity check; nothing was persisted. */
+    data class InvalidRead(val message: String) : VpetImportOutcome()
 
     data class Failed(val message: String) : VpetImportOutcome()
 }
@@ -79,4 +102,18 @@ interface VpetRepository {
     suspend fun discardPending(id: String)
 
     suspend fun searchSpecies(query: String, limit: Int = 20): List<VpetSpeciesChoice>
+
+    /**
+     * Provenance profile persisted atomically with an imported partner, or null when the
+     * individual was not imported from a V-Pet read (or predates profile persistence).
+     */
+    suspend fun profile(individualId: String): VpetProfile?
+
+    /**
+     * Imported partners that can be transferred back to a V-Pet, newest read first.
+     *
+     * Only individuals with `IMPORTED` origin that also have a persisted [VpetProfile] appear
+     * here: without provenance there is no trustworthy source for the fields a write frame needs.
+     */
+    suspend fun writeCandidates(): List<VpetWriteCandidate>
 }

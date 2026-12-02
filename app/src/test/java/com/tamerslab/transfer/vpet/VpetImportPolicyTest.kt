@@ -9,6 +9,7 @@ class VpetImportPolicyTest {
     @Test
     fun knownSpeciesWithAllowedParticipationCreatesANewIndividual() {
         val plan = VpetImportPolicy.plan(
+            snapshotValid = true,
             decodedName = "Agumon",
             canonicalId = "digimon.agumon",
             canonicalName = "Agumon",
@@ -18,8 +19,46 @@ class VpetImportPolicyTest {
     }
 
     @Test
+    fun invalidReadWithAKnownSpeciesIsRejected() {
+        // Integrity is checked first: a resolvable, allowed species still cannot create a partner.
+        val plan = VpetImportPolicy.plan(
+            snapshotValid = false,
+            decodedName = "Agumon",
+            canonicalId = "digimon.agumon",
+            canonicalName = "Agumon",
+            participationAllowed = true,
+        )
+        assertEquals(VpetImportPolicy.SpeciesPlan.RejectInvalid, plan)
+    }
+
+    @Test
+    fun invalidReadWithAnUnknownSpeciesIsRejectedInsteadOfKeptPending() {
+        val plan = VpetImportPolicy.plan(
+            snapshotValid = false,
+            decodedName = "Mysterymon",
+            canonicalId = null,
+            canonicalName = null,
+            participationAllowed = true,
+        )
+        assertEquals(VpetImportPolicy.SpeciesPlan.RejectInvalid, plan)
+    }
+
+    @Test
+    fun invalidReadStaysRejectedWhenParticipationIsBlocked() {
+        val plan = VpetImportPolicy.plan(
+            snapshotValid = false,
+            decodedName = "Greymon",
+            canonicalId = "digimon.greymon",
+            canonicalName = "Greymon",
+            participationAllowed = false,
+        )
+        assertEquals(VpetImportPolicy.SpeciesPlan.RejectInvalid, plan)
+    }
+
+    @Test
     fun unknownSpeciesKeepsTheDecodedNameAsPendingProvenance() {
         val plan = VpetImportPolicy.plan(
+            snapshotValid = true,
             decodedName = "Mysterymon",
             canonicalId = null,
             canonicalName = null,
@@ -34,6 +73,7 @@ class VpetImportPolicyTest {
     @Test
     fun readWithoutANameStaysPendingWithAnEmptyProvenanceName() {
         val plan = VpetImportPolicy.plan(
+            snapshotValid = true,
             decodedName = null,
             canonicalId = null,
             canonicalName = null,
@@ -48,6 +88,7 @@ class VpetImportPolicyTest {
     @Test
     fun blankCanonicalIdCountsAsUnknownEvenWhenANameWasDecoded() {
         val plan = VpetImportPolicy.plan(
+            snapshotValid = true,
             decodedName = "Agumon",
             canonicalId = "  ",
             canonicalName = "Agumon",
@@ -62,6 +103,7 @@ class VpetImportPolicyTest {
     @Test
     fun blockedParticipationKeepsTheResolvedNameAsThePendingReason() {
         val plan = VpetImportPolicy.plan(
+            snapshotValid = true,
             decodedName = "Greymon",
             canonicalId = "digimon.greymon",
             canonicalName = "Greymon",
@@ -76,6 +118,7 @@ class VpetImportPolicyTest {
     @Test
     fun blockedParticipationFallsBackToTheCanonicalIdWhenTheNameIsBlank() {
         val plan = VpetImportPolicy.plan(
+            snapshotValid = true,
             decodedName = "Greymon",
             canonicalId = "digimon.greymon",
             canonicalName = " ",
@@ -94,8 +137,20 @@ class VpetImportPolicyTest {
     fun repeatedReadsAlwaysPlanANewIndividual() {
         // PLAN.md D4: the policy is stateless, so importing the same read again still creates a
         // brand-new individual instead of returning a previously imported one.
-        val first = VpetImportPolicy.plan("Agumon", "digimon.agumon", "Agumon", participationAllowed = true)
-        val second = VpetImportPolicy.plan("Agumon", "digimon.agumon", "Agumon", participationAllowed = true)
+        val first = VpetImportPolicy.plan(
+            snapshotValid = true,
+            decodedName = "Agumon",
+            canonicalId = "digimon.agumon",
+            canonicalName = "Agumon",
+            participationAllowed = true,
+        )
+        val second = VpetImportPolicy.plan(
+            snapshotValid = true,
+            decodedName = "Agumon",
+            canonicalId = "digimon.agumon",
+            canonicalName = "Agumon",
+            participationAllowed = true,
+        )
         assertEquals(VpetImportPolicy.SpeciesPlan.CreateIndividual("digimon.agumon"), first)
         assertEquals(first, second)
     }

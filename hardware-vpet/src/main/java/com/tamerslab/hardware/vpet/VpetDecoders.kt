@@ -58,7 +58,9 @@ object VpetDecoders {
      * Returns null while the collected lines do not decode for [model] (lector.js `dec*`
      * returning null / an ignored Color block / an invalid PenC checksum). Partial 16-bit
      * reads are returned with `checksumValid = false`, exactly like lector.js hands them to the
-     * callback when its 30 s timeout fires.
+     * callback when its 30 s timeout fires. The decoder API still exposes those partial
+     * results for diagnostics, but [VpetReadSession] now rejects them before finishing a read
+     * or learning a device version.
      *
      * [version] is the version the session last requested from the VPet. The recovered
      * decoders derive the authoritative device version from the payload itself, so the argument
@@ -68,6 +70,12 @@ object VpetDecoders {
     fun decode(model: VpetModel, lines: List<String>, version: Int): VpetReadResult? =
         decodePayload(model, lines)?.toReadResult(model)
 
+    /**
+     * Decodes the lines collected by a read into the full internal payload. Partial or
+     * checksum-invalid 16-bit payloads are still returned (with `checksumValid = false`) so
+     * this API stays a faithful port of lector.js `dec*`; the session layer is the one that
+     * rejects them before finishing or learning a version.
+     */
     internal fun decodePayload(model: VpetModel, lines: List<String>): VpetDecodedPayload? = when (model) {
         VpetModel.DM20 -> decodeDm20(lines)
         VpetModel.DMX -> decodeDmx(lines)

@@ -16,6 +16,9 @@ package com.tamerslab.hardware.vpet
  * - version mismatch: learn the device version, save it via [learnedVersion], and request
  *   again (always when the revealed index is 0);
  * - at most 8 attempts, then [VpetReadFailure.NoResponse];
+ * - incomplete or checksum-invalid 16-bit payloads are never finished nor used to learn a
+ *   version: the session asks again and, after 8 attempts, fails with
+ *   [VpetReadFailure.InvalidData];
  * - DMC resends the Color block every 2.5 s and 300 ms after a `t` terminator; PenC sends it
  *   once (the adapter repeats it);
  * - `stop()`/a finished read sends the `"0"` stop command.
@@ -213,6 +216,18 @@ class VpetReadSession(
             }
             if (reading.attempt >= MAX_ATTEMPTS) {
                 failLocked(reading, VpetReadFailure.NoResponse(reading.attempt))
+            } else {
+                requestLocked(reading)
+            }
+            return
+        }
+        // Integrity barrier: a partial or checksum-invalid payload must never finish the read
+        // nor teach the device version. Retry the request like any other failed attempt and
+        // only fail with InvalidData after the last allowed attempt.
+        if (!payload.checksumValid) {
+            listener.onStatus("[incomplete or invalid response; requesting again]")
+            if (reading.attempt >= MAX_ATTEMPTS) {
+                failLocked(reading, VpetReadFailure.InvalidData("Incomplete or invalid V-Pet response"))
             } else {
                 requestLocked(reading)
             }

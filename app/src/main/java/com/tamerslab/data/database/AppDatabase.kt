@@ -93,7 +93,7 @@ import com.tamerslab.domain.digifarm.FarmResident
 import com.tamerslab.domain.digifarm.WildRelationship
 
 @Database(
-    version = 60,
+    version = 61,
     exportSchema = true,
     views = [com.tamerslab.domain.species.DisplaySprite::class],
     entities = [
@@ -221,7 +221,9 @@ import com.tamerslab.domain.digifarm.WildRelationship
         com.tamerslab.rank.data.TamerTxpEventEntity::class,
         com.tamerslab.rank.data.TamerDailyCapEntity::class,
         com.tamerslab.rank.data.TamerRankRewardEntity::class,
-        com.tamerslab.rank.data.TamerActivityEntity::class
+        com.tamerslab.rank.data.TamerActivityEntity::class,
+        // V-Pet provenance profile (schema 61): original decoded read persisted with its partner.
+        com.tamerslab.transfer.vpet.data.VpetProfileEntity::class,
     ]
 )
 @TypeConverters(SpeciesProfileConverters::class, PersonalityConverters::class)
@@ -274,8 +276,14 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun freeChatDao(): com.tamerslab.digiline.freechat.data.FreeChatDao
     abstract fun rankDao(): com.tamerslab.rank.data.RankDao
     abstract fun progressDomainDao(): com.tamerslab.transfer.data.ProgressDomainDao
+    abstract fun vpetProfileDao(): com.tamerslab.transfer.vpet.data.VpetProfileDao
 
     companion object {
+        val MIGRATION_60_61 = object : Migration(60, 61) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                com.tamerslab.transfer.vpet.data.VpetProfileSchema.migrate(db)
+            }
+        }
         val MIGRATION_59_60 = object : Migration(59, 60) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 ProgressDomainSchema.dropVb(db)

@@ -6,6 +6,22 @@ evidence. Base: engenharia reversa do
 DBT-Link v18.9 — ver [README.md](README.md) e [INTEGRATION.md](INTEGRATION.md). As classes
 recuperadas estão em `recovered/`; nada foi executado no APK nem testado em hardware.
 
+> **Rodada 2 (2026-11-25).** Depois de uma revisão integrada com a pesquisa ACOM/BTCOM/WiFiCom/
+> DigiROM, o código mudou de forma relevante: integridade da leitura (P0), procedência persistida
+> em Room (`vpet_profile`, schema 61 — P1), testes, robustez de BLE/USB (P3) e o esqueleto de
+> escrita (P4, **sem comandos**). Leia
+> [IMPLEMENTATION_RESULT.md](IMPLEMENTATION_RESULT.md) §“Follow-up round 2” e
+> [WRITE_RESEARCH.md](WRITE_RESEARCH.md) antes de mexer. A decisão D3 (“sem migração Room”)
+> vale para a criação do parceiro; a rodada 2 adicionou um sidecar de procedência.
+>
+> **Rodada 3 (2026-11-25).** “Continue com a escrita”: primeiro caminho de escrita implementado —
+> **DM20 copy send**, derivado do DMComm `dm20.py`, marcado `Experimental` no código/UI/docs e
+> bloqueado atrás de confirmação explícita do utilizador. Demais modelos continuam sem protocolo.
+> Ver [WRITE_PROTOCOL_SPEC.md](WRITE_PROTOCOL_SPEC.md) (frame, checksum, desconhecidos e checklist
+> de validação física) e [IMPLEMENTATION_RESULT.md](IMPLEMENTATION_RESULT.md) §“Follow-up round 3”.
+
+
+
 ## 0. Decisões tomadas (respostas do usuário)
 
 | # | Pergunta | Decisão |

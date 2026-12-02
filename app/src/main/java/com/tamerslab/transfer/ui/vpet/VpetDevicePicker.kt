@@ -10,11 +10,14 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +44,7 @@ import com.tamerslab.components.VitalSectionHeader
 import com.tamerslab.hardware.vpet.VpetBluetoothDiscovery
 import com.tamerslab.hardware.vpet.VpetDeviceInfo
 import com.tamerslab.hardware.vpet.VpetDeviceTransport
+import com.tamerslab.hardware.vpet.VpetUsbCandidate
 import com.tamerslab.ui.theme.StatusGreen
 import com.tamerslab.ui.theme.StatusRed
 import com.tamerslab.ui.theme.TextPrimaryOnDark
@@ -93,13 +97,22 @@ internal fun VpetConnectionPanel(
                 }
             }
             VpetConnectionState.DISCONNECTED -> VitalButton(
-                onClick = coordinator::connectUsb,
+                onClick = { coordinator.connectUsb() },
                 enabled = !coordinator.isReading,
                 style = VitalButtonStyle.PRIMARY,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.vpet_connect_usb))
             }
+        }
+        if (coordinator.usbCandidates.isNotEmpty() &&
+            coordinator.connectionState == VpetConnectionState.DISCONNECTED
+        ) {
+            VpetUsbAdapterPicker(
+                candidates = coordinator.usbCandidates,
+                enabled = !coordinator.isReading,
+                onPick = { candidate -> coordinator.connectUsb(candidate.deviceId) },
+            )
         }
         coordinator.connectionMessage?.takeIf { it.isNotBlank() }?.let { message ->
             Text(
@@ -327,6 +340,53 @@ internal fun vpetTransportLabel(transport: VpetDeviceTransport?): String = when 
     VpetDeviceTransport.BLE_UART -> stringResource(R.string.vpet_transport_ble)
     VpetDeviceTransport.BLUETOOTH_SPP -> stringResource(R.string.vpet_transport_spp)
     null -> stringResource(R.string.vpet_disconnected)
+}
+
+/**
+ * Explicit A-Com choice when several USB serial devices are attached (D6 fix).
+ *
+ * The link never opens the first serial device on its own: the coordinator lists the candidates
+ * and the user picks the adapter here, so a second USB device cannot be mistaken for the A-Com.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun VpetUsbAdapterPicker(
+    candidates: List<VpetUsbCandidate>,
+    enabled: Boolean,
+    onPick: (VpetUsbCandidate) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.vpet_usb_pick),
+        style = MaterialTheme.typography.bodySmall,
+        color = StatusRed,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        candidates.forEach { candidate ->
+            FilterChip(
+                selected = false,
+                onClick = { onPick(candidate) },
+                enabled = enabled,
+                label = { Text(vpetUsbAdapterLabel(candidate)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun vpetUsbAdapterLabel(candidate: VpetUsbCandidate): String {
+    val name = candidate.productName
+        ?.takeIf { it.isNotBlank() }
+        ?: candidate.manufacturerName?.takeIf { it.isNotBlank() }
+        ?: candidate.deviceName
+    return stringResource(
+        R.string.vpet_usb_device_label,
+        name,
+        candidate.vendorId,
+        candidate.productId,
+    )
 }
 
 private fun bluetoothPermissions(): Array<String> =

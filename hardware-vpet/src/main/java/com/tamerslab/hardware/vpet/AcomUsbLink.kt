@@ -12,11 +12,11 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import com.hoho.android.usbserial.driver.CdcAcmSerialDriver
-import com.hoho.android.usbserial.driver.UsbSerialDriver
 import com.hoho.android.usbserial.driver.UsbSerialPort
 import com.hoho.android.usbserial.driver.UsbSerialProber
 import com.hoho.android.usbserial.util.SerialInputOutputManager
 import java.nio.charset.StandardCharsets
+import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -30,13 +30,22 @@ import java.util.concurrent.RejectedExecutionException
  * reads are decoded as ISO-8859-1 and split into `\n` lines. USB permission is requested with a
  * [PendingIntent] broadcast receiver using the application context, so no Activity is needed.
  *
+ * The adapter is chosen with [selectVpetUsbCandidate]: with several serial devices attached the
+ * link refuses to open any of them and reports an ambiguous-selection message instead of silently
+ * taking the first one. [candidates] exposes the same list so a picker can hand a
+ * [preferredDeviceId] back to the next link.
+ *
  * Callbacks are delivered on the main thread except `onLine`, which comes from the serial I/O
  * thread (post to the main thread before touching UI).
+ *
+ * @property preferredDeviceId `UsbDevice.getDeviceId()` chosen by the user, or null to accept the
+ *   only attached serial adapter automatically.
  */
 class AcomUsbLink(
     context: Context,
     onLine: (String) -> Unit,
     private val onStatus: (connected: Boolean, message: String) -> Unit,
+    private val preferredDeviceId: Int? = null,
 ) : VpetLink {
 
     private val context: Context = context.applicationContext
@@ -93,25 +102,38 @@ class AcomUsbLink(
                 onStatus(false, "USB is not available on this device.")
                 return
             }
-            val driver = findDriver(usbManager)
-            if (driver == null) {
+            val selection = selectVpetUsbCandidate(collectCandidates(usbManager), preferredDeviceId)
+            val selected = when (selection) {
+                is VpetUsbSelection.Selected -> selection.candidate
+                is VpetUsbSelection.Ambiguous -> {
+                    onStatus(false, ambiguousSelectionMessage(selection.candidates))
+                    return
+                }
+                VpetUsbSelection.None -> {
+                    onStatus(false, "No A-Com found. Plug the OTG cable and tap Connect again.")
+                    return
+                }
+            }
+            val device = usbManager.deviceList.values
+                .firstOrNull { candidate -> candidate.deviceId == selected.deviceId }
+            if (device == null) {
                 onStatus(false, "No A-Com found. Plug the OTG cable and tap Connect again.")
                 return
             }
-            if (!usbManager.hasPermission(driver.device)) {
+            if (!usbManager.hasPermission(device)) {
                 onStatus(false, "Accept the system prompt to allow the A-Com.")
-                pendingDevice = driver.device
+                pendingDevice = device
                 permissionPending = true
                 registerPermissionReceiverLocked()
                 val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
                 val intent = Intent(ACTION_USB_PERMISSION).setPackage(context.packageName)
                 usbManager.requestPermission(
-                    driver.device,
+                    device,
                     PendingIntent.getBroadcast(context, 0, intent, flags),
                 )
                 return
             }
-            openDevice(driver.device)
+            openDevice(device)
         }
     }
 
@@ -154,15 +176,6 @@ class AcomUsbLink(
     /** True once the adapter was opened and the driver settle delay elapsed. */
     fun isConnected(): Boolean = synchronized(lock) {
         ready && serialPort != null && ioManager != null
-    }
-
-    private fun findDriver(usbManager: UsbManager): UsbSerialDriver? {
-        val detected = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager)
-        if (detected.isNotEmpty()) return detected.first()
-        // Fallback from DBT-Link: treat every attached device as a CDC/ACM adapter.
-        return usbManager.deviceList.values
-            .map { CdcAcmSerialDriver(it) }
-            .firstOrNull { it.ports.isNotEmpty() }
     }
 
     @SuppressLint("MissingPermission")
@@ -262,12 +275,65 @@ class AcomUsbLink(
             getParcelableExtra(UsbManager.EXTRA_DEVICE)
         }
 
-    private companion object {
-        const val ACTION_USB_PERMISSION = "com.tamerslab.hardware.vpet.action.USB_PERMISSION"
-        const val BAUD_RATE = 9600
-        const val DATA_BITS = 8
-        const val WRITE_TIMEOUT_MS = 1_000
-        const val CDC_SETTLE_MS = 350L
-        const val SERIAL_SETTLE_MS = 1_900L
+    companion object {
+        /**
+         * Lists every attached USB device with the metadata an adapter picker needs.
+         *
+         * When the default prober recognises at least one serial driver only those devices are
+         * reported as serial-capable; when it recognises none every attached device is reported as
+         * a CDC/ACM fallback candidate, mirroring the legacy first-device fallback. The list is
+         * already in the stable `(vendorId, productId, deviceId)` order used by the selector.
+         */
+        fun candidates(context: Context): List<VpetUsbCandidate> {
+            val usbManager = context.applicationContext.getSystemService(Context.USB_SERVICE) as? UsbManager
+                ?: return emptyList()
+            return collectCandidates(usbManager)
+        }
+
+        private fun collectCandidates(usbManager: UsbManager): List<VpetUsbCandidate> {
+            val detected = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager)
+            val detectedById = detected.associateBy { driver -> driver.device.deviceId }
+            val hasDetectedDrivers = detected.isNotEmpty()
+            return usbManager.deviceList.values
+                .map { device ->
+                    val driver = detectedById[device.deviceId]
+                    VpetUsbCandidate(
+                        deviceId = device.deviceId,
+                        vendorId = device.vendorId,
+                        productId = device.productId,
+                        deviceName = device.deviceName,
+                        manufacturerName = runCatching { device.manufacturerName }.getOrNull(),
+                        productName = runCatching { device.productName }.getOrNull(),
+                        // Without a probed driver every device is a CDC/ACM fallback candidate;
+                        // with probed drivers only the recognised ones can be opened as serial.
+                        hasSerialPort = if (hasDetectedDrivers) driver != null else true,
+                        driverName = driver?.javaClass?.simpleName?.removeSuffix("SerialDriver"),
+                    )
+                }
+                .sortedWith(compareBy({ it.vendorId }, { it.productId }, { it.deviceId }))
+        }
+
+        /** Explains that several adapters are attached and lists every candidate to choose from. */
+        private fun ambiguousSelectionMessage(candidates: List<VpetUsbCandidate>): String =
+            "More than one USB serial device is attached. Choose the A-Com in the adapter list: " +
+                candidates.joinToString("; ") { candidate ->
+                    val manufacturer = candidate.manufacturerName ?: "unknown manufacturer"
+                    val product = candidate.productName ?: candidate.deviceName
+                    val ids = String.format(
+                        Locale.ROOT,
+                        "%04X:%04X:%d",
+                        candidate.vendorId,
+                        candidate.productId,
+                        candidate.deviceId,
+                    )
+                    "$manufacturer $product ($ids)"
+                }
+
+        private const val ACTION_USB_PERMISSION = "com.tamerslab.hardware.vpet.action.USB_PERMISSION"
+        private const val BAUD_RATE = 9600
+        private const val DATA_BITS = 8
+        private const val WRITE_TIMEOUT_MS = 1_000
+        private const val CDC_SETTLE_MS = 350L
+        private const val SERIAL_SETTLE_MS = 1_900L
     }
 }

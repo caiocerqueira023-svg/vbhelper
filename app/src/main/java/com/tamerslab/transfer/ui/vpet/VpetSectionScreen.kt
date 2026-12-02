@@ -111,6 +111,8 @@ fun VpetSectionScreen(
                             pendingFromResult = outcome.pending
                             context.showAppFeedback(R.string.vpet_import_pending)
                         }
+                        is VpetImportOutcome.InvalidRead ->
+                            context.showAppFeedback(R.string.vpet_import_invalid_read, outcome.message)
                         is VpetImportOutcome.Failed ->
                             context.showAppFeedback(R.string.vpet_import_failed, outcome.message)
                     }
@@ -144,6 +146,8 @@ fun VpetSectionScreen(
                 }
                 context.showAppFeedback(R.string.vpet_import_pending)
             }
+            is VpetImportOutcome.InvalidRead ->
+                context.showAppFeedback(R.string.vpet_map_invalid_read)
             is VpetImportOutcome.Failed ->
                 context.showAppFeedback(R.string.vpet_map_failed, outcome.message)
         }
@@ -249,6 +253,7 @@ private fun VpetSectionBody(
         if (BuildConfig.DEBUG) {
             item(key = "vpet-debug") { VpetDebugPanel(coordinator) }
         }
+        item(key = "vpet-write") { VpetWritePanel(coordinator) }
         item(key = "vpet-pending-header") {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 VpetPendingReadsHeader(pendingReads.size)

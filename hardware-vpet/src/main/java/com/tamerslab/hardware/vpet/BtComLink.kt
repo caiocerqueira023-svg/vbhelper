@@ -14,7 +14,6 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import java.nio.charset.StandardCharsets
-import java.util.ArrayDeque
 import java.util.UUID
 
 /**
@@ -25,8 +24,17 @@ import java.util.UUID
  * - notify characteristic (adapter -> phone) `6e400003-…`, enabled through the standard CCCD;
  * - 20-byte write chunks queued with `WRITE_TYPE_NO_RESPONSE`, retried after 60 ms.
  *
- * `onLine` is invoked from the Bluetooth callback thread; `onStatus` is posted to the main
- * thread.
+ * Readiness is only advertised after `onDescriptorWrite` confirms the CCCD write with
+ * `GATT_SUCCESS`: the recovered class reported "connected" as soon as the descriptor write was
+ * requested, so the first command could race the notification setup. Any failure in
+ * `onServicesDiscovered`, `setCharacteristicNotification` or the descriptor write tears the
+ * connection down and reports an error instead of leaving the link "ready".
+ *
+ * Chunk sequencing lives in [BleChunkSequencer]: when the 60 ms watchdog expires it asks the
+ * sequencer to retry the same chunk (with a fresh generation, so the stale callback is ignored)
+ * instead of assuming the chunk was delivered and skipping it.
+ *
+ * `onLine` is invoked from the Bluetooth callback thread; `onStatus` is posted to the main thread.
  */
 @SuppressLint("MissingPermission")
 class BtComLink(
@@ -39,32 +47,43 @@ class BtComLink(
     private val context: Context = context.applicationContext
     private val mainHandler = Handler(Looper.getMainLooper())
     private val lines = LineAccumulator(onLine)
-    private val writeQueue = ArrayDeque<ByteArray>()
 
     private var gatt: BluetoothGatt? = null
     private var rxCharacteristic: BluetoothGattCharacteristic? = null
-    private var writing = false
-    private var inFlight: ByteArray? = null
     private var ready = false
     private var closed = false
 
+    /** True only after `setCharacteristicNotification(tx, true)` returned true. */
+    private var notificationsEnabled = false
+
+    /** Generation of the write currently handed to the stack; late callbacks carry another one. */
+    private var pendingWriteGeneration = 0
+
+    /** Serialises the 20-byte chunks and retries; the adapter only feeds platform events. */
+    private val sequencer = BleChunkSequencer(
+        chunkSize = CHUNK_SIZE,
+        listener = object : BleChunkSequencer.Listener {
+            override fun onWrite(chunk: ByteArray, generation: Int) {
+                startChunkWrite(chunk, generation)
+            }
+
+            override fun onFailure(message: String) {
+                failConnection(message)
+            }
+        },
+    )
+
     /**
      * Safety net for `WRITE_TYPE_NO_RESPONSE`: if the stack does not deliver
-     * onCharacteristicWrite, release the slot after the same 60 ms retry window instead of
-     * stalling the whole command.
+     * onCharacteristicWrite within 60 ms, retry the same chunk through the sequencer instead of
+     * pretending it was delivered.
      */
-    private val writeWatchdog = Runnable {
-        if (inFlight != null) {
-            inFlight = null
-            writing = false
-            sendNextChunk()
-        }
-    }
+    private val writeWatchdog = Runnable { sequencer.onTimeout() }
 
     /** Starts the GATT connection; the session may only send after onStatus(true, …). */
     @Suppress("DEPRECATION")
     fun connect() {
-        if (closed) closed = false
+        closed = false
         val manager = context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
         val adapter = manager?.adapter
         if (adapter == null || !adapter.isEnabled) {
@@ -72,10 +91,9 @@ class BtComLink(
             return
         }
         releaseGatt()
-        writeQueue.clear()
-        inFlight = null
-        writing = false
+        sequencer.reset()
         ready = false
+        notificationsEnabled = false
         mainHandler.post { onStatus(false, "Connecting to the BTCom...") }
         gatt = device.connectGatt(context, false, gattCallback, BluetoothDevice.TRANSPORT_LE)
     }
@@ -85,30 +103,24 @@ class BtComLink(
         val bytes = text.toByteArray(StandardCharsets.ISO_8859_1)
         mainHandler.post {
             if (closed) return@post
-            var offset = 0
-            while (offset < bytes.size) {
-                val end = minOf(offset + CHUNK_SIZE, bytes.size)
-                writeQueue.addLast(bytes.copyOfRange(offset, end))
-                offset = end
-            }
-            sendNextChunk()
+            sequencer.enqueue(bytes)
         }
     }
 
     override fun close() {
         closed = true
         ready = false
+        notificationsEnabled = false
         mainHandler.removeCallbacks(writeWatchdog)
-        writeQueue.clear()
-        inFlight = null
-        writing = false
+        sequencer.onDisconnected()
         releaseGatt()
     }
 
-    /** True once the UART service was found and notifications were enabled. */
+    /** True once the UART service was found and the CCCD write completed successfully. */
     fun isConnected(): Boolean = ready
 
     private fun releaseGatt() {
+        mainHandler.removeCallbacks(writeWatchdog)
         val connection = gatt ?: return
         gatt = null
         rxCharacteristic = null
@@ -116,13 +128,25 @@ class BtComLink(
         runCatching { connection.close() }
     }
 
-    private fun sendNextChunk() {
-        if (closed || writing) return
-        val connection = gatt ?: return
-        val characteristic = rxCharacteristic ?: return
-        val chunk = writeQueue.pollFirst() ?: return
-        writing = true
-        inFlight = chunk
+    /** Reports a definitive setup/transport failure and tears the GATT connection down. */
+    private fun failConnection(message: String) {
+        ready = false
+        notificationsEnabled = false
+        onStatus(false, message)
+        releaseGatt()
+    }
+
+    /** Adapter side of the sequencer: writes one chunk and arms the watchdog. */
+    private fun startChunkWrite(chunk: ByteArray, generation: Int) {
+        if (closed) return
+        val connection = gatt
+        val characteristic = rxCharacteristic
+        if (connection == null || characteristic == null) {
+            // The link is not usable anymore: report it instead of dropping the chunk silently.
+            mainHandler.post { sequencer.onWriteCompleted(WriteOutcome.FAILURE, generation) }
+            return
+        }
+        pendingWriteGeneration = generation
         mainHandler.removeCallbacks(writeWatchdog)
         mainHandler.postDelayed(writeWatchdog, RETRY_DELAY_MS)
         val started = try {
@@ -144,14 +168,10 @@ class BtComLink(
             false
         }
         if (!started) {
+            // The stack refused the write: let the sequencer retry the same chunk, never skip it.
             mainHandler.removeCallbacks(writeWatchdog)
-            inFlight = null
-            writing = false
             mainHandler.postDelayed({
-                if (!closed) {
-                    writeQueue.addFirst(chunk)
-                    sendNextChunk()
-                }
+                if (!closed) sequencer.onWriteCompleted(WriteOutcome.FAILURE, generation)
             }, RETRY_DELAY_MS)
         }
     }
@@ -160,13 +180,20 @@ class BtComLink(
 
         override fun onConnectionStateChange(connection: BluetoothGatt, status: Int, newState: Int) {
             mainHandler.post {
-                if (closed) return@post
+                if (closed || connection !== gatt) return@post
                 when (newState) {
                     BluetoothProfile.STATE_CONNECTED -> connection.discoverServices()
                     BluetoothProfile.STATE_DISCONNECTED -> {
+                        val wasReady = ready
                         ready = false
-                        onStatus(false, "The BTCom disconnected.")
+                        notificationsEnabled = false
+                        mainHandler.removeCallbacks(writeWatchdog)
+                        sequencer.onDisconnected()
                         releaseGatt()
+                        onStatus(
+                            false,
+                            if (wasReady) "The BTCom disconnected." else "Could not connect to the BTCom.",
+                        )
                     }
                 }
             }
@@ -174,27 +201,63 @@ class BtComLink(
 
         override fun onServicesDiscovered(connection: BluetoothGatt, status: Int) {
             mainHandler.post {
-                if (closed) return@post
+                if (closed || connection !== gatt) return@post
+                if (status != BluetoothGatt.GATT_SUCCESS) {
+                    failConnection("Could not discover the BTCom services. Try again.")
+                    return@post
+                }
                 val service = connection.getService(NUS)
                 val rx = service?.getCharacteristic(RX)
                 val tx = service?.getCharacteristic(TX)
                 if (service == null || rx == null || tx == null) {
-                    onStatus(false, "That device is not a BTCom (no UART service).")
-                    connection.disconnect()
+                    failConnection("That device is not a BTCom (no UART service).")
                     return@post
                 }
                 rxCharacteristic = rx
-                connection.setCharacteristicNotification(tx, true)
+                if (!connection.setCharacteristicNotification(tx, true)) {
+                    failConnection("Could not enable notifications on the BTCom.")
+                    return@post
+                }
+                notificationsEnabled = true
                 val descriptor = tx.getDescriptor(CCCD)
-                if (descriptor != null) {
+                if (descriptor == null) {
+                    failConnection("That device is not a BTCom (no notification descriptor).")
+                    return@post
+                }
+                val started = try {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        connection.writeDescriptor(descriptor, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+                        connection.writeDescriptor(
+                            descriptor,
+                            BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE,
+                        ) == BluetoothStatusCodes.SUCCESS
                     } else {
                         @Suppress("DEPRECATION")
                         descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
                         @Suppress("DEPRECATION")
                         connection.writeDescriptor(descriptor)
                     }
+                } catch (error: RuntimeException) {
+                    false
+                }
+                if (!started) {
+                    failConnection("Could not enable notifications on the BTCom.")
+                    return@post
+                }
+                // Not ready yet: onDescriptorWrite confirms the CCCD write before any command.
+            }
+        }
+
+        override fun onDescriptorWrite(
+            connection: BluetoothGatt,
+            descriptor: BluetoothGattDescriptor,
+            status: Int,
+        ) {
+            mainHandler.post {
+                if (closed || connection !== gatt) return@post
+                if (descriptor.uuid != CCCD) return@post
+                if (status != BluetoothGatt.GATT_SUCCESS || !notificationsEnabled) {
+                    failConnection("Could not enable notifications on the BTCom. Try again.")
+                    return@post
                 }
                 ready = true
                 onStatus(true, "BTCom connected. Tap Read and put your Vpet in BATTLE.")
@@ -207,19 +270,13 @@ class BtComLink(
             status: Int,
         ) {
             mainHandler.post {
-                mainHandler.removeCallbacks(writeWatchdog)
-                val chunk = inFlight
-                inFlight = null
-                writing = false
-                if (status != BluetoothGatt.GATT_SUCCESS) {
-                    // DBT-Link requeues the failed chunk after 60 ms before sending the next one.
-                    mainHandler.postDelayed({
-                        if (!closed && chunk != null) writeQueue.addFirst(chunk)
-                        if (!closed) sendNextChunk()
-                    }, RETRY_DELAY_MS)
-                } else if (!closed) {
-                    sendNextChunk()
+                if (closed || connection !== gatt || characteristic.uuid != RX) return@post
+                val outcome = if (status == BluetoothGatt.GATT_SUCCESS) {
+                    WriteOutcome.SUCCESS
+                } else {
+                    WriteOutcome.FAILURE
                 }
+                sequencer.onWriteCompleted(outcome, pendingWriteGeneration)
             }
         }
 

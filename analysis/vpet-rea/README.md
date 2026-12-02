@@ -164,3 +164,27 @@ recuperar `datos.js`/`escaner-datos.js` para a leitura**; eles só servem à vit
   `conectar/desconectar/enviar/cerrar/idioma/vibrar`.
 - Sem verificação de runtime, o resultado não garante comportamento em cada versão de
   firmware dos V-Pets; as versões suportadas são as do código (DM20, DMX, Pen20, PenZ, DMC, PenC).
+
+## Rodada 2 (2026-11-25)
+
+- Integridade: leitura parcial/inválida não finaliza nem aprende versão, e a importação tem uma
+  segunda barreira (`VpetImportOutcome.InvalidRead`).
+- Procedência: perfil original persistido em `vpet_profile` (schema 61) na mesma transação do
+  parceiro.
+- Transportes: BLE só fica “pronto” após o CCCD confirmar, chunks com retry explícito e seleção
+  de adaptador USB explícita quando há mais de um serial.
+- Escrita: apenas contratos + [WRITE_RESEARCH.md](WRITE_RESEARCH.md); **nenhum comando**.
+- Detalhes e evidências de build/teste: [IMPLEMENTATION_RESULT.md](IMPLEMENTATION_RESULT.md).
+
+## Rodada 3 (2026-11-25) — escrita experimental
+
+- **DM20 copy send** implementado (`Dm20CopyEncoder`, frame derivado do DMComm `dm20.py`), com
+  builder de DigiROM clássica + checksum, portão `Experimental`, verificação por leitura de volta,
+  fluxo no `VpetReadCoordinator` e painel “Transfer back to the V-Pet” na UI.
+- O envio exige confirmação explícita (“experimental, não validado em hardware”); a sessão nunca
+  reporta sucesso sozinha (`SentUnverified`) e só a leitura de volta pode confirmar.
+- Os outros cinco modelos continuam `Unsupported` — sem builder documentado, sem extrapolação.
+- Frame, checksum, desconhecidos e checklist de validação física:
+  [WRITE_PROTOCOL_SPEC.md](WRITE_PROTOCOL_SPEC.md).
+
+

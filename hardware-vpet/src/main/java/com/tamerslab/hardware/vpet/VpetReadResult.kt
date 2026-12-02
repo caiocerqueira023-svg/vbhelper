@@ -24,8 +24,23 @@ data class VpetReadResult(
     val attribute: Int?,
     val power: Int?,
     val payloadHex: String,
+    /**
+     * lector.js `valido`: true when the payload is complete and, for the models whose protocol
+     * carries one, the recovered checksum matches (DM20/PEN20/PENZ nibble sum, PenC word sum).
+     * DMX and DMC carry no checksum, so for them the flag means "the payload was complete"
+     * (6 packets / one full block), not a verified checksum.
+     */
     val checksumValid: Boolean,
-)
+) {
+    /**
+     * Alias for [checksumValid] with an integrity-oriented name: it states that the whole
+     * payload was received and validated, which is the condition [VpetReadSession] requires
+     * before finishing a read or learning a version. Kept as a property (instead of renaming
+     * the field) for source compatibility.
+     */
+    val integrityValid: Boolean
+        get() = checksumValid
+}
 
 /** Reasons a [VpetReadSession] can end without a result. */
 sealed class VpetReadFailure {

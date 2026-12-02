@@ -1167,6 +1167,8 @@
     <string name="vpet_model_learned_version">Firmware v%1$d</string>
     <string name="vpet_connection_title">Conexão</string>
     <string name="vpet_connect_usb">Conectar A-Com USB</string>
+    <string name="vpet_usb_pick">Há mais de um dispositivo serial USB conectado. Escolha o adaptador A-Com:</string>
+    <string name="vpet_usb_device_label">%1$s (%2$04X:%3$04X)</string>
     <string name="vpet_connect_usb_hint">Conecte o adaptador A-Com ao celular com um cabo OTG. O Android pede acesso USB na primeira vez.</string>
     <string name="vpet_connect">Conectar</string>
     <string name="vpet_disconnect">Desconectar</string>
@@ -1215,6 +1217,7 @@
     <string name="vpet_result_checksum">Checksum</string>
     <string name="vpet_result_checksum_valid">Válido</string>
     <string name="vpet_result_checksum_invalid">Inválido</string>
+    <string name="vpet_result_invalid_read">Resposta incompleta ou inválida. Leia o aparelho novamente.</string>
     <string name="vpet_result_hex_show">Mostrar payload bruto</string>
     <string name="vpet_result_hex_hide">Ocultar payload bruto</string>
     <string name="vpet_result_unknown">Desconhecido</string>
@@ -1226,6 +1229,7 @@
     <string name="vpet_import_pending">A espécie ainda não está no catálogo. A leitura foi salva em leituras pendentes.</string>
     <string name="vpet_import_failed">Falha na importação: %1$s</string>
     <string name="vpet_import_failed_generic">Não foi possível importar a leitura. Tente novamente.</string>
+    <string name="vpet_import_invalid_read">Esta leitura está incompleta ou é inválida. Leia o aparelho novamente. (%1$s)</string>
     <string name="vpet_map_species">Mapear espécie</string>
     <string name="vpet_map_title">Mapear espécie</string>
     <string name="vpet_map_hint">Busque no catálogo a espécie que corresponde a esta leitura.</string>
@@ -1233,6 +1237,7 @@
     <string name="vpet_map_no_results">Nenhuma espécie encontrada.</string>
     <string name="vpet_map_failed">Não foi possível mapear a espécie: %1$s</string>
     <string name="vpet_map_failed_generic">A busca de espécies falhou. Tente novamente.</string>
+    <string name="vpet_map_invalid_read">Esta leitura está incompleta ou é inválida e não pode ser mapeada para uma espécie.</string>
     <string name="vpet_map_success">%1$s foi mapeado e importado para o Storage.</string>
     <string name="vpet_discard">Descartar</string>
     <string name="vpet_discard_title">Descartar leitura pendente?</string>
@@ -1261,6 +1266,27 @@
     <string name="vpet_debug_title">Depuração</string>
     <string name="vpet_debug_hint">Apenas em builds de depuração. Simula uma leitura completa sem hardware.</string>
     <string name="vpet_simulate_read">Simular leitura</string>
+    <!-- VPet write-back (experimental DM20 transfer). -->
+    <string name="vpet_write_title">Transferir de volta para o V-Pet</string>
+    <string name="vpet_write_hint">Envie um parceiro importado de volta para um V-Pet conectado. Isso grava no aparelho em vez de ler dele.</string>
+    <string name="vpet_write_device_state">Coloque o V-Pet no menu de copiar/receber antes de enviar e mantenha-o imóvel.</string>
+    <string name="vpet_write_no_candidates">Nenhum parceiro importado tem procedência ainda. Importe uma leitura de V-Pet primeiro.</string>
+    <string name="vpet_write_target">Modelo de destino: %1$s</string>
+    <string name="vpet_write_compatible">Pronto para enviar.</string>
+    <string name="vpet_write_experimental">Experimental: este frame foi derivado de notas de protocolo da comunidade (DMComm) e nunca foi validado num aparelho físico. Use um aparelho de teste que possa perder.</string>
+    <string name="vpet_write_acknowledge">Entendo que isto é experimental e não validado</string>
+    <string name="vpet_write_send">Enviar para o V-Pet</string>
+    <string name="vpet_write_cancel">Cancelar</string>
+    <string name="vpet_write_clear">Limpar</string>
+    <string name="vpet_write_sending">Enviando… %1$d%%</string>
+    <string name="vpet_write_sent_unverified">Os comandos foram aceitos pelo adaptador, mas o conteúdo do aparelho não foi confirmado. Leia o aparelho de volta para verificar.</string>
+    <string name="vpet_write_verify">Ler de volta para verificar</string>
+    <string name="vpet_write_verified">A leitura de volta confirmou a transferência.</string>
+    <string name="vpet_write_mismatch">A leitura de volta difere do Digimon esperado: %1$s</string>
+    <string name="vpet_write_unsupported">Não é possível enviar este parceiro: %1$s</string>
+    <string name="vpet_write_failed">Falha no envio: %1$s</string>
+    <string name="vpet_write_frame_title">Frame enviado (DigiROM)</string>
+    <string name="vpet_write_requires_connection">Conecte o adaptador e mantenha o V-Pet no menu de copiar/receber.</string>
     <string name="settings_debug_legacy_llm_title">Chat LLM legado</string>
     <string name="settings_debug_legacy_llm_description">Somente em builds de depuração. Restaura o chat de texto livre por um serviço de IA externo. Isolado: nunca altera humor, personalidade, missões ou dados de save.</string>
     <string name="settings_debug_free_chat_title">Papo livre do DigiLine</string>

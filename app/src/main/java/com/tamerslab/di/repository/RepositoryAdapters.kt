@@ -24,9 +24,11 @@ import com.tamerslab.domain.repository.StorageGateway
 import com.tamerslab.domain.repository.TransferRepository
 import com.tamerslab.domain.vpet.VpetImportOutcome
 import com.tamerslab.domain.vpet.VpetPendingRead
+import com.tamerslab.domain.vpet.VpetProfile
 import com.tamerslab.domain.vpet.VpetReadSnapshot
 import com.tamerslab.domain.vpet.VpetRepository
 import com.tamerslab.domain.vpet.VpetSpeciesChoice
+import com.tamerslab.domain.vpet.VpetWriteCandidate
 import com.tamerslab.dtos.CharacterDtos
 import com.tamerslab.items.data.CurrencyRepository
 import com.tamerslab.storage.data.StorageRepository
@@ -128,4 +130,10 @@ class ContainerVpetRepository(private val container: DefaultAppContainer) : Vpet
 
     override suspend fun searchSpecies(query: String, limit: Int): List<VpetSpeciesChoice> =
         container.vpetImportService.searchSpecies(query, limit)
+
+    override suspend fun profile(individualId: String): VpetProfile? =
+        container.vpetImportService.profile(individualId)
+
+    override suspend fun writeCandidates(): List<VpetWriteCandidate> =
+        container.vpetImportService.writeCandidates()
 }

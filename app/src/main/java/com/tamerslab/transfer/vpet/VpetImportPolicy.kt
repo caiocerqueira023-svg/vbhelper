@@ -10,6 +10,9 @@ import com.tamerslab.domain.vpet.VpetPendingReason
 internal object VpetImportPolicy {
 
     sealed interface SpeciesPlan {
+        /** The decoded payload is incomplete or invalid, so nothing may be persisted. */
+        data object RejectInvalid : SpeciesPlan
+
         /** A canonical species was resolved and the participation gate allows a new partner. */
         data class CreateIndividual(val canonicalId: String) : SpeciesPlan
 
@@ -23,20 +26,26 @@ internal object VpetImportPolicy {
     /**
      * Selects the import path for one read.
      *
-     * [canonicalId] is null when the read has no name or the bundled catalog does not resolve
-     * it: the read is kept as an `UNKNOWN_SPECIES` pending entry with the decoded name as
-     * provenance (D7). [participationAllowed] is the collection gate verdict for an already
-     * resolved species and is ignored while no canonical identity exists.
+     * [snapshotValid] is the decoder integrity verdict and is checked first: an invalid read is
+     * rejected even when its species is known, so it can never become a partner or a mappable
+     * pending entry. [canonicalId] is null when the read has no name or the bundled catalog does
+     * not resolve it: the read is kept as an `UNKNOWN_SPECIES` pending entry with the decoded
+     * name as provenance (D7). [participationAllowed] is the collection gate verdict for an
+     * already resolved species and is ignored while no canonical identity exists.
      *
      * The policy is stateless and never deduplicates: planning the same read twice always yields
      * [SpeciesPlan.CreateIndividual], which the service honors with a brand-new individual (D4).
      */
     fun plan(
+        snapshotValid: Boolean,
         decodedName: String?,
         canonicalId: String?,
         canonicalName: String?,
         participationAllowed: Boolean,
     ): SpeciesPlan {
+        if (!snapshotValid) {
+            return SpeciesPlan.RejectInvalid
+        }
         if (canonicalId == null || canonicalId.isBlank()) {
             return SpeciesPlan.KeepPending(
                 reason = VpetPendingReason.UNKNOWN_SPECIES,

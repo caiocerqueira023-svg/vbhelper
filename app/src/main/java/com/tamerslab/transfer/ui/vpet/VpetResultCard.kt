@@ -82,6 +82,13 @@ internal fun VpetResultCard(
             ),
             valueColor = if (result.checksumValid) StatusGreen else StatusRed,
         )
+        if (!result.checksumValid) {
+            Text(
+                text = stringResource(R.string.vpet_result_invalid_read),
+                style = MaterialTheme.typography.bodySmall,
+                color = StatusRed,
+            )
+        }
         TextButton(onClick = { showHex = !showHex }) {
             Text(
                 stringResource(
@@ -111,10 +118,12 @@ internal fun VpetResultCard(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (pending == null) {
+            // An invalid read can never be imported or mapped, even if a pending entry was
+            // attached to it before the integrity guard existed.
+            if (pending == null || !result.checksumValid) {
                 VitalButton(
                     onClick = onImport,
-                    enabled = !importing,
+                    enabled = !importing && result.checksumValid,
                     style = VitalButtonStyle.PRIMARY,
                     modifier = Modifier.weight(1f),
                 ) {

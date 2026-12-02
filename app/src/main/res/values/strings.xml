@@ -1181,6 +1181,8 @@
     <string name="vpet_model_learned_version">Firmware v%1$d</string>
     <string name="vpet_connection_title">Connection</string>
     <string name="vpet_connect_usb">Connect A-Com USB</string>
+    <string name="vpet_usb_pick">More than one USB serial device is attached. Pick the A-Com adapter:</string>
+    <string name="vpet_usb_device_label">%1$s (%2$04X:%3$04X)</string>
     <string name="vpet_connect_usb_hint">Plug the A-Com adapter into the phone with an OTG cable. Android asks for USB access the first time.</string>
     <string name="vpet_connect">Connect</string>
     <string name="vpet_disconnect">Disconnect</string>
@@ -1229,6 +1231,7 @@
     <string name="vpet_result_checksum">Checksum</string>
     <string name="vpet_result_checksum_valid">Valid</string>
     <string name="vpet_result_checksum_invalid">Invalid</string>
+    <string name="vpet_result_invalid_read">Incomplete or invalid answer. Read the device again.</string>
     <string name="vpet_result_hex_show">Show raw payload</string>
     <string name="vpet_result_hex_hide">Hide raw payload</string>
     <string name="vpet_result_unknown">Unknown</string>
@@ -1240,6 +1243,7 @@
     <string name="vpet_import_pending">The species is not in the catalog yet. The read is saved under pending reads.</string>
     <string name="vpet_import_failed">Import failed: %1$s</string>
     <string name="vpet_import_failed_generic">The read could not be imported. Try again.</string>
+    <string name="vpet_import_invalid_read">This read is incomplete or invalid. Read the device again. (%1$s)</string>
     <string name="vpet_map_species">Map species</string>
     <string name="vpet_map_title">Map species</string>
     <string name="vpet_map_hint">Search the catalog for the species that matches this read.</string>
@@ -1247,6 +1251,7 @@
     <string name="vpet_map_no_results">No species found.</string>
     <string name="vpet_map_failed">The species could not be mapped: %1$s</string>
     <string name="vpet_map_failed_generic">The species search failed. Try again.</string>
+    <string name="vpet_map_invalid_read">This read is incomplete or invalid and cannot be mapped to a species.</string>
     <string name="vpet_map_success">%1$s was mapped and imported to Storage.</string>
     <string name="vpet_discard">Discard</string>
     <string name="vpet_discard_title">Discard pending read?</string>
@@ -1275,6 +1280,27 @@
     <string name="vpet_debug_title">Debug</string>
     <string name="vpet_debug_hint">Debug builds only. Simulates a complete read without hardware.</string>
     <string name="vpet_simulate_read">Simulate read</string>
+    <!-- VPet write-back (experimental DM20 transfer). -->
+    <string name="vpet_write_title">Transfer back to the V-Pet</string>
+    <string name="vpet_write_hint">Send an imported partner back to a connected V-Pet. This writes to the device instead of reading from it.</string>
+    <string name="vpet_write_device_state">Put the V-Pet in its copy/receive menu before sending, and keep it still.</string>
+    <string name="vpet_write_no_candidates">No imported partner has provenance yet. Import a V-Pet read first.</string>
+    <string name="vpet_write_target">Target model: %1$s</string>
+    <string name="vpet_write_compatible">Ready to send.</string>
+    <string name="vpet_write_experimental">Experimental: this frame was derived from community protocol notes (DMComm) and was never validated on a physical device. Use a test device you can afford to lose.</string>
+    <string name="vpet_write_acknowledge">I understand this is experimental and unvalidated</string>
+    <string name="vpet_write_send">Send to V-Pet</string>
+    <string name="vpet_write_cancel">Cancel</string>
+    <string name="vpet_write_clear">Clear</string>
+    <string name="vpet_write_sending">Sending… %1$d%%</string>
+    <string name="vpet_write_sent_unverified">Commands were accepted by the adapter, but the device contents are unconfirmed. Read the device back to verify.</string>
+    <string name="vpet_write_verify">Read back to verify</string>
+    <string name="vpet_write_verified">Read-back confirmed the transfer.</string>
+    <string name="vpet_write_mismatch">Read-back differs from the expected Digimon: %1$s</string>
+    <string name="vpet_write_unsupported">Cannot send this partner: %1$s</string>
+    <string name="vpet_write_failed">Send failed: %1$s</string>
+    <string name="vpet_write_frame_title">Frame sent (DigiROM)</string>
+    <string name="vpet_write_requires_connection">Connect the adapter and keep the V-Pet in the copy/receive menu.</string>
 
     <string name="scan_guide_digimon_arriving">Digimon arriving from the watch</string>
     <string name="scan_guide_digimon_departing">Digimon leaving for the watch</string>
