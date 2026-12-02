@@ -289,13 +289,16 @@ fun StorageDialog(
                 ) {
                     Text(stringResource(R.string.app_techniques))
                 }
-                VitalButton(enabled = character.value != null, onClick = {
-                    coroutineScope.launch {
-                        try { lifetimeId = withContext(Dispatchers.IO) { application.container.db.userCharacterDao().getCharacter(characterId).individualId } }
-                        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-                        catch (_: Exception) { loadFailed = true }
-                    }
-                }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.continuity_title)) }
+                // Permanent history is research tooling: the entry only exists under Debug.
+                if (com.tamerslab.components.rememberDebugSettings().enabled) {
+                    VitalButton(enabled = character.value != null, onClick = {
+                        coroutineScope.launch {
+                            try { lifetimeId = withContext(Dispatchers.IO) { application.container.db.userCharacterDao().getCharacter(characterId).individualId } }
+                            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                            catch (_: Exception) { loadFailed = true }
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.continuity_title)) }
+                }
                 VitalButton(
                     onClick = {
                         isFavorite = !isFavorite

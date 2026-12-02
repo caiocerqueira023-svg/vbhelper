@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -70,6 +71,7 @@ fun WritingScreen(
 ) {
     val secrets by scanScreenController.secretsFlow.collectAsStateWithLifecycle(null)
     val context = LocalContext.current
+    val resources = LocalResources.current
     val debugEnabled = AppServices.debugSettingsRepository.enabled
 
     var phase by remember { mutableStateOf(WritePhase.REVIEW) }
@@ -85,7 +87,7 @@ fun WritingScreen(
     fun reportSimulationFailure(failure: Throwable) {
         Toast.makeText(
             context,
-            context.getString(
+            resources.getString(
                 R.string.debug_simulate_failed,
                 failure.message ?: failure.javaClass.simpleName,
             ),

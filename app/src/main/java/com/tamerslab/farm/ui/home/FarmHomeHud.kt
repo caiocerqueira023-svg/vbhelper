@@ -70,6 +70,7 @@ import com.tamerslab.components.HudHairline
 import com.tamerslab.components.HudKey
 import com.tamerslab.components.VitalButton
 import com.tamerslab.components.VitalButtonStyle
+import com.tamerslab.components.rememberDebugSettings
 import com.tamerslab.components.hudInkShadow
 import com.tamerslab.components.hudTopScrim
 import com.tamerslab.navigation.NavigationItems
@@ -536,7 +537,10 @@ fun HomeMenuSheet(
     navController: NavController,
     onDismiss: () -> Unit,
 ) {
-    val entries = remember(navController) { menuEntries(navController) }
+    // Research notes and the raw sprite Viewer are developer tooling: they stay out of the
+    // ordinary menu until the master Debug switch is on.
+    val debugEnabled = rememberDebugSettings().enabled
+    val entries = remember(navController, debugEnabled) { menuEntries(navController, debugEnabled) }
     ModalBottomSheet(onDismissRequest = onDismiss, shape = HomeSheetShape) {
         Column(
             modifier = Modifier
@@ -572,29 +576,31 @@ private data class MenuEntry(
     val onClick: () -> Unit,
 )
 
-private fun menuEntries(navController: NavController): List<MenuEntry> {
+private fun menuEntries(navController: NavController, debugEnabled: Boolean): List<MenuEntry> {
     fun primary(item: NavigationItems): MenuEntry =
         MenuEntry(item.label, item.icon) { navController.navigatePrimary(item) }
-    return listOf(
+    return buildList {
         // Settings first: it is the one entry people look for by name, and burying it under Credits
         // made the menu read as if settings did not exist. The gear in the bar is the fast path.
-        primary(NavigationItems.Settings),
+        add(primary(NavigationItems.Settings))
         // The tamer profile lives behind the same Rank surface as the header rank readout.
-        MenuEntry(R.string.home_menu_tamer_profile, R.drawable.vb_rank_15) {
+        add(MenuEntry(R.string.home_menu_tamer_profile, R.drawable.vb_rank_15) {
             navController.navigatePrimary(NavigationItems.Rank)
-        },
-        primary(NavigationItems.Quests),
-        primary(NavigationItems.Dex),
-        primary(NavigationItems.Items),
-        primary(NavigationItems.Adventure),
-        MenuEntry(R.string.nav_transfer, R.drawable.baseline_nfc_24) {
+        })
+        add(primary(NavigationItems.Quests))
+        add(primary(NavigationItems.Dex))
+        add(primary(NavigationItems.Items))
+        add(primary(NavigationItems.Adventure))
+        add(MenuEntry(R.string.nav_transfer, R.drawable.baseline_nfc_24) {
             // The overall Transfer tab; the Vital Bracelet pane is reached from its origins list.
             navController.navigate(TransferNavigation.route())
-        },
-        primary(NavigationItems.Lorebook),
-        primary(NavigationItems.Viewer),
-        primary(NavigationItems.Credits),
-    )
+        })
+        if (debugEnabled) {
+            add(primary(NavigationItems.Lorebook))
+            add(primary(NavigationItems.Viewer))
+        }
+        add(primary(NavigationItems.Credits))
+    }
 }
 
 @Composable

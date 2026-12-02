@@ -96,7 +96,10 @@ internal fun NativeGameArchivePanel(archives: List<NativeArchiveView>, materiali
                         TextButton(onClick = { mappingTarget = archive.snapshot.id }) {
                             Text(stringResource(R.string.native_mapping_review))
                         }
-                        TextButton(onClick = { historyTarget = archive.snapshot.individualId }) { Text(stringResource(R.string.continuity_title)) }
+                        // Permanent history is research tooling: the entry only exists under Debug.
+                        if (com.tamerslab.components.rememberDebugSettings().enabled) {
+                            TextButton(onClick = { historyTarget = archive.snapshot.individualId }) { Text(stringResource(R.string.continuity_title)) }
+                        }
                         TextButton(onClick = { progressTarget = archive.snapshot.individualId }) { Text(stringResource(R.string.native_progress_title)) }
                         TextButton(onClick = { destinationTarget = archive.snapshot.id }) {
                             Text(stringResource(R.string.destination_title))

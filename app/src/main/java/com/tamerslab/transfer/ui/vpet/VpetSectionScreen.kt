@@ -39,6 +39,7 @@ import com.tamerslab.components.TopBanner
 import com.tamerslab.components.VitalButton
 import com.tamerslab.components.VitalButtonStyle
 import com.tamerslab.components.VitalSectionHeader
+import com.tamerslab.components.rememberDebugSettings
 import com.tamerslab.components.showAppFeedback
 import com.tamerslab.di.TamersLabApplication
 import com.tamerslab.domain.vpet.VpetImportOutcome
@@ -221,6 +222,9 @@ private fun VpetSectionBody(
     onDiscardPending: (VpetPendingRead) -> Unit,
     onDismissResult: () -> Unit,
 ) {
+    // Sending a Digimon back to the V-Pet is still an unvalidated, experimental transfer: the
+    // panel only exists under the master Debug switch.
+    val debugEnabled = rememberDebugSettings().enabled
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
@@ -253,7 +257,11 @@ private fun VpetSectionBody(
         if (BuildConfig.DEBUG) {
             item(key = "vpet-debug") { VpetDebugPanel(coordinator) }
         }
-        item(key = "vpet-write") { VpetWritePanel(coordinator) }
+        // Sending a Digimon back to the V-Pet is still an unvalidated, experimental transfer:
+        // the panel only exists under the master Debug switch.
+        if (debugEnabled) {
+            item(key = "vpet-write") { VpetWritePanel(coordinator) }
+        }
         item(key = "vpet-pending-header") {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 VpetPendingReadsHeader(pendingReads.size)

@@ -19,6 +19,8 @@ import com.tamerslab.chat.lorebook.ResearchSources
 /** Published source access belongs in ordinary research views; implementation provenance belongs in Debug. */
 @Composable
 fun ResearchLibrary(modifier: Modifier = Modifier) {
+    // The reference list is research tooling for now: it only appears under the master Debug switch.
+    if (!rememberDebugSettings().enabled) return
     val context = LocalContext.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {

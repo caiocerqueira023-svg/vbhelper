@@ -232,9 +232,18 @@ fun RadarScreen(
     val currentPitch by rememberUpdatedState(cameraPitch)
     var showEntityLabels by rememberSaveable { mutableStateOf(labelsPreferred) }
     LaunchedEffect(showEntityLabels) { onLabelsPreferenceChanged(showEntityLabels) }
+    val debugSettingsRepository = app.container.debugSettingsRepository
+    val debugSettings by debugSettingsRepository.state.collectAsStateWithLifecycle()
+    val debugEnabled = debugSettings.enabled
+    // The legacy renderers are a Debug instrument: ordinary use always gets the isometric world.
+    LaunchedEffect(debugEnabled, hoistedLegacy) {
+        if (!debugEnabled && hoistedLegacy != RadarLegacyView.NONE) legacyName = RadarLegacyView.NONE.name
+    }
+    val effectiveLegacy = if (debugEnabled) hoistedLegacy else RadarLegacyView.NONE
     // AR battles are a developer-only option (see AR_BATTLES_ENABLED in build.gradle.kts): the
-    // preference is hidden and forced off when the build does not enable it.
-    val arBattlesAvailable = BuildConfig.AR_BATTLES_ENABLED
+    // preference is hidden and forced off unless the build enables it and the master Debug switch
+    // is on.
+    val arBattlesAvailable = BuildConfig.AR_BATTLES_ENABLED && debugEnabled
     var arBattleEnabled by rememberSaveable { mutableStateOf(arPreferred && arBattlesAvailable) }
     LaunchedEffect(arBattleEnabled, arBattlesAvailable) {
         if (!arBattlesAvailable) arBattleEnabled = false
@@ -278,20 +287,12 @@ fun RadarScreen(
     var debugSpawnCharacters by remember { mutableStateOf<List<DebugSpawnCharacter>?>(null) }
     var debugSpawnPickerFailed by remember { mutableStateOf(false) }
     var debugSpawnPickerAttempt by remember { mutableIntStateOf(0) }
-    val debugSettingsRepository = app.container.debugSettingsRepository
-    val debugSettings by debugSettingsRepository.state.collectAsStateWithLifecycle()
     LaunchedEffect(debugSettings.enabled) {
         if (!debugSettings.enabled) {
             showDebugSpawnPicker = false
             debugSpawnCharacters = null
         }
     }
-    val debugEnabled = debugSettings.enabled
-    // The legacy renderers are a Debug instrument: ordinary use always gets the isometric world.
-    LaunchedEffect(debugEnabled, hoistedLegacy) {
-        if (!debugEnabled && hoistedLegacy != RadarLegacyView.NONE) legacyName = RadarLegacyView.NONE.name
-    }
-    val effectiveLegacy = if (debugEnabled) hoistedLegacy else RadarLegacyView.NONE
     val cardinalNames = stringArrayResource(R.array.world_cardinal_directions_8).toList()
     DisposableEffect(debugSettingsRepository) {
         onDispose { debugSettingsRepository.setAnyDistance(false) }

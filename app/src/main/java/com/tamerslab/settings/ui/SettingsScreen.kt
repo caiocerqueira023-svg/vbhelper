@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -84,6 +85,7 @@ fun SettingsScreen(
     musicController: AppMusicController
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val simulatorApplication = context.applicationContext as TamersLabApplication
     val simulatorCharacters by remember { StorageRepository(simulatorApplication.container.db).getAllCharacters() }
         .collectAsStateWithLifecycle(initialValue = emptyList())
@@ -242,11 +244,14 @@ fun SettingsScreen(
 
             // 5. Companion knowledge and its connection.
             SettingsSection(title = stringResource(R.string.settings_section_llm_chat))
-            SettingsEntry(
-                title = stringResource(R.string.ui_lorebook_title),
-                description = stringResource(R.string.ui_lorebook_description)
-            ) {
-                navController.navigate(AppRoute.Lorebook)
+            // Research notes are developer tooling for now: the entry only exists under Debug.
+            if (debugSettings.enabled) {
+                SettingsEntry(
+                    title = stringResource(R.string.ui_lorebook_title),
+                    description = stringResource(R.string.ui_lorebook_description)
+                ) {
+                    navController.navigate(AppRoute.Lorebook)
+                }
             }
             if (debugSettings.enabled && debugSettings.legacyLlmChat) {
                 SettingsEntry(
@@ -486,13 +491,13 @@ fun SettingsScreen(
                     simulatorMessage = result.fold(
                         onSuccess = { newId ->
                             if (activeMode == TransferSimulationMode.RECEIVE) {
-                                context.getString(R.string.settings_debug_simulator_receive_success, newId ?: 0L)
+                                resources.getString(R.string.settings_debug_simulator_receive_success, newId ?: 0L)
                             } else {
-                                context.getString(R.string.settings_debug_simulator_send_success)
+                                resources.getString(R.string.settings_debug_simulator_send_success)
                             }
                         },
                         onFailure = { error ->
-                            context.getString(
+                            resources.getString(
                                 R.string.settings_debug_simulator_failure,
                                 error.message ?: error.javaClass.simpleName,
                             )
