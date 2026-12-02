@@ -264,6 +264,7 @@
     <string name="storage_sort_name">Nome</string>
     <string name="storage_sort_vitals">Mais vitais</string>
     <string name="storage_sort_stage">Maior estágio</string>
+<string name="storage_sort_current">Ordenar: %1$s</string>
     <string name="storage_result_count">%1$d Digimon</string>
     <string name="storage_no_results">Nenhum Digimon corresponde à pesquisa.</string>
     <string name="storage_clear_filters">Limpar pesquisa e filtros</string>

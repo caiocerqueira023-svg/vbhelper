@@ -302,6 +302,7 @@
     <string name="storage_sort_name">Name</string>
     <string name="storage_sort_vitals">Highest vitals</string>
     <string name="storage_sort_stage">Highest stage</string>
+<string name="storage_sort_current">Sort: %1$s</string>
     <string name="storage_result_count">%1$d Digimon</string>
     <string name="storage_no_results">No Digimon match this search.</string>
     <string name="storage_clear_filters">Clear search and filters</string>

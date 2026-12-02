@@ -215,6 +215,7 @@
     <string name="storage_sort_name">名前</string>
     <string name="storage_sort_vitals">バイタル順</string>
     <string name="storage_sort_stage">ステージ順</string>
+<string name="storage_sort_current">並び替え: %1$s</string>
     <string name="storage_result_count">%1$d 体</string>
     <string name="storage_no_results">条件に一致するデジモンはいません。</string>
     <string name="storage_clear_filters">検索とフィルターをクリア</string>

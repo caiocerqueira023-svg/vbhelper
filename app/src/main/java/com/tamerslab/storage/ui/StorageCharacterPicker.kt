@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
@@ -259,16 +260,46 @@ fun StorageCharacterPickerScreen(
                         label = { Text(stringResource(R.string.storage_search_label)) },
                         placeholder = { Text(stringResource(R.string.storage_search_hint)) },
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                        trailingIcon = if (query.isNotEmpty()) {
-                            {
-                                IconButton(onClick = { query = "" }) {
-                                    Icon(
-                                        Icons.Default.Clear,
-                                        contentDescription = stringResource(R.string.storage_clear_search)
-                                    )
+                        trailingIcon = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (query.isNotEmpty()) {
+                                    IconButton(onClick = { query = "" }) {
+                                        Icon(
+                                            Icons.Default.Clear,
+                                            contentDescription = stringResource(R.string.storage_clear_search)
+                                        )
+                                    }
+                                }
+                                Box {
+                                    IconButton(onClick = { sortMenuExpanded = true }) {
+                                        Icon(
+                                            Icons.AutoMirrored.Filled.Sort,
+                                            contentDescription = stringResource(
+                                                R.string.storage_sort_current,
+                                                stringResource(sort.label)
+                                            )
+                                        )
+                                    }
+                                    DropdownMenu(
+                                        expanded = sortMenuExpanded,
+                                        onDismissRequest = { sortMenuExpanded = false }
+                                    ) {
+                                        StorageSort.entries.forEach { option ->
+                                            DropdownMenuItem(
+                                                text = { Text(stringResource(option.label)) },
+                                                leadingIcon = if (sort == option) {
+                                                    { Icon(Icons.Default.Check, contentDescription = null) }
+                                                } else null,
+                                                onClick = {
+                                                    sort = option
+                                                    sortMenuExpanded = false
+                                                }
+                                            )
+                                        }
+                                    }
                                 }
                             }
-                        } else null,
+                        },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         shape = CutCornerShape(8.dp),
                         modifier = Modifier
@@ -277,61 +308,35 @@ fun StorageCharacterPickerScreen(
                     )
 
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState())
                             .padding(horizontal = 12.dp)
                     ) {
-                        StorageFilter.entries.filter { it != StorageFilter.AWAY }.forEach { option ->
-                            FilterChip(
-                                selected = filter == option,
-                                onClick = { filter = option },
-                                label = { Text(stringResource(option.label)) },
-                                shape = CutCornerShape(6.dp)
-                            )
-                        }
-                    }
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.storage_result_count, visibleOptionCount),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = VitalCyan
-                        )
-                        Box {
-                            VitalButton(
-                                onClick = { sortMenuExpanded = true },
-                                shape = CutCornerShape(6.dp)
-                            ) {
-                                Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null)
-                                Text(
-                                    text = stringResource(sort.label),
-                                    modifier = Modifier.padding(start = 8.dp)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .horizontalScroll(rememberScrollState())
+                        ) {
+                            StorageFilter.entries.filter { it != StorageFilter.AWAY }.forEach { option ->
+                                FilterChip(
+                                    selected = filter == option,
+                                    onClick = { filter = option },
+                                    label = { Text(stringResource(option.label)) },
+                                    shape = CutCornerShape(6.dp)
                                 )
                             }
-                            DropdownMenu(
-                                expanded = sortMenuExpanded,
-                                onDismissRequest = { sortMenuExpanded = false }
-                            ) {
-                                StorageSort.entries.forEach { option ->
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(option.label)) },
-                                        onClick = {
-                                            sort = option
-                                            sortMenuExpanded = false
-                                        }
-                                    )
-                                }
-                            }
                         }
+                        Text(
+                            text = stringResource(R.string.storage_result_count, visibleOptionCount),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = VitalCyan,
+                            maxLines = 1,
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
                     }
+
                 }
             }
 
