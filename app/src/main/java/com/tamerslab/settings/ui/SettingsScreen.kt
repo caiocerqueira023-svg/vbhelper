@@ -242,23 +242,23 @@ fun SettingsScreen(
                 selected = spritePreference == SpritePreference.DOT_FIRST,
                 onSelect = { settingsScreenController.setSpritePreference(SpritePreference.DOT_FIRST) })
 
-            // 5. Companion knowledge and its connection.
-            SettingsSection(title = stringResource(R.string.settings_section_llm_chat))
-            // Research notes are developer tooling for now: the entry only exists under Debug.
+            // 5. Companion knowledge and its connection. Research tooling only: the whole section,
+            // header included, disappears while the master Debug switch is off.
             if (debugSettings.enabled) {
+                SettingsSection(title = stringResource(R.string.settings_section_llm_chat))
                 SettingsEntry(
                     title = stringResource(R.string.ui_lorebook_title),
                     description = stringResource(R.string.ui_lorebook_description)
                 ) {
                     navController.navigate(AppRoute.Lorebook)
                 }
-            }
-            if (debugSettings.enabled && debugSettings.legacyLlmChat) {
-                SettingsEntry(
-                    title = stringResource(R.string.settings_configure_llm_title),
-                    description = stringResource(R.string.settings_configure_llm_desc)
-                ) {
-                    settingsScreenController.onClickConfigureLlm()
+                if (debugSettings.legacyLlmChat) {
+                    SettingsEntry(
+                        title = stringResource(R.string.settings_configure_llm_title),
+                        description = stringResource(R.string.settings_configure_llm_desc)
+                    ) {
+                        settingsScreenController.onClickConfigureLlm()
+                    }
                 }
             }
 
