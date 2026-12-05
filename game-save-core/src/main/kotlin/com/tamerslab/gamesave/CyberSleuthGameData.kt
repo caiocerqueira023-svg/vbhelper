@@ -58,6 +58,20 @@ object CyberSleuthGameData {
 
     class Names internal constructor(val species: Map<Long, String>, val skills: Map<Long, String>)
 
+    /** Metadata for an id added by the bundled UltimateDigimonPack table. */
+    class ModSpeciesMeta internal constructor(
+        val id: Long,
+        val name: String,
+        val element: Int,
+        val type: Int,
+        val stage: Int,
+        val guideId: Int,
+        val memoryCost: Int,
+        val growthType: Int,
+        val maxLevel: Int,
+        val expCurve: Int,
+    )
+
     class Stats internal constructor(
         val species: Map<Long, Species>,
         val growth: Map<Int, IntArray>,
@@ -66,21 +80,28 @@ object CyberSleuthGameData {
 
     @Volatile private var names: Names? = null
     @Volatile private var stats: Stats? = null
-    @Volatile private var modSpecies: Map<Long, String>? = null
+    @Volatile private var modSpeciesMeta: Map<Long, ModSpeciesMeta>? = null
+    @Volatile private var modSpeciesNames: Map<Long, String>? = null
 
     fun load(): Names = names ?: synchronized(this) { names ?: parseNames().also { names = it } }
 
     fun loadStats(): Stats = stats ?: synchronized(this) { stats ?: parseStats().also { stats = it } }
 
+    fun loadModSpeciesMeta(): Map<Long, ModSpeciesMeta> = modSpeciesMeta ?: synchronized(this) {
+        modSpeciesMeta ?: parseModSpecies().also { modSpeciesMeta = it }
+    }
+
     /** Native ids and English names added by the bundled UltimateDigimonPack table. */
-    fun loadModSpecies(): Map<Long, String> = modSpecies ?: synchronized(this) {
-        modSpecies ?: parseModSpecies().also { modSpecies = it }
+    fun loadModSpecies(): Map<Long, String> = modSpeciesNames ?: synchronized(this) {
+        modSpeciesNames ?: loadModSpeciesMeta().mapValues { it.value.name }.also { modSpeciesNames = it }
     }
 
     fun name(id: Long): String? = load().species[id]
 
     /** A bundled mod table name, used only when the retail name table has no entry. */
     fun modName(id: Long): String? = loadModSpecies()[id]
+
+    fun modSpecies(id: Long): ModSpeciesMeta? = loadModSpeciesMeta()[id]
 
     fun skillName(id: Long): String? = load().skills[id]
 
@@ -93,6 +114,7 @@ object CyberSleuthGameData {
     fun species(id: Long): Species? = loadStats().species[id]
 
     fun maxLevel(id: Long): Int? = species(id)?.maxLevel?.takeIf { it in 1..99 }
+        ?: modSpecies(id)?.maxLevel?.takeIf { it in 1..99 }
 
     /** The level a record of [id] can actually reach in the retail game. */
     fun cappedLevel(id: Long, level: Int): Int = minOf(level.coerceIn(1, 99), maxLevel(id) ?: 99)
@@ -108,14 +130,18 @@ object CyberSleuthGameData {
 
     /** The EXP threshold for [level] on this species' curve, or null for an unknown species/curve. */
     fun expForLevel(speciesId: Long, level: Int): Long? {
-        val species = species(speciesId) ?: return null
-        val curve = loadStats().expCurves[species.expCurve] ?: return null
+        val species = species(speciesId)
+        val curveId = species?.expCurve ?: modSpecies(speciesId)?.expCurve ?: return null
+        val curve = loadStats().expCurves[curveId] ?: return null
         val index = level.coerceIn(1, 99) - 1
         return curve.getOrNull(index)?.toLong()
     }
 
     /** Growth-type row (stored HUNDREDS, i.e. gains after 100 levels) for a species. */
-    fun growthRow(speciesId: Long): IntArray? = species(speciesId)?.let { loadStats().growth[it.growthType] }
+    fun growthRow(speciesId: Long): IntArray? {
+        val growthType = species(speciesId)?.growthType ?: modSpecies(speciesId)?.growthType ?: return null
+        return loadStats().growth[growthType]
+    }
 
     private fun parseNames(): Names {
         val root = parseResource(NAMES_RESOURCE)
@@ -128,13 +154,24 @@ object CyberSleuthGameData {
         return Names(table("species"), table("skills"))
     }
 
-    private fun parseModSpecies(): Map<Long, String> {
+    private fun parseModSpecies(): Map<Long, ModSpeciesMeta> {
         val root = runCatching { parseResource(MOD_SPECIES_RESOURCE) }.getOrNull() ?: return emptyMap()
         val array = root.getAsJsonArray("species") ?: return emptyMap()
         return buildMap {
             for (element in array) {
                 val row = element.asJsonObject
-                put(row.get("id").asLong, row.get("name").asString)
+                put(row.get("id").asLong, ModSpeciesMeta(
+                    id = row.get("id").asLong,
+                    name = row.get("name").asString,
+                    element = row.get("element")?.asInt ?: 0,
+                    type = row.get("type")?.asInt ?: 0,
+                    stage = row.get("stage")?.asInt ?: 0,
+                    guideId = row.get("guideId")?.asInt ?: 0,
+                    memoryCost = row.get("memoryCost")?.asInt ?: 0,
+                    growthType = row.get("growthType")?.asInt ?: 0,
+                    maxLevel = (row.get("maxLevel")?.asInt ?: 0).takeIf { it in 1..99 } ?: 99,
+                    expCurve = row.get("expCurve")?.asInt ?: 0,
+                ))
             }
         }
     }

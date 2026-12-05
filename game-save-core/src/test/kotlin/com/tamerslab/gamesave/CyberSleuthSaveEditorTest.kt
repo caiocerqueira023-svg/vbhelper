@@ -123,6 +123,37 @@ class CyberSleuthSaveEditorTest {
         }
     }
 
+    @Test fun insertionMarksTheFieldGuideAndScanAsObtained() {
+        val species = 143
+        val guideIndex = 142
+        val original = CyberSleuthFixtures.switchImage()
+        // Model a save where the guide scan slot for id 143 exists but the entry is unregistered.
+        for (block in 0..1) {
+            val story = CyberSleuthLayout.storyBase(block, CyberSleuthPlatform.SWITCH)
+            CyberSleuthLayout.putU16(original, story + guideIndex * 4, species)
+            CyberSleuthLayout.putU16(original, story + guideIndex * 4 + 2, 0)
+        }
+        CyberSleuthLayout.putU32(original, 0x9CC + guideIndex * 8, species.toLong())
+        CyberSleuthLayout.putU16(original, 0x9CC + guideIndex * 8 + 4, 0)
+
+        val generated = CyberSleuthFixtures.record(speciesId = species.toLong(),
+            name = "Agumon (Blk)", level = 7, uniqueId = 0)
+        val insertion = editor.insertGenerated(original, CyberSleuthFixtures.revisionOf(original),
+            base64(generated), SaveContainer.BANK)
+        val plain = CyberSleuthFixtures.plainOf(insertion.candidateBytes)
+        try {
+            for (block in 0..1) {
+                val story = CyberSleuthLayout.storyBase(block, CyberSleuthPlatform.SWITCH)
+                assertEquals(species, CyberSleuthLayout.u16(plain, story + guideIndex * 4))
+                assertEquals(200, CyberSleuthLayout.u16(plain, story + guideIndex * 4 + 2))
+            }
+            assertEquals(species.toLong(), CyberSleuthLayout.u32(plain, 0x9CC + guideIndex * 8))
+            assertEquals(2, CyberSleuthLayout.u16(plain, 0x9CC + guideIndex * 8 + 4))
+        } finally {
+            plain.fill(0)
+        }
+    }
+
     @Test fun insertionStaysAboveAStaleArchiveBindingFloor() {
         val original = CyberSleuthFixtures.switchImage()
         val generated = CyberSleuthFixtures.record(speciesId = 234, name = "Devidramon", uniqueId = 0)

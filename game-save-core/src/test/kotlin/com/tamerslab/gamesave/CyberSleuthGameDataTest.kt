@@ -110,6 +110,17 @@ class CyberSleuthGameDataTest {
 
         val level18 = CyberSleuthRecordFactory.createFromGameData(
             speciesId = 234, name = "Devidramon", level = 18, personalityId = 2)
+        val digimon = CyberSleuthLayout.DIGIMON_OFFSET_MAIN
+        assertEquals(18, CyberSleuthLayout.u16(level18, digimon + CyberSleuthLayout.D_LEVEL))
+        // The bundled mod metadata must provide the level cap/curve/structural fields; zeros here
+        // make the game rewrite the record as level 0 after saving.
+        assertEquals(25, CyberSleuthLayout.u16(level18, digimon + CyberSleuthLayout.D_LEVEL_CAP_BONUS))
+        assertEquals(8L, CyberSleuthLayout.u32(level18, digimon + CyberSleuthLayout.D_ELEMENT))
+        assertEquals(1L, CyberSleuthLayout.u32(level18, digimon + CyberSleuthLayout.D_TYPE))
+        assertEquals(4L, CyberSleuthLayout.u32(level18, digimon + CyberSleuthLayout.D_STAGE))
+        assertEquals(10L, CyberSleuthLayout.u32(level18, digimon + CyberSleuthLayout.D_GROWTH_TYPE))
+        assertEquals(CyberSleuthGameData.expForLevel(234, 18),
+            CyberSleuthLayout.u32(level18, digimon + CyberSleuthLayout.D_EXP))
         assertEquals(0L to 125L, moveSlot(level18, 0))
         assertEquals(1L to 3067L, moveSlot(level18, 1))
         assertEquals(1L to 3064L, moveSlot(level18, 2))

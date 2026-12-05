@@ -1,2163 +1,5611 @@
 {
- "schemaVersion": 1,
- "source": "UltimateDigimonPack 5.7 (dantles1992) — SimpleDS CS Mod Manager charname + softcode cache",
+ "schemaVersion": 2,
+ "source": "UltimateDigimonPack 5.7 (dantles1992) — SimpleDS CS Mod Manager charname + softcode id map; element/type/stage/guide from digimon_common_para; memory/growth/maxLevel/expCurve from digimon_farm_para",
  "tableKind": "cyber-sleuth-mod-species",
  "count": 431,
  "species": [
   {
    "id": 1,
    "name": "Abbadomon Core",
-   "internalName": "Abbadomon"
+   "internalName": "Abbadomon",
+   "element": 8,
+   "type": 0,
+   "stage": 6,
+   "guideId": 260,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 7,
    "name": "Aegiochusmon",
-   "internalName": "Aegiochusmon"
+   "internalName": "Aegiochusmon",
+   "element": 4,
+   "type": 2,
+   "stage": 5,
+   "guideId": 160,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 8,
    "name": "Aegiochusmon Blue",
-   "internalName": "AegiochusmonB"
+   "internalName": "AegiochusmonB",
+   "element": 0,
+   "type": 2,
+   "stage": 5,
+   "guideId": 177,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 17,
    "name": "Aegiochusmon Dark",
-   "internalName": "AegiochusmonD"
+   "internalName": "AegiochusmonD",
+   "element": 8,
+   "type": 2,
+   "stage": 5,
+   "guideId": 193,
+   "memoryCost": 10,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 18,
    "name": "Aegiochusmon Green",
-   "internalName": "AegiochusmonG"
+   "internalName": "AegiochusmonG",
+   "element": 3,
+   "type": 2,
+   "stage": 5,
+   "guideId": 179,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 28,
    "name": "Aegiochusmon Holy",
-   "internalName": "AegiochusmonW"
+   "internalName": "AegiochusmonW",
+   "element": 7,
+   "type": 2,
+   "stage": 5,
+   "guideId": 185,
+   "memoryCost": 12,
+   "growthType": 9,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 29,
    "name": "Aegiomon",
-   "internalName": "Aegiomon"
+   "internalName": "Aegiomon",
+   "element": 0,
+   "type": 2,
+   "stage": 4,
+   "guideId": 111,
+   "memoryCost": 8,
+   "growthType": 7,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 45,
    "name": "Aegisdramon",
-   "internalName": "Aegisdramon"
+   "internalName": "Aegisdramon",
+   "element": 4,
+   "type": 2,
+   "stage": 7,
+   "guideId": 278,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 46,
    "name": "Agumon X",
-   "internalName": "AgumonX"
+   "internalName": "AgumonX",
+   "element": 1,
+   "type": 2,
+   "stage": 3,
+   "guideId": 18,
+   "memoryCost": 5,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 51,
    "name": "Akatorimon",
-   "internalName": "Akatorimon"
+   "internalName": "Akatorimon",
+   "element": 6,
+   "type": 0,
+   "stage": 4,
+   "guideId": 67,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 52,
    "name": "Aldamon",
-   "internalName": "Aldamon"
+   "internalName": "Aldamon",
+   "element": 1,
+   "type": 0,
+   "stage": 5,
+   "guideId": 196,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 76,
    "name": "Allomon",
-   "internalName": "Allomon"
+   "internalName": "Allomon",
+   "element": 5,
+   "type": 0,
+   "stage": 8,
+   "guideId": 114,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 89,
    "name": "Amaterasumon",
-   "internalName": "Amaterasumon"
+   "internalName": "Amaterasumon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 274,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 98,
    "name": "Amphimon",
-   "internalName": "Amphimon"
+   "internalName": "Amphimon",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 243,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 99,
    "name": "AncientTroiamon",
-   "internalName": "AnciantTroian"
+   "internalName": "AnciantTroian",
+   "element": 3,
+   "type": 3,
+   "stage": 6,
+   "guideId": 274,
+   "memoryCost": 18,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 100,
    "name": "AncientGarurumon",
-   "internalName": "AncientGaruru"
+   "internalName": "AncientGaruru",
+   "element": 5,
+   "type": 3,
+   "stage": 6,
+   "guideId": 252,
+   "memoryCost": 20,
+   "growthType": 9,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 103,
    "name": "AncientGreymon",
-   "internalName": "AncientGrey"
+   "internalName": "AncientGrey",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 248,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 2
   },
   {
    "id": 108,
    "name": "AncientMermaidmon",
-   "internalName": "AncientMermaid"
+   "internalName": "AncientMermaid",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 268,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 109,
    "name": "Ancient Sphinxmon",
-   "internalName": "AncientSphinx"
+   "internalName": "AncientSphinx",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 298,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 110,
    "name": "AncientWisemon",
-   "internalName": "AncientWise"
+   "internalName": "AncientWise",
+   "element": 6,
+   "type": 1,
+   "stage": 6,
+   "guideId": 246,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 119,
    "name": "HolyAngemon Priest Mode",
-   "internalName": "AngemonPriest"
+   "internalName": "AngemonPriest",
+   "element": 7,
+   "type": 2,
+   "stage": 5,
+   "guideId": 195,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 120,
    "name": "Angoramon",
-   "internalName": "Angoramon"
+   "internalName": "Angoramon",
+   "element": 5,
+   "type": 2,
+   "stage": 3,
+   "guideId": 26,
+   "memoryCost": 4,
+   "growthType": 10,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 121,
    "name": "Anomalocarimon",
-   "internalName": "Anomalocarimon"
+   "internalName": "Anomalocarimon",
+   "element": 5,
+   "type": 3,
+   "stage": 5,
+   "guideId": 146,
+   "memoryCost": 14,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 122,
    "name": "Anubismon",
-   "internalName": "Anubismon"
+   "internalName": "Anubismon",
+   "element": 8,
+   "type": 2,
+   "stage": 6,
+   "guideId": 236,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 123,
    "name": "Apemon",
-   "internalName": "Apemon"
+   "internalName": "Apemon",
+   "element": 5,
+   "type": 2,
+   "stage": 4,
+   "guideId": 100,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 124,
    "name": "Apollomon (Whispered)",
-   "internalName": "ApolloWhisper"
+   "internalName": "ApolloWhisper",
+   "element": 1,
+   "type": 1,
+   "stage": 6,
+   "guideId": 300,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 125,
    "name": "Apollomon",
-   "internalName": "Apollomon"
+   "internalName": "Apollomon",
+   "element": 1,
+   "type": 2,
+   "stage": 6,
+   "guideId": 765,
+   "memoryCost": 22,
+   "growthType": 10,
+   "maxLevel": 90,
+   "expCurve": 4
   },
   {
    "id": 131,
    "name": "Arbormon",
-   "internalName": "Arbormon"
+   "internalName": "Arbormon",
+   "element": 5,
+   "type": 0,
+   "stage": 4,
+   "guideId": 137,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 133,
    "name": "Arcturusmon",
-   "internalName": "Arcturusmon"
+   "internalName": "Arcturusmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 276,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 136,
    "name": "Argomon (Mega)",
-   "internalName": "ArgomonMega"
+   "internalName": "ArgomonMega",
+   "element": 3,
+   "type": 1,
+   "stage": 6,
+   "guideId": 273,
+   "memoryCost": 18,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 137,
    "name": "Argomon (Ultimate)",
-   "internalName": "ArgomonUlt"
+   "internalName": "ArgomonUlt",
+   "element": 3,
+   "type": 1,
+   "stage": 5,
+   "guideId": 210,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 138,
    "name": "Arresterdramon",
-   "internalName": "Arresterdra"
+   "internalName": "Arresterdra",
+   "element": 5,
+   "type": 0,
+   "stage": 4,
+   "guideId": 109,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 139,
    "name": "Arukenimon",
-   "internalName": "Arukenimon"
+   "internalName": "Arukenimon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 153,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 141,
    "name": "Astamon",
-   "internalName": "Astamon"
+   "internalName": "Astamon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 177,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 142,
    "name": "Asuramon",
-   "internalName": "Asuramon"
+   "internalName": "Asuramon",
+   "element": 1,
+   "type": 2,
+   "stage": 5,
+   "guideId": 192,
+   "memoryCost": 12,
+   "growthType": 10,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 144,
    "name": "Avenge Kidmon",
-   "internalName": "AvengeKidmon"
+   "internalName": "AvengeKidmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 269,
+   "memoryCost": 20,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 145,
    "name": "Baalmon",
-   "internalName": "Baalmon"
+   "internalName": "Baalmon",
+   "element": 0,
+   "type": 1,
+   "stage": 5,
+   "guideId": 172,
+   "memoryCost": 12,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 146,
    "name": "Babamon",
-   "internalName": "Babamon"
+   "internalName": "Babamon",
+   "element": 0,
+   "type": 2,
+   "stage": 6,
+   "guideId": 271,
+   "memoryCost": 22,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 147,
    "name": "Bacchusmon",
-   "internalName": "Bacchusmon"
+   "internalName": "Bacchusmon",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 237,
+   "memoryCost": 18,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 149,
    "name": "Bagramon",
-   "internalName": "Bagramon"
+   "internalName": "Bagramon",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 227,
+   "memoryCost": 20,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 152,
    "name": "Darkness Bagramon",
-   "internalName": "BagramonDM"
+   "internalName": "BagramonDM",
+   "element": 8,
+   "type": 1,
+   "stage": 7,
+   "guideId": 322,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 153,
    "name": "BanchoMamemon",
-   "internalName": "BanchoMamemon"
+   "internalName": "BanchoMamemon",
+   "element": 8,
+   "type": 3,
+   "stage": 6,
+   "guideId": 277,
+   "memoryCost": 20,
+   "growthType": 5,
+   "maxLevel": 60,
+   "expCurve": 1
   },
   {
    "id": 154,
    "name": "Barbamon X",
-   "internalName": "BarbamonX"
+   "internalName": "BarbamonX",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 271,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 155,
    "name": "Bearmon",
-   "internalName": "Bearmon"
+   "internalName": "Bearmon",
+   "element": 0,
+   "type": 2,
+   "stage": 3,
+   "guideId": 25,
+   "memoryCost": 5,
+   "growthType": 3,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 156,
    "name": "Beastmon",
-   "internalName": "Beastmon"
+   "internalName": "Beastmon",
+   "element": 0,
+   "type": 1,
+   "stage": 5,
+   "guideId": 161,
+   "memoryCost": 12,
+   "growthType": 10,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 157,
    "name": "Bebydomon",
-   "internalName": "Bebydomon"
+   "internalName": "Bebydomon",
+   "element": 0,
+   "type": 0,
+   "stage": 2,
+   "guideId": 15,
+   "memoryCost": 3,
+   "growthType": 7,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 158,
    "name": "BeelStarmon X",
-   "internalName": "BeelStarmonX"
+   "internalName": "BeelStarmonX",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 273,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 159,
    "name": "Beelzemon X",
-   "internalName": "BeelzemonX"
+   "internalName": "BeelzemonX",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 282,
+   "memoryCost": 25,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 160,
    "name": "Beelzebumon (Xros Wars)",
-   "internalName": "BeelzemonXW"
+   "internalName": "BeelzemonXW",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 281,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 161,
    "name": "Beetlemon",
-   "internalName": "Beetlemon"
+   "internalName": "Beetlemon",
+   "element": 4,
+   "type": 0,
+   "stage": 4,
+   "guideId": 82,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 162,
    "name": "BeelStarmon",
-   "internalName": "BelleStarmon"
+   "internalName": "BelleStarmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 281,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 163,
    "name": "BeoWolfmon",
-   "internalName": "BeoWolfmon"
+   "internalName": "BeoWolfmon",
+   "element": 0,
+   "type": 2,
+   "stage": 6,
+   "guideId": 264,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 164,
    "name": "BigMamemon",
-   "internalName": "BigMamemon"
+   "internalName": "BigMamemon",
+   "element": 0,
+   "type": 3,
+   "stage": 5,
+   "guideId": 199,
+   "memoryCost": 10,
+   "growthType": 5,
+   "maxLevel": 40,
+   "expCurve": 1
   },
   {
    "id": 165,
    "name": "BishopChessmon",
-   "internalName": "BishopChessmon"
+   "internalName": "BishopChessmon",
+   "element": 7,
+   "type": 1,
+   "stage": 5,
+   "guideId": 182,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 166,
    "name": "BlackGrowlmon",
-   "internalName": "BlackGrowlmon"
+   "internalName": "BlackGrowlmon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 88,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 167,
    "name": "BlackGuilmon",
-   "internalName": "BlackGuilmon"
+   "internalName": "BlackGuilmon",
+   "element": 1,
+   "type": 1,
+   "stage": 3,
+   "guideId": 29,
+   "memoryCost": 5,
+   "growthType": 3,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 168,
    "name": "Bladekuwagamon",
-   "internalName": "Bladekuwagamon"
+   "internalName": "Bladekuwagamon",
+   "element": 4,
+   "type": 1,
+   "stage": 4,
+   "guideId": 82,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 169,
    "name": "Blastmon",
-   "internalName": "Blastmon"
+   "internalName": "Blastmon",
+   "element": 5,
+   "type": 1,
+   "stage": 6,
+   "guideId": 270,
+   "memoryCost": 18,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 170,
    "name": "Blimpmon",
-   "internalName": "Blimpmon"
+   "internalName": "Blimpmon",
+   "element": 4,
+   "type": 3,
+   "stage": 4,
+   "guideId": 121,
+   "memoryCost": 6,
+   "growthType": 5,
+   "maxLevel": 25,
+   "expCurve": 1
   },
   {
    "id": 171,
    "name": "XV-mon (Black)",
-   "internalName": "BlkExVeemon"
+   "internalName": "BlkExVeemon",
+   "element": 0,
+   "type": 1,
+   "stage": 4,
+   "guideId": 76,
+   "memoryCost": 8,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 172,
    "name": "Bloomlordmon",
-   "internalName": "Bloomlordmon"
+   "internalName": "Bloomlordmon",
+   "element": 3,
+   "type": 2,
+   "stage": 6,
+   "guideId": 255,
+   "memoryCost": 22,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 173,
    "name": "Blossomon",
-   "internalName": "Blossomon"
+   "internalName": "Blossomon",
+   "element": 3,
+   "type": 3,
+   "stage": 5,
+   "guideId": 165,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 174,
    "name": "Boarmon",
-   "internalName": "Boarmon"
+   "internalName": "Boarmon",
+   "element": 1,
+   "type": 3,
+   "stage": 8,
+   "guideId": 100,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 176,
    "name": "Bokomon",
-   "internalName": "Bokomon"
+   "internalName": "Bokomon",
+   "element": 0,
+   "type": 2,
+   "stage": 3,
+   "guideId": 30,
+   "memoryCost": 5,
+   "growthType": 6,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 178,
    "name": "Brachiomon",
-   "internalName": "Brachiomon"
+   "internalName": "Brachiomon",
+   "element": 5,
+   "type": 3,
+   "stage": 5,
+   "guideId": 159,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 179,
    "name": "Bullmon",
-   "internalName": "Bullmon"
+   "internalName": "Bullmon",
+   "element": 0,
+   "type": 2,
+   "stage": 8,
+   "guideId": 99,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 180,
    "name": "Bulucomon",
-   "internalName": "Bulucomon"
+   "internalName": "Bulucomon",
+   "element": 2,
+   "type": 3,
+   "stage": 3,
+   "guideId": 18,
+   "memoryCost": 5,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 181,
    "name": "Callismon",
-   "internalName": "Callismon"
+   "internalName": "Callismon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 272,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 183,
    "name": "Calmaramon",
-   "internalName": "Calmaramon"
+   "internalName": "Calmaramon",
+   "element": 2,
+   "type": 2,
+   "stage": 5,
+   "guideId": 194,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 184,
    "name": "Calumon",
-   "internalName": "Calumon"
+   "internalName": "Calumon",
+   "element": 0,
+   "type": 0,
+   "stage": 3,
+   "guideId": 61,
+   "memoryCost": 5,
+   "growthType": 1,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 185,
    "name": "Candlemon",
-   "internalName": "Candlemon"
+   "internalName": "Candlemon",
+   "element": 1,
+   "type": 3,
+   "stage": 3,
+   "guideId": 43,
+   "memoryCost": 5,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 186,
    "name": "Cannondramon",
-   "internalName": "Cannondramon"
+   "internalName": "Cannondramon",
+   "element": 5,
+   "type": 3,
+   "stage": 6,
+   "guideId": 278,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 187,
    "name": "Caturamon",
-   "internalName": "Caturamon"
+   "internalName": "Caturamon",
+   "element": 0,
+   "type": 3,
+   "stage": 5,
+   "guideId": 198,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 188,
    "name": "Centarumon",
-   "internalName": "Centarumon"
+   "internalName": "Centarumon",
+   "element": 5,
+   "type": 3,
+   "stage": 4,
+   "guideId": 120,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 189,
    "name": "Cerberumon",
-   "internalName": "Cerberumon"
+   "internalName": "Cerberumon",
+   "element": 8,
+   "type": 2,
+   "stage": 5,
+   "guideId": 163,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 194,
    "name": "Cerberusmon WM",
-   "internalName": "CerberusmonWM"
+   "internalName": "CerberusmonWM",
+   "element": 8,
+   "type": 2,
+   "stage": 5,
+   "guideId": 216,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 195,
    "name": "Ceresmon",
-   "internalName": "CeresmonBird"
+   "internalName": "CeresmonBird",
+   "element": 3,
+   "type": 3,
+   "stage": 6,
+   "guideId": 279,
+   "memoryCost": 18,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 196,
    "name": "Ceresmon Medium",
-   "internalName": "CeresmonMed"
+   "internalName": "CeresmonMed",
+   "element": 3,
+   "type": 3,
+   "stage": 6,
+   "guideId": 307,
+   "memoryCost": 18,
+   "growthType": 9,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 197,
    "name": "Cernumon",
-   "internalName": "Cernumon"
+   "internalName": "Cernumon",
+   "element": 6,
+   "type": 3,
+   "stage": 6,
+   "guideId": 300,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 198,
    "name": "Chamblemon",
-   "internalName": "Chamblemon"
+   "internalName": "Chamblemon",
+   "element": 3,
+   "type": 1,
+   "stage": 4,
+   "guideId": 74,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 199,
    "name": "Chamelemon",
-   "internalName": "Chamelemon"
+   "internalName": "Chamelemon",
+   "element": 0,
+   "type": 1,
+   "stage": 8,
+   "guideId": 102,
+   "memoryCost": 6,
+   "growthType": 7,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 200,
    "name": "ChaosDramon X",
-   "internalName": "ChaosDramX"
+   "internalName": "ChaosDramX",
+   "element": 4,
+   "type": 1,
+   "stage": 7,
+   "guideId": 233,
+   "memoryCost": 25,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 201,
    "name": "Chapmon",
-   "internalName": "Chapmon"
+   "internalName": "Chapmon",
+   "element": 2,
+   "type": 0,
+   "stage": 2,
+   "guideId": 15,
+   "memoryCost": 3,
+   "growthType": 7,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 202,
    "name": "Chibomon",
-   "internalName": "Chibomon"
+   "internalName": "Chibomon",
+   "element": 0,
+   "type": 0,
+   "stage": 1,
+   "guideId": 1,
+   "memoryCost": 2,
+   "growthType": 8,
+   "maxLevel": 5,
+   "expCurve": 1
   },
   {
    "id": 203,
    "name": "ChoHakkaimon",
-   "internalName": "ChoHakkaimon"
+   "internalName": "ChoHakkaimon",
+   "element": 5,
+   "type": 3,
+   "stage": 5,
+   "guideId": 170,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 204,
    "name": "ClavisAngemon",
-   "internalName": "ClavisAnge"
+   "internalName": "ClavisAnge",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 263,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 205,
    "name": "Commandramon",
-   "internalName": "Commandra"
+   "internalName": "Commandra",
+   "element": 4,
+   "type": 1,
+   "stage": 3,
+   "guideId": 45,
+   "memoryCost": 4,
+   "growthType": 5,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 206,
    "name": "Coronamon",
-   "internalName": "Coronamon"
+   "internalName": "Coronamon",
+   "element": 1,
+   "type": 2,
+   "stage": 3,
+   "guideId": 18,
+   "memoryCost": 5,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 207,
    "name": "Crabmon",
-   "internalName": "Crabmon"
+   "internalName": "Crabmon",
+   "element": 2,
+   "type": 3,
+   "stage": 3,
+   "guideId": 34,
+   "memoryCost": 5,
+   "growthType": 1,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 212,
    "name": "CrossUp Mervamon",
-   "internalName": "CrossUpMerva"
+   "internalName": "CrossUpMerva",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 289,
+   "memoryCost": 22,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 216,
    "name": "CrysPaledramon",
-   "internalName": "CrysPaledramon"
+   "internalName": "CrysPaledramon",
+   "element": 2,
+   "type": 3,
+   "stage": 5,
+   "guideId": 198,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 217,
    "name": "Cutemon",
-   "internalName": "Cutemon"
+   "internalName": "Cutemon",
+   "element": 7,
+   "type": 2,
+   "stage": 3,
+   "guideId": 61,
+   "memoryCost": 5,
+   "growthType": 1,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 219,
    "name": "Daemon",
-   "internalName": "DaemonRobe"
+   "internalName": "DaemonRobe",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 261,
+   "memoryCost": 20,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 220,
    "name": "Daipenmon",
-   "internalName": "Daipenmon"
+   "internalName": "Daipenmon",
+   "element": 0,
+   "type": 3,
+   "stage": 6,
+   "guideId": 224,
+   "memoryCost": 18,
+   "growthType": 1,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 222,
    "name": "DarkKnightmon X",
-   "internalName": "DarkKnightmonX"
+   "internalName": "DarkKnightmonX",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 232,
+   "memoryCost": 22,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 223,
    "name": "DarkLizardmon",
-   "internalName": "DarkLizardmon"
+   "internalName": "DarkLizardmon",
+   "element": 1,
+   "type": 1,
+   "stage": 4,
+   "guideId": 131,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 224,
    "name": "Dark Knightmon",
-   "internalName": "DarkNightmon"
+   "internalName": "DarkNightmon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 172,
+   "memoryCost": 12,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 225,
    "name": "DarkTyrannomon",
-   "internalName": "DarkTyranno"
+   "internalName": "DarkTyranno",
+   "element": 1,
+   "type": 1,
+   "stage": 4,
+   "guideId": 114,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 226,
    "name": "DeadlyAxemon",
-   "internalName": "DeadlyAxemon"
+   "internalName": "DeadlyAxemon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 134,
+   "memoryCost": 8,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 227,
    "name": "Deathmon",
-   "internalName": "Deathmon"
+   "internalName": "Deathmon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 142,
+   "memoryCost": 12,
+   "growthType": 9,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 228,
    "name": "Deltamon",
-   "internalName": "Deltamon"
+   "internalName": "Deltamon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 97,
+   "memoryCost": 8,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 229,
    "name": "DemiMeramon",
-   "internalName": "DemiMeramon"
+   "internalName": "DemiMeramon",
+   "element": 1,
+   "type": 0,
+   "stage": 2,
+   "guideId": 17,
+   "memoryCost": 3,
+   "growthType": 9,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 230,
    "name": "DemiVeemon",
-   "internalName": "DemiVeemon"
+   "internalName": "DemiVeemon",
+   "element": 0,
+   "type": 0,
+   "stage": 2,
+   "guideId": 9,
+   "memoryCost": 3,
+   "growthType": 2,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 231,
    "name": "Demon X",
-   "internalName": "DemonX"
+   "internalName": "DemonX",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 261,
+   "memoryCost": 22,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 232,
    "name": "Deputymon",
-   "internalName": "Deputymon"
+   "internalName": "Deputymon",
+   "element": 5,
+   "type": 2,
+   "stage": 4,
+   "guideId": 119,
+   "memoryCost": 8,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 233,
    "name": "Deramon",
-   "internalName": "Deramon"
+   "internalName": "Deramon",
+   "element": 3,
+   "type": 3,
+   "stage": 5,
+   "guideId": 210,
+   "memoryCost": 14,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 234,
    "name": "Devidramon",
-   "internalName": "Devidramon"
+   "internalName": "Devidramon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 116,
+   "memoryCost": 8,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 235,
    "name": "DiJiangmon",
-   "internalName": "DiJiangmon"
+   "internalName": "DiJiangmon",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 227,
+   "memoryCost": 20,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 236,
    "name": "Diablomon X",
-   "internalName": "DiablomonX"
+   "internalName": "DiablomonX",
+   "element": 8,
+   "type": 0,
+   "stage": 6,
+   "guideId": 295,
+   "memoryCost": 20,
+   "growthType": 8,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 237,
    "name": "Diarbbitmon",
-   "internalName": "Diarbbitmon"
+   "internalName": "Diarbbitmon",
+   "element": 5,
+   "type": 2,
+   "stage": 6,
+   "guideId": 265,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 238,
    "name": "Digmon",
-   "internalName": "Digmon"
+   "internalName": "Digmon",
+   "element": 5,
+   "type": 2,
+   "stage": 8,
+   "guideId": 99,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 239,
    "name": "Dinohyumon",
-   "internalName": "Dinohyumon"
+   "internalName": "Dinohyumon",
+   "element": 0,
+   "type": 3,
+   "stage": 4,
+   "guideId": 110,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 240,
    "name": "Dinorexmon",
-   "internalName": "Dinorexmon"
+   "internalName": "Dinorexmon",
+   "element": 5,
+   "type": 3,
+   "stage": 6,
+   "guideId": 278,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 241,
    "name": "Dinotigermon",
-   "internalName": "Dinotigermon"
+   "internalName": "Dinotigermon",
+   "element": 5,
+   "type": 3,
+   "stage": 6,
+   "guideId": 245,
+   "memoryCost": 24,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 242,
    "name": "Divermon",
-   "internalName": "Divermon"
+   "internalName": "Divermon",
+   "element": 2,
+   "type": 2,
+   "stage": 5,
+   "guideId": 170,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 243,
    "name": "Dobermon",
-   "internalName": "Dobermon"
+   "internalName": "Dobermon",
+   "element": 8,
+   "type": 2,
+   "stage": 4,
+   "guideId": 86,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 244,
    "name": "Doggymon",
-   "internalName": "Doggymon"
+   "internalName": "Doggymon",
+   "element": 8,
+   "type": 3,
+   "stage": 4,
+   "guideId": 128,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 245,
    "name": "Dokugamon",
-   "internalName": "Dokugamon"
+   "internalName": "Dokugamon",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 82,
+   "memoryCost": 14,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 246,
    "name": "Dokunemon",
-   "internalName": "Dokunemon"
+   "internalName": "Dokunemon",
+   "element": 4,
+   "type": 1,
+   "stage": 3,
+   "guideId": 40,
+   "memoryCost": 4,
+   "growthType": 4,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 247,
    "name": "Dolphmon",
-   "internalName": "Dolphmon"
+   "internalName": "Dolphmon",
+   "element": 2,
+   "type": 2,
+   "stage": 4,
+   "guideId": 104,
+   "memoryCost": 6,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 248,
    "name": "Done Devimon",
-   "internalName": "DoneDevimon"
+   "internalName": "DoneDevimon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 260,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 249,
    "name": "Dorbickmon",
-   "internalName": "Dorbickmon"
+   "internalName": "Dorbickmon",
+   "element": 1,
+   "type": 1,
+   "stage": 6,
+   "guideId": 232,
+   "memoryCost": 22,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 250,
    "name": "Dorimon",
-   "internalName": "Dorimon"
+   "internalName": "Dorimon",
+   "element": 1,
+   "type": 0,
+   "stage": 2,
+   "guideId": 7,
+   "memoryCost": 3,
+   "growthType": 2,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 251,
    "name": "Drimogemon",
-   "internalName": "Drimogemon"
+   "internalName": "Drimogemon",
+   "element": 5,
+   "type": 3,
+   "stage": 4,
+   "guideId": 70,
+   "memoryCost": 6,
+   "growthType": 5,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 252,
    "name": "Duskmon",
-   "internalName": "Duskmon"
+   "internalName": "Duskmon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 73,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 253,
    "name": "Eaglemon",
-   "internalName": "Eaglemon"
+   "internalName": "Eaglemon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 284,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 254,
    "name": "Ebidramon",
-   "internalName": "Ebidramon"
+   "internalName": "Ebidramon",
+   "element": 2,
+   "type": 3,
+   "stage": 4,
+   "guideId": 104,
+   "memoryCost": 6,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 255,
    "name": "Eldoradimon",
-   "internalName": "Eldoradimon"
+   "internalName": "Eldoradimon",
+   "element": 5,
+   "type": 3,
+   "stage": 6,
+   "guideId": 274,
+   "memoryCost": 22,
+   "growthType": 1,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 256,
    "name": "Elecmon (Violet)",
-   "internalName": "ElecmonViolet"
+   "internalName": "ElecmonViolet",
+   "element": 4,
+   "type": 1,
+   "stage": 3,
+   "guideId": 23,
+   "memoryCost": 4,
+   "growthType": 9,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 257,
    "name": "Enbarrmon",
-   "internalName": "Enbarrmon"
+   "internalName": "Enbarrmon",
+   "element": 8,
+   "type": 3,
+   "stage": 5,
+   "guideId": 187,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 258,
    "name": "Eosmon (Champion)",
-   "internalName": "EosChampion"
+   "internalName": "EosChampion",
+   "element": 0,
+   "type": 0,
+   "stage": 4,
+   "guideId": 129,
+   "memoryCost": 6,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 259,
    "name": "Eosmon",
-   "internalName": "Eosmon"
+   "internalName": "Eosmon",
+   "element": 0,
+   "type": 0,
+   "stage": 6,
+   "guideId": 256,
+   "memoryCost": 18,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 260,
    "name": "Eosmon (Ultimate)",
-   "internalName": "EosmonUlt"
+   "internalName": "EosmonUlt",
+   "element": 0,
+   "type": 0,
+   "stage": 5,
+   "guideId": 141,
+   "memoryCost": 12,
+   "growthType": 5,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 261,
    "name": "Erlangmon",
-   "internalName": "Erlangmon"
+   "internalName": "Erlangmon",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 262,
+   "memoryCost": 22,
+   "growthType": 9,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 262,
    "name": "Erlangmon BM",
-   "internalName": "ErlangmonBM"
+   "internalName": "ErlangmonBM",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 293,
+   "memoryCost": 22,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 263,
    "name": "ExTyrannomon",
-   "internalName": "ExTyrannomon"
+   "internalName": "ExTyrannomon",
+   "element": 0,
+   "type": 2,
+   "stage": 5,
+   "guideId": 148,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 264,
    "name": "Firamon",
-   "internalName": "Firamon"
+   "internalName": "Firamon",
+   "element": 1,
+   "type": 2,
+   "stage": 4,
+   "guideId": 101,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 265,
    "name": "Flamemon",
-   "internalName": "Flamemon"
+   "internalName": "Flamemon",
+   "element": 1,
+   "type": 1,
+   "stage": 3,
+   "guideId": 29,
+   "memoryCost": 5,
+   "growthType": 3,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 266,
    "name": "FlareRizamon",
-   "internalName": "FlareLizamon"
+   "internalName": "FlareLizamon",
+   "element": 1,
+   "type": 3,
+   "stage": 4,
+   "guideId": 131,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 267,
    "name": "Flaremon",
-   "internalName": "Flaremon"
+   "internalName": "Flaremon",
+   "element": 1,
+   "type": 0,
+   "stage": 5,
+   "guideId": 149,
+   "memoryCost": 14,
+   "growthType": 8,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 268,
    "name": "Floramon",
-   "internalName": "Floramon"
+   "internalName": "Floramon",
+   "element": 3,
+   "type": 3,
+   "stage": 3,
+   "guideId": 59,
+   "memoryCost": 4,
+   "growthType": 1,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 269,
    "name": "Flybeemon",
-   "internalName": "Flybeemon"
+   "internalName": "Flybeemon",
+   "element": 6,
+   "type": 3,
+   "stage": 8,
+   "guideId": 93,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 270,
    "name": "Flymon",
-   "internalName": "Flymon"
+   "internalName": "Flymon",
+   "element": 6,
+   "type": 1,
+   "stage": 4,
+   "guideId": 93,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 271,
    "name": "Fugamon",
-   "internalName": "Fugamon"
+   "internalName": "Fugamon",
+   "element": 1,
+   "type": 1,
+   "stage": 4,
+   "guideId": 78,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 272,
    "name": "Fujinmon",
-   "internalName": "Fujinmon"
+   "internalName": "Fujinmon",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 248,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 273,
    "name": "Gabumon X",
-   "internalName": "Gabumonx"
+   "internalName": "Gabumonx",
+   "element": 1,
+   "type": 3,
+   "stage": 3,
+   "guideId": 27,
+   "memoryCost": 5,
+   "growthType": 9,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 274,
    "name": "Galacticmon",
-   "internalName": "Galacticmon"
+   "internalName": "Galacticmon",
+   "element": 4,
+   "type": 1,
+   "stage": 6,
+   "guideId": 278,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 275,
    "name": "Garbagemon",
-   "internalName": "Garbagemon"
+   "internalName": "Garbagemon",
+   "element": 5,
+   "type": 1,
+   "stage": 5,
+   "guideId": 191,
+   "memoryCost": 10,
+   "growthType": 5,
+   "maxLevel": 40,
+   "expCurve": 1
   },
   {
    "id": 276,
    "name": "Gargoylemon",
-   "internalName": "Gargoylemon"
+   "internalName": "Gargoylemon",
+   "element": 7,
+   "type": 1,
+   "stage": 8,
+   "guideId": 77,
+   "memoryCost": 8,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 277,
    "name": "Garurumon X",
-   "internalName": "GarurumonX"
+   "internalName": "GarurumonX",
+   "element": 1,
+   "type": 3,
+   "stage": 4,
+   "guideId": 85,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 278,
    "name": "Gesomon",
-   "internalName": "Gesomon"
+   "internalName": "Gesomon",
+   "element": 2,
+   "type": 1,
+   "stage": 4,
+   "guideId": 136,
+   "memoryCost": 6,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 1
   },
   {
    "id": 279,
    "name": "GigaSeadramon",
-   "internalName": "GigaSeadramon"
+   "internalName": "GigaSeadramon",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 299,
+   "memoryCost": 20,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 280,
    "name": "Gigasmon",
-   "internalName": "Gigasmon"
+   "internalName": "Gigasmon",
+   "element": 5,
+   "type": 0,
+   "stage": 5,
+   "guideId": 196,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 281,
    "name": "Gigimon",
-   "internalName": "Gigimon"
+   "internalName": "Gigimon",
+   "element": 1,
+   "type": 1,
+   "stage": 2,
+   "guideId": 7,
+   "memoryCost": 3,
+   "growthType": 2,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 282,
    "name": "Giromon",
-   "internalName": "Giromon"
+   "internalName": "Giromon",
+   "element": 4,
+   "type": 2,
+   "stage": 5,
+   "guideId": 177,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 283,
    "name": "Gizamon",
-   "internalName": "Gizamon"
+   "internalName": "Gizamon",
+   "element": 2,
+   "type": 1,
+   "stage": 3,
+   "guideId": 36,
+   "memoryCost": 5,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 284,
    "name": "Gizamon XT",
-   "internalName": "GizamonXT"
+   "internalName": "GizamonXT",
+   "element": 0,
+   "type": 0,
+   "stage": 5,
+   "guideId": 205,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 285,
    "name": "Gizumon AT",
-   "internalName": "GizumonAT"
+   "internalName": "GizumonAT",
+   "element": 0,
+   "type": 0,
+   "stage": 4,
+   "guideId": 92,
+   "memoryCost": 6,
+   "growthType": 7,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 286,
    "name": "Gladimon",
-   "internalName": "Gladimon"
+   "internalName": "Gladimon",
+   "element": 5,
+   "type": 2,
+   "stage": 4,
+   "guideId": 110,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 287,
    "name": "Goatmon",
-   "internalName": "Goatmon"
+   "internalName": "Goatmon",
+   "element": 5,
+   "type": 2,
+   "stage": 8,
+   "guideId": 84,
+   "memoryCost": 6,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 288,
    "name": "Gogmamon",
-   "internalName": "Gogmamon"
+   "internalName": "Gogmamon",
+   "element": 5,
+   "type": 2,
+   "stage": 5,
+   "guideId": 196,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 289,
    "name": "Gokuwmon",
-   "internalName": "Gokuwmon"
+   "internalName": "Gokuwmon",
+   "element": 5,
+   "type": 1,
+   "stage": 5,
+   "guideId": 151,
+   "memoryCost": 12,
+   "growthType": 9,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 290,
    "name": "Gorillamon",
-   "internalName": "Gorillamon"
+   "internalName": "Gorillamon",
+   "element": 4,
+   "type": 3,
+   "stage": 4,
+   "guideId": 92,
+   "memoryCost": 6,
+   "growthType": 7,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 291,
    "name": "GraceNovamon",
-   "internalName": "GraceNovamon"
+   "internalName": "GraceNovamon",
+   "element": 0,
+   "type": 2,
+   "stage": 7,
+   "guideId": 315,
+   "memoryCost": 28,
+   "growthType": 9,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 292,
    "name": "GrandisKuwagamon",
-   "internalName": "GrandisKuwa"
+   "internalName": "GrandisKuwa",
+   "element": 6,
+   "type": 1,
+   "stage": 6,
+   "guideId": 237,
+   "memoryCost": 20,
+   "growthType": 5,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 293,
    "name": "Gravimon",
-   "internalName": "Gravimon"
+   "internalName": "Gravimon",
+   "element": 0,
+   "type": 1,
+   "stage": 5,
+   "guideId": 147,
+   "memoryCost": 14,
+   "growthType": 10,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 294,
    "name": "GreatGrizzlymon",
-   "internalName": "GreatGrizzlymon"
+   "internalName": "GreatGrizzlymon",
+   "element": 5,
+   "type": 2,
+   "stage": 5,
+   "guideId": 192,
+   "memoryCost": 12,
+   "growthType": 10,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 295,
    "name": "Greymon C",
-   "internalName": "GreymonC"
+   "internalName": "GreymonC",
+   "element": 1,
+   "type": 0,
+   "stage": 4,
+   "guideId": 91,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 296,
    "name": "Greymon X",
-   "internalName": "GreymonX"
+   "internalName": "GreymonX",
+   "element": 1,
+   "type": 2,
+   "stage": 4,
+   "guideId": 90,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 297,
    "name": "Grizzlymon",
-   "internalName": "Grizzlymon"
+   "internalName": "Grizzlymon",
+   "element": 5,
+   "type": 2,
+   "stage": 4,
+   "guideId": 81,
+   "memoryCost": 9,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 298,
    "name": "Grottomon",
-   "internalName": "Grottomon"
+   "internalName": "Grottomon",
+   "element": 5,
+   "type": 0,
+   "stage": 4,
+   "guideId": 132,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 299,
    "name": "Growlmon X",
-   "internalName": "GrowmonX"
+   "internalName": "GrowmonX",
+   "element": 1,
+   "type": 1,
+   "stage": 4,
+   "guideId": 88,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 300,
    "name": "Guilmon X",
-   "internalName": "GuilmonX"
+   "internalName": "GuilmonX",
+   "element": 1,
+   "type": 1,
+   "stage": 3,
+   "guideId": 29,
+   "memoryCost": 5,
+   "growthType": 3,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 316,
    "name": "Gulfmon",
-   "internalName": "Gulfmon"
+   "internalName": "Gulfmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 261,
+   "memoryCost": 20,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 318,
    "name": "Gumdramon",
-   "internalName": "Gumdramon"
+   "internalName": "Gumdramon",
+   "element": 0,
+   "type": 2,
+   "stage": 3,
+   "guideId": 53,
+   "memoryCost": 5,
+   "growthType": 3,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 319,
    "name": "Gummymon",
-   "internalName": "Gummymon"
+   "internalName": "Gummymon",
+   "element": 6,
+   "type": 0,
+   "stage": 2,
+   "guideId": 8,
+   "memoryCost": 3,
+   "growthType": 1,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 323,
    "name": "Gundramon",
-   "internalName": "Gundramon"
+   "internalName": "Gundramon",
+   "element": 4,
+   "type": 1,
+   "stage": 6,
+   "guideId": 294,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 324,
    "name": "Gwappamon",
-   "internalName": "Gwappamon"
+   "internalName": "Gwappamon",
+   "element": 2,
+   "type": 3,
+   "stage": 4,
+   "guideId": 104,
+   "memoryCost": 6,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 329,
    "name": "Halsemon",
-   "internalName": "Halsemon"
+   "internalName": "Halsemon",
+   "element": 6,
+   "type": 3,
+   "stage": 8,
+   "guideId": 67,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 330,
    "name": "Harpymon",
-   "internalName": "Harpymon"
+   "internalName": "Harpymon",
+   "element": 6,
+   "type": 0,
+   "stage": 8,
+   "guideId": 130,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 331,
    "name": "HeavyLeomon",
-   "internalName": "HeavyLeomon"
+   "internalName": "HeavyLeomon",
+   "element": 4,
+   "type": 2,
+   "stage": 6,
+   "guideId": 294,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 332,
    "name": "HerculesKabuterimon X",
-   "internalName": "HerculesKabuX"
+   "internalName": "HerculesKabuX",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 280,
+   "memoryCost": 25,
+   "growthType": 5,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 333,
    "name": "Hexeblaumon",
-   "internalName": "Hexeblaumon"
+   "internalName": "Hexeblaumon",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 276,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 334,
    "name": "Hououmon X",
-   "internalName": "HououmonX"
+   "internalName": "HououmonX",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 683,
+   "memoryCost": 25,
+   "growthType": 11,
+   "maxLevel": 99,
+   "expCurve": 4
   },
   {
    "id": 335,
    "name": "Housemon",
-   "internalName": "Housemon"
+   "internalName": "Housemon",
+   "element": 5,
+   "type": 0,
+   "stage": 6,
+   "guideId": 286,
+   "memoryCost": 18,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 336,
    "name": "Huankunmon",
-   "internalName": "Huankunmon"
+   "internalName": "Huankunmon",
+   "element": 2,
+   "type": 2,
+   "stage": 5,
+   "guideId": 200,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 337,
    "name": "Imperialdramon Black",
-   "internalName": "ImperialdramonB"
+   "internalName": "ImperialdramonB",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 292,
+   "memoryCost": 18,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 338,
    "name": "Indramon",
-   "internalName": "Indramon"
+   "internalName": "Indramon",
+   "element": 0,
+   "type": 1,
+   "stage": 5,
+   "guideId": 172,
+   "memoryCost": 12,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 339,
    "name": "Jagamon",
-   "internalName": "Jagamon"
+   "internalName": "Jagamon",
+   "element": 3,
+   "type": 2,
+   "stage": 5,
+   "guideId": 145,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 340,
    "name": "JagerLoweemon",
-   "internalName": "JagerLowee"
+   "internalName": "JagerLowee",
+   "element": 8,
+   "type": 0,
+   "stage": 5,
+   "guideId": 181,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 351,
    "name": "Jazamon",
-   "internalName": "Jazamon"
+   "internalName": "Jazamon",
+   "element": 0,
+   "type": 3,
+   "stage": 3,
+   "guideId": 40,
+   "memoryCost": 4,
+   "growthType": 4,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 352,
    "name": "Jazardmon",
-   "internalName": "Jazardmon"
+   "internalName": "Jazardmon",
+   "element": 0,
+   "type": 3,
+   "stage": 4,
+   "guideId": 67,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 353,
    "name": "Jazarichmon",
-   "internalName": "Jazarichmon"
+   "internalName": "Jazarichmon",
+   "element": 0,
+   "type": 3,
+   "stage": 5,
+   "guideId": 206,
+   "memoryCost": 10,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 1
   },
   {
    "id": 354,
    "name": "Jellymon",
-   "internalName": "Jellymon"
+   "internalName": "Jellymon",
+   "element": 2,
+   "type": 3,
+   "stage": 3,
+   "guideId": 35,
+   "memoryCost": 4,
+   "growthType": 7,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 355,
    "name": "JetMervamon",
-   "internalName": "JetMervamon"
+   "internalName": "JetMervamon",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 289,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 356,
    "name": "JetSilphymon",
-   "internalName": "JetSilphymon"
+   "internalName": "JetSilphymon",
+   "element": 6,
+   "type": 3,
+   "stage": 6,
+   "guideId": 256,
+   "memoryCost": 18,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 357,
    "name": "JewelBeemon",
-   "internalName": "JewelBeemon"
+   "internalName": "JewelBeemon",
+   "element": 6,
+   "type": 2,
+   "stage": 5,
+   "guideId": 153,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 358,
    "name": "Jijimon",
-   "internalName": "Jijimon"
+   "internalName": "Jijimon",
+   "element": 0,
+   "type": 2,
+   "stage": 6,
+   "guideId": 286,
+   "memoryCost": 10,
+   "growthType": 8,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 362,
    "name": "Jokermon",
-   "internalName": "Jokermon"
+   "internalName": "Jokermon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 190,
+   "memoryCost": 12,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 366,
    "name": "Jougamon",
-   "internalName": "Jougamon"
+   "internalName": "Jougamon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 229,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 368,
    "name": "JumboGamemon",
-   "internalName": "JumboGamemon"
+   "internalName": "JumboGamemon",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 299,
+   "memoryCost": 18,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 371,
    "name": "Junomon (Hysteric Mode)",
-   "internalName": "JunoHysteric"
+   "internalName": "JunoHysteric",
+   "element": 7,
+   "type": 1,
+   "stage": 6,
+   "guideId": 239,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 372,
    "name": "Junomon",
-   "internalName": "Junomon"
+   "internalName": "Junomon",
+   "element": 7,
+   "type": 1,
+   "stage": 6,
+   "guideId": 297,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 373,
    "name": "Jupitermon",
-   "internalName": "Jupitermon"
+   "internalName": "Jupitermon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 263,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 378,
    "name": "Jupitermon Wrath",
-   "internalName": "JupitermonWM"
+   "internalName": "JupitermonWM",
+   "element": 4,
+   "type": 2,
+   "stage": 7,
+   "guideId": 313,
+   "memoryCost": 25,
+   "growthType": 9,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 380,
    "name": "Justimon X",
-   "internalName": "JustimonX"
+   "internalName": "JustimonX",
+   "element": 4,
+   "type": 2,
+   "stage": 6,
+   "guideId": 250,
+   "memoryCost": 25,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 381,
    "name": "Jyarimon",
-   "internalName": "Jyarimon"
+   "internalName": "Jyarimon",
+   "element": 0,
+   "type": 0,
+   "stage": 1,
+   "guideId": 3,
+   "memoryCost": 2,
+   "growthType": 2,
+   "maxLevel": 5,
+   "expCurve": 1
   },
   {
    "id": 384,
    "name": "Kaguyamon",
-   "internalName": "Kaguyamon"
+   "internalName": "Kaguyamon",
+   "element": 0,
+   "type": 3,
+   "stage": 6,
+   "guideId": 273,
+   "memoryCost": 18,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 386,
    "name": "Kamemon",
-   "internalName": "Kamemon"
+   "internalName": "Kamemon",
+   "element": 5,
+   "type": 3,
+   "stage": 3,
+   "guideId": 33,
+   "memoryCost": 4,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 414,
    "name": "Kapurimon",
-   "internalName": "Kapurimon"
+   "internalName": "Kapurimon",
+   "element": 5,
+   "type": 0,
+   "stage": 2,
+   "guideId": 17,
+   "memoryCost": 3,
+   "growthType": 9,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 415,
    "name": "Karatenmon",
-   "internalName": "Karatenmon"
+   "internalName": "Karatenmon",
+   "element": 6,
+   "type": 1,
+   "stage": 5,
+   "guideId": 208,
+   "memoryCost": 14,
+   "growthType": 8,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 418,
    "name": "Kausgammamon",
-   "internalName": "Kausgammamon"
+   "internalName": "Kausgammamon",
+   "element": 6,
+   "type": 3,
+   "stage": 4,
+   "guideId": 139,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 430,
    "name": "Kazemon",
-   "internalName": "Kazemon"
+   "internalName": "Kazemon",
+   "element": 6,
+   "type": 3,
+   "stage": 4,
+   "guideId": 126,
+   "memoryCost": 8,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 432,
    "name": "KingChessmon",
-   "internalName": "KingChessmon"
+   "internalName": "KingChessmon",
+   "element": 7,
+   "type": 3,
+   "stage": 6,
+   "guideId": 246,
+   "memoryCost": 18,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 433,
    "name": "KingWhamon",
-   "internalName": "KingWhamon"
+   "internalName": "KingWhamon",
+   "element": 2,
+   "type": 2,
+   "stage": 6,
+   "guideId": 299,
+   "memoryCost": 20,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 436,
    "name": "Kiwimon",
-   "internalName": "Kiwimon"
+   "internalName": "Kiwimon",
+   "element": 3,
+   "type": 3,
+   "stage": 4,
+   "guideId": 118,
+   "memoryCost": 8,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 441,
    "name": "KnightChessmon (Black)",
-   "internalName": "KnightChessmonB"
+   "internalName": "KnightChessmonB",
+   "element": 0,
+   "type": 1,
+   "stage": 4,
+   "guideId": 106,
+   "memoryCost": 6,
+   "growthType": 5,
+   "maxLevel": 25,
+   "expCurve": 1
   },
   {
    "id": 442,
    "name": "KnightChessmon (White)",
-   "internalName": "KnightChessmonW"
+   "internalName": "KnightChessmonW",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 120,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 443,
    "name": "KoDokugumon",
-   "internalName": "KoDokugumon"
+   "internalName": "KoDokugumon",
+   "element": 8,
+   "type": 1,
+   "stage": 3,
+   "guideId": 21,
+   "memoryCost": 4,
+   "growthType": 5,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 444,
    "name": "Kokomon",
-   "internalName": "Kokomon"
+   "internalName": "Kokomon",
+   "element": 1,
+   "type": 0,
+   "stage": 2,
+   "guideId": 7,
+   "memoryCost": 3,
+   "growthType": 2,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 445,
    "name": "Kokuwamon",
-   "internalName": "Kokuwamon"
+   "internalName": "Kokuwamon",
+   "element": 4,
+   "type": 3,
+   "stage": 3,
+   "guideId": 40,
+   "memoryCost": 4,
+   "growthType": 4,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 446,
    "name": "Kongoumon",
-   "internalName": "Kongoumon"
+   "internalName": "Kongoumon",
+   "element": 7,
+   "type": 3,
+   "stage": 8,
+   "guideId": 82,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 447,
    "name": "Korikakumon",
-   "internalName": "Korikakumon"
+   "internalName": "Korikakumon",
+   "element": 2,
+   "type": 0,
+   "stage": 5,
+   "guideId": 170,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 448,
    "name": "Kotemon",
-   "internalName": "Kotemon"
+   "internalName": "Kotemon",
+   "element": 5,
+   "type": 3,
+   "stage": 3,
+   "guideId": 38,
+   "memoryCost": 4,
+   "growthType": 8,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 449,
    "name": "Kumamon",
-   "internalName": "Kumamon"
+   "internalName": "Kumamon",
+   "element": 2,
+   "type": 0,
+   "stage": 4,
+   "guideId": 133,
+   "memoryCost": 8,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 456,
    "name": "Kumbhiramon",
-   "internalName": "Kumbhiramon"
+   "internalName": "Kumbhiramon",
+   "element": 6,
+   "type": 2,
+   "stage": 5,
+   "guideId": 150,
+   "memoryCost": 14,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 459,
    "name": "Kunemon",
-   "internalName": "Kunemon"
+   "internalName": "Kunemon",
+   "element": 4,
+   "type": 1,
+   "stage": 3,
+   "guideId": 40,
+   "memoryCost": 4,
+   "growthType": 4,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 460,
    "name": "Labramon",
-   "internalName": "Labramon"
+   "internalName": "Labramon",
+   "element": 0,
+   "type": 2,
+   "stage": 3,
+   "guideId": 21,
+   "memoryCost": 4,
+   "growthType": 5,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 461,
    "name": "Lamortmon",
-   "internalName": "Lamortmon"
+   "internalName": "Lamortmon",
+   "element": 5,
+   "type": 2,
+   "stage": 5,
+   "guideId": 171,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 462,
    "name": "Lampmon",
-   "internalName": "Lampmon"
+   "internalName": "Lampmon",
+   "element": 8,
+   "type": 3,
+   "stage": 6,
+   "guideId": 236,
+   "memoryCost": 18,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 463,
    "name": "Leviamon X",
-   "internalName": "LeviamonX"
+   "internalName": "LeviamonX",
+   "element": 2,
+   "type": 1,
+   "stage": 6,
+   "guideId": 302,
+   "memoryCost": 22,
+   "growthType": 1,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 464,
    "name": "Lianpumon",
-   "internalName": "Lianpumon"
+   "internalName": "Lianpumon",
+   "element": 8,
+   "type": 3,
+   "stage": 4,
+   "guideId": 109,
+   "memoryCost": 6,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 465,
    "name": "Lilimon X",
-   "internalName": "LilimonX"
+   "internalName": "LilimonX",
+   "element": 3,
+   "type": 3,
+   "stage": 5,
+   "guideId": 210,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 466,
    "name": "Lilithmon X",
-   "internalName": "LilithmonX"
+   "internalName": "LilithmonX",
+   "element": 8,
+   "type": 1,
+   "stage": 7,
+   "guideId": 303,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 467,
    "name": "Liollmon",
-   "internalName": "Liollmon"
+   "internalName": "Liollmon",
+   "element": 0,
+   "type": 2,
+   "stage": 3,
+   "guideId": 21,
+   "memoryCost": 4,
+   "growthType": 5,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 468,
    "name": "LoaderLiomon",
-   "internalName": "LoaderLiomon"
+   "internalName": "LoaderLiomon",
+   "element": 4,
+   "type": 2,
+   "stage": 5,
+   "guideId": 160,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 469,
    "name": "Locomon",
-   "internalName": "Locomon"
+   "internalName": "Locomon",
+   "element": 4,
+   "type": 3,
+   "stage": 5,
+   "guideId": 183,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 470,
    "name": "LovelyAngemon",
-   "internalName": "LovelyAnge"
+   "internalName": "LovelyAnge",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 244,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 471,
    "name": "Loweemon",
-   "internalName": "Loweemon"
+   "internalName": "Loweemon",
+   "element": 8,
+   "type": 0,
+   "stage": 4,
+   "guideId": 117,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 472,
    "name": "Lucemon Larva",
-   "internalName": "LucemonLarv"
+   "internalName": "LucemonLarv",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 260,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 473,
    "name": "Lynxmon",
-   "internalName": "Lynxmon"
+   "internalName": "Lynxmon",
+   "element": 1,
+   "type": 0,
+   "stage": 8,
+   "guideId": 114,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 474,
    "name": "Madleomon",
-   "internalName": "Madleomon"
+   "internalName": "Madleomon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 101,
+   "memoryCost": 6,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 475,
    "name": "Madleomon Armed Mode",
-   "internalName": "MadleomonArm"
+   "internalName": "MadleomonArm",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 300,
+   "memoryCost": 22,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 476,
    "name": "MadLeomon (Final)",
-   "internalName": "MadleomonFin"
+   "internalName": "MadleomonFin",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 216,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 477,
    "name": "MagnaKidmon",
-   "internalName": "MagnaKidmon"
+   "internalName": "MagnaKidmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 221,
+   "memoryCost": 20,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 478,
    "name": "Magnadramon X",
-   "internalName": "MagnadramonX"
+   "internalName": "MagnadramonX",
+   "element": 0,
+   "type": 2,
+   "stage": 6,
+   "guideId": 285,
+   "memoryCost": 22,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 479,
    "name": "MailBirdramon",
-   "internalName": "MailBirdramon"
+   "internalName": "MailBirdramon",
+   "element": 4,
+   "type": 3,
+   "stage": 4,
+   "guideId": 122,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 480,
    "name": "Maildramon",
-   "internalName": "Maildramon"
+   "internalName": "Maildramon",
+   "element": 7,
+   "type": 0,
+   "stage": 5,
+   "guideId": 185,
+   "memoryCost": 12,
+   "growthType": 9,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 481,
    "name": "Majiramon",
-   "internalName": "Majiramon"
+   "internalName": "Majiramon",
+   "element": 0,
+   "type": 3,
+   "stage": 5,
+   "guideId": 180,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 482,
    "name": "Makuramon",
-   "internalName": "Makuramon"
+   "internalName": "Makuramon",
+   "element": 0,
+   "type": 3,
+   "stage": 5,
+   "guideId": 196,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 483,
    "name": "MaloMyotismon",
-   "internalName": "MaloMyotismon"
+   "internalName": "MaloMyotismon",
+   "element": 0,
+   "type": 1,
+   "stage": 7,
+   "guideId": 322,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 484,
    "name": "Mammothmon",
-   "internalName": "Mammothmon"
+   "internalName": "Mammothmon",
+   "element": 2,
+   "type": 2,
+   "stage": 5,
+   "guideId": 170,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 485,
    "name": "MarinDevimon",
-   "internalName": "MarinDevimon"
+   "internalName": "MarinDevimon",
+   "element": 2,
+   "type": 1,
+   "stage": 5,
+   "guideId": 194,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 486,
    "name": "Marsmon",
-   "internalName": "Marsmon"
+   "internalName": "Marsmon",
+   "element": 1,
+   "type": 2,
+   "stage": 6,
+   "guideId": 269,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 487,
    "name": "MasterBlimpmon",
-   "internalName": "MasterBlimpmon"
+   "internalName": "MasterBlimpmon",
+   "element": 4,
+   "type": 3,
+   "stage": 5,
+   "guideId": 156,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 488,
    "name": "MasterTyrannomon",
-   "internalName": "MasterTyranno"
+   "internalName": "MasterTyranno",
+   "element": 5,
+   "type": 3,
+   "stage": 5,
+   "guideId": 159,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 489,
    "name": "MedivalGallantmon",
-   "internalName": "MedivalGallant"
+   "internalName": "MedivalGallant",
+   "element": 0,
+   "type": 3,
+   "stage": 6,
+   "guideId": 291,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 490,
    "name": "Megidramon X",
-   "internalName": "MegidramonX"
+   "internalName": "MegidramonX",
+   "element": 1,
+   "type": 1,
+   "stage": 7,
+   "guideId": 295,
+   "memoryCost": 20,
+   "growthType": 8,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 491,
    "name": "Mekanorimon",
-   "internalName": "Mekanorimon"
+   "internalName": "Mekanorimon",
+   "element": 4,
+   "type": 1,
+   "stage": 4,
+   "guideId": 79,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 492,
    "name": "Mephistomon",
-   "internalName": "Mephistomon"
+   "internalName": "Mephistomon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 147,
+   "memoryCost": 14,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 493,
    "name": "Mercuremon",
-   "internalName": "Mercuremon"
+   "internalName": "Mercuremon",
+   "element": 4,
+   "type": 0,
+   "stage": 4,
+   "guideId": 92,
+   "memoryCost": 6,
+   "growthType": 7,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 494,
    "name": "Mervamon",
-   "internalName": "Mervamon"
+   "internalName": "Mervamon",
+   "element": 0,
+   "type": 1,
+   "stage": 7,
+   "guideId": 291,
+   "memoryCost": 24,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 495,
    "name": "MetalGreymon X",
-   "internalName": "MetalGreyX"
+   "internalName": "MetalGreyX",
+   "element": 1,
+   "type": 2,
+   "stage": 5,
+   "guideId": 203,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 496,
    "name": "MetalGreymon C",
-   "internalName": "MetalGreymonC"
+   "internalName": "MetalGreymonC",
+   "element": 4,
+   "type": 1,
+   "stage": 5,
+   "guideId": 156,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 497,
    "name": "MetalKabuterimon",
-   "internalName": "MetalKabuteri"
+   "internalName": "MetalKabuteri",
+   "element": 4,
+   "type": 0,
+   "stage": 5,
+   "guideId": 144,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 498,
    "name": "Metallicdramon",
-   "internalName": "Metallicdramon"
+   "internalName": "Metallicdramon",
+   "element": 4,
+   "type": 3,
+   "stage": 6,
+   "guideId": 266,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 499,
    "name": "Mihiramon",
-   "internalName": "Mihiramon"
+   "internalName": "Mihiramon",
+   "element": 6,
+   "type": 3,
+   "stage": 5,
+   "guideId": 174,
+   "memoryCost": 14,
+   "growthType": 8,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 500,
    "name": "Mikemon",
-   "internalName": "Mikemon"
+   "internalName": "Mikemon",
+   "element": 0,
+   "type": 3,
+   "stage": 4,
+   "guideId": 115,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 501,
    "name": "Minotaurmon",
-   "internalName": "Minotaurmon"
+   "internalName": "Minotaurmon",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 88,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 502,
    "name": "Mistymon",
-   "internalName": "Mistymon"
+   "internalName": "Mistymon",
+   "element": 1,
+   "type": 1,
+   "stage": 5,
+   "guideId": 177,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 503,
    "name": "Mitamamon",
-   "internalName": "Mitamamon"
+   "internalName": "Mitamamon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 267,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 504,
    "name": "Mojyamon",
-   "internalName": "Mojyamon"
+   "internalName": "Mojyamon",
+   "element": 2,
+   "type": 2,
+   "stage": 4,
+   "guideId": 133,
+   "memoryCost": 6,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 505,
    "name": "Monitamon",
-   "internalName": "Monitamon"
+   "internalName": "Monitamon",
+   "element": 0,
+   "type": 3,
+   "stage": 3,
+   "guideId": 33,
+   "memoryCost": 4,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 506,
    "name": "Monmon",
-   "internalName": "Monmon"
+   "internalName": "Monmon",
+   "element": 5,
+   "type": 1,
+   "stage": 3,
+   "guideId": 32,
+   "memoryCost": 4,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 507,
    "name": "Muchomon",
-   "internalName": "Muchomon"
+   "internalName": "Muchomon",
+   "element": 1,
+   "type": 3,
+   "stage": 3,
+   "guideId": 51,
+   "memoryCost": 5,
+   "growthType": 8,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 508,
    "name": "Mummymon",
-   "internalName": "Mummymon"
+   "internalName": "Mummymon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 201,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 509,
    "name": "Murmukusmon",
-   "internalName": "Murmukusmon"
+   "internalName": "Murmukusmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 227,
+   "memoryCost": 20,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 511,
    "name": "Musyamon",
-   "internalName": "Musyamon"
+   "internalName": "Musyamon",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 109,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 513,
    "name": "Neemon",
-   "internalName": "Neemon"
+   "internalName": "Neemon",
+   "element": 0,
+   "type": 3,
+   "stage": 3,
+   "guideId": 61,
+   "memoryCost": 5,
+   "growthType": 1,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 516,
    "name": "Nefertimon",
-   "internalName": "Nefertimon"
+   "internalName": "Nefertimon",
+   "element": 7,
+   "type": 2,
+   "stage": 8,
+   "guideId": 87,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 517,
    "name": "Negamon",
-   "internalName": "Negamon"
+   "internalName": "Negamon",
+   "element": 0,
+   "type": 1,
+   "stage": 2,
+   "guideId": 16,
+   "memoryCost": 3,
+   "growthType": 1,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 518,
    "name": "NeoDevimon",
-   "internalName": "NeoDevimon"
+   "internalName": "NeoDevimon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 163,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 519,
    "name": "NeoMyotismon",
-   "internalName": "NeoMyotismon"
+   "internalName": "NeoMyotismon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 227,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 520,
    "name": "Nezhamon",
-   "internalName": "Nezhamon"
+   "internalName": "Nezhamon",
+   "element": 1,
+   "type": 3,
+   "stage": 6,
+   "guideId": 248,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 521,
    "name": "Nezhamon CM",
-   "internalName": "NezhamonCM"
+   "internalName": "NezhamonCM",
+   "element": 1,
+   "type": 3,
+   "stage": 6,
+   "guideId": 282,
+   "memoryCost": 24,
+   "growthType": 1,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 522,
    "name": "Ninjamon",
-   "internalName": "Ninjamon"
+   "internalName": "Ninjamon",
+   "element": 6,
+   "type": 3,
+   "stage": 4,
+   "guideId": 72,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 523,
    "name": "NoblePumpkinmon",
-   "internalName": "NoblePump"
+   "internalName": "NoblePump",
+   "element": 6,
+   "type": 3,
+   "stage": 6,
+   "guideId": 271,
+   "memoryCost": 18,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 524,
    "name": "Octomon",
-   "internalName": "Octomon"
+   "internalName": "Octomon",
+   "element": 2,
+   "type": 1,
+   "stage": 4,
+   "guideId": 136,
+   "memoryCost": 6,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 1
   },
   {
    "id": 525,
    "name": "Ogudomon",
-   "internalName": "Ogudomon"
+   "internalName": "Ogudomon",
+   "element": 0,
+   "type": 1,
+   "stage": 7,
+   "guideId": 332,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 526,
    "name": "Ogudomon X",
-   "internalName": "OgudomonX"
+   "internalName": "OgudomonX",
+   "element": 0,
+   "type": 1,
+   "stage": 7,
+   "guideId": 332,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 527,
    "name": "Olegmon",
-   "internalName": "Olegmon"
+   "internalName": "Olegmon",
+   "element": 5,
+   "type": 2,
+   "stage": 6,
+   "guideId": 286,
+   "memoryCost": 18,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 528,
    "name": "Omekamon",
-   "internalName": "Omekamon"
+   "internalName": "Omekamon",
+   "element": 0,
+   "type": 3,
+   "stage": 4,
+   "guideId": 79,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 529,
    "name": "Ophanimon FM",
-   "internalName": "OphanimonFM"
+   "internalName": "OphanimonFM",
+   "element": 8,
+   "type": 2,
+   "stage": 7,
+   "guideId": 332,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 68,
+   "expCurve": 4
   },
   {
    "id": 530,
    "name": "Ophanimon FM-X",
-   "internalName": "OphanimonFMX"
+   "internalName": "OphanimonFMX",
+   "element": 8,
+   "type": 2,
+   "stage": 7,
+   "guideId": 321,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 531,
    "name": "Ophanimon X",
-   "internalName": "OphanimonX"
+   "internalName": "OphanimonX",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 229,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 532,
    "name": "Opossummon",
-   "internalName": "Opossummon"
+   "internalName": "Opossummon",
+   "element": 0,
+   "type": 2,
+   "stage": 8,
+   "guideId": 128,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 533,
    "name": "Ordinemon",
-   "internalName": "Ordinemon"
+   "internalName": "Ordinemon",
+   "element": 0,
+   "type": 0,
+   "stage": 7,
+   "guideId": 332,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 99,
+   "expCurve": 5
   },
   {
    "id": 534,
    "name": "Ornismon",
-   "internalName": "Ornismon"
+   "internalName": "Ornismon",
+   "element": 6,
+   "type": 1,
+   "stage": 6,
+   "guideId": 284,
+   "memoryCost": 18,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 535,
    "name": "Orochimon",
-   "internalName": "Orochimon"
+   "internalName": "Orochimon",
+   "element": 4,
+   "type": 1,
+   "stage": 5,
+   "guideId": 205,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 536,
    "name": "Pajiramon",
-   "internalName": "Pajiramon"
+   "internalName": "Pajiramon",
+   "element": 0,
+   "type": 1,
+   "stage": 5,
+   "guideId": 158,
+   "memoryCost": 12,
+   "growthType": 8,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 537,
    "name": "Paledramon",
-   "internalName": "Paledramon"
+   "internalName": "Paledramon",
+   "element": 2,
+   "type": 3,
+   "stage": 4,
+   "guideId": 105,
+   "memoryCost": 8,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 538,
    "name": "Palmon X",
-   "internalName": "PalmonX"
+   "internalName": "PalmonX",
+   "element": 3,
+   "type": 3,
+   "stage": 3,
+   "guideId": 59,
+   "memoryCost": 4,
+   "growthType": 1,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 539,
    "name": "Parallelmon",
-   "internalName": "Parallelmon"
+   "internalName": "Parallelmon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 257,
+   "memoryCost": 18,
+   "growthType": 1,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 540,
    "name": "Parasimon",
-   "internalName": "Parasimon"
+   "internalName": "Parasimon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 237,
+   "memoryCost": 18,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 541,
    "name": "Parrotmon",
-   "internalName": "Parrotmon"
+   "internalName": "Parrotmon",
+   "element": 6,
+   "type": 2,
+   "stage": 5,
+   "guideId": 148,
+   "memoryCost": 14,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 542,
    "name": "PawnChessmon (Black)",
-   "internalName": "PawnChessmonB"
+   "internalName": "PawnChessmonB",
+   "element": 5,
+   "type": 1,
+   "stage": 3,
+   "guideId": 26,
+   "memoryCost": 4,
+   "growthType": 3,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 543,
    "name": "PawnChessmon (White)",
-   "internalName": "PawnChessmonW"
+   "internalName": "PawnChessmonW",
+   "element": 5,
+   "type": 2,
+   "stage": 3,
+   "guideId": 32,
+   "memoryCost": 5,
+   "growthType": 4,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 544,
    "name": "Pegasusmon",
-   "internalName": "Pegasusmon"
+   "internalName": "Pegasusmon",
+   "element": 7,
+   "type": 2,
+   "stage": 8,
+   "guideId": 77,
+   "memoryCost": 8,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 545,
    "name": "Penguinmon",
-   "internalName": "Penguinmon"
+   "internalName": "Penguinmon",
+   "element": 2,
+   "type": 2,
+   "stage": 3,
+   "guideId": 51,
+   "memoryCost": 5,
+   "growthType": 8,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 546,
    "name": "Petaldramon",
-   "internalName": "Petaldramon"
+   "internalName": "Petaldramon",
+   "element": 3,
+   "type": 0,
+   "stage": 5,
+   "guideId": 210,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 547,
    "name": "Petitmon",
-   "internalName": "Petitmon"
+   "internalName": "Petitmon",
+   "element": 0,
+   "type": 0,
+   "stage": 1,
+   "guideId": 4,
+   "memoryCost": 2,
+   "growthType": 4,
+   "maxLevel": 5,
+   "expCurve": 1
   },
   {
    "id": 549,
    "name": "Pharaohmon",
-   "internalName": "Pharaohmon"
+   "internalName": "Pharaohmon",
+   "element": 7,
+   "type": 1,
+   "stage": 6,
+   "guideId": 244,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 550,
    "name": "Phascomon",
-   "internalName": "Phascomon"
+   "internalName": "Phascomon",
+   "element": 8,
+   "type": 1,
+   "stage": 3,
+   "guideId": 42,
+   "memoryCost": 5,
+   "growthType": 4,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 551,
    "name": "Piddomon",
-   "internalName": "Piddomon"
+   "internalName": "Piddomon",
+   "element": 7,
+   "type": 2,
+   "stage": 4,
+   "guideId": 77,
+   "memoryCost": 8,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 552,
    "name": "Pipismon",
-   "internalName": "Pipismon"
+   "internalName": "Pipismon",
+   "element": 0,
+   "type": 3,
+   "stage": 8,
+   "guideId": 89,
+   "memoryCost": 8,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 553,
    "name": "Plesiomon X",
-   "internalName": "PlesiomonX"
+   "internalName": "PlesiomonX",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 279,
+   "memoryCost": 20,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 554,
    "name": "Plutomon",
-   "internalName": "Plutomon"
+   "internalName": "Plutomon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 242,
+   "memoryCost": 25,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 555,
    "name": "Pomumon",
-   "internalName": "Pomumon"
+   "internalName": "Pomumon",
+   "element": 3,
+   "type": 3,
+   "stage": 3,
+   "guideId": 50,
+   "memoryCost": 4,
+   "growthType": 9,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 556,
    "name": "Ponchomon",
-   "internalName": "Ponchomon"
+   "internalName": "Ponchomon",
+   "element": 3,
+   "type": 1,
+   "stage": 8,
+   "guideId": 120,
+   "memoryCost": 6,
+   "growthType": 7,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 557,
    "name": "Porcupamon",
-   "internalName": "Porcupamon"
+   "internalName": "Porcupamon",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 113,
+   "memoryCost": 6,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 558,
    "name": "Prairiemon",
-   "internalName": "Prairiemon"
+   "internalName": "Prairiemon",
+   "element": 5,
+   "type": 0,
+   "stage": 8,
+   "guideId": 117,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 559,
    "name": "PrinceMamemon X",
-   "internalName": "PrinceMameX"
+   "internalName": "PrinceMameX",
+   "element": 0,
+   "type": 3,
+   "stage": 6,
+   "guideId": 277,
+   "memoryCost": 20,
+   "growthType": 5,
+   "maxLevel": 60,
+   "expCurve": 1
   },
   {
    "id": 560,
    "name": "Proximamon",
-   "internalName": "Proximamon"
+   "internalName": "Proximamon",
+   "element": 1,
+   "type": 1,
+   "stage": 6,
+   "guideId": 218,
+   "memoryCost": 20,
+   "growthType": 9,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 561,
    "name": "Psychemon",
-   "internalName": "Psychemon"
+   "internalName": "Psychemon",
+   "element": 1,
+   "type": 2,
+   "stage": 3,
+   "guideId": 27,
+   "memoryCost": 5,
+   "growthType": 9,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 562,
    "name": "Pteromon",
-   "internalName": "Pteromon"
+   "internalName": "Pteromon",
+   "element": 6,
+   "type": 3,
+   "stage": 3,
+   "guideId": 50,
+   "memoryCost": 4,
+   "growthType": 9,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 563,
    "name": "Pukumon",
-   "internalName": "Pukumon"
+   "internalName": "Pukumon",
+   "element": 2,
+   "type": 1,
+   "stage": 6,
+   "guideId": 224,
+   "memoryCost": 18,
+   "growthType": 1,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 565,
    "name": "Pusumon",
-   "internalName": "Pusumon"
+   "internalName": "Pusumon",
+   "element": 0,
+   "type": 0,
+   "stage": 1,
+   "guideId": 4,
+   "memoryCost": 2,
+   "growthType": 4,
+   "maxLevel": 5,
+   "expCurve": 1
   },
   {
    "id": 566,
    "name": "Pusurimon",
-   "internalName": "Pusurimon"
+   "internalName": "Pusurimon",
+   "element": 0,
+   "type": 0,
+   "stage": 2,
+   "guideId": 11,
+   "memoryCost": 3,
+   "growthType": 8,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 568,
    "name": "Quantumon",
-   "internalName": "Quantumon"
+   "internalName": "Quantumon",
+   "element": 7,
+   "type": 3,
+   "stage": 6,
+   "guideId": 283,
+   "memoryCost": 18,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 570,
    "name": "Quartzmon",
-   "internalName": "Quartzmon"
+   "internalName": "Quartzmon",
+   "element": 0,
+   "type": 0,
+   "stage": 6,
+   "guideId": 260,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 571,
    "name": "QueenChessmon",
-   "internalName": "QueenChessmon"
+   "internalName": "QueenChessmon",
+   "element": 0,
+   "type": 1,
+   "stage": 6,
+   "guideId": 236,
+   "memoryCost": 18,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 572,
    "name": "Queenbeemon",
-   "internalName": "Queenbeemon"
+   "internalName": "Queenbeemon",
+   "element": 4,
+   "type": 1,
+   "stage": 6,
+   "guideId": 256,
+   "memoryCost": 18,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 573,
    "name": "Quetzalmon",
-   "internalName": "Quetzalmon"
+   "internalName": "Quetzalmon",
+   "element": 6,
+   "type": 2,
+   "stage": 8,
+   "guideId": 125,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 574,
    "name": "Rabbitmon",
-   "internalName": "Rabbitmon"
+   "internalName": "Rabbitmon",
+   "element": 0,
+   "type": 2,
+   "stage": 8,
+   "guideId": 72,
+   "memoryCost": 6,
+   "growthType": 1,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 575,
    "name": "Rafflesimon",
-   "internalName": "Rafflesimon"
+   "internalName": "Rafflesimon",
+   "element": 3,
+   "type": 3,
+   "stage": 7,
+   "guideId": 506,
+   "memoryCost": 22,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 2
   },
   {
    "id": 577,
    "name": "RagnaLoardmon",
-   "internalName": "RagnaLoardmon"
+   "internalName": "RagnaLoardmon",
+   "element": 1,
+   "type": 1,
+   "stage": 6,
+   "guideId": 292,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 578,
    "name": "Raidramon",
-   "internalName": "Raidramon"
+   "internalName": "Raidramon",
+   "element": 4,
+   "type": 2,
+   "stage": 8,
+   "guideId": 85,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 579,
    "name": "Raihimon",
-   "internalName": "Raihimon"
+   "internalName": "Raihimon",
+   "element": 8,
+   "type": 0,
+   "stage": 6,
+   "guideId": 241,
+   "memoryCost": 20,
+   "growthType": 5,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 580,
    "name": "Ranamon",
-   "internalName": "Ranamon"
+   "internalName": "Ranamon",
+   "element": 2,
+   "type": 2,
+   "stage": 4,
+   "guideId": 71,
+   "memoryCost": 8,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 581,
    "name": "Rapidmon X",
-   "internalName": "RapidmonX"
+   "internalName": "RapidmonX",
+   "element": 6,
+   "type": 1,
+   "stage": 6,
+   "guideId": 256,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 583,
    "name": "Reapermon",
-   "internalName": "Reapermon"
+   "internalName": "Reapermon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 257,
+   "memoryCost": 18,
+   "growthType": 1,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 585,
    "name": "Rebellimon",
-   "internalName": "Rebellimon"
+   "internalName": "Rebellimon",
+   "element": 4,
+   "type": 1,
+   "stage": 5,
+   "guideId": 159,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 586,
    "name": "RedVegiemon",
-   "internalName": "RedVegiemon"
+   "internalName": "RedVegiemon",
+   "element": 3,
+   "type": 1,
+   "stage": 4,
+   "guideId": 129,
+   "memoryCost": 6,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 587,
    "name": "RhinoKabuterimon",
-   "internalName": "RhinoKabuteri"
+   "internalName": "RhinoKabuteri",
+   "element": 4,
+   "type": 0,
+   "stage": 5,
+   "guideId": 141,
+   "memoryCost": 14,
+   "growthType": 5,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 588,
    "name": "Roachmon",
-   "internalName": "Roachmon"
+   "internalName": "Roachmon",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 89,
+   "memoryCost": 8,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 589,
    "name": "RookChessmon",
-   "internalName": "RookChessmon"
+   "internalName": "RookChessmon",
+   "element": 5,
+   "type": 1,
+   "stage": 5,
+   "guideId": 156,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 591,
    "name": "Rosemon X",
-   "internalName": "RosemonX"
+   "internalName": "RosemonX",
+   "element": 3,
+   "type": 3,
+   "stage": 6,
+   "guideId": 307,
+   "memoryCost": 18,
+   "growthType": 9,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 592,
    "name": "Ryugumon",
-   "internalName": "Ryugumon"
+   "internalName": "Ryugumon",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 331,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 593,
    "name": "Sagittarimon",
-   "internalName": "Sagittarimon"
+   "internalName": "Sagittarimon",
+   "element": 1,
+   "type": 2,
+   "stage": 8,
+   "guideId": 156,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 50,
+   "expCurve": 2
   },
   {
    "id": 594,
    "name": "Sakkakumon",
-   "internalName": "Sakkakumon"
+   "internalName": "Sakkakumon",
+   "element": 4,
+   "type": 0,
+   "stage": 5,
+   "guideId": 217,
+   "memoryCost": 12,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 597,
    "name": "Sakuyamon X",
-   "internalName": "SakuyamonX"
+   "internalName": "SakuyamonX",
+   "element": 7,
+   "type": 3,
+   "stage": 6,
+   "guideId": 246,
+   "memoryCost": 22,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 598,
    "name": "Sandiramon",
-   "internalName": "Sandiramon"
+   "internalName": "Sandiramon",
+   "element": 5,
+   "type": 1,
+   "stage": 5,
+   "guideId": 159,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 599,
    "name": "Sanzomon",
-   "internalName": "Sanzomon"
+   "internalName": "Sanzomon",
+   "element": 7,
+   "type": 2,
+   "stage": 5,
+   "guideId": 217,
+   "memoryCost": 12,
+   "growthType": 6,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 601,
    "name": "Scorpiomon",
-   "internalName": "Scorpiomon"
+   "internalName": "Scorpiomon",
+   "element": 5,
+   "type": 3,
+   "stage": 5,
+   "guideId": 168,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 602,
    "name": "SealsDramon",
-   "internalName": "SealsDramon"
+   "internalName": "SealsDramon",
+   "element": 0,
+   "type": 1,
+   "stage": 4,
+   "guideId": 117,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 603,
    "name": "ShadowSeraphimon",
-   "internalName": "ShadowSerap"
+   "internalName": "ShadowSerap",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 238,
+   "memoryCost": 20,
+   "growthType": 8,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 604,
    "name": "Shagaramon",
-   "internalName": "Shagaramon"
+   "internalName": "Shagaramon",
+   "element": 2,
+   "type": 3,
+   "stage": 6,
+   "guideId": 263,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 605,
    "name": "Shakamon",
-   "internalName": "Shakamon"
+   "internalName": "Shakamon",
+   "element": 7,
+   "type": 1,
+   "stage": 6,
+   "guideId": 246,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 606,
    "name": "Sharkmon",
-   "internalName": "Sharkmon"
+   "internalName": "Sharkmon",
+   "element": 4,
+   "type": 1,
+   "stage": 5,
+   "guideId": 180,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 608,
    "name": "Shawujinmon",
-   "internalName": "Shawujinmon"
+   "internalName": "Shawujinmon",
+   "element": 2,
+   "type": 1,
+   "stage": 5,
+   "guideId": 179,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 609,
    "name": "Sheepmon",
-   "internalName": "Sheepmon"
+   "internalName": "Sheepmon",
+   "element": 0,
+   "type": 0,
+   "stage": 8,
+   "guideId": 187,
+   "memoryCost": 10,
+   "growthType": 1,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 610,
    "name": "Shellmon",
-   "internalName": "Shellmon"
+   "internalName": "Shellmon",
+   "element": 2,
+   "type": 3,
+   "stage": 4,
+   "guideId": 71,
+   "memoryCost": 8,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 611,
    "name": "Shoutmon X4",
-   "internalName": "ShoutmonX4"
+   "internalName": "ShoutmonX4",
+   "element": 1,
+   "type": 3,
+   "stage": 5,
+   "guideId": 204,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 612,
    "name": "Shurimon",
-   "internalName": "Shurimon"
+   "internalName": "Shurimon",
+   "element": 3,
+   "type": 3,
+   "stage": 8,
+   "guideId": 84,
+   "memoryCost": 6,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 613,
    "name": "Sinduramon",
-   "internalName": "Sinduramon"
+   "internalName": "Sinduramon",
+   "element": 0,
+   "type": 3,
+   "stage": 5,
+   "guideId": 192,
+   "memoryCost": 12,
+   "growthType": 10,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 614,
    "name": "Sirenmon",
-   "internalName": "Sirenmon"
+   "internalName": "Sirenmon",
+   "element": 7,
+   "type": 3,
+   "stage": 5,
+   "guideId": 210,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 615,
    "name": "Sistermon Noir",
-   "internalName": "SisterNoir"
+   "internalName": "SisterNoir",
+   "element": 7,
+   "type": 1,
+   "stage": 4,
+   "guideId": 335,
+   "memoryCost": 6,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 616,
    "name": "Sistermon N (Awake.)",
-   "internalName": "SisterNoirAW"
+   "internalName": "SisterNoirAW",
+   "element": 7,
+   "type": 1,
+   "stage": 6,
+   "guideId": 336,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 617,
    "name": "SkullBaluchimon",
-   "internalName": "SkullBaluchimon"
+   "internalName": "SkullBaluchimon",
+   "element": 8,
+   "type": 3,
+   "stage": 5,
+   "guideId": 141,
+   "memoryCost": 12,
+   "growthType": 5,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 618,
    "name": "SkullKnightmon",
-   "internalName": "SkullKnight"
+   "internalName": "SkullKnight",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 69,
+   "memoryCost": 8,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 619,
    "name": "SkullMammothmon",
-   "internalName": "SkullMammot"
+   "internalName": "SkullMammot",
+   "element": 8,
+   "type": 2,
+   "stage": 6,
+   "guideId": 260,
+   "memoryCost": 18,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 620,
    "name": "SkullMammoth X",
-   "internalName": "SkullMammothX"
+   "internalName": "SkullMammothX",
+   "element": 5,
+   "type": 1,
+   "stage": 6,
+   "guideId": 235,
+   "memoryCost": 20,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 622,
    "name": "SkullSeadramon",
-   "internalName": "SkullSeadramon"
+   "internalName": "SkullSeadramon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 200,
+   "memoryCost": 12,
+   "growthType": 7,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 623,
    "name": "SlashAngemon",
-   "internalName": "SlashAngemon"
+   "internalName": "SlashAngemon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 244,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 624,
    "name": "Snimon",
-   "internalName": "Snimon"
+   "internalName": "Snimon",
+   "element": 6,
+   "type": 2,
+   "stage": 4,
+   "guideId": 93,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 625,
    "name": "SnowGoblimon",
-   "internalName": "SnowGoblimon"
+   "internalName": "SnowGoblimon",
+   "element": 2,
+   "type": 1,
+   "stage": 3,
+   "guideId": 33,
+   "memoryCost": 4,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 628,
    "name": "Soulmon",
-   "internalName": "Soulmon"
+   "internalName": "Soulmon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 124,
+   "memoryCost": 6,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 633,
    "name": "Soundbirdmon",
-   "internalName": "Soundbirdmon"
+   "internalName": "Soundbirdmon",
+   "element": 6,
+   "type": 1,
+   "stage": 3,
+   "guideId": 56,
+   "memoryCost": 4,
+   "growthType": 8,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 634,
    "name": "Submarimon",
-   "internalName": "Submarimon"
+   "internalName": "Submarimon",
+   "element": 2,
+   "type": 2,
+   "stage": 8,
+   "guideId": 104,
+   "memoryCost": 6,
+   "growthType": 10,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 635,
    "name": "Sunarizamon",
-   "internalName": "Sunarizamon"
+   "internalName": "Sunarizamon",
+   "element": 5,
+   "type": 1,
+   "stage": 3,
+   "guideId": 21,
+   "memoryCost": 4,
+   "growthType": 5,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 636,
    "name": "Swanmon",
-   "internalName": "Swanmon"
+   "internalName": "Swanmon",
+   "element": 7,
+   "type": 2,
+   "stage": 8,
+   "guideId": 92,
+   "memoryCost": 8,
+   "growthType": 7,
+   "maxLevel": 35,
+   "expCurve": 2
   },
   {
    "id": 637,
    "name": "Swimmon",
-   "internalName": "Swimmon"
+   "internalName": "Swimmon",
+   "element": 2,
+   "type": 2,
+   "stage": 3,
+   "guideId": 24,
+   "memoryCost": 4,
+   "growthType": 7,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 638,
    "name": "Symbareangoramon",
-   "internalName": "Symbareang"
+   "internalName": "Symbareang",
+   "element": 5,
+   "type": 2,
+   "stage": 4,
+   "guideId": 131,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 639,
    "name": "Tactimon",
-   "internalName": "Tactimon"
+   "internalName": "Tactimon",
+   "element": 0,
+   "type": 3,
+   "stage": 6,
+   "guideId": 291,
+   "memoryCost": 22,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 640,
    "name": "Takutoumom WM",
-   "internalName": "TakutoumomWM"
+   "internalName": "TakutoumomWM",
+   "element": 0,
+   "type": 2,
+   "stage": 6,
+   "guideId": 262,
+   "memoryCost": 22,
+   "growthType": 9,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 641,
    "name": "Takutoumon",
-   "internalName": "Takutoumon"
+   "internalName": "Takutoumon",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 264,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 642,
    "name": "Tankdramon",
-   "internalName": "Tankdramon"
+   "internalName": "Tankdramon",
+   "element": 4,
+   "type": 1,
+   "stage": 5,
+   "guideId": 201,
+   "memoryCost": 12,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 643,
    "name": "Taotiemon",
-   "internalName": "Taotiemon"
+   "internalName": "Taotiemon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 296,
+   "memoryCost": 18,
+   "growthType": 5,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 644,
    "name": "Taowumon",
-   "internalName": "Taowushoumon"
+   "internalName": "Taowushoumon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 283,
+   "memoryCost": 20,
+   "growthType": 7,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 645,
    "name": "Tapirmon",
-   "internalName": "Tapirmon"
+   "internalName": "Tapirmon",
+   "element": 0,
+   "type": 3,
+   "stage": 3,
+   "guideId": 46,
+   "memoryCost": 4,
+   "growthType": 9,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 646,
    "name": "Targetmon",
-   "internalName": "Targetmon"
+   "internalName": "Targetmon",
+   "element": 0,
+   "type": 1,
+   "stage": 4,
+   "guideId": 117,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 647,
    "name": "TeslaJellymon",
-   "internalName": "TeslaJellymon"
+   "internalName": "TeslaJellymon",
+   "element": 4,
+   "type": 3,
+   "stage": 4,
+   "guideId": 140,
+   "memoryCost": 6,
+   "growthType": 3,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 648,
    "name": "Thetismon",
-   "internalName": "Thetismon"
+   "internalName": "Thetismon",
+   "element": 2,
+   "type": 3,
+   "stage": 5,
+   "guideId": 170,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 649,
    "name": "Thundermon",
-   "internalName": "Thundermon"
+   "internalName": "Thundermon",
+   "element": 4,
+   "type": 3,
+   "stage": 4,
+   "guideId": 82,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 650,
    "name": "Tinkermon",
-   "internalName": "Tinkermon"
+   "internalName": "Tinkermon",
+   "element": 6,
+   "type": 1,
+   "stage": 3,
+   "guideId": 52,
+   "memoryCost": 4,
+   "growthType": 2,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 651,
    "name": "Togemon X",
-   "internalName": "TogemonX"
+   "internalName": "TogemonX",
+   "element": 3,
+   "type": 3,
+   "stage": 4,
+   "guideId": 118,
+   "memoryCost": 8,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 652,
    "name": "Tortamon",
-   "internalName": "Tortamon"
+   "internalName": "Tortamon",
+   "element": 5,
+   "type": 2,
+   "stage": 4,
+   "guideId": 66,
+   "memoryCost": 6,
+   "growthType": 4,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 653,
    "name": "Toucanmon",
-   "internalName": "Toucanmon"
+   "internalName": "Toucanmon",
+   "element": 6,
+   "type": 3,
+   "stage": 8,
+   "guideId": 84,
+   "memoryCost": 6,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 654,
    "name": "Troopmon",
-   "internalName": "Troopmon"
+   "internalName": "Troopmon",
+   "element": 0,
+   "type": 3,
+   "stage": 4,
+   "guideId": 113,
+   "memoryCost": 6,
+   "growthType": 9,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 655,
    "name": "Tsukaimon",
-   "internalName": "Tsukaimon"
+   "internalName": "Tsukaimon",
+   "element": 8,
+   "type": 1,
+   "stage": 3,
+   "guideId": 49,
+   "memoryCost": 4,
+   "growthType": 8,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 656,
    "name": "Tuskmon",
-   "internalName": "Tuskmon"
+   "internalName": "Tuskmon",
+   "element": 5,
+   "type": 1,
+   "stage": 4,
+   "guideId": 132,
+   "memoryCost": 6,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 657,
    "name": "Tylomon",
-   "internalName": "Tylomon"
+   "internalName": "Tylomon",
+   "element": 2,
+   "type": 2,
+   "stage": 8,
+   "guideId": 71,
+   "memoryCost": 8,
+   "growthType": 1,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 658,
    "name": "Ukkomon",
-   "internalName": "Ukkomon"
+   "internalName": "Ukkomon",
+   "element": 0,
+   "type": 0,
+   "stage": 3,
+   "guideId": 30,
+   "memoryCost": 5,
+   "growthType": 6,
+   "maxLevel": 15,
+   "expCurve": 1
   },
   {
    "id": 659,
    "name": "UlforceVeedramon (FM)",
-   "internalName": "UlforceFuture"
+   "internalName": "UlforceFuture",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 220,
+   "memoryCost": 25,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 660,
    "name": "UltimateBrachiomon",
-   "internalName": "UltimateBrachio"
+   "internalName": "UltimateBrachio",
+   "element": 1,
+   "type": 3,
+   "stage": 6,
+   "guideId": 301,
+   "memoryCost": 20,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 661,
    "name": "Ultimate Chaosmon",
-   "internalName": "UltimateChaos"
+   "internalName": "UltimateChaos",
+   "element": 0,
+   "type": 0,
+   "stage": 7,
+   "guideId": 332,
+   "memoryCost": 25,
+   "growthType": 6,
+   "maxLevel": 80,
+   "expCurve": 4
   },
   {
    "id": 662,
    "name": "Vajramon",
-   "internalName": "Vajramon"
+   "internalName": "Vajramon",
+   "element": 8,
+   "type": 2,
+   "stage": 5,
+   "guideId": 197,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 663,
    "name": "Venusmon",
-   "internalName": "Venusmon"
+   "internalName": "Venusmon",
+   "element": 7,
+   "type": 2,
+   "stage": 6,
+   "guideId": 243,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 664,
    "name": "Vikaralamon",
-   "internalName": "Vikaralamon"
+   "internalName": "Vikaralamon",
+   "element": 5,
+   "type": 2,
+   "stage": 5,
+   "guideId": 170,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 665,
    "name": "Vilemon",
-   "internalName": "Vilemon"
+   "internalName": "Vilemon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 136,
+   "memoryCost": 6,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 1
   },
   {
    "id": 666,
    "name": "Viximon",
-   "internalName": "Viximon"
+   "internalName": "Viximon",
+   "element": 3,
+   "type": 0,
+   "stage": 2,
+   "guideId": 17,
+   "memoryCost": 3,
+   "growthType": 9,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 668,
    "name": "Volcdramon",
-   "internalName": "Volcdramon"
+   "internalName": "Volcdramon",
+   "element": 1,
+   "type": 3,
+   "stage": 5,
+   "guideId": 196,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 669,
    "name": "Voltobautamon",
-   "internalName": "Voltobautamon"
+   "internalName": "Voltobautamon",
+   "element": 8,
+   "type": 1,
+   "stage": 6,
+   "guideId": 227,
+   "memoryCost": 20,
+   "growthType": 10,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 670,
    "name": "Vulcanusmon",
-   "internalName": "Vulcanusmon"
+   "internalName": "Vulcanusmon",
+   "element": 1,
+   "type": 3,
+   "stage": 6,
+   "guideId": 234,
+   "memoryCost": 22,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 671,
    "name": "WereGarurumon X",
-   "internalName": "WarGaruruX"
+   "internalName": "WarGaruruX",
+   "element": 5,
+   "type": 3,
+   "stage": 5,
+   "guideId": 215,
+   "memoryCost": 12,
+   "growthType": 3,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 672,
    "name": "BlackWarGrowlmon",
-   "internalName": "WarGrowlmonB"
+   "internalName": "WarGrowlmonB",
+   "element": 4,
+   "type": 1,
+   "stage": 5,
+   "guideId": 202,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 673,
    "name": "WarGrowlmon X",
-   "internalName": "WarGrowlmonX"
+   "internalName": "WarGrowlmonX",
+   "element": 1,
+   "type": 1,
+   "stage": 5,
+   "guideId": 202,
+   "memoryCost": 14,
+   "growthType": 2,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 674,
    "name": "WaruMonzaemon",
-   "internalName": "WaruMonzaemon"
+   "internalName": "WaruMonzaemon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 207,
+   "memoryCost": 12,
+   "growthType": 9,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 684,
    "name": "WaruSeadramon",
-   "internalName": "WaruSeadramon"
+   "internalName": "WaruSeadramon",
+   "element": 2,
+   "type": 1,
+   "stage": 5,
+   "guideId": 156,
+   "memoryCost": 12,
+   "growthType": 4,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 685,
    "name": "Wendigomon",
-   "internalName": "Wendigomon"
+   "internalName": "Wendigomon",
+   "element": 8,
+   "type": 1,
+   "stage": 4,
+   "guideId": 136,
+   "memoryCost": 6,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 1
   },
   {
    "id": 686,
    "name": "Wezengamamon",
-   "internalName": "Wezengamamon"
+   "internalName": "Wezengamamon",
+   "element": 4,
+   "type": 3,
+   "stage": 4,
+   "guideId": 96,
+   "memoryCost": 8,
+   "growthType": 2,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 689,
    "name": "Witchmon",
-   "internalName": "Witchmon"
+   "internalName": "Witchmon",
+   "element": 8,
+   "type": 3,
+   "stage": 4,
+   "guideId": 72,
+   "memoryCost": 8,
+   "growthType": 6,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 690,
    "name": "Xiangpengmon",
-   "internalName": "Xiangpeng"
+   "internalName": "Xiangpeng",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 226,
+   "memoryCost": 20,
+   "growthType": 3,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 691,
    "name": "Xingtianmon",
-   "internalName": "Xingtianmon"
+   "internalName": "Xingtianmon",
+   "element": 8,
+   "type": 1,
+   "stage": 5,
+   "guideId": 197,
+   "memoryCost": 12,
+   "growthType": 1,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 692,
    "name": "Xiquemon",
-   "internalName": "Xiquemon"
+   "internalName": "Xiquemon",
+   "element": 6,
+   "type": 2,
+   "stage": 4,
+   "guideId": 130,
+   "memoryCost": 8,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 693,
    "name": "Yaamon",
-   "internalName": "Yaamon"
+   "internalName": "Yaamon",
+   "element": 8,
+   "type": 0,
+   "stage": 2,
+   "guideId": 13,
+   "memoryCost": 3,
+   "growthType": 6,
+   "maxLevel": 9,
+   "expCurve": 1
   },
   {
    "id": 694,
    "name": "Yasyamon",
-   "internalName": "Yasyamon"
+   "internalName": "Yasyamon",
+   "element": 5,
+   "type": 0,
+   "stage": 8,
+   "guideId": 138,
+   "memoryCost": 6,
+   "growthType": 8,
+   "maxLevel": 25,
+   "expCurve": 2
   },
   {
    "id": 695,
    "name": "Yihumon",
-   "internalName": "Yihumon"
+   "internalName": "Yihumon",
+   "element": 6,
+   "type": 2,
+   "stage": 6,
+   "guideId": 300,
+   "memoryCost": 22,
+   "growthType": 4,
+   "maxLevel": 60,
+   "expCurve": 4
   },
   {
    "id": 696,
    "name": "Zanbamon",
-   "internalName": "Zanbamon"
+   "internalName": "Zanbamon",
+   "element": 5,
+   "type": 1,
+   "stage": 6,
+   "guideId": 286,
+   "memoryCost": 18,
+   "growthType": 2,
+   "maxLevel": 60,
+   "expCurve": 3
   },
   {
    "id": 717,
    "name": "Zephyrmon",
-   "internalName": "Zephyrmon"
+   "internalName": "Zephyrmon",
+   "element": 6,
+   "type": 3,
+   "stage": 5,
+   "guideId": 188,
+   "memoryCost": 12,
+   "growthType": 8,
+   "maxLevel": 40,
+   "expCurve": 2
   },
   {
    "id": 724,
    "name": "ZombiePlutomon",
-   "internalName": "ZombiePlutomon"
+   "internalName": "ZombiePlutomon",
+   "element": 8,
+   "type": 1,
+   "stage": 7,
+   "guideId": 322,
+   "memoryCost": 20,
+   "growthType": 6,
+   "maxLevel": 60,
+   "expCurve": 4
   }
  ]
 }

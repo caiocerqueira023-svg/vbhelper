@@ -160,6 +160,13 @@ exact app species. Time Stranger mod records carry the app's story stats as the 
 white-stat block; a mod that defines custom base stats can change the in-game total. Native writes
 remain experimental; keep a backup.
 
+Cyber Sleuth created records also carry the mod species' real structural metadata from
+digimon_common_para/digimon_farm_para (element, type, stage, memory, growth type, level cap and
+EXP curve), so the game keeps their level after saving instead of rewriting it as 0. Inserting or
+replacing a Digimon marks its Field Guide entry as obtained and completes its scan slot in both
+story blocks. Field Guide/scan updates only touch an existing guide slot; a mod that did not create
+one is left alone.
+
 Cyber Sleuth created records receive the game's own default moveset from digimon_farm_para
 (special move(s), support skill, level-unlocked learned moves and equip slots); the move/support
 block is no longer left empty, which used to crash the retail move screen. Re-sending a record that

@@ -112,6 +112,9 @@ object CyberSleuthRecordFactory {
         exp: Long? = null,
     ): ByteArray {
         val info = CyberSleuthGameData.species(speciesId)
+        // The bundled mod table supplies the same metadata for ids the retail tables do not know;
+        // without a level cap/curve the game rewrites a transferred record as level 0.
+        val mod = CyberSleuthGameData.modSpecies(speciesId)
         val capped = CyberSleuthGameData.cappedLevel(speciesId, level)
         val resolvedTotals = totals ?: CyberSleuthGameData.createdTotals(speciesId, capped)
         val resolvedExp = exp ?: CyberSleuthGameData.expForLevel(speciesId, capped) ?: 0L
@@ -120,16 +123,16 @@ object CyberSleuthRecordFactory {
             name = name,
             level = capped,
             personalityId = personalityId,
-            element = info?.element ?: 0,
-            type = info?.type ?: 0,
-            stage = info?.stage ?: 0,
-            memoryCost = info?.memoryCost ?: 0,
+            element = info?.element ?: mod?.element ?: 0,
+            type = info?.type ?: mod?.type ?: 0,
+            stage = info?.stage ?: mod?.stage ?: 0,
+            memoryCost = info?.memoryCost ?: mod?.memoryCost ?: 0,
             totals = resolvedTotals,
             abi = abi,
             cam = cam,
             exp = resolvedExp.coerceIn(0L, 0xFFFF_FFFFL),
-            growthType = info?.growthType ?: 0,
-            levelCapBonus = info?.maxLevel ?: 0,
+            growthType = info?.growthType ?: mod?.growthType ?: 0,
+            levelCapBonus = info?.maxLevel ?: mod?.maxLevel ?: 0,
             levelCapBase = 0,
         )
         applyDefaultMoves(record, speciesId, capped, CyberSleuthLayout.DIGIMON_OFFSET_MAIN)

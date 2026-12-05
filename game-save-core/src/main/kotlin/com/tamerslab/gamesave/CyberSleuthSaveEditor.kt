@@ -48,6 +48,14 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
     override val codecVersion: Int = CyberSleuthSaveReader.CODEC_VERSION
     override val partyVisibleCap: Int = CyberSleuthSaveReader.PARTY_COUNT
 
+    /** Field Guide seen-data array: absolute 0x9CC, 400 entries of {u32 entryId; u16 state; u16 pad}. */
+    private const val FIELD_GUIDE_BASE = 0x9CC
+    private const val FIELD_GUIDE_COUNT = 400
+    /** SeenData state 2 = obtained in the reference editor's enum. */
+    private const val FIELD_GUIDE_OBTAINED = 2
+    /** ScanData stores 0..200; 200 is a completed scan. */
+    private const val SCAN_COMPLETE = 200
+
     override fun read(bytes: ByteArray): SaveObservation = CyberSleuthSaveReader().read(bytes)
 
     override fun supportsContainer(container: SaveContainer): Boolean =
@@ -161,6 +169,7 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
             // Preserve the destination's filled byte: a replacement never creates or deletes.
             normalized[0] = edited[location.offset]
             normalized.copyInto(edited, location.offset)
+            markFieldGuide(edited, decoded.platform, rawSpecies)
             val candidate = encodeChecked(edited, decoded.platform)
             val reread = CyberSleuthSaveReader().read(candidate)
             val replaced = reread.records.singleOrNull { it.recordKey == existing.recordKey }
@@ -216,7 +225,9 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
             val uniqueId = maxOf(nextUniqueId(observation), identityFloor + 1)
             val edited = plain.copyOf()
             val offset = CyberSleuthLayout.recordOffset(storyBase, kind, slot)
-            normalizeForContainer(raw, kind, uniqueId).copyInto(edited, offset)
+            val normalized = normalizeForContainer(raw, kind, uniqueId)
+            normalized.copyInto(edited, offset)
+            markFieldGuide(edited, decoded.platform, CyberSleuthLayout.u32(raw, CyberSleuthLayout.digimonOffset(kind) + CyberSleuthLayout.D_SPECIES))
             val candidate = encodeChecked(edited, decoded.platform)
             val identity = "${CyberSleuthLayout.blockPrefix(block)}-uid:$uniqueId"
             val recordKey = CyberSleuthLayout.recordKey(block, kind, slot)
@@ -229,6 +240,36 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
                 source.copyOf(), candidate)
         } finally {
             plain.fill(0)
+        }
+    }
+
+    /**
+     * Mark an inserted/replaced species as obtained in the Field Guide and complete its scan slot.
+     * The guide arrays are fixed 400-entry lists; the scan list has the species at the same index in
+     * each story block, so both the seen flag and both scan entries are updated when present. A
+     * species without a scan slot (mods that did not add one) is left alone rather than guessed.
+     */
+    private fun markFieldGuide(plain: ByteArray, platform: CyberSleuthPlatform, speciesId: Long) {
+        if (speciesId !in 1L..65535L) return
+        val species = speciesId.toInt()
+        var guideIndex = -1
+        for (block in 0 until CyberSleuthLayout.STORY_BLOCK_COUNT) {
+            val story = CyberSleuthLayout.storyBase(block, platform)
+            for (index in 0 until FIELD_GUIDE_COUNT) {
+                if (CyberSleuthLayout.u16(plain, story + index * 4) == species) {
+                    guideIndex = index
+                    break
+                }
+            }
+            if (guideIndex >= 0) break
+        }
+        if (guideIndex < 0 || FIELD_GUIDE_BASE + guideIndex * 8 + 8 > plain.size) return
+        val seen = FIELD_GUIDE_BASE + guideIndex * 8
+        val state = CyberSleuthLayout.u16(plain, seen + 4)
+        if (state < FIELD_GUIDE_OBTAINED) CyberSleuthLayout.putU16(plain, seen + 4, FIELD_GUIDE_OBTAINED)
+        for (block in 0 until CyberSleuthLayout.STORY_BLOCK_COUNT) {
+            val at = CyberSleuthLayout.storyBase(block, platform) + guideIndex * 4
+            if (CyberSleuthLayout.u16(plain, at) == species) CyberSleuthLayout.putU16(plain, at + 2, SCAN_COMPLETE)
         }
     }
 
