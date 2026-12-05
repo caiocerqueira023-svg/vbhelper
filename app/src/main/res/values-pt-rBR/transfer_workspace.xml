@@ -132,4 +132,8 @@
     <string name="transfer_mod_species_id_label">ID nativo da espécie</string>
     <string name="transfer_mod_species_save">Usar este ID</string>
     <string name="transfer_mod_species_invalid">Digite um número inteiro entre 1 e 100000.</string>
+    <string name="transfer_mod_species_import">Importar lista de espécies do mod</string>
+    <string name="transfer_mod_species_import_body">Nomes que já existem neste save são reconhecidos automaticamente. Importe a lista de espécies do mod (CSV ou JSON) para reconhecer todos os nomes.</string>
+    <string name="transfer_mod_species_imported">Importados %1$s nomes de espécies da lista do mod.</string>
+    <string name="transfer_mod_species_import_failed">Não foi possível ler a lista de espécies do mod.</string>
 </resources>

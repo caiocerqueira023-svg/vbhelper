@@ -40,6 +40,15 @@ class ModSpeciesRegistryTest {
         assertNull(registry.outboundNativeId("other", "digimon.arkadimonultimate"))
     }
 
+    @Test fun namesSurviveANewInstanceAndAreScopedPerGame() {
+        val file = java.io.File(temporary.root, "mod-species.json")
+        val first = ModSpeciesRegistry(file)
+        first.registerName("ts", 94221, "HeavyLeomon")
+        assertEquals("HeavyLeomon", first.name("ts", 94221))
+        assertEquals("HeavyLeomon", ModSpeciesRegistry(file).name("ts", 94221))
+        assertNull(ModSpeciesRegistry(file).name("cs", 94221))
+    }
+
     @Test fun forgetRemovesTheBinding() {
         val registry = registry()
         registry.registerOutbound("ts", "digimon.heavyleomon", 42)

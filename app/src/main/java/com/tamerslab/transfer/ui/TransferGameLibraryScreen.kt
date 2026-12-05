@@ -48,6 +48,7 @@ import com.tamerslab.transfer.data.gameSave.AndroidSaveDocuments
 import com.tamerslab.transfer.data.gameSave.CyberSleuthStory
 import com.tamerslab.transfer.data.gameSave.ImportSourceChangedException
 import com.tamerslab.transfer.data.gameSave.LinkedSaveView
+import com.tamerslab.transfer.data.gameSave.ModSpeciesTableParser
 import com.tamerslab.transfer.data.gameSave.SpeciesNameResolver
 import com.tamerslab.transfer.data.gameSave.NdsLauncherIconRepository
 import com.tamerslab.transfer.data.gameSave.TransferGameCapabilities
@@ -316,6 +317,38 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
     var modSpeciesOpen by remember { mutableStateOf(false) }
     var modSpeciesIdText by remember { mutableStateOf("") }
     var modSpeciesError by remember { mutableStateOf(false) }
+    var modTableGameId by remember { mutableStateOf<String?>(null) }
+    val modTablePicker = rememberLauncherForActivityResult(OpenGameSaveDocument()) { uri: Uri? ->
+        val gameId = modTableGameId
+        modTableGameId = null
+        if (uri != null && gameId != null) scope.launch {
+            try {
+                val text = withContext(Dispatchers.IO) {
+                    context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
+                }
+                val entries = ModSpeciesTableParser.parse(text)
+                val catalog = withContext(Dispatchers.IO) { app.container.dotSpriteLibrary.catalogBlocking() }
+                var mapped = 0
+                withContext(Dispatchers.IO) {
+                    for (entry in entries) {
+                        val canonical = SpeciesNameResolver.resolve(catalog, entry.name) ?: continue
+                        app.container.modSpecies.registerName(gameId, entry.nativeSpeciesId, entry.name)
+                        if (app.container.modSpecies.registerOutbound(gameId, canonical.id, entry.nativeSpeciesId)) mapped++
+                    }
+                }
+                if (mapped > 0) {
+                    epoch++
+                    context.showAppFeedback(R.string.transfer_mod_species_imported, mapped.toString())
+                } else {
+                    context.showAppFeedback(R.string.transfer_mod_species_import_failed)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                context.showAppFeedback(R.string.transfer_mod_species_import_failed)
+            }
+        }
+    }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -454,11 +487,20 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                     val species = sendSpecies
                     if (modSpeciesFixable(sendGame, destinationBlocker) && species != null) {
                         if (!modSpeciesOpen) {
-                            TextButton(onClick = {
-                                modSpeciesOpen = true
-                                modSpeciesIdText = ""
-                                modSpeciesError = false
-                            }) { Text(stringResource(R.string.transfer_mod_species_action)) }
+                            Text(stringResource(R.string.transfer_mod_species_import_body),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = {
+                                    modSpeciesOpen = true
+                                    modSpeciesIdText = ""
+                                    modSpeciesError = false
+                                }) { Text(stringResource(R.string.transfer_mod_species_action)) }
+                                TextButton(onClick = {
+                                    modTableGameId = view.observation?.gameId
+                                    modTablePicker.launch(arrayOf("*/*"))
+                                }) { Text(stringResource(R.string.transfer_mod_species_import)) }
+                            }
                         } else {
                             Text(stringResource(R.string.transfer_mod_species_body,
                                 species.name, sendGame?.let { stringResource(gameTitle(it)) }.orEmpty()),
@@ -476,6 +518,10 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                                     color = MaterialTheme.colorScheme.error)
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = {
+                                    modTableGameId = view.observation?.gameId
+                                    modTablePicker.launch(arrayOf("*/*"))
+                                }) { Text(stringResource(R.string.transfer_mod_species_import)) }
                                 TextButton(onClick = {
                                     modSpeciesOpen = false
                                     modSpeciesError = false

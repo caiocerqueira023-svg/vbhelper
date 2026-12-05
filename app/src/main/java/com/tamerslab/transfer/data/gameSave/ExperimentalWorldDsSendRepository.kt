@@ -671,6 +671,37 @@ class ExperimentalWorldDsSendRepository(
     }
 
     /**
+     * A modded save already records the native id next to the stored species name for every Digimon
+     * it contains. If that name resolves to the individual's catalog species and the id is outside
+     * the retail table, remember the pair automatically; the player never needs to type that id.
+     */
+    private suspend fun discoverModSpeciesFromSave(view: LinkedSaveView, individualId: String,
+        observation: SaveObservation, catalog: CanonicalSpeciesCatalog): Boolean {
+        if (!isTsGame(observation.gameId) && !isCsGame(observation.gameId)) return false
+        val individual = db.digimonIndividualDao().getIndividual(individualId) ?: return false
+        val reading = WorldDsAppStatsReader.read(db, individualId)
+        val canonical = canonicalFor(individual, reading, catalog) ?: return false
+        val vanillaMapping = when {
+            isTsGame(observation.gameId) -> TimeStrangerSpeciesTable.load().nativeId(canonical, catalog)
+            else -> CyberSleuthSpeciesTable.load().nativeId(canonical, catalog)
+        }
+        if (vanillaMapping != null) return false
+        val match = observation.records.firstOrNull { record ->
+            val name = record.storedName.trim()
+            name.isNotEmpty() && !vanillaSpeciesId(observation.gameId, record.nativeSpeciesId) &&
+                SpeciesNameResolver.resolve(catalog, name)?.id == canonical.id
+        } ?: return false
+        modSpecies?.registerName(observation.gameId, match.nativeSpeciesId, match.storedName)
+        return modSpecies?.registerOutbound(observation.gameId, canonical.id, match.nativeSpeciesId) == true
+    }
+
+    private fun vanillaSpeciesId(gameId: String, nativeSpeciesId: Long): Boolean = when {
+        isTsGame(gameId) -> TimeStrangerSpeciesTable.load().isKnown(nativeSpeciesId)
+        isCsGame(gameId) -> CyberSleuthSpeciesTable.load().isKnown(nativeSpeciesId)
+        else -> true
+    }
+
+    /**
      * Why this individual cannot be written into [targetGameId] because of its species:
      * null when the target table can name it, [WorldDsSendBlocker.SPECIES_UNKNOWN] when the
      * individual has no canonical species, and [WorldDsSendBlocker.SPECIES_NOT_IN_GAME] when the
@@ -713,7 +744,15 @@ class ExperimentalWorldDsSendRepository(
         if (view.source.lastError != null) return WorldDsSendBlocker.STALE
         if (!writer.canWrite(view.source.documentUri, view.source.grantUri)) return WorldDsSendBlocker.WRITE_ACCESS
         // Re-project for this destination: a generated record only exists once the layout is known.
-        val candidate = outbound(individualId, observation.gameId)
+        var candidate = outbound(individualId, observation.gameId)
+        if (candidate == null) {
+            // If this modded save already contains the same species under a name we can read, bind
+            // its native id automatically instead of asking the player to look it up.
+            val catalog = runCatching { catalogProvider() }.getOrNull()
+            if (catalog != null && discoverModSpeciesFromSave(view, individualId, observation, catalog)) {
+                candidate = outbound(individualId, observation.gameId)
+            }
+        }
         if (candidate == null) {
             // A modded game can still accept a species the retail table does not know once the
             // player binds its native id; report that actionable blocker before generic conversion.
