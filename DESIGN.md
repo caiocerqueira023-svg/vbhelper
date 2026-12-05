@@ -701,7 +701,10 @@ upper-left Transfer action opens the **Transfer library**, built from PKForge's 
 references inside this document's visual system: a two-column shelf of game plates (DS launcher
 art, roster census, save count), Storage and the Vital Bracelet as full-width plates, then the
 opened game as an identity bar (save label, roster census, refresh), container scope tabs with
-counts (All/Party/Farm/Bank) and a three-column box. A Digimon cell is a flat instrument tile:
+counts (All/Party/Farm/Bank) and a three-column box. Complete Edition adds one story selector above
+the container scopes: a full-width two-stop control (Cyber Sleuth / Hacker's Memory, each with its
+own record count), and the identity-bar census follows the selected story. A Digimon cell is a flat
+instrument tile:
 framed sprite as hero, name and level underneath; tapping opens the full inspector sheet with the
 native HP/MP/combat facts, a collapsed native-detail block and one primary Move action. Sends use
 the same plates for destination games and the Party/Bank/Farm scope chips for placement. Sprites,

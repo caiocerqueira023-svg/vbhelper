@@ -232,3 +232,15 @@ PKVault references; no roll. seed: none (unavailable)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish
 review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+
+## Complete Edition story split (2026-12-04)
+
+- The Complete Edition save file holds two independent story rosters. Opening it must not present
+  one combined box: a Story selector (Cyber Sleuth / Hacker's Memory) sits above the container
+  scopes, using the existing cut-corner surface vocabulary as one full-width two-stop control with
+  each story's record count.
+- Story is the outer scope and containers the inner scope: choosing a story resets the container to
+  All, the container chips and roster census follow the selected story. An empty story gets its own factual empty line.
+- First open selects the populated story (Cyber Sleuth when both have members). The mode stays
+  Operate: no new artwork, no extra explainer panel, and no change to the shared box/inspector
+  grammar.

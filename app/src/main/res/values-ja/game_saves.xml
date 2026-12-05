@@ -126,4 +126,9 @@
     <string name="transfer_cyber_sleuth">デジモンストーリー サイバースルゥース · コンプリートエディション</string>
     <string name="transfer_hint_time_stranger">PC: Steam → steamapps\common\Digimon Story Time Stranger\gamedata\savedata\&lt;SteamID&gt;\0000.bin。Switch: JKSV/Checkpoint のバックアップ → 0000.bin。同じプラットフォームのまま書き戻します。</string>
     <string name="transfer_hint_cyber_sleuth">PC: AppData\Local\BANDAI NAMCO Entertainment\Digimon Story Cyber Sleuth Complete Edition\Saved\SaveGames\&lt;SteamID&gt;\0000.bin。Switch: JKSV/Checkpoint の savedata \ 0000.bin（843,600 バイト）。</string>
+    <string name="transfer_story_scope">ストーリー</string>
+    <string name="transfer_story_cyber_sleuth">サイバースルゥース</string>
+    <string name="transfer_story_hackers_memory">ハッカーズメモリー</string>
+    <string name="transfer_story_empty">このストーリーにはこのセーブにデジモンがいません。</string>
+    <string name="transfer_story_record_count">%1$d体</string>
 </resources>

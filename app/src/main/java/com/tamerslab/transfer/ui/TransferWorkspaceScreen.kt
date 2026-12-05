@@ -97,12 +97,22 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     val observation = source?.observation
     val sourceId = source?.source?.sourceId
     var containerKey by rememberSaveable(sourceId) { mutableStateOf("ALL") }
+    var storyKey by rememberSaveable(sourceId) { mutableStateOf<String?>(null) }
     var detailKey by remember(sourceId, observation?.contentRevision) { mutableStateOf<String?>(null) }
     var resolved by remember(sourceId, observation?.contentRevision) { mutableStateOf(emptyMap<String, CanonicalSpeciesDto>()) }
     var movingRecord by remember { mutableStateOf<ObservedDigimon?>(null) }
     var movingSpecies by remember { mutableStateOf<CanonicalSpeciesDto?>(null) }
     val container = containerKey.takeIf { it != "ALL" }?.let(SaveContainer::valueOf)
-    val allRecords = observation?.let { shownRecords(it) }.orEmpty()
+    // Complete Edition keeps Cyber Sleuth and Hacker's Memory as two independent story rosters in
+    // one file. The stories are chosen first; the container chips below then scope within one story.
+    val savedRecords = observation?.let { shownRecords(it) }.orEmpty()
+    val isCyberSleuth = observation?.gameId == CyberSleuthSaveReader.GAME_ID
+    val storyCounts = CyberSleuthStory.counts(savedRecords)
+    val selectedStory = if (!isCyberSleuth) null
+        else storyKey?.let { name -> runCatching { CyberSleuthStory.valueOf(name) }.getOrNull() }
+            ?: CyberSleuthStory.default(storyCounts)
+    val allRecords = if (selectedStory == null) savedRecords
+        else savedRecords.filter { CyberSleuthStory.of(it) == selectedStory }
     val containerCounts = allRecords.groupingBy { it.container }.eachCount()
     val records = allRecords.filter { container == null || it.container == container }
     val picker = rememberLauncherForActivityResult(OpenGameSaveDocument()) { uri: Uri? ->
@@ -197,10 +207,23 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
             observation == null -> OriginMessage(source.source.lastError?.let(::saveErrorResource) ?: R.string.transfer_never_read,
                 R.string.transfer_workspace_manage, onManageSaves)
             else -> {
+                if (selectedStory != null) {
+                    TransferStoryTabs(storyCounts, selectedStory,
+                        onSelect = { story ->
+                            if (story != selectedStory) {
+                                storyKey = story.name
+                                containerKey = "ALL"
+                            }
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                    Spacer(Modifier.height(8.dp))
+                }
                 TransferScopeTabs(containerCounts, allRecords.size, container,
                     onSelect = { containerKey = it?.name ?: "ALL" },
                     modifier = Modifier.padding(horizontal = 16.dp))
-                if (records.isEmpty()) OriginMessage(R.string.transfer_box_empty)
+                if (records.isEmpty()) OriginMessage(
+                    if (selectedStory != null && allRecords.isEmpty()) R.string.transfer_story_empty
+                    else R.string.transfer_box_empty)
                 else LazyVerticalGrid(GridCells.Fixed(3), Modifier.weight(1f),
                     contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {

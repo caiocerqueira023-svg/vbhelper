@@ -126,4 +126,9 @@
     <string name="transfer_cyber_sleuth">Digimon Story Cyber Sleuth · Complete Edition</string>
     <string name="transfer_hint_time_stranger">PC: Steam → steamapps\common\Digimon Story Time Stranger\gamedata\savedata\&lt;SteamID&gt;\0000.bin. Switch: JKSV/Checkpoint backup → 0000.bin. The app writes the same platform back.</string>
     <string name="transfer_hint_cyber_sleuth">PC: AppData\Local\BANDAI NAMCO Entertainment\Digimon Story Cyber Sleuth Complete Edition\Saved\SaveGames\&lt;SteamID&gt;\0000.bin. Switch: JKSV/Checkpoint savedata \ 0000.bin (843,600 bytes).</string>
+    <string name="transfer_story_scope">Story</string>
+    <string name="transfer_story_cyber_sleuth">Cyber Sleuth</string>
+    <string name="transfer_story_hackers_memory">Hacker\'s Memory</string>
+    <string name="transfer_story_empty">This story has no Digimon in this save.</string>
+    <string name="transfer_story_record_count">%1$d Digimon</string>
 </resources>

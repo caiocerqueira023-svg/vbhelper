@@ -131,8 +131,8 @@ with the usual PC and JKSV/Checkpoint locations while no save is linked yet. Par
 bank and (where the title serializes it) farm records can be moved into Storage and
 sent back. Creating or deleting a record is structurally verified but its in-game
 acceptance is still experimental; keep a save backup. Cyber Sleuth's single save file
-contains both the Cyber Sleuth and Hacker's Memory story blocks, so both rosters are
-listed together for now. A partner that has never visited a story title can be sent to
+contains both the Cyber Sleuth and Hacker's Memory story blocks; the save screen adds a
+Story selector so each roster is browsed separately. A partner that has never visited a story title can be sent to
 Cyber Sleuth directly: the game's own base stats, growth types, level caps and EXP
 curves are extracted from the installed PC data and validated against a real save, so
 the first transfer seeds the shared story block with the values the game itself would

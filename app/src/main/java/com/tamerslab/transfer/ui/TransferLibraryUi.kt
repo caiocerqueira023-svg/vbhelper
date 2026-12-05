@@ -41,10 +41,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamerslab.R
+import com.tamerslab.transfer.data.gameSave.CyberSleuthStory
 import com.tamerslab.battle.ui.arena.ArenaSprite
 import com.tamerslab.battle.offline.tamers.ArenaSpecies
 import com.tamerslab.battle.domain.BattleAttribute
@@ -388,6 +391,72 @@ internal fun TransferScopeTabs(
                         color = if (active) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurface,
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun cyberSleuthStoryLabel(story: CyberSleuthStory): Int = when (story) {
+    CyberSleuthStory.CYBER_SLEUTH -> R.string.transfer_story_cyber_sleuth
+    CyberSleuthStory.HACKERS_MEMORY -> R.string.transfer_story_hackers_memory
+}
+
+/**
+ * Complete Edition only: the single save holds two independent story rosters. They are a level
+ * above the container scopes, so they get one full-width two-stop selector with per-story counts;
+ * the container chips below keep their existing grammar.
+ */
+@Composable
+internal fun TransferStoryTabs(
+    counts: Map<CyberSleuthStory, Int>,
+    selected: CyberSleuthStory,
+    onSelect: (CyberSleuthStory) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            stringResource(R.string.transfer_story_scope),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            CyberSleuthStory.entries.forEach { story ->
+                val active = story == selected
+                Surface(
+                    onClick = { onSelect(story) },
+                    shape = MaterialTheme.shapes.small,
+                    color = if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                    else MaterialTheme.colorScheme.surfaceContainer,
+                    border = if (active) activeLine() else idleLine(),
+                    modifier = Modifier.weight(1f).fillMaxHeight().semantics { this.selected = active },
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        AutoSizeText(
+                            stringResource(cyberSleuthStoryLabel(story)),
+                            color = if (active) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            maxFontSize = 13.sp,
+                            minFontSize = 9.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            stringResource(R.string.transfer_story_record_count, counts[story] ?: 0),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }
