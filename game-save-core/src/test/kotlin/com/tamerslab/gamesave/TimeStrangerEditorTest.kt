@@ -64,6 +64,21 @@ class TimeStrangerEditorTest {
         assertEquals(888, record.nativeParameters?.hp)
     }
 
+    @Test fun generatedRecordCarriesTheSaveIdentityStampBlock() {
+        val image = plain(listOf(partySlot to record(2, "Lunamon", 20, party = true)))
+        val container = pc(image)
+        val generated = TimeStrangerRecordFactory.create(2, "Lunamon", 20, 5, random = Random(11))
+        val insertion = TimeStrangerSaveEditor.insertGenerated(container, revisionOf(container),
+            java.util.Base64.getEncoder().encodeToString(generated), SaveContainer.BANK)
+        val offset = insertion.recordKey.substringAfter(':').toInt()
+        val plain = TimeStrangerContainer.decode(insertion.candidateBytes)
+        assertEquals(0x41, plain[offset + 0x24].toInt()) // 'A'
+        assertEquals(0x4E, plain[offset + 0x25].toInt()) // 'N'
+        assertEquals(0x01, plain[offset + 0x26].toInt())
+        // The per-Digimon middle is randomised and the shared save-wide tail is no longer blank.
+        assertTrue((0 until 64).any { plain[offset + 0x24 + it].toInt() != 0 })
+    }
+
     @Test fun generatedInsertIntoBankReadsBackAndRemovalRestoresExactly() {
         val empty = pc(plain())
         val generated = TimeStrangerRecordFactory.create(2, "Lunamon", 20, 5, random = Random(9))

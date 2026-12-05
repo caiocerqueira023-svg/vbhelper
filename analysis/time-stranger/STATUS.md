@@ -232,3 +232,22 @@ Reproduction: unpack `app_0`/`patch`/`addcont_*.dx11.mvgl` with `MVGLToolsCLI --
 `game-save-core/src/test/kotlin/com/tamerslab/gamesave/TimeStrangerRealSaveValidationTest.kt`
 (`TS_SAVE_DIR=<savedata folder>`). A companion always-on regression test is
 `TimeStrangerGameDataTest`.
+
+## 11. What a created record needs to render in-game (2026-12-04)
+
+A structurally readable record inserted into a real save still rendered blank in the game's
+configuration screen. Comparing with the reference editor (create_digimon) found three missing
+pieces in the first implementation:
+
+1. **Per-Digimon identity stamp** in the 64-byte block at record+0x24..0x64: the game writes
+   `AN\x01`, 17 per-Digimon random bytes, then a 44-byte save-wide tail shared by every captured
+   record. A zeroed block is read as an empty/invalid subject by the UI. The editor now copies the
+   shared tail from an existing record and randomises the per-Digimon part.
+2. **EXP on the species curve**: level 3 with EXP 0 (the shared story counter) is not a valid
+   displayed record. The writer must store `experience_curves[species.exp_curve][level]`.
+3. **Bond offset**: the float belongs at record+0x140 (name-relative +0x13C), not +0x13C.
+
+The record also needs the active flag (+0x144), party flag (+0x120), creation hash (+0x14C),
+talent (+0x104), personality packed/byte at +0xF0/+0xF2/+0xF4/+0xFC, white/current HP/SP and the
+usual species/name fields. This is now covered by TimeStrangerEditorTest and the app outbound
+conversion.

@@ -70,7 +70,7 @@ object TimeStrangerRecordFactory {
         put32(0x144, 1)
         put32(0x148, 0)
         put32(0x14C, hash)
-        put32(0x13C, 100f.toRawBits().toLong())
+        put32(0x140, 100f.toRawBits().toLong())
         return record
     }
 
@@ -111,6 +111,9 @@ object TimeStrangerSaveEditor : NativeSaveEditor {
     private const val CREATION_HASH = 0x14C
     private const val TALENT_ACC = 0x100
     private const val NAME = 0x004
+    /** Save-wide `AN\x01` identity stamp block (record+0x24..0x64), shared by every captured record. */
+    private const val UUID_BLOCK_START = 0x024
+    private const val UUID_BLOCK_END = 0x064
 
     override fun read(bytes: ByteArray): SaveObservation = TimeStrangerSaveReader().read(bytes)
 
@@ -170,6 +173,7 @@ object TimeStrangerSaveEditor : NativeSaveEditor {
             putU32(writeBytes, CREATION_HASH, newHash)
             putU32(writeBytes, ACTIVE, 1)
             putU32(writeBytes, PARTY_FLAG, if (requested == SaveContainer.PARTY) 1 else 0)
+            stampPerDigimonIdentity(writeBytes, observation, requested)
             val offset = when (requested) {
                 SaveContainer.PARTY -> insertParty(edited, writeBytes, observation)
                 else -> insertBank(edited, writeBytes)
@@ -230,6 +234,27 @@ object TimeStrangerSaveEditor : NativeSaveEditor {
     }
 
     // ── placement / compaction ──────────────────────────────────────────
+
+    /**
+     * The game stores a per-Digimon identity stamp in the 64-byte block at record+0x24..0x64
+     * (`AN\x01` + 17 per-Digimon bytes + the save-wide tail shared by every roster entry). Every
+     * captured record carries it; a created record whose block is all zeroes is present in the box
+     * array but the game's configuration screen renders it blank. Copy the save-wide tail from a
+     * real record and give the record its own random middle, exactly like the reference editor.
+     */
+    private fun stampPerDigimonIdentity(record: ByteArray, observation: SaveObservation,
+        requested: SaveContainer) {
+        val template = (observation.records.filter { it.container == requested }
+            .ifEmpty { observation.records })
+            .firstOrNull { it.nativeRecordBase64 != null } ?: return
+        val raw = runCatching { Base64.getDecoder().decode(template.nativeRecordBase64) }.getOrNull() ?: return
+        val main = runCatching { normalizeToMain(raw) }.getOrNull() ?: return
+        main.copyInto(record, UUID_BLOCK_START, UUID_BLOCK_START, UUID_BLOCK_END)
+        record[UUID_BLOCK_START] = 0x41 // 'A'
+        record[UUID_BLOCK_START + 1] = 0x4E // 'N'
+        record[UUID_BLOCK_START + 2] = 0x01
+        for (index in 3 until 20) record[UUID_BLOCK_START + index] = Random.nextInt(256).toByte()
+    }
 
     private fun insertParty(plain: ByteArray, record: ByteArray, observation: SaveObservation): Int {
         val base = mainBase(plain)

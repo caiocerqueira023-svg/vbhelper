@@ -80,6 +80,9 @@ class TimeStrangerProgressTest {
         assertEquals(2L, generated.nativeSpeciesId)
         assertNull(generated.nativeIdentity)
         assertEquals(1000, generated.nativeParameters?.maxHp)
+        // The record's EXP belongs to the species' own level curve, not the shared story counter.
+        assertEquals(com.tamerslab.gamesave.TimeStrangerGameData.load().expForLevel(2, 20),
+            generated.totalExp)
     }
 
     @Test fun outboundGenerationWithoutStoryFallsBackToNativeCreationStats() {

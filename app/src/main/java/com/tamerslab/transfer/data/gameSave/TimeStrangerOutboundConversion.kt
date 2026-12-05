@@ -25,10 +25,13 @@ internal object TimeStrangerOutboundConversion {
         if (story == null && retained != null) return retained
         val level = (story?.level ?: 1).coerceIn(1, 99)
         val totals = story?.let(::totalsOf)
+        // The record level and EXP must satisfy the game curve: a level-3 record with EXP 0 is
+        // structurally present but the game refuses to render the Digimon in its UI.
+        val exp = com.tamerslab.gamesave.TimeStrangerGameData.load().expForLevel(state.speciesId, level)
         val record = try {
             TimeStrangerRecordFactory.create(state.speciesId, state.displayName, level,
                 state.personalityId.coerceIn(1, 16), totals = totals,
-                expTotal = story?.expTotal, random = random)
+                expTotal = exp, random = random)
         } catch (_: IllegalArgumentException) {
             return null
         }
@@ -42,7 +45,7 @@ internal object TimeStrangerOutboundConversion {
             level = level,
             personalityId = state.personalityId.coerceIn(1, 16),
             identityCandidate = 0,
-            totalExp = story?.expTotal,
+            totalExp = exp,
             talentRaw = level.coerceAtLeast(50).toLong() * 1000,
             bondRaw = 100f,
             nativeRecordBase64 = Base64.getEncoder().encodeToString(record),
@@ -57,7 +60,7 @@ internal object TimeStrangerOutboundConversion {
                 spirit = stats?.getOrNull(5) ?: 0,
                 speed = stats?.getOrNull(6) ?: 0,
                 aptitude = (level.coerceAtLeast(50)),
-                expCounters = listOf(story?.expTotal ?: 0L),
+                expCounters = listOf(exp),
                 saveBlock = 1,
             ),
         )

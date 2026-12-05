@@ -205,6 +205,7 @@ class ExperimentalWorldDsSendRepository(
                 NdsStoryProfiles.DAWN_DUSK.gameId,
                 NdsStoryProfiles.LOST_EVOLUTION.gameId,
                 com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID,
+                com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID,
             )) {
                 val record = outbound(individualId, candidate)
                 if (record != null) return record
@@ -700,12 +701,18 @@ class ExperimentalWorldDsSendRepository(
         val profile = profileFor(observation) ?: return WorldDsSendBlocker.FORMAT
         if (view.source.lastError != null) return WorldDsSendBlocker.STALE
         if (!writer.canWrite(view.source.documentUri, view.source.grantUri)) return WorldDsSendBlocker.WRITE_ACCESS
-        // Species problems are the user's actionable reason; explain them before conversion.
-        speciesBlocker(individualId, observation.gameId)?.let { return it }
         // Re-project for this destination: a generated record only exists once the layout is known.
         val candidate = outbound(individualId, observation.gameId)
             ?: return if (isCsGame(observation.gameId)) WorldDsSendBlocker.STORY_PROGRESS_REQUIRED
             else WorldDsSendBlocker.CONVERSION_UNAVAILABLE
+        // A record that already carries a native identity from this exact layout (e.g. an imported
+        // CS/TS Digimon whose species name is outside the shipped display table) needs no
+        // canonical-name crosswalk: its native species id is the authority for returning it.
+        val sameLayoutNative = candidate.nativeIdentity != null && retainedGameId(individualId) == observation.gameId
+        if (!sameLayoutNative) {
+            // Species problems are the user's actionable reason; explain them before conversion.
+            speciesBlocker(individualId, observation.gameId)?.let { return it }
+        }
         // A synthesized record has no native identity yet; the destination assigns a fresh one on write.
         val identity = candidate.nativeIdentity ?: run {
             if (destinationFull(observation, destination, csStory)) return WorldDsSendBlocker.DESTINATION_FULL
@@ -837,17 +844,14 @@ class ExperimentalWorldDsSendRepository(
                     val candidate = journal.candidate(operation.operationId)
                     try {
                         check(hash(original) == operation.sourceRevision && hash(candidate) == operation.candidateRevision)
-                        val recordBytes = requireNotNull(operation.record.nativeRecordBase64)
-                        val requested = operation.destination?.let { runCatching { SaveContainer.valueOf(it) }.getOrNull() }
-                        val rebuiltBytes = when {
-                            operation.generated -> editorFor(operation.observation).insertGenerated(original,
-                                operation.sourceRevision, recordBytes, requested, operation.csStory).candidateBytes
-                            operation.replaced -> editorFor(operation.observation).replaceRetained(original,
-                                operation.sourceRevision, recordBytes).candidateBytes
-                            else -> editorFor(operation.observation).insertRetained(original,
-                                operation.sourceRevision, recordBytes, requested, operation.csStory).candidateBytes
-                        }
-                        check(rebuiltBytes.contentEquals(candidate))
+                        // The candidate is the exact journaled bytes that were written and verified before
+                        // the crash: never regenerate a generated record here, because the native editors
+                        // assign a fresh random identity (Time Stranger creation hash) on every insert.
+                        val candidateReadback = editorFor(operation.observation).read(candidate)
+                        check(candidateReadback.contentRevision == operation.candidateRevision)
+                        check(candidateReadback.records.any {
+                            it.nativeIdentity == operation.record.nativeIdentity
+                        })
                         commit(operation, original, candidate)
                         journal.update(operation.copy(phase = "ACKNOWLEDGED"))
                     } finally { original.fill(0); candidate.fill(0) }

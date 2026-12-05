@@ -79,6 +79,7 @@ class TimeStrangerRealSaveValidationTest {
             var unknownSpecies = 0
             var levelOneChecked = 0
             var baseCompositionChecked = 0
+            var staleAppRecords = 0
             val mismatches = mutableListOf<String>()
             for (record in observation.records) {
                 val species = TimeStrangerGameData.load().species(record.nativeSpeciesId)
@@ -98,6 +99,13 @@ class TimeStrangerRealSaveValidationTest {
                     // A freshly created Digimon starts with no level-grown white stats.
                     assertTrue("level-1 record must have zero white stats", white.all { it == 0 })
                     levelOneChecked++
+                }
+                // Records written by an earlier app build before the EXP-curve fix have level > 1
+                // with EXP 0 (the game then renders them blank). They are not vanilla records; skip
+                // them so this validation continues to pin the retail tables, not our old bug.
+                if (record.level > 1 && record.totalExp == 0L) {
+                    staleAppRecords++
+                    continue
                 }
                 val base = TimeStrangerGameData.load().baseStats(record.nativeSpeciesId)!!
                 if (record.level == 1 && white.all { it == 0 } && farm.all { it == 0 } && blue.all { it == 0 }) {
@@ -135,7 +143,7 @@ class TimeStrangerRealSaveValidationTest {
                 println("  low ${r.container} species=${r.nativeSpeciesId} lvl=${r.level} white=$white farm=$farm blue=$blue growth=$growthPlus")
             }
             println("TS ${file.name}: records=${observation.records.size} unknownSpecies=$unknownSpecies " +
-                "levelOne=$levelOneChecked baseComposition=$baseCompositionChecked " +
+                "levelOne=$levelOneChecked baseComposition=$baseCompositionChecked staleApp=$staleAppRecords " +
                 "whiteMatch=$whiteChecked expMatch=$expChecked expMismatch=$expMismatch")
             for (line in mismatches) println("  mismatch: $line")
             assertEquals("every known-species EXP must sit in its retail curve band (${file.name})",0, expMismatch)
