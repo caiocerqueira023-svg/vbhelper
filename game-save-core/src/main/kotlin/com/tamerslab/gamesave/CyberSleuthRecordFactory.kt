@@ -115,7 +115,7 @@ object CyberSleuthRecordFactory {
         val capped = CyberSleuthGameData.cappedLevel(speciesId, level)
         val resolvedTotals = totals ?: CyberSleuthGameData.createdTotals(speciesId, capped)
         val resolvedExp = exp ?: CyberSleuthGameData.expForLevel(speciesId, capped) ?: 0L
-        return create(
+        val record = create(
             speciesId = speciesId,
             name = name,
             level = capped,
@@ -132,6 +132,69 @@ object CyberSleuthRecordFactory {
             levelCapBonus = info?.maxLevel ?: 0,
             levelCapBase = 0,
         )
+        applyDefaultMoves(record, speciesId, capped, CyberSleuthLayout.DIGIMON_OFFSET_MAIN)
+        return record
+    }
+
+    /**
+     * Repairs a record whose move/support block is completely empty, which is what an older app
+     * version wrote and what crashes the retail move screen. A record that already carries any move
+     * or support skill is returned unchanged; the player's own learned/equipped set is never
+     * overwritten. Works for both 0x240 main and 0x244 farm records.
+     */
+    fun ensureDefaultMoves(record: ByteArray): ByteArray {
+        val digimon = when (record.size) {
+            CyberSleuthLayout.RECORD_BYTES -> CyberSleuthLayout.DIGIMON_OFFSET_MAIN
+            CyberSleuthLayout.FARM_RECORD_BYTES -> CyberSleuthLayout.DIGIMON_OFFSET_FARM
+            else -> return record.copyOf()
+        }
+        if (digimon + CyberSleuthLayout.D_SUPPORT_SKILL + 4 > record.size) return record.copyOf()
+        val hasSupport = CyberSleuthLayout.u32(record, digimon + CyberSleuthLayout.D_SUPPORT_SKILL) != 0L
+        var hasMove = false
+        for (relative in listOf(CyberSleuthLayout.D_MOVES, CyberSleuthLayout.D_LEARNED_MOVES,
+            CyberSleuthLayout.D_OVERFLOW_MOVES)) {
+            repeat(CyberSleuthLayout.MOVE_SLOT_COUNT) { index ->
+                val at = digimon + relative + index * CyberSleuthLayout.MOVE_SLOT_BYTES + 4
+                if (CyberSleuthLayout.u32(record, at) != 0L) hasMove = true
+            }
+        }
+        if (hasSupport || hasMove) return record.copyOf()
+        val species = CyberSleuthLayout.u32(record, digimon + CyberSleuthLayout.D_SPECIES)
+        val level = CyberSleuthLayout.u16(record, digimon + CyberSleuthLayout.D_LEVEL)
+        val repaired = record.copyOf()
+        applyDefaultMoves(repaired, species, level, digimon)
+        return repaired
+    }
+
+    /**
+     * A fresh game-created Digimon has its special move(s) first (kind 0), then every table move
+     * unlocked by its level (kind 1), copied to the learned pool; the first six are equipped. Writing
+     * an empty move/support block makes the game crash when the Digimon's move screen opens.
+     */
+    private fun applyDefaultMoves(record: ByteArray, speciesId: Long, level: Int, digimonOffset: Int) {
+        val moveSet = CyberSleuthMovesetData.forSpecies(speciesId) ?: return
+        val entries = mutableListOf<Pair<Long, Long>>()
+        moveSet.specialMoves.forEach { skill -> entries += 0L to skill }
+        moveSet.learnedMoves.filter { it.level <= level }.forEach { move -> entries += 1L to move.id }
+        val unique = entries.filter { it.second != 0L }.distinctBy { it.second }
+        writeMoveSlots(record, digimonOffset, CyberSleuthLayout.D_MOVES,
+            unique.take(CyberSleuthLayout.EQUIPPED_MOVE_COUNT))
+        writeMoveSlots(record, digimonOffset, CyberSleuthLayout.D_LEARNED_MOVES,
+            unique.take(CyberSleuthLayout.MOVE_SLOT_COUNT))
+        CyberSleuthLayout.putU32(record, digimonOffset + CyberSleuthLayout.D_SUPPORT_SKILL,
+            moveSet.supportSkill.toLong())
+        record[digimonOffset + CyberSleuthLayout.D_NUM_EQUIP_SLOTS] = moveSet.equipSlots.toByte()
+    }
+
+    private fun writeMoveSlots(record: ByteArray, digimonOffset: Int, relative: Int,
+        moves: List<Pair<Long, Long>>) {
+        val start = digimonOffset + relative
+        repeat(CyberSleuthLayout.MOVE_SLOT_COUNT) { index ->
+            val at = start + index * CyberSleuthLayout.MOVE_SLOT_BYTES
+            val move = moves.getOrNull(index)
+            CyberSleuthLayout.putU32(record, at, move?.first ?: 0xFFFF_FFFFL)
+            CyberSleuthLayout.putU32(record, at + 4, move?.second ?: 0L)
+        }
     }
 
     /** Normalizes a supplied stat block to `hp, sp, atk, def, int, spd`; null means all zeroes. */

@@ -191,7 +191,10 @@ class CyberSleuthSaveEditorTest {
         farm.copyInto(expectedMain, 0x0C, 0x10, 0x244)
         CyberSleuthLayout.putU32(expectedMain,
             CyberSleuthLayout.DIGIMON_OFFSET_MAIN + CyberSleuthLayout.D_UNIQUE_ID, 1)
-        assertArrayEquals(expectedMain, Base64.getDecoder().decode(inserted.nativeRecordBase64))
+        // A retained record with an empty move block is repaired on insertion so the game does not
+        // crash when its move screen opens.
+        val expectedRepaired = CyberSleuthRecordFactory.ensureDefaultMoves(expectedMain)
+        assertArrayEquals(expectedRepaired, Base64.getDecoder().decode(inserted.nativeRecordBase64))
     }
 
     @Test fun replaceRetainedOverwritesInPlaceByUniqueId() {

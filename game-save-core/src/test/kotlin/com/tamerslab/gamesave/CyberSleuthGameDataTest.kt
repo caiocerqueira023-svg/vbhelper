@@ -1,5 +1,6 @@
 package com.tamerslab.gamesave
 
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -87,6 +88,78 @@ class CyberSleuthGameDataTest {
         assertEquals(64, u16(CyberSleuthLayout.D_BASE_DEF))
         assertEquals(145, u16(CyberSleuthLayout.D_BASE_INT))
         assertEquals(104, u16(CyberSleuthLayout.D_BASE_SPD))
+        // A game-created Digimon also carries its default moves and support skill; an empty move
+        // block makes the move screen crash in retail.
+        assertEquals(41L, u32(CyberSleuthLayout.D_SUPPORT_SKILL))
+        assertEquals(3, bytes[digimon + CyberSleuthLayout.D_NUM_EQUIP_SLOTS].toInt() and 0xFF)
+        assertEquals(0L to 1095L, moveSlot(bytes, 0))
+        assertEquals(1L to 3060L, moveSlot(bytes, 1))
+        assertEquals(0xFFFF_FFFFL to 0L, moveSlot(bytes, 2))
+        assertEquals(0xFFFF_FFFFL to 0L, learnedSlot(bytes, 2))
+    }
+
+    @Test fun createdModdedSpeciesGetsItsDefaultMovesAndSupportSkill() {
+        // Devidramon is id 234 in the bundled UltimateDigimonPack 5.7 table.
+        val low = CyberSleuthRecordFactory.createFromGameData(
+            speciesId = 234, name = "Devidramon", level = 9, personalityId = 2)
+        assertEquals(185L, CyberSleuthLayout.u32(low,
+            CyberSleuthLayout.DIGIMON_OFFSET_MAIN + CyberSleuthLayout.D_SUPPORT_SKILL))
+        assertEquals(0L to 125L, moveSlot(low, 0))
+        // No level-10 learned move yet at level 9.
+        assertEquals(0xFFFF_FFFFL to 0L, moveSlot(low, 1))
+
+        val level18 = CyberSleuthRecordFactory.createFromGameData(
+            speciesId = 234, name = "Devidramon", level = 18, personalityId = 2)
+        assertEquals(0L to 125L, moveSlot(level18, 0))
+        assertEquals(1L to 3067L, moveSlot(level18, 1))
+        assertEquals(1L to 3064L, moveSlot(level18, 2))
+        assertEquals(0xFFFF_FFFFL to 0L, moveSlot(level18, 3))
+        assertEquals(0xFFFF_FFFFL to 0L, learnedSlot(level18, 3))
+    }
+
+    @Test fun emptyMoveBlockIsRepairedFromTheDefaultTable() {
+        val broken = CyberSleuthRecordFactory.createFromGameData(
+            speciesId = 234, name = "Devidramon", level = 9, personalityId = 2).copyOf()
+        val base = CyberSleuthLayout.DIGIMON_OFFSET_MAIN
+        CyberSleuthLayout.putU32(broken, base + CyberSleuthLayout.D_SUPPORT_SKILL, 0)
+        for (relative in listOf(CyberSleuthLayout.D_MOVES, CyberSleuthLayout.D_LEARNED_MOVES,
+            CyberSleuthLayout.D_OVERFLOW_MOVES)) {
+            repeat(CyberSleuthLayout.MOVE_SLOT_COUNT) { index ->
+                CyberSleuthLayout.putU32(broken, base + relative + index * CyberSleuthLayout.MOVE_SLOT_BYTES, 0)
+                CyberSleuthLayout.putU32(broken, base + relative + index * CyberSleuthLayout.MOVE_SLOT_BYTES + 4, 0)
+            }
+        }
+        val repaired = CyberSleuthRecordFactory.ensureDefaultMoves(broken)
+        assertEquals(185L, CyberSleuthLayout.u32(repaired, base + CyberSleuthLayout.D_SUPPORT_SKILL))
+        assertEquals(0L to 125L, moveSlot(repaired, 0))
+        assertEquals(2, repaired[base + CyberSleuthLayout.D_NUM_EQUIP_SLOTS].toInt())
+    }
+
+    @Test fun aMoveSetThatAlreadyHasMovesIsNeverOverwritten() {
+        val generated = CyberSleuthRecordFactory.createFromGameData(
+            speciesId = 148, name = "Angewomon", level = 17, personalityId = 4)
+        val untouched = CyberSleuthRecordFactory.ensureDefaultMoves(generated)
+        assertArrayEquals(generated, untouched)
+    }
+
+    @Test fun everyBundledModSpeciesHasADefaultMoveSet() {
+        val missing = CyberSleuthGameData.loadModSpecies().keys.filter { id ->
+            val set = CyberSleuthMovesetData.forSpecies(id)
+            set == null || set.specialMoves.isEmpty() || set.supportSkill <= 0
+        }
+        assertTrue("mod species without a default move set: $missing", missing.isEmpty())
+    }
+
+    private fun moveSlot(record: ByteArray, index: Int): Pair<Long, Long> {
+        val at = CyberSleuthLayout.DIGIMON_OFFSET_MAIN + CyberSleuthLayout.D_MOVES +
+            index * CyberSleuthLayout.MOVE_SLOT_BYTES
+        return CyberSleuthLayout.u32(record, at) to CyberSleuthLayout.u32(record, at + 4)
+    }
+
+    private fun learnedSlot(record: ByteArray, index: Int): Pair<Long, Long> {
+        val at = CyberSleuthLayout.DIGIMON_OFFSET_MAIN + CyberSleuthLayout.D_LEARNED_MOVES +
+            index * CyberSleuthLayout.MOVE_SLOT_BYTES
+        return CyberSleuthLayout.u32(record, at) to CyberSleuthLayout.u32(record, at + 4)
     }
 
     @Test fun createdLevelIsClampedToTheSpeciesCap() {

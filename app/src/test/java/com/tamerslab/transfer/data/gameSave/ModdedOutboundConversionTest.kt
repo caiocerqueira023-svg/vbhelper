@@ -51,10 +51,10 @@ class ModdedOutboundConversionTest {
         assertEquals(5000, generated.nativeParameters?.maxHp)
     }
 
-    @Test fun cyberSleuthProjectsAnUnknownModdedSpecies() {
+    @Test fun cyberSleuthProjectsAnUnknownModdedSpeciesWithItsDefaultMoveSet() {
         val generated = CyberSleuthOutboundConversion.generate(
             CyberSleuthOutboundConversion.State(
-                speciesId = 94221,
+                speciesId = 331, // UltimateDigimonPack HeavyLeomon
                 canonicalId = "digimon.heavyleomon",
                 displayName = "HeavyLeomon",
                 fallbackName = "HeavyLeomon",
@@ -64,11 +64,12 @@ class ModdedOutboundConversionTest {
             story = story(),
         )
         assertNotNull(generated)
-        assertEquals(94221L, generated!!.nativeSpeciesId)
+        assertEquals(331L, generated!!.nativeSpeciesId)
         assertEquals("HeavyLeomon", generated.storedName)
         assertEquals(5000, generated.nativeParameters?.maxHp)
+        // The exact move/support words are pinned by CyberSleuthGameDataTest in core.
+        assertNotNull(generated.nativeRecordBase64)
     }
-
     @Test fun noStoryStillReusesARetainedSameLayoutRecord() {
         // Defensive: the mod registry only changes generated records; exact native returns stay verbatim.
         assertNull(TimeStrangerOutboundConversion.generate(

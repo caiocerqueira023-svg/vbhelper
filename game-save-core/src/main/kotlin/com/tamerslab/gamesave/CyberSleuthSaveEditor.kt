@@ -126,6 +126,7 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
             }
             val observation = CyberSleuthSaveReader().read(destination)
             val raw = decodeNativeRecord(recordBase64)
+                ?.let(CyberSleuthRecordFactory::ensureDefaultMoves)
                 ?: throw IllegalArgumentException("A Cyber Sleuth record must be valid base64 native record bytes")
             require(raw.size == CyberSleuthLayout.RECORD_BYTES || raw.size == CyberSleuthLayout.FARM_RECORD_BYTES) {
                 "A Cyber Sleuth record is exactly 0x240 (party/bank/guest) or 0x244 (farm) bytes"
@@ -192,6 +193,7 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
             require(supportsContainer(requested)) { "Cyber Sleuth insertion supports party, bank and farm only" }
             val observation = CyberSleuthSaveReader().read(source)
             val raw = decodeNativeRecord(recordBase64)
+                ?.let(CyberSleuthRecordFactory::ensureDefaultMoves)
                 ?: throw IllegalArgumentException("A Cyber Sleuth record must be valid base64 native record bytes")
             require(raw.size == CyberSleuthLayout.RECORD_BYTES || raw.size == CyberSleuthLayout.FARM_RECORD_BYTES) {
                 "A Cyber Sleuth record is exactly 0x240 (party/bank/guest) or 0x244 (farm) bytes"

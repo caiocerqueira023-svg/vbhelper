@@ -160,6 +160,12 @@ exact app species. Time Stranger mod records carry the app's story stats as the 
 white-stat block; a mod that defines custom base stats can change the in-game total. Native writes
 remain experimental; keep a backup.
 
+Cyber Sleuth created records receive the game's own default moveset from digimon_farm_para
+(special move(s), support skill, level-unlocked learned moves and equip slots); the move/support
+block is no longer left empty, which used to crash the retail move screen. Re-sending a record that
+was created by the old empty-move path repairs it in place. The same table covers the bundled
+UltimateDigimonPack species.
+
 Time Stranger records are real owned party/bank/farm individuals with the shared story
 progress; imported copies receive app-owned permanent identities and receipts while
 the game save stays intact. Native creation/deletion remains experimental and managed
