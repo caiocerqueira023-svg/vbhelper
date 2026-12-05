@@ -33,6 +33,10 @@ enum class WorldDsSendBlocker {
     STORY_PROGRESS_REQUIRED,
 }
 class WorldDsSendRecoveryRequired : IllegalStateException("Native send requires recovery; retained backups are available")
+
+/** The destination was valid when previewed but its chosen location is full/blocked at send time. */
+class WorldDsSendDestinationBlocked(val blocker: WorldDsSendBlocker) :
+    IllegalStateException("Native send is unavailable for the chosen destination: $blocker")
 data class ExperimentalWorldDsSendResult(val individualId: String, val destinationSourceId: String)
 
 private class PreparedSend(val candidateBytes: ByteArray, val candidateRevision: String,
@@ -111,7 +115,7 @@ class ExperimentalWorldDsSendRepository(
      * party slot, farm/bank sends only need a free record slot in every populated copy.
      */
     private fun destinationFull(observation: SaveObservation,
-        destination: SaveContainer? = null): Boolean {
+        destination: SaveContainer? = null, csStory: Int? = null): Boolean {
         if (observation.gameId == com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID) {
             fun occupied(container: SaveContainer): Int = observation.records.count {
                 it.container == container && it.issues.none { issue ->
@@ -136,7 +140,15 @@ class ExperimentalWorldDsSendRepository(
             return occupied(destination) >= capacity(destination)
         }
         if (observation.gameId == com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID) {
-            fun occupied(container: SaveContainer): Int = observation.records.count { it.container == container }
+            val storyPrefix = when (csStory) {
+                0 -> "cs:"
+                1 -> "hm:"
+                else -> null
+            }
+            fun inStory(record: ObservedDigimon): Boolean =
+                storyPrefix == null || record.recordKey.startsWith(storyPrefix)
+            fun occupied(container: SaveContainer): Int =
+                observation.records.count { it.container == container && inStory(it) }
             fun capacity(container: SaveContainer): Int = when (container) {
                 SaveContainer.PARTY -> 11
                 SaveContainer.BANK -> 300
@@ -683,7 +695,7 @@ class ExperimentalWorldDsSendRepository(
     )
 
     suspend fun blocker(view: LinkedSaveView, individualId: String, retained: ObservedDigimon,
-        destination: SaveContainer? = null): WorldDsSendBlocker? {
+        destination: SaveContainer? = null, csStory: Int? = null): WorldDsSendBlocker? {
         val observation = view.observation ?: return WorldDsSendBlocker.FORMAT
         val profile = profileFor(observation) ?: return WorldDsSendBlocker.FORMAT
         if (view.source.lastError != null) return WorldDsSendBlocker.STALE
@@ -696,7 +708,7 @@ class ExperimentalWorldDsSendRepository(
             else WorldDsSendBlocker.CONVERSION_UNAVAILABLE
         // A synthesized record has no native identity yet; the destination assigns a fresh one on write.
         val identity = candidate.nativeIdentity ?: run {
-            if (destinationFull(observation, destination)) return WorldDsSendBlocker.DESTINATION_FULL
+            if (destinationFull(observation, destination, csStory)) return WorldDsSendBlocker.DESTINATION_FULL
             return null
         }
         val onDisk = observation.records.filter { it.nativeIdentity == identity }
@@ -711,7 +723,7 @@ class ExperimentalWorldDsSendRepository(
                 !onDisk.all { needsSpeciesRepair(it) }) return WorldDsSendBlocker.IDENTITY_TAKEN
             return null
         }
-        if (destinationFull(observation, destination)) return WorldDsSendBlocker.DESTINATION_FULL
+        if (destinationFull(observation, destination, csStory)) return WorldDsSendBlocker.DESTINATION_FULL
         val identities = listOf(profile.nativeIdentity(candidate))
         val existing = db.nativeGameArchiveDao().bindings(view.source.sourceId, view.source.documentKey, observation.gameId,
             observation.formatProfile, profile.identityScheme, identities)
@@ -721,7 +733,7 @@ class ExperimentalWorldDsSendRepository(
 
     /** Exact native insertion after a durable journal/backup, with a fresh readback verification. */
     suspend fun send(individualId: String, sourceId: String, expectedRevision: String,
-        destination: SaveContainer? = null): ExperimentalWorldDsSendResult =
+        destination: SaveContainer? = null, csStory: Int? = null): ExperimentalWorldDsSendResult =
         withContext(Dispatchers.IO) { mutex.withLock { sources.withMoveSourceLock(sourceId) { capture ->
             reconcile(sourceId, capture)
             val source = requireNotNull(db.linkedGameSaveDao().get(sourceId))
@@ -744,9 +756,10 @@ class ExperimentalWorldDsSendRepository(
                 val recordBase64 = requireNotNull(outbound.nativeRecordBase64)
                 val generated = outbound.nativeIdentity == null
                 if (observed.contentRevision != expectedRevision) throw ImportSourceChangedException()
-                require(blocker(LinkedSaveView(source, observed), individualId, outbound, destination) == null) {
-                    "Native send is unavailable for this destination"
-                }
+                // The preview checks the save with no container chosen; re-check the exact placement
+                // here so a full party/bank returns its real reason instead of a generic failure.
+                blocker(LinkedSaveView(source, observed), individualId, outbound, destination, csStory)
+                    ?.let { throw WorldDsSendDestinationBlocked(it) }
                 val original = requireNotNull(captured.container).copyOf()
                 // Only the authoritative copy matters: an older slot legitimately still contains the
                 // pre-move roster, and rewriting it is never required for the game to load our copy.
@@ -757,11 +770,13 @@ class ExperimentalWorldDsSendRepository(
                             (authority == null || it.nativeParameters?.saveBlock == authority)
                     }
                 val edit = when {
-                    generated -> editorFor(observed).insertGenerated(original, observed.contentRevision, recordBase64, destination)
+                    generated -> editorFor(observed).insertGenerated(original, observed.contentRevision, recordBase64,
+                        destination, csStory)
                         .let { PreparedSend(it.candidateBytes, it.candidateRevision, it.recordKey, requireNotNull(it.nativeIdentity)) }
                     replacing -> editorFor(observed).replaceRetained(original, observed.contentRevision, recordBase64)
                         .let { PreparedSend(it.candidateBytes, it.candidateRevision, it.recordKey, requireNotNull(it.nativeIdentity)) }
-                    else -> editorFor(observed).insertRetained(original, observed.contentRevision, recordBase64, destination)
+                    else -> editorFor(observed).insertRetained(original, observed.contentRevision, recordBase64,
+                        destination, csStory)
                         .let { PreparedSend(it.candidateBytes, it.candidateRevision, it.recordKey, requireNotNull(it.nativeIdentity)) }
                 }
                 val candidate = edit.candidateBytes
@@ -770,7 +785,7 @@ class ExperimentalWorldDsSendRepository(
                         observed.contentRevision, edit.candidateRevision, observed,
                         outbound.copy(recordKey = edit.recordKey, nativeIdentity = edit.nativeIdentity),
                         individualId, UUID.randomUUID().toString(), null, clock(), generated, replacing,
-                        destination?.name)
+                        destination?.name, csStory)
                     journal.prepare(operation, original, candidate)
                     val backup = journal.original(operation.operationId)
                     try { check(hash(backup) == operation.sourceRevision) } finally { backup.fill(0) }
@@ -825,9 +840,12 @@ class ExperimentalWorldDsSendRepository(
                         val recordBytes = requireNotNull(operation.record.nativeRecordBase64)
                         val requested = operation.destination?.let { runCatching { SaveContainer.valueOf(it) }.getOrNull() }
                         val rebuiltBytes = when {
-                            operation.generated -> editorFor(operation.observation).insertGenerated(original, operation.sourceRevision, recordBytes, requested).candidateBytes
-                            operation.replaced -> editorFor(operation.observation).replaceRetained(original, operation.sourceRevision, recordBytes).candidateBytes
-                            else -> editorFor(operation.observation).insertRetained(original, operation.sourceRevision, recordBytes, requested).candidateBytes
+                            operation.generated -> editorFor(operation.observation).insertGenerated(original,
+                                operation.sourceRevision, recordBytes, requested, operation.csStory).candidateBytes
+                            operation.replaced -> editorFor(operation.observation).replaceRetained(original,
+                                operation.sourceRevision, recordBytes).candidateBytes
+                            else -> editorFor(operation.observation).insertRetained(original,
+                                operation.sourceRevision, recordBytes, requested, operation.csStory).candidateBytes
                         }
                         check(rebuiltBytes.contentEquals(candidate))
                         commit(operation, original, candidate)

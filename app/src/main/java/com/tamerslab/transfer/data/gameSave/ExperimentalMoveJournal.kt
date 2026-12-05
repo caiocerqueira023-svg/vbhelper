@@ -3,12 +3,10 @@ package com.tamerslab.transfer.data.gameSave
 import android.util.AtomicFile
 import com.tamerslab.gamesave.ObservedDigimon
 import com.tamerslab.gamesave.SaveObservation
-import com.tamerslab.gamesave.NdsStoryProfiles
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.DataInputStream
 
 internal interface ExperimentalEditOperation {
     val operationId: String
@@ -51,6 +49,8 @@ internal data class ExperimentalSendRecord(
     val replaced: Boolean = false,
     /** Requested native container (PARTY/FARM/BANK); null keeps the layout default. */
     val destination: String? = null,
+    /** Cyber Sleuth story block when the destination supports one (0 = CS, 1 = Hacker's Memory). */
+    val csStory: Int? = null,
     override val phase: String = "PREPARED",
 ) : ExperimentalEditOperation
 
@@ -115,14 +115,21 @@ internal class ExperimentalEditJournal<T : ExperimentalEditOperation>(private va
     }
 
     private fun readSave(file: File): ByteArray {
-        val bytes = ByteArray(NdsStoryProfiles.WORLD_DS.fileBytes)
+        // The journal is shared by every native format: 64 KiB NDS images, 843 KiB Cyber Sleuth
+        // files and ~3 MB Time Stranger containers. Read the exact stored size, bounded for safety.
+        val stream = try {
+            AtomicFile(file).openRead()
+        } catch (failure: Throwable) { throw failure }
         try {
-            AtomicFile(file).openRead().use { stream ->
-                val input = DataInputStream(stream)
-                input.readFully(bytes)
-                require(input.read() == -1) { "Unexpected backup size" }
+            stream.use { input ->
+                val bytes = input.readBytes()
+                require(bytes.size in 1..MAX_JOURNAL_BYTES) { "Unexpected backup size" }
+                return bytes
             }
-            return bytes
-        } catch (failure: Throwable) { bytes.fill(0); throw failure }
+        } catch (failure: Throwable) { throw failure }
+    }
+
+    private companion object {
+        const val MAX_JOURNAL_BYTES = 64 * 1024 * 1024
     }
 }

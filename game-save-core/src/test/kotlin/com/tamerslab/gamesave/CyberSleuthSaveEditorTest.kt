@@ -123,6 +123,28 @@ class CyberSleuthSaveEditorTest {
         }
     }
 
+    @Test fun insertCanTargetHackersMemoryExplicitly() {
+        val original = CyberSleuthFixtures.switchImage()
+        val generated = CyberSleuthFixtures.record(speciesId = 143, name = "Agumon (Blk)", uniqueId = 0)
+        val insertion = editor.insertGenerated(original, CyberSleuthFixtures.revisionOf(original),
+            base64(generated), SaveContainer.BANK, 1)
+        assertEquals("hm:bank:0", insertion.recordKey)
+        assertEquals("hm-uid:1", insertion.nativeIdentity)
+        val inserted = editor.read(insertion.candidateBytes).records.single()
+        assertEquals(SaveContainer.BANK, inserted.container)
+        assertEquals("hm:bank:0", inserted.recordKey)
+    }
+
+    @Test fun insertWithoutStorySelectionKeepsTheContentHeuristic() {
+        val csRecord = CyberSleuthFixtures.record(uniqueId = 5)
+        val original = CyberSleuthFixtures.switchImage(listOf(
+            CyberSleuthFixtures.placed(0, CyberSleuthSlotKind.BANK, 0, csRecord),
+        ))
+        val insertion = editor.insertGenerated(original, CyberSleuthFixtures.revisionOf(original),
+            base64(CyberSleuthFixtures.record(speciesId = 50, uniqueId = 0)), SaveContainer.BANK)
+        assertEquals("cs:bank:1", insertion.recordKey)
+    }
+
     @Test fun farmInsertUsesTheFarmShapeAndRestoresExactly() {
         val original = CyberSleuthFixtures.switchImage()
         val generated = CyberSleuthFixtures.record(speciesId = 143, name = "Agumon (Blk)", level = 7, uniqueId = 0)

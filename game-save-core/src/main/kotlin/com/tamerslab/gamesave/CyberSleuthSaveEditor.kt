@@ -98,13 +98,23 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
      * Inserts a retained native record. Cyber Sleuth has no creation-hash equivalent: every insert
      * receives a fresh `uniqueId` (SPEC §6.4), so this behaves exactly like [insertGenerated].
      */
+    override fun supportsStorySelection(): Boolean = true
+
     override fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer?): NativeSavePendingEdit =
-        insert(destination, observedRevision, recordBase64, container)
+        insert(destination, observedRevision, recordBase64, container, story = null)
 
     override fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer?): NativeSavePendingEdit =
-        insert(destination, observedRevision, recordBase64, container)
+        insert(destination, observedRevision, recordBase64, container, story = null)
+
+    override fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?): NativeSavePendingEdit =
+        insert(destination, observedRevision, recordBase64, container, story)
+
+    override fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?): NativeSavePendingEdit =
+        insert(destination, observedRevision, recordBase64, container, story)
 
     override fun replaceRetained(destination: ByteArray, observedRevision: String,
         recordBase64: String): NativeSavePendingEdit {
@@ -171,7 +181,7 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
     // ── insertion ───────────────────────────────────────────────────────
 
     private fun insert(source: ByteArray, observedRevision: String, recordBase64: String,
-        container: SaveContainer?): NativeSavePendingEdit {
+        container: SaveContainer?, story: Int? = null): NativeSavePendingEdit {
         val decoded = CyberSleuthContainer.decodeDetected(source)
         val plain = decoded.plain
         try {
@@ -187,7 +197,7 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
                 "A Cyber Sleuth record is exactly 0x240 (party/bank/guest) or 0x244 (farm) bytes"
             }
             val kind = kindOf(requested)
-            val block = chooseStoryBlock(observation, kind)
+            val block = chooseStoryBlock(observation, kind, story)
             val storyBase = CyberSleuthLayout.storyBase(block, decoded.platform)
             val slot = firstFreeSlot(plain, storyBase, kind)
                 ?: throw IllegalArgumentException("The Cyber Sleuth ${kind.prefix} is full")
@@ -210,8 +220,9 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
         }
     }
 
-    /** The API has no story-block selector; resolve it from what the destination already holds. */
-    private fun chooseStoryBlock(observation: SaveObservation, kind: CyberSleuthSlotKind): Int {
+    /** Use the explicit story block when the caller selected one; otherwise infer from the destination. */
+    private fun chooseStoryBlock(observation: SaveObservation, kind: CyberSleuthSlotKind, requested: Int? = null): Int {
+        if (requested != null) return requested.coerceIn(0, 1)
         fun inKind(block: Int): Int {
             val prefix = "${CyberSleuthLayout.blockPrefix(block)}:${kind.prefix}:"
             return observation.records.count { it.recordKey.startsWith(prefix) }

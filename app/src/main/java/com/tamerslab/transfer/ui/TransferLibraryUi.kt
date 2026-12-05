@@ -407,6 +407,9 @@ internal fun cyberSleuthStoryLabel(story: CyberSleuthStory): Int = when (story) 
  * Complete Edition only: the single save holds two independent story rosters. They are a level
  * above the container scopes, so they get one full-width two-stop selector with per-story counts;
  * the container chips below keep their existing grammar.
+ *
+ * Keep this row free of intrinsic measurement: the one-line ticket tab plus an AutoSizeText
+ * (`BoxWithConstraints`/subcompose) inside `height(IntrinsicSize.Min)` crashes at first composition.
  */
 @Composable
 internal fun TransferStoryTabs(
@@ -422,7 +425,7 @@ internal fun TransferStoryTabs(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(
-            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             CyberSleuthStory.entries.forEach { story ->
@@ -433,26 +436,28 @@ internal fun TransferStoryTabs(
                     color = if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
                     else MaterialTheme.colorScheme.surfaceContainer,
                     border = if (active) activeLine() else idleLine(),
-                    modifier = Modifier.weight(1f).fillMaxHeight().semantics { this.selected = active },
+                    modifier = Modifier.weight(1f).semantics { this.selected = active },
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        AutoSizeText(
+                        Text(
                             stringResource(cyberSleuthStoryLabel(story)),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                             color = if (active) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            maxFontSize = 13.sp,
-                            minFontSize = 9.sp,
-                            fontWeight = FontWeight.SemiBold,
                         )
                         Text(
                             stringResource(R.string.transfer_story_record_count, counts[story] ?: 0),
                             style = MaterialTheme.typography.labelSmall,
+                            textAlign = TextAlign.Center,
                             color = if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
                             else MaterialTheme.colorScheme.onSurfaceVariant,
                         )

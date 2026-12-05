@@ -2,7 +2,6 @@ package com.tamerslab.transfer.data.gameSave
 
 import android.content.Context
 import android.net.Uri
-import com.tamerslab.gamesave.NdsStoryProfiles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -26,7 +25,10 @@ class AndroidSaveDocumentWrite(context: Context) : SaveDocumentWrite {
     }
 
     override suspend fun write(documentUri: String, bytes: ByteArray) = withContext(Dispatchers.IO) {
-        require(bytes.size == NdsStoryProfiles.WORLD_DS.fileBytes)
+        // Every registered native format writes its own exact candidate size: 64 KiB NDS images,
+        // 843 KiB Cyber Sleuth PC/Switch files and ~3 MB Time Stranger containers. Never assume the
+        // World DS size here; the journal already bound the exact candidate revision to these bytes.
+        require(bytes.isNotEmpty() && bytes.size <= MAX_NATIVE_BYTES) { "Unsupported native save size" }
         require(Uri.parse(documentUri).scheme == "content")
         requireNotNull(resolver.openOutputStream(Uri.parse(documentUri), "rwt")) { "Writable document unavailable" }.use { output ->
             var offset = 0
@@ -38,5 +40,10 @@ class AndroidSaveDocumentWrite(context: Context) : SaveDocumentWrite {
             }
             output.flush()
         }
+    }
+
+    private companion object {
+        /** Same upper bound as the native container archive; bounded so a bad candidate cannot stream forever. */
+        const val MAX_NATIVE_BYTES = 64 * 1024 * 1024
     }
 }

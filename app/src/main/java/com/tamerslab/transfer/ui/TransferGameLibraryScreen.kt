@@ -43,12 +43,14 @@ import com.tamerslab.navigation.TransferGame
 import com.tamerslab.navigation.TransferGameCatalog
 import com.tamerslab.storage.data.StorageRepository
 import com.tamerslab.transfer.data.gameSave.AndroidSaveDocuments
+import com.tamerslab.transfer.data.gameSave.CyberSleuthStory
 import com.tamerslab.transfer.data.gameSave.ImportSourceChangedException
 import com.tamerslab.transfer.data.gameSave.LinkedSaveView
 import com.tamerslab.transfer.data.gameSave.NdsLauncherIconRepository
 import com.tamerslab.transfer.data.gameSave.TransferGameCapabilities
 import com.tamerslab.transfer.data.gameSave.OpenGameSaveDocument
 import com.tamerslab.transfer.data.gameSave.WorldDsSendBlocker
+import com.tamerslab.transfer.data.gameSave.WorldDsSendDestinationBlocked
 import com.tamerslab.transfer.data.gameSave.WorldDsSendRecoveryRequired
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -303,6 +305,8 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
     var sentToGame by remember { mutableStateOf(false) }
     // Native container the player wants the Digimon to land in; filtered per destination game.
     var sendDestination by remember { mutableStateOf<com.tamerslab.gamesave.SaveContainer?>(null) }
+    // Complete Edition keeps two story rosters in one file; the player picks the receiving one.
+    var sendStory by remember { mutableStateOf<CyberSleuthStory?>(null) }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -333,6 +337,7 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                         if (gameSaves.size == 1 && single != null && single.second == null) {
                             // One receiving save: go straight to the placement confirmation.
                             sendDestination = TransferGameCapabilities.defaultSendDestination(game)
+                            sendStory = if (game == TransferGame.CYBER_SLEUTH) CyberSleuthStory.CYBER_SLEUTH else null
                             readyToSend = single.first to single.first.observation?.contentRevision
                         } else {
                             choosingGame = game
@@ -370,6 +375,7 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                         TextButton(enabled = blocker == null && !sending, onClick = {
                             choosingGame = null
                             sendDestination = TransferGameCapabilities.defaultSendDestination(chosenGame)
+                            sendStory = if (chosenGame == TransferGame.CYBER_SLEUTH) CyberSleuthStory.CYBER_SLEUTH else null
                             readyToSend = view to view.observation?.contentRevision
                         }) {
                             Column {
@@ -390,10 +396,33 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
         val id = individualId
         val sendGame = TransferGameCatalog.identify(view.observation?.gameId, view.source.displayName)
         val sendOptions = TransferGameCapabilities.sendDestinations(sendGame)
+        val story = if (sendGame == TransferGame.CYBER_SLEUTH) sendStory ?: CyberSleuthStory.CYBER_SLEUTH else null
+        val storyCounts = remember(sendGame, view.observation?.contentRevision) {
+            if (sendGame == TransferGame.CYBER_SLEUTH)
+                view.observation?.let { CyberSleuthStory.counts(shownRecords(it)) }.orEmpty()
+            else emptyMap()
+        }
+        // The save-level preview checks an unspecified container; the confirmation must check the
+        // exact story/container the player picked, otherwise a full party fails after "Send now".
+        val destinationBlocker by produceState<WorldDsSendBlocker?>(null, readyToSend, sendDestination, story, epoch) {
+            value = if (id == null || retained == null) WorldDsSendBlocker.SNAPSHOT_UNAVAILABLE
+            else runCatching { sends.blocker(view, id, requireNotNull(retained), sendDestination, story?.ordinal) }
+                .getOrElse { WorldDsSendBlocker.FORMAT }
+        }
+        // If the default place is full, move to the next place instead of leaving a dead action.
+        LaunchedEffect(sendOptions, sendDestination, destinationBlocker, story) {
+            if (destinationBlocker == WorldDsSendBlocker.DESTINATION_FULL && sendOptions.size > 1 &&
+                sendDestination == sendOptions.firstOrNull()) {
+                sendOptions.drop(1).firstOrNull()?.let { sendDestination = it }
+            }
+        }
         AlertDialog(onDismissRequest = { if (!sending) readyToSend = null },
             title = { Text(stringResource(R.string.transfer_send_close_game_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (story != null) {
+                        TransferStoryTabs(storyCounts, story, onSelect = { sendStory = it })
+                    }
                     if (sendOptions.size > 1) {
                         Text(stringResource(R.string.transfer_send_destination_choose),
                             style = MaterialTheme.typography.labelMedium)
@@ -406,19 +435,29 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                             }
                         }
                     }
+                    destinationBlocker?.let {
+                        Text(stringResource(sendBlockerText(it)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error)
+                    }
                     Text(stringResource(R.string.transfer_send_close_game_body))
                 }
             },
-            confirmButton = { TextButton(enabled = id != null && revision != null && !sending, onClick = {
+            confirmButton = { TextButton(enabled = id != null && revision != null && !sending &&
+                destinationBlocker == null, onClick = {
                 readyToSend = null
                 sending = true
                 scope.launch {
                     try {
                         sends.send(requireNotNull(id), view.source.sourceId, requireNotNull(revision),
-                            sendDestination)
+                            sendDestination, story?.ordinal)
                         sentToGame = true
                     } catch (cancelled: CancellationException) { throw cancelled }
                     catch (_: WorldDsSendRecoveryRequired) { context.showAppFeedback(R.string.transfer_move_recovery) }
+                    catch (e: WorldDsSendDestinationBlocked) {
+                        Log.e("WorldDsSend", "send placement blocked", e)
+                        context.showAppFeedback(sendBlockerText(e.blocker))
+                    }
                     catch (e: ImportSourceChangedException) { Log.e("WorldDsSend", "send source changed", e); context.showAppFeedback(R.string.transfer_import_source_changed) }
                     catch (e: Exception) { Log.e("WorldDsSend", "send failed", e); context.showAppFeedback(R.string.transfer_action_failed) }
                     finally { sending = false; epoch++ }

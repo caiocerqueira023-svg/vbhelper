@@ -43,6 +43,21 @@ interface NativeSaveEditor {
     fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer? = null): NativeSavePendingEdit
 
+    /**
+     * Optional story-block selector for formats that keep more than one story roster in one file
+     * (Cyber Sleuth Complete Edition: 0 = Cyber Sleuth, 1 = Hacker's Memory). Formats with one
+     * roster ignore it; editors that support it decide the block instead of their default heuristic.
+     */
+    fun supportsStorySelection(): Boolean = false
+
+    fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?): NativeSavePendingEdit =
+        insertRetained(destination, observedRevision, recordBase64, container)
+
+    fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?): NativeSavePendingEdit =
+        insertGenerated(destination, observedRevision, recordBase64, container)
+
     fun replaceRetained(destination: ByteArray, observedRevision: String, recordBase64: String): NativeSavePendingEdit
 
     /** Gives an existing storage record a visible party slot without changing its bytes. */
