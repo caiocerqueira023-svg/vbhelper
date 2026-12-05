@@ -25,17 +25,26 @@ internal object TimeStrangerOutboundConversion {
         if (story == null && retained != null) return retained
         val level = (story?.level ?: 1).coerceIn(1, 99)
         val totals = story?.let(::totalsOf)
-        // The record level and EXP must satisfy the game curve: a level-3 record with EXP 0 is
-        // structurally present but the game refuses to render the Digimon in its UI.
-        val exp = com.tamerslab.gamesave.TimeStrangerGameData.load().expForLevel(state.speciesId, level)
+        val gameData = com.tamerslab.gamesave.TimeStrangerGameData.load()
+        val knownSpecies = gameData.species(state.speciesId) != null
+        // A known retail species can still be created at level 1 from its native table; a modded
+        // species has no table to derive those values from and needs the seeded story block.
+        if (story == null && !knownSpecies) return null
+        val exp = if (knownSpecies) gameData.expForLevel(state.speciesId, level) else 0L
         val record = try {
-            TimeStrangerRecordFactory.create(state.speciesId, state.displayName, level,
-                state.personalityId.coerceIn(1, 16), totals = totals,
-                expTotal = exp, random = random)
+            if (knownSpecies) {
+                TimeStrangerRecordFactory.create(state.speciesId, state.displayName, level,
+                    state.personalityId.coerceIn(1, 16), totals = totals,
+                    expTotal = exp, random = random)
+            } else {
+                // A mod added this species; the retail table cannot supply base stats or a curve.
+                TimeStrangerRecordFactory.createModded(state.speciesId, state.displayName, level,
+                    state.personalityId.coerceIn(1, 16), totals = totals, random = random)
+            }
         } catch (_: IllegalArgumentException) {
             return null
         }
-        val stats = totals ?: TimeStrangerSpeciesTable.load().createdStats(state.speciesId, level)
+        val stats = totals ?: if (knownSpecies) TimeStrangerSpeciesTable.load().createdStats(state.speciesId, level) else null
         return ObservedDigimon(
             recordKey = "generated",
             container = SaveContainer.PARTY,
@@ -99,6 +108,25 @@ internal class TimeStrangerCreationStats(
             speed = stats[6],
             aptitude = null,
         )
+    }
+
+    /** Unknown modded species: an app-scaled estimate, used only to seed the shared story block. */
+    fun fallback(level: Int, app: com.tamerslab.gamesave.WorldDsStatConversion.AppStats): CreationStats {
+        val boundedLevel = level.coerceIn(1, 99)
+        val stage = app.stage.coerceIn(0, 5)
+        val hp = (120 + boundedLevel * 40 + stage * 70 + app.baseHp * 2 + app.trainingHp * 2)
+            .coerceIn(1, 99_999)
+        val mp = (60 + boundedLevel * 12 + stage * 20 + app.baseBp + app.trainingBp)
+            .coerceIn(0, 99_999)
+        val attack = (40 + boundedLevel * 6 + stage * 10 + app.baseAp + app.trainingAp * 3)
+            .coerceIn(1, 65_535)
+        val defense = (35 + boundedLevel * 6 + stage * 10 + app.baseBp + app.trainingBp * 3)
+            .coerceIn(1, 65_535)
+        val spirit = (35 + boundedLevel * 5 + stage * 8 + app.baseAp + app.trainingAp * 2)
+            .coerceIn(1, 65_535)
+        val speed = (30 + boundedLevel * 4 + stage * 8 + app.trainingBp * 2)
+            .coerceIn(1, 65_535)
+        return CreationStats(boundedLevel, hp, hp, mp, mp, attack, defense, spirit, speed, null)
     }
 }
 

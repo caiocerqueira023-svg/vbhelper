@@ -31,6 +31,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import com.tamerslab.gamesave.SaveContainer
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -46,6 +48,7 @@ import com.tamerslab.transfer.data.gameSave.AndroidSaveDocuments
 import com.tamerslab.transfer.data.gameSave.CyberSleuthStory
 import com.tamerslab.transfer.data.gameSave.ImportSourceChangedException
 import com.tamerslab.transfer.data.gameSave.LinkedSaveView
+import com.tamerslab.transfer.data.gameSave.SpeciesNameResolver
 import com.tamerslab.transfer.data.gameSave.NdsLauncherIconRepository
 import com.tamerslab.transfer.data.gameSave.TransferGameCapabilities
 import com.tamerslab.transfer.data.gameSave.OpenGameSaveDocument
@@ -246,7 +249,9 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                 stored?.speciesName ?: app.container.db.digimonIndividualDao().getIndividual(id)?.speciesName
             } ?: return@produceState
             value = withContext(Dispatchers.IO) {
-                app.container.dotSpriteLibrary.catalogBlocking().resolve(speciesName)
+                app.container.dotSpriteLibrary.catalogBlocking().let { catalog ->
+                    SpeciesNameResolver.resolve(catalog, speciesName)
+                }
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -284,7 +289,7 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
         value = sources.orEmpty()
             .filter { TransferGameCapabilities.hasWiredWriter(TransferGameCatalog.identify(it.observation?.gameId, it.source.displayName)) }
             .map { view ->
-                view to try { sends.blocker(view, id, record) }
+                view to try { sends.blocker(view, id, retained) }
                 catch (cancelled: CancellationException) { throw cancelled }
                 catch (_: Exception) { WorldDsSendBlocker.FORMAT }
             }
@@ -307,6 +312,10 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
     var sendDestination by remember { mutableStateOf<com.tamerslab.gamesave.SaveContainer?>(null) }
     // Complete Edition keeps two story rosters in one file; the player picks the receiving one.
     var sendStory by remember { mutableStateOf<CyberSleuthStory?>(null) }
+    // A modded game may add species the retail table cannot name; the player can bind its native id.
+    var modSpeciesOpen by remember { mutableStateOf(false) }
+    var modSpeciesIdText by remember { mutableStateOf("") }
+    var modSpeciesError by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -334,7 +343,8 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                     status = stringResource(if (wired) worldDsSubtitle else R.string.transfer_destination_pending),
                     onClick = {
                         val single = gameSaves.singleOrNull()
-                        if (gameSaves.size == 1 && single != null && single.second == null) {
+                        if (gameSaves.size == 1 && single != null &&
+                            (single.second == null || modSpeciesFixable(game, single.second))) {
                             // One receiving save: go straight to the placement confirmation.
                             sendDestination = TransferGameCapabilities.defaultSendDestination(game)
                             sendStory = if (game == TransferGame.CYBER_SLEUTH) CyberSleuthStory.CYBER_SLEUTH else null
@@ -372,7 +382,7 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                             modifier = Modifier.padding(bottom = 8.dp))
                     }
                     gameSaves.forEach { (view, blocker) -> item(key = view.source.sourceId) {
-                        TextButton(enabled = blocker == null && !sending, onClick = {
+                        TextButton(enabled = (blocker == null || modSpeciesFixable(chosenGame, blocker)) && !sending, onClick = {
                             choosingGame = null
                             sendDestination = TransferGameCapabilities.defaultSendDestination(chosenGame)
                             sendStory = if (chosenGame == TransferGame.CYBER_SLEUTH) CyberSleuthStory.CYBER_SLEUTH else null
@@ -440,6 +450,51 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error)
                     }
+                    val modSpecies = app.container.modSpecies
+                    val species = sendSpecies
+                    if (modSpeciesFixable(sendGame, destinationBlocker) && species != null) {
+                        if (!modSpeciesOpen) {
+                            TextButton(onClick = {
+                                modSpeciesOpen = true
+                                modSpeciesIdText = ""
+                                modSpeciesError = false
+                            }) { Text(stringResource(R.string.transfer_mod_species_action)) }
+                        } else {
+                            Text(stringResource(R.string.transfer_mod_species_body,
+                                species.name, sendGame?.let { stringResource(gameTitle(it)) }.orEmpty()),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            OutlinedTextField(value = modSpeciesIdText,
+                                onValueChange = { modSpeciesIdText = it.filter(Char::isDigit).take(9); modSpeciesError = false },
+                                label = { Text(stringResource(R.string.transfer_mod_species_id_label)) },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                modifier = Modifier.fillMaxWidth())
+                            if (modSpeciesError) {
+                                Text(stringResource(R.string.transfer_mod_species_invalid),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error)
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = {
+                                    modSpeciesOpen = false
+                                    modSpeciesError = false
+                                }) { Text(stringResource(R.string.transfer_close)) }
+                                TextButton(onClick = {
+                                    val native = modSpeciesIdText.toLongOrNull()
+                                    val gameId = view.observation?.gameId
+                                    if (native == null || native !in 1L..100_000L || gameId == null) {
+                                        modSpeciesError = true
+                                    } else {
+                                        modSpecies.registerOutbound(gameId, species.id, native)
+                                        modSpeciesOpen = false
+                                        modSpeciesError = false
+                                        epoch++
+                                    }
+                                }) { Text(stringResource(R.string.transfer_mod_species_save)) }
+                            }
+                        }
+                    }
                     Text(stringResource(R.string.transfer_send_close_game_body))
                 }
             },
@@ -479,6 +534,10 @@ private fun destinationLabel(container: com.tamerslab.gamesave.SaveContainer): I
     com.tamerslab.gamesave.SaveContainer.FARM -> R.string.transfer_send_destination_farm
     else -> R.string.transfer_send_destination_party
 }
+
+private fun modSpeciesFixable(game: TransferGame?, blocker: WorldDsSendBlocker?): Boolean =
+    blocker == WorldDsSendBlocker.SPECIES_NOT_IN_GAME &&
+        (game == TransferGame.TIME_STRANGER || game == TransferGame.CYBER_SLEUTH)
 
 private fun sendBlockerText(blocker: WorldDsSendBlocker): Int = when (blocker) {
     WorldDsSendBlocker.SNAPSHOT_UNAVAILABLE -> R.string.transfer_send_no_native

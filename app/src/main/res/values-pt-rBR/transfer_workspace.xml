@@ -127,4 +127,9 @@
     <string name="transfer_progress_training">Treino HP / BP / AP</string>
     <string name="transfer_progress_record">Vitórias - derrotas</string>
     <string name="transfer_send_story_progress">O Cyber Sleuth ainda não conseguiu preparar este parceiro. Atualize o save e tente novamente.</string>
+    <string name="transfer_mod_species_action">Usar ID de espécie do mod</string>
+    <string name="transfer_mod_species_body">%1$s não está na tabela vanilla de %2$s. Informe o ID da espécie nos dados do seu mod.</string>
+    <string name="transfer_mod_species_id_label">ID nativo da espécie</string>
+    <string name="transfer_mod_species_save">Usar este ID</string>
+    <string name="transfer_mod_species_invalid">Digite um número inteiro entre 1 e 100000.</string>
 </resources>

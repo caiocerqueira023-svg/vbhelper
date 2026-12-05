@@ -79,6 +79,24 @@ class TimeStrangerEditorTest {
         assertTrue((0 until 64).any { plain[offset + 0x24 + it].toInt() != 0 })
     }
 
+    @Test fun moddedGeneratedRecordInsertsWithUnknownSpecies() {
+        val image = plain(listOf(partySlot to record(2, "Lunamon", 20, party = true)))
+        val container = pc(image)
+        val generated = TimeStrangerRecordFactory.createModded(94221, "HeavyLeomon", 50, 5,
+            totals = intArrayOf(5000, 900, 1200, 1000, 800, 900, 700), random = Random(21))
+        val insertion = TimeStrangerSaveEditor.insertGenerated(container, revisionOf(container),
+            java.util.Base64.getEncoder().encodeToString(generated), SaveContainer.BANK)
+        val inserted = TimeStrangerSaveReader().read(insertion.candidateBytes)
+            .records.single { it.nativeSpeciesId == 94221L }
+        assertEquals("HeavyLeomon", inserted.storedName)
+        assertEquals(50, inserted.level)
+        assertEquals(SaveContainer.BANK, inserted.container)
+        val offset = insertion.recordKey.substringAfter(':').toInt()
+        val plain = TimeStrangerContainer.decode(insertion.candidateBytes)
+        assertEquals(0x41, plain[offset + 0x24].toInt()) // 'A'
+        assertEquals(0x4E, plain[offset + 0x25].toInt()) // 'N'
+    }
+
     @Test fun generatedInsertIntoBankReadsBackAndRemovalRestoresExactly() {
         val empty = pc(plain())
         val generated = TimeStrangerRecordFactory.create(2, "Lunamon", 20, 5, random = Random(9))

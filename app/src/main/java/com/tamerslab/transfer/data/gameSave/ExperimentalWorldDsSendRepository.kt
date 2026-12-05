@@ -62,6 +62,7 @@ class ExperimentalWorldDsSendRepository(
     journalDirectory: File,
     private val speciesTables: NdsStorySpeciesTables? = null,
     private val catalogProvider: suspend () -> CanonicalSpeciesCatalog? = { null },
+    private val modSpecies: ModSpeciesRegistry? = null,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val journal = ExperimentalEditJournal(journalDirectory, ExperimentalSendRecord::class.java)
@@ -484,8 +485,13 @@ class ExperimentalWorldDsSendRepository(
      */
     private suspend fun previewTsStory(individualId: String): StoryProgressDomain? {
         val state = tsOutboundState(individualId) ?: return null
-        val level = StoryBootstrapPolicy.levelFor(WorldDsAppStatsReader.read(db, individualId)?.appStats?.vitalPoints ?: 0)
-        val stats = TimeStrangerCreationStats().statsFor(state.speciesId, level) ?: return null
+        val reading = WorldDsAppStatsReader.read(db, individualId)
+        val appStats = (reading ?: fallbackReading()).appStats
+        val level = StoryBootstrapPolicy.levelFor(appStats.vitalPoints)
+        // A modded species has no retail base/growth row; seed the shared block from app values so
+        // the send can be prepared instead of failing before the player can bind the mod id.
+        val creation = TimeStrangerCreationStats()
+        val stats = creation.statsFor(state.speciesId, level) ?: creation.fallback(level, appStats)
         val now = System.currentTimeMillis()
         return StoryProgressDomain(
             individualId = individualId,
@@ -514,8 +520,9 @@ class ExperimentalWorldDsSendRepository(
         val reading = WorldDsAppStatsReader.read(db, individualId)
         val canonical = canonicalFor(individual, reading, catalog) ?: return null
         val table = TimeStrangerSpeciesTable.load()
-        val speciesId = table.nativeId(canonical, catalog) ?: return null
-        val fallback = table.name(speciesId) ?: return null
+        val speciesId = table.nativeId(canonical, catalog)
+            ?: modSpecies?.outboundNativeId(TimeStrangerSaveReader.GAME_ID, canonical.id) ?: return null
+        val fallback = table.name(speciesId) ?: canonical.name
         val personality = runCatching {
             db.digimonIndividualDao().getPersonality(individualId)?.personalityType?.number
         }.getOrNull() ?: 1
@@ -535,7 +542,8 @@ class ExperimentalWorldDsSendRepository(
         val individual = db.digimonIndividualDao().getIndividual(individualId) ?: return null
         val reading = WorldDsAppStatsReader.read(db, individualId)
         val canonical = canonicalFor(individual, reading, catalog) ?: return null
-        val speciesId = CyberSleuthSpeciesTable.load().nativeId(canonical, catalog) ?: return null
+        val speciesId = CyberSleuthSpeciesTable.load().nativeId(canonical, catalog)
+            ?: modSpecies?.outboundNativeId(CyberSleuthSaveReader.GAME_ID, canonical.id) ?: return null
         val appStats = (reading ?: fallbackReading()).appStats
         val level = StoryBootstrapPolicy.levelFor(appStats.vitalPoints)
         // The shared story block keeps the partner's level; the Cyber Sleuth record is capped later
@@ -569,8 +577,9 @@ class ExperimentalWorldDsSendRepository(
         val reading = WorldDsAppStatsReader.read(db, individualId)
         val canonical = canonicalFor(individual, reading, catalog) ?: return null
         val table = CyberSleuthSpeciesTable.load()
-        val speciesId = table.nativeId(canonical, catalog) ?: return null
-        val fallback = table.name(speciesId) ?: return null
+        val speciesId = table.nativeId(canonical, catalog)
+            ?: modSpecies?.outboundNativeId(CyberSleuthSaveReader.GAME_ID, canonical.id) ?: return null
+        val fallback = table.name(speciesId) ?: canonical.name
         val personality = runCatching {
             db.digimonIndividualDao().getPersonality(individualId)?.personalityType?.number
         }.getOrNull() ?: 1
@@ -677,9 +686,11 @@ class ExperimentalWorldDsSendRepository(
             ?: return WorldDsSendBlocker.SPECIES_UNKNOWN
         val mapped = when {
             isTsGame(targetGameId) ->
-                TimeStrangerSpeciesTable.load().nativeId(canonical, catalog) != null
+                TimeStrangerSpeciesTable.load().nativeId(canonical, catalog) != null ||
+                    modSpecies?.outboundNativeId(targetGameId, canonical.id) != null
             isCsGame(targetGameId) ->
-                CyberSleuthSpeciesTable.load().nativeId(canonical, catalog) != null
+                CyberSleuthSpeciesTable.load().nativeId(canonical, catalog) != null ||
+                    modSpecies?.outboundNativeId(targetGameId, canonical.id) != null
             isDs2Game(targetGameId) ->
                 WorldDsSpeciesCrosswalk.ds2IdsByCanonical(tables.ds2, catalog)[canonical.id] != null
             isLeGame(targetGameId) ->
@@ -695,7 +706,7 @@ class ExperimentalWorldDsSendRepository(
         stage = 1, baseHp = 10, baseBp = 5, baseAp = 5, speciesId = null,
     )
 
-    suspend fun blocker(view: LinkedSaveView, individualId: String, retained: ObservedDigimon,
+    suspend fun blocker(view: LinkedSaveView, individualId: String, retained: ObservedDigimon? = null,
         destination: SaveContainer? = null, csStory: Int? = null): WorldDsSendBlocker? {
         val observation = view.observation ?: return WorldDsSendBlocker.FORMAT
         val profile = profileFor(observation) ?: return WorldDsSendBlocker.FORMAT
@@ -703,8 +714,13 @@ class ExperimentalWorldDsSendRepository(
         if (!writer.canWrite(view.source.documentUri, view.source.grantUri)) return WorldDsSendBlocker.WRITE_ACCESS
         // Re-project for this destination: a generated record only exists once the layout is known.
         val candidate = outbound(individualId, observation.gameId)
-            ?: return if (isCsGame(observation.gameId)) WorldDsSendBlocker.STORY_PROGRESS_REQUIRED
+        if (candidate == null) {
+            // A modded game can still accept a species the retail table does not know once the
+            // player binds its native id; report that actionable blocker before generic conversion.
+            speciesBlocker(individualId, observation.gameId)?.let { return it }
+            return if (isCsGame(observation.gameId)) WorldDsSendBlocker.STORY_PROGRESS_REQUIRED
             else WorldDsSendBlocker.CONVERSION_UNAVAILABLE
+        }
         // A record that already carries a native identity from this exact layout (e.g. an imported
         // CS/TS Digimon whose species name is outside the shipped display table) needs no
         // canonical-name crosswalk: its native species id is the authority for returning it.

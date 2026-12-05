@@ -25,8 +25,12 @@ class NativeSpeciesPresentationRepository(private val db: AppDatabase, private v
                 record.nativeSpeciesId, hints)
             val id = reviewed ?: NativeSpeciesResolution.tableIdentity(observation.gameId, observation.formatProfile,
                 observation.codecVersion, record.nativeSpeciesId, speciesTables, catalog)
+            // A modded save has no table row for its added species: the stored name is the only
+            // identity the game left, so show it and let the import review choose the exact form.
+            val storedName = record.storedName.trim().takeIf { it.isNotEmpty() }
             val species = id?.let { catalog.speciesById[it]?.takeIf { species -> species.kind == "DIGIMON" } }
-                ?: speciesTables?.name(observation.gameId, observation.formatProfile, observation.codecVersion, record.nativeSpeciesId)?.let { name ->
+                ?: SpeciesNameResolver.resolve(catalog, storedName)
+                ?: (speciesTables?.name(observation.gameId, observation.formatProfile, observation.codecVersion, record.nativeSpeciesId) ?: storedName)?.let { name ->
                     CanonicalSpeciesDto(NativeSpeciesResolution.unresolvedIdentity(name), name, kind = "DIGIMON")
                 }
                 ?: return@mapNotNull null
@@ -49,7 +53,9 @@ class NativeSpeciesPresentationRepository(private val db: AppDatabase, private v
         val id = NativeSpeciesResolution.tableIdentity(binding.gameId, binding.formatProfile, snapshot.codecVersion,
             speciesId, speciesTables, catalog)
         id?.let { catalog.speciesById[it]?.takeIf { species -> species.kind == "DIGIMON" } }?.let { return@withContext it }
-        return@withContext speciesTables?.name(binding.gameId, binding.formatProfile, snapshot.codecVersion, speciesId)?.let { name ->
+        val storedName = record?.storedName?.trim()?.takeIf { it.isNotEmpty() }
+        SpeciesNameResolver.resolve(catalog, storedName)?.let { return@withContext it }
+        return@withContext (speciesTables?.name(binding.gameId, binding.formatProfile, snapshot.codecVersion, speciesId) ?: storedName)?.let { name ->
             CanonicalSpeciesDto(NativeSpeciesResolution.unresolvedIdentity(name), name, kind = "DIGIMON")
         }
     }

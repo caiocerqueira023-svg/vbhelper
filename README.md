@@ -142,6 +142,19 @@ unknown/modded species id falls back to a documented app-progress estimate. Once
 seeded, the block is authoritative for every story title, exactly like a native first
 visit.
 
+**Modded species.** A mod can add species ids the retail tables do not know. When the
+app catalog knows the species but the target save's vanilla table does not (for example
+Heavy Leomon into a modded Time Stranger), the send confirmation offers **Use modded
+species ID**: enter the id from the mod's own species table once and the app remembers
+it per game and species for later sends. The same dialog is reachable by tapping a save
+whose only blocker is the missing vanilla species. Importing from a modded save works
+from the record's stored name when the native id is not in the shipped table; short
+game names such as Rosemon BM are resolved through game-name aliases (Rosemon: Burst
+Mode), while an ambiguous mod name is shown by its stored name and the normal import
+review chooses the exact app species. Time Stranger mod records carry the app's story
+stats as the best-effort white-stat block; a mod that defines custom base stats can
+change the in-game total. Native writes remain experimental; keep a backup.
+
 Time Stranger records are real owned party/bank/farm individuals with the shared story
 progress; imported copies receive app-owned permanent identities and receipts while
 the game save stays intact. Native creation/deletion remains experimental and managed

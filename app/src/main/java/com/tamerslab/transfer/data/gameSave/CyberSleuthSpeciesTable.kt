@@ -25,13 +25,13 @@ class CyberSleuthSpeciesTable private constructor() : NdsStorySpeciesSource {
 
     fun canonicalId(speciesId: Long, catalog: CanonicalSpeciesCatalog): String? {
         val name = CyberSleuthGameData.name(speciesId) ?: return null
-        return catalog.resolve(name)?.id?.takeIf { catalog.speciesById[it]?.kind == "DIGIMON" }
+        return SpeciesNameResolver.resolve(catalog, name)?.id
     }
 
     fun nativeId(species: CanonicalSpeciesDto, catalog: CanonicalSpeciesCatalog): Long? {
         val map = mapping(catalog)
         map[species.id]?.let { return it }
-        return catalog.resolve(species.name)?.let { map[it.id] }
+        return SpeciesNameResolver.resolve(catalog, species.name)?.let { map[it.id] }
     }
 
     @Synchronized
@@ -39,7 +39,7 @@ class CyberSleuthSpeciesTable private constructor() : NdsStorySpeciesSource {
         if (mapCatalog === catalog) return canonicalToNative
         val built = LinkedHashMap<String, Long>()
         for ((id, name) in CyberSleuthGameData.load().species) {
-            val canonical = catalog.resolve(name) ?: continue
+            val canonical = SpeciesNameResolver.resolve(catalog, name) ?: continue
             val existing = built[canonical.id]
             if (existing == null || id < existing) built[canonical.id] = id
         }

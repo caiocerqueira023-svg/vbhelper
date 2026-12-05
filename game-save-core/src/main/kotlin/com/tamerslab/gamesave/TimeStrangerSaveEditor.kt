@@ -74,6 +74,51 @@ object TimeStrangerRecordFactory {
         return record
     }
 
+    /**
+     * A record for a species the shipped retail table does not know (a save mod added it): the
+     * caller supplies the level, display name and the app's final totals. The game's own base and
+     * growth tables define the rest at runtime, so this record carries the totals as white growth
+     * (best effort; a mod with custom base stats may display a different total) and a curve EXP of
+     * zero, which the game accepts for a fresh capture. Personality, talent, bond, active flag and
+     * creation hash are written exactly like [create].
+     */
+    fun createModded(speciesId: Long, name: String, level: Int, personalityId: Int,
+        totals: IntArray? = null, random: Random = Random.Default): ByteArray {
+        require(speciesId in 1L..100_000L) { "A modded species id must be 1..100000" }
+        require(level in 1..99) { "Level must be 1..99" }
+        require(personalityId in 1..16) { "Personality must be 1..16" }
+        val record = ByteArray(RECORD_BYTES)
+        fun put32(at: Int, value: Long) { repeat(4) { record[at + it] = (value ushr (it * 8)).toByte() } }
+        fun putName(text: String) {
+            val bytes = text.toByteArray(Charsets.UTF_8)
+            val usable = if (bytes.size <= 31) bytes else bytes.copyOf(31)
+            usable.copyInto(record, 0x004)
+        }
+        put32(0x000, speciesId)
+        putName(name.ifBlank { "Mod $speciesId" })
+        record[0x0D0] = 2
+        put32(0x064, level.toLong())
+        put32(0x068, 0L)
+        val shapes = totals ?: IntArray(7)
+        val currentHp = shapes.getOrNull(0)?.coerceAtLeast(1) ?: 1
+        val currentSp = shapes.getOrNull(1)?.coerceAtLeast(0) ?: 0
+        put32(0x070, currentHp.toLong())
+        put32(0x074, currentSp.toLong())
+        for (index in 0 until 7) put32(0x078 + index * 4, (shapes.getOrNull(index) ?: 0).coerceAtLeast(0).toLong())
+        put32(0x0F0, (personalityId shl 16).toLong())
+        record[0x0F2] = personalityId.toByte()
+        put32(0x0F4, 0x7F)
+        put32(0x0FC, 1)
+        put32(0x104, (level.coerceAtLeast(50).toLong() * 1000))
+        put32(0x108, speciesId)
+        put32(0x120, 0)
+        put32(0x140, 100f.toRawBits().toLong())
+        put32(0x144, 1)
+        put32(0x148, 0)
+        put32(0x14C, newHash(random))
+        return record
+    }
+
     fun newHash(random: Random): Long {
         while (true) {
             val value = random.nextLong(0x1000L, 0x1_0000_0000L)

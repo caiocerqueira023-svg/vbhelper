@@ -35,7 +35,7 @@ class NdsStorySpeciesTables(
         if (table is LeSpeciesTable) return table.canonicalId(speciesId, catalog)
         if (table is TimeStrangerSpeciesTable) return table.canonicalId(speciesId, catalog)
         if (table is CyberSleuthSpeciesTable) return table.canonicalId(speciesId, catalog)
-        val species = table.name(speciesId)?.let(catalog::resolve) ?: return null
+        val species = SpeciesNameResolver.resolve(catalog, table.name(speciesId)) ?: return null
         return species.id.takeIf { _ -> species.kind == "DIGIMON" }
     }
 

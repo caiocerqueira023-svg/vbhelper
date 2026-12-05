@@ -24,14 +24,14 @@ class TimeStrangerSpeciesTable private constructor(private val data: TimeStrange
 
     fun canonicalId(id: Long, catalog: CanonicalSpeciesCatalog): String? {
         val name = data.name(id) ?: return null
-        return catalog.resolve(name)?.id?.takeIf { catalog.speciesById[it]?.kind == "DIGIMON" }
+        return SpeciesNameResolver.resolve(catalog, name)?.id
     }
 
     /** Native species id for a canonical species, or null when this title cannot name it. */
     fun nativeId(species: CanonicalSpeciesDto, catalog: CanonicalSpeciesCatalog): Long? {
         val map = mapping(catalog)
         map[species.id]?.let { return it }
-        return catalog.resolve(species.name)?.let { map[it.id] }
+        return SpeciesNameResolver.resolve(catalog, species.name)?.let { map[it.id] }
     }
 
     @Synchronized
@@ -39,7 +39,7 @@ class TimeStrangerSpeciesTable private constructor(private val data: TimeStrange
         if (mapCatalog === catalog) return canonicalToNative
         val built = LinkedHashMap<String, Long>()
         for (row in data.speciesList()) {
-            val canonical = catalog.resolve(row.name) ?: continue
+            val canonical = SpeciesNameResolver.resolve(catalog, row.name) ?: continue
             val existing = built[canonical.id]
             if (existing == null || row.id < existing) built[canonical.id] = row.id
         }

@@ -187,12 +187,16 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
             java.io.File(context.filesDir, "experimental-game-moves"), nativeMaterialization,
             nativeSpeciesPresentation)
     }
+    val modSpecies by lazy {
+        com.tamerslab.transfer.data.gameSave.ModSpeciesRegistry(
+            java.io.File(context.filesDir, "mod-species.json"))
+    }
     val experimentalGameSends by lazy {
         com.tamerslab.transfer.data.gameSave.ExperimentalWorldDsSendRepository(db, linkedGameSaves,
             com.tamerslab.transfer.data.gameSave.AndroidSaveDocumentWrite(context),
             java.io.File(context.filesDir, "experimental-game-sends"),
             com.tamerslab.transfer.data.gameSave.NdsStorySpeciesTables.load(context),
-            { dotSpriteLibrary.catalog() })
+            { dotSpriteLibrary.catalog() }, modSpecies)
     }
     val cardRepository by lazy { com.tamerslab.species.data.CardRepository(db) }
     val spriteRepository by lazy { com.tamerslab.species.data.SpriteRepository(db) }

@@ -129,4 +129,9 @@
     <string name="transfer_progress_training">Training HP / BP / AP</string>
     <string name="transfer_progress_record">Wins - losses</string>
     <string name="transfer_send_story_progress">Cyber Sleuth could not prepare this partner yet. Refresh the save and try again.</string>
+    <string name="transfer_mod_species_action">Use modded species ID</string>
+    <string name="transfer_mod_species_body">%1$s is not in the vanilla %2$s table. Enter the species ID from your mod.</string>
+    <string name="transfer_mod_species_id_label">Native species ID</string>
+    <string name="transfer_mod_species_save">Use this ID</string>
+    <string name="transfer_mod_species_invalid">Enter a whole number between 1 and 100000.</string>
 </resources>
