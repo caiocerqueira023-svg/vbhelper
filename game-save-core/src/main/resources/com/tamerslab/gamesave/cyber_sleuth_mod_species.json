@@ -1,1783 +1,2163 @@
 {
  "schemaVersion": 1,
- "source": "UltimateDigimonPack 5.7 (dantles1992) — SimpleDS CS Mod Manager softcode cache",
+ "source": "UltimateDigimonPack 5.7 (dantles1992) — SimpleDS CS Mod Manager charname + softcode cache",
  "tableKind": "cyber-sleuth-mod-species",
+ "count": 431,
  "species": [
   {
    "id": 1,
-   "name": "Abbadomon"
+   "name": "Abbadomon Core",
+   "internalName": "Abbadomon"
   },
   {
    "id": 7,
-   "name": "Aegiochusmon"
+   "name": "Aegiochusmon",
+   "internalName": "Aegiochusmon"
   },
   {
    "id": 8,
-   "name": "AegiochusmonB"
+   "name": "Aegiochusmon Blue",
+   "internalName": "AegiochusmonB"
   },
   {
    "id": 17,
-   "name": "AegiochusmonD"
+   "name": "Aegiochusmon Dark",
+   "internalName": "AegiochusmonD"
   },
   {
    "id": 18,
-   "name": "AegiochusmonG"
+   "name": "Aegiochusmon Green",
+   "internalName": "AegiochusmonG"
   },
   {
    "id": 28,
-   "name": "AegiochusmonW"
+   "name": "Aegiochusmon Holy",
+   "internalName": "AegiochusmonW"
   },
   {
    "id": 29,
-   "name": "Aegiomon"
+   "name": "Aegiomon",
+   "internalName": "Aegiomon"
   },
   {
    "id": 45,
-   "name": "Aegisdramon"
+   "name": "Aegisdramon",
+   "internalName": "Aegisdramon"
   },
   {
    "id": 46,
-   "name": "AgumonX"
+   "name": "Agumon X",
+   "internalName": "AgumonX"
   },
   {
    "id": 51,
-   "name": "Akatorimon"
+   "name": "Akatorimon",
+   "internalName": "Akatorimon"
   },
   {
    "id": 52,
-   "name": "Aldamon"
+   "name": "Aldamon",
+   "internalName": "Aldamon"
   },
   {
    "id": 76,
-   "name": "Allomon"
+   "name": "Allomon",
+   "internalName": "Allomon"
   },
   {
    "id": 89,
-   "name": "Amaterasumon"
+   "name": "Amaterasumon",
+   "internalName": "Amaterasumon"
   },
   {
    "id": 98,
-   "name": "Amphimon"
+   "name": "Amphimon",
+   "internalName": "Amphimon"
   },
   {
    "id": 99,
-   "name": "AnciantTroian"
+   "name": "AncientTroiamon",
+   "internalName": "AnciantTroian"
   },
   {
    "id": 100,
-   "name": "AncientGaruru"
+   "name": "AncientGarurumon",
+   "internalName": "AncientGaruru"
   },
   {
    "id": 103,
-   "name": "AncientGrey"
+   "name": "AncientGreymon",
+   "internalName": "AncientGrey"
   },
   {
    "id": 108,
-   "name": "AncientMermaid"
+   "name": "AncientMermaidmon",
+   "internalName": "AncientMermaid"
   },
   {
    "id": 109,
-   "name": "AncientSphinx"
+   "name": "Ancient Sphinxmon",
+   "internalName": "AncientSphinx"
   },
   {
    "id": 110,
-   "name": "AncientWise"
+   "name": "AncientWisemon",
+   "internalName": "AncientWise"
   },
   {
    "id": 119,
-   "name": "AngemonPriest"
+   "name": "HolyAngemon Priest Mode",
+   "internalName": "AngemonPriest"
   },
   {
    "id": 120,
-   "name": "Angoramon"
+   "name": "Angoramon",
+   "internalName": "Angoramon"
   },
   {
    "id": 121,
-   "name": "Anomalocarimon"
+   "name": "Anomalocarimon",
+   "internalName": "Anomalocarimon"
   },
   {
    "id": 122,
-   "name": "Anubismon"
+   "name": "Anubismon",
+   "internalName": "Anubismon"
   },
   {
    "id": 123,
-   "name": "Apemon"
+   "name": "Apemon",
+   "internalName": "Apemon"
   },
   {
    "id": 124,
-   "name": "ApolloWhisper"
+   "name": "Apollomon (Whispered)",
+   "internalName": "ApolloWhisper"
   },
   {
    "id": 125,
-   "name": "Apollomon"
+   "name": "Apollomon",
+   "internalName": "Apollomon"
   },
   {
    "id": 131,
-   "name": "Arbormon"
+   "name": "Arbormon",
+   "internalName": "Arbormon"
   },
   {
    "id": 133,
-   "name": "Arcturusmon"
+   "name": "Arcturusmon",
+   "internalName": "Arcturusmon"
   },
   {
    "id": 136,
-   "name": "ArgomonMega"
+   "name": "Argomon (Mega)",
+   "internalName": "ArgomonMega"
   },
   {
    "id": 137,
-   "name": "ArgomonUlt"
+   "name": "Argomon (Ultimate)",
+   "internalName": "ArgomonUlt"
   },
   {
    "id": 138,
-   "name": "Arresterdra"
+   "name": "Arresterdramon",
+   "internalName": "Arresterdra"
   },
   {
    "id": 139,
-   "name": "Arukenimon"
+   "name": "Arukenimon",
+   "internalName": "Arukenimon"
   },
   {
    "id": 141,
-   "name": "Astamon"
+   "name": "Astamon",
+   "internalName": "Astamon"
   },
   {
    "id": 142,
-   "name": "Asuramon"
+   "name": "Asuramon",
+   "internalName": "Asuramon"
   },
   {
    "id": 144,
-   "name": "AvengeKidmon"
+   "name": "Avenge Kidmon",
+   "internalName": "AvengeKidmon"
   },
   {
    "id": 145,
-   "name": "Baalmon"
+   "name": "Baalmon",
+   "internalName": "Baalmon"
   },
   {
    "id": 146,
-   "name": "Babamon"
+   "name": "Babamon",
+   "internalName": "Babamon"
   },
   {
    "id": 147,
-   "name": "Bacchusmon"
+   "name": "Bacchusmon",
+   "internalName": "Bacchusmon"
   },
   {
    "id": 149,
-   "name": "Bagramon"
+   "name": "Bagramon",
+   "internalName": "Bagramon"
   },
   {
    "id": 152,
-   "name": "BagramonDM"
+   "name": "Darkness Bagramon",
+   "internalName": "BagramonDM"
   },
   {
    "id": 153,
-   "name": "BanchoMamemon"
+   "name": "BanchoMamemon",
+   "internalName": "BanchoMamemon"
   },
   {
    "id": 154,
-   "name": "BarbamonX"
+   "name": "Barbamon X",
+   "internalName": "BarbamonX"
   },
   {
    "id": 155,
-   "name": "Bearmon"
+   "name": "Bearmon",
+   "internalName": "Bearmon"
   },
   {
    "id": 156,
-   "name": "Beastmon"
+   "name": "Beastmon",
+   "internalName": "Beastmon"
   },
   {
    "id": 157,
-   "name": "Bebydomon"
+   "name": "Bebydomon",
+   "internalName": "Bebydomon"
   },
   {
    "id": 158,
-   "name": "BeelStarmonX"
+   "name": "BeelStarmon X",
+   "internalName": "BeelStarmonX"
   },
   {
    "id": 159,
-   "name": "BeelzemonX"
+   "name": "Beelzemon X",
+   "internalName": "BeelzemonX"
   },
   {
    "id": 160,
-   "name": "BeelzemonXW"
+   "name": "Beelzebumon (Xros Wars)",
+   "internalName": "BeelzemonXW"
   },
   {
    "id": 161,
-   "name": "Beetlemon"
+   "name": "Beetlemon",
+   "internalName": "Beetlemon"
   },
   {
    "id": 162,
-   "name": "BelleStarmon"
+   "name": "BeelStarmon",
+   "internalName": "BelleStarmon"
   },
   {
    "id": 163,
-   "name": "BeoWolfmon"
+   "name": "BeoWolfmon",
+   "internalName": "BeoWolfmon"
   },
   {
    "id": 164,
-   "name": "BigMamemon"
+   "name": "BigMamemon",
+   "internalName": "BigMamemon"
   },
   {
    "id": 165,
-   "name": "BishopChessmon"
+   "name": "BishopChessmon",
+   "internalName": "BishopChessmon"
   },
   {
    "id": 166,
-   "name": "BlackGrowlmon"
+   "name": "BlackGrowlmon",
+   "internalName": "BlackGrowlmon"
   },
   {
    "id": 167,
-   "name": "BlackGuilmon"
+   "name": "BlackGuilmon",
+   "internalName": "BlackGuilmon"
   },
   {
    "id": 168,
-   "name": "Bladekuwagamon"
+   "name": "Bladekuwagamon",
+   "internalName": "Bladekuwagamon"
   },
   {
    "id": 169,
-   "name": "Blastmon"
+   "name": "Blastmon",
+   "internalName": "Blastmon"
   },
   {
    "id": 170,
-   "name": "Blimpmon"
+   "name": "Blimpmon",
+   "internalName": "Blimpmon"
   },
   {
    "id": 171,
-   "name": "BlkExVeemon"
+   "name": "XV-mon (Black)",
+   "internalName": "BlkExVeemon"
   },
   {
    "id": 172,
-   "name": "Bloomlordmon"
+   "name": "Bloomlordmon",
+   "internalName": "Bloomlordmon"
   },
   {
    "id": 173,
-   "name": "Blossomon"
+   "name": "Blossomon",
+   "internalName": "Blossomon"
   },
   {
    "id": 174,
-   "name": "Boarmon"
+   "name": "Boarmon",
+   "internalName": "Boarmon"
   },
   {
    "id": 176,
-   "name": "Bokomon"
+   "name": "Bokomon",
+   "internalName": "Bokomon"
   },
   {
    "id": 178,
-   "name": "Brachiomon"
+   "name": "Brachiomon",
+   "internalName": "Brachiomon"
   },
   {
    "id": 179,
-   "name": "Bullmon"
+   "name": "Bullmon",
+   "internalName": "Bullmon"
   },
   {
    "id": 180,
-   "name": "Bulucomon"
+   "name": "Bulucomon",
+   "internalName": "Bulucomon"
   },
   {
    "id": 181,
-   "name": "Callismon"
+   "name": "Callismon",
+   "internalName": "Callismon"
   },
   {
    "id": 183,
-   "name": "Calmaramon"
+   "name": "Calmaramon",
+   "internalName": "Calmaramon"
   },
   {
    "id": 184,
-   "name": "Calumon"
+   "name": "Calumon",
+   "internalName": "Calumon"
   },
   {
    "id": 185,
-   "name": "Candlemon"
+   "name": "Candlemon",
+   "internalName": "Candlemon"
   },
   {
    "id": 186,
-   "name": "Cannondramon"
+   "name": "Cannondramon",
+   "internalName": "Cannondramon"
   },
   {
    "id": 187,
-   "name": "Caturamon"
+   "name": "Caturamon",
+   "internalName": "Caturamon"
   },
   {
    "id": 188,
-   "name": "Centarumon"
+   "name": "Centarumon",
+   "internalName": "Centarumon"
   },
   {
    "id": 189,
-   "name": "Cerberumon"
+   "name": "Cerberumon",
+   "internalName": "Cerberumon"
   },
   {
    "id": 194,
-   "name": "CerberusmonWM"
+   "name": "Cerberusmon WM",
+   "internalName": "CerberusmonWM"
   },
   {
    "id": 195,
-   "name": "CeresmonBird"
+   "name": "Ceresmon",
+   "internalName": "CeresmonBird"
   },
   {
    "id": 196,
-   "name": "CeresmonMed"
+   "name": "Ceresmon Medium",
+   "internalName": "CeresmonMed"
   },
   {
    "id": 197,
-   "name": "Cernumon"
+   "name": "Cernumon",
+   "internalName": "Cernumon"
   },
   {
    "id": 198,
-   "name": "Chamblemon"
+   "name": "Chamblemon",
+   "internalName": "Chamblemon"
   },
   {
    "id": 199,
-   "name": "Chamelemon"
+   "name": "Chamelemon",
+   "internalName": "Chamelemon"
   },
   {
    "id": 200,
-   "name": "ChaosDramX"
+   "name": "ChaosDramon X",
+   "internalName": "ChaosDramX"
   },
   {
    "id": 201,
-   "name": "Chapmon"
+   "name": "Chapmon",
+   "internalName": "Chapmon"
   },
   {
    "id": 202,
-   "name": "Chibomon"
+   "name": "Chibomon",
+   "internalName": "Chibomon"
   },
   {
    "id": 203,
-   "name": "ChoHakkaimon"
+   "name": "ChoHakkaimon",
+   "internalName": "ChoHakkaimon"
   },
   {
    "id": 204,
-   "name": "ClavisAnge"
+   "name": "ClavisAngemon",
+   "internalName": "ClavisAnge"
   },
   {
    "id": 205,
-   "name": "Commandra"
+   "name": "Commandramon",
+   "internalName": "Commandra"
   },
   {
    "id": 206,
-   "name": "Coronamon"
+   "name": "Coronamon",
+   "internalName": "Coronamon"
   },
   {
    "id": 207,
-   "name": "Crabmon"
+   "name": "Crabmon",
+   "internalName": "Crabmon"
   },
   {
    "id": 212,
-   "name": "CrossUpMerva"
+   "name": "CrossUp Mervamon",
+   "internalName": "CrossUpMerva"
   },
   {
    "id": 216,
-   "name": "CrysPaledramon"
+   "name": "CrysPaledramon",
+   "internalName": "CrysPaledramon"
   },
   {
    "id": 217,
-   "name": "Cutemon"
+   "name": "Cutemon",
+   "internalName": "Cutemon"
   },
   {
    "id": 219,
-   "name": "DaemonRobe"
+   "name": "Daemon",
+   "internalName": "DaemonRobe"
   },
   {
    "id": 220,
-   "name": "Daipenmon"
-  },
-  {
-   "id": 221,
-   "name": "Dantles"
+   "name": "Daipenmon",
+   "internalName": "Daipenmon"
   },
   {
    "id": 222,
-   "name": "DarkKnightmonX"
+   "name": "DarkKnightmon X",
+   "internalName": "DarkKnightmonX"
   },
   {
    "id": 223,
-   "name": "DarkLizardmon"
+   "name": "DarkLizardmon",
+   "internalName": "DarkLizardmon"
   },
   {
    "id": 224,
-   "name": "DarkNightmon"
+   "name": "Dark Knightmon",
+   "internalName": "DarkNightmon"
   },
   {
    "id": 225,
-   "name": "DarkTyranno"
+   "name": "DarkTyrannomon",
+   "internalName": "DarkTyranno"
   },
   {
    "id": 226,
-   "name": "DeadlyAxemon"
+   "name": "DeadlyAxemon",
+   "internalName": "DeadlyAxemon"
   },
   {
    "id": 227,
-   "name": "Deathmon"
+   "name": "Deathmon",
+   "internalName": "Deathmon"
   },
   {
    "id": 228,
-   "name": "Deltamon"
+   "name": "Deltamon",
+   "internalName": "Deltamon"
   },
   {
    "id": 229,
-   "name": "DemiMeramon"
+   "name": "DemiMeramon",
+   "internalName": "DemiMeramon"
   },
   {
    "id": 230,
-   "name": "DemiVeemon"
+   "name": "DemiVeemon",
+   "internalName": "DemiVeemon"
   },
   {
    "id": 231,
-   "name": "DemonX"
+   "name": "Demon X",
+   "internalName": "DemonX"
   },
   {
    "id": 232,
-   "name": "Deputymon"
+   "name": "Deputymon",
+   "internalName": "Deputymon"
   },
   {
    "id": 233,
-   "name": "Deramon"
+   "name": "Deramon",
+   "internalName": "Deramon"
   },
   {
    "id": 234,
-   "name": "Devidramon"
+   "name": "Devidramon",
+   "internalName": "Devidramon"
   },
   {
    "id": 235,
-   "name": "DiJiangmon"
+   "name": "DiJiangmon",
+   "internalName": "DiJiangmon"
   },
   {
    "id": 236,
-   "name": "DiablomonX"
+   "name": "Diablomon X",
+   "internalName": "DiablomonX"
   },
   {
    "id": 237,
-   "name": "Diarbbitmon"
+   "name": "Diarbbitmon",
+   "internalName": "Diarbbitmon"
   },
   {
    "id": 238,
-   "name": "Digmon"
+   "name": "Digmon",
+   "internalName": "Digmon"
   },
   {
    "id": 239,
-   "name": "Dinohyumon"
+   "name": "Dinohyumon",
+   "internalName": "Dinohyumon"
   },
   {
    "id": 240,
-   "name": "Dinorexmon"
+   "name": "Dinorexmon",
+   "internalName": "Dinorexmon"
   },
   {
    "id": 241,
-   "name": "Dinotigermon"
+   "name": "Dinotigermon",
+   "internalName": "Dinotigermon"
   },
   {
    "id": 242,
-   "name": "Divermon"
+   "name": "Divermon",
+   "internalName": "Divermon"
   },
   {
    "id": 243,
-   "name": "Dobermon"
+   "name": "Dobermon",
+   "internalName": "Dobermon"
   },
   {
    "id": 244,
-   "name": "Doggymon"
+   "name": "Doggymon",
+   "internalName": "Doggymon"
   },
   {
    "id": 245,
-   "name": "Dokugamon"
+   "name": "Dokugamon",
+   "internalName": "Dokugamon"
   },
   {
    "id": 246,
-   "name": "Dokunemon"
+   "name": "Dokunemon",
+   "internalName": "Dokunemon"
   },
   {
    "id": 247,
-   "name": "Dolphmon"
+   "name": "Dolphmon",
+   "internalName": "Dolphmon"
   },
   {
    "id": 248,
-   "name": "DoneDevimon"
+   "name": "Done Devimon",
+   "internalName": "DoneDevimon"
   },
   {
    "id": 249,
-   "name": "Dorbickmon"
+   "name": "Dorbickmon",
+   "internalName": "Dorbickmon"
   },
   {
    "id": 250,
-   "name": "Dorimon"
+   "name": "Dorimon",
+   "internalName": "Dorimon"
   },
   {
    "id": 251,
-   "name": "Drimogemon"
+   "name": "Drimogemon",
+   "internalName": "Drimogemon"
   },
   {
    "id": 252,
-   "name": "Duskmon"
+   "name": "Duskmon",
+   "internalName": "Duskmon"
   },
   {
    "id": 253,
-   "name": "Eaglemon"
+   "name": "Eaglemon",
+   "internalName": "Eaglemon"
   },
   {
    "id": 254,
-   "name": "Ebidramon"
+   "name": "Ebidramon",
+   "internalName": "Ebidramon"
   },
   {
    "id": 255,
-   "name": "Eldoradimon"
+   "name": "Eldoradimon",
+   "internalName": "Eldoradimon"
   },
   {
    "id": 256,
-   "name": "ElecmonViolet"
+   "name": "Elecmon (Violet)",
+   "internalName": "ElecmonViolet"
   },
   {
    "id": 257,
-   "name": "Enbarrmon"
+   "name": "Enbarrmon",
+   "internalName": "Enbarrmon"
   },
   {
    "id": 258,
-   "name": "EosChampion"
+   "name": "Eosmon (Champion)",
+   "internalName": "EosChampion"
   },
   {
    "id": 259,
-   "name": "Eosmon"
+   "name": "Eosmon",
+   "internalName": "Eosmon"
   },
   {
    "id": 260,
-   "name": "EosmonUlt"
+   "name": "Eosmon (Ultimate)",
+   "internalName": "EosmonUlt"
   },
   {
    "id": 261,
-   "name": "Erlangmon"
+   "name": "Erlangmon",
+   "internalName": "Erlangmon"
   },
   {
    "id": 262,
-   "name": "ErlangmonBM"
+   "name": "Erlangmon BM",
+   "internalName": "ErlangmonBM"
   },
   {
    "id": 263,
-   "name": "ExTyrannomon"
+   "name": "ExTyrannomon",
+   "internalName": "ExTyrannomon"
   },
   {
    "id": 264,
-   "name": "Firamon"
+   "name": "Firamon",
+   "internalName": "Firamon"
   },
   {
    "id": 265,
-   "name": "Flamemon"
+   "name": "Flamemon",
+   "internalName": "Flamemon"
   },
   {
    "id": 266,
-   "name": "FlareLizamon"
+   "name": "FlareRizamon",
+   "internalName": "FlareLizamon"
   },
   {
    "id": 267,
-   "name": "Flaremon"
+   "name": "Flaremon",
+   "internalName": "Flaremon"
   },
   {
    "id": 268,
-   "name": "Floramon"
+   "name": "Floramon",
+   "internalName": "Floramon"
   },
   {
    "id": 269,
-   "name": "Flybeemon"
+   "name": "Flybeemon",
+   "internalName": "Flybeemon"
   },
   {
    "id": 270,
-   "name": "Flymon"
+   "name": "Flymon",
+   "internalName": "Flymon"
   },
   {
    "id": 271,
-   "name": "Fugamon"
+   "name": "Fugamon",
+   "internalName": "Fugamon"
   },
   {
    "id": 272,
-   "name": "Fujinmon"
+   "name": "Fujinmon",
+   "internalName": "Fujinmon"
   },
   {
    "id": 273,
-   "name": "Gabumonx"
+   "name": "Gabumon X",
+   "internalName": "Gabumonx"
   },
   {
    "id": 274,
-   "name": "Galacticmon"
+   "name": "Galacticmon",
+   "internalName": "Galacticmon"
   },
   {
    "id": 275,
-   "name": "Garbagemon"
+   "name": "Garbagemon",
+   "internalName": "Garbagemon"
   },
   {
    "id": 276,
-   "name": "Gargoylemon"
+   "name": "Gargoylemon",
+   "internalName": "Gargoylemon"
   },
   {
    "id": 277,
-   "name": "GarurumonX"
+   "name": "Garurumon X",
+   "internalName": "GarurumonX"
   },
   {
    "id": 278,
-   "name": "Gesomon"
+   "name": "Gesomon",
+   "internalName": "Gesomon"
   },
   {
    "id": 279,
-   "name": "GigaSeadramon"
+   "name": "GigaSeadramon",
+   "internalName": "GigaSeadramon"
   },
   {
    "id": 280,
-   "name": "Gigasmon"
+   "name": "Gigasmon",
+   "internalName": "Gigasmon"
   },
   {
    "id": 281,
-   "name": "Gigimon"
+   "name": "Gigimon",
+   "internalName": "Gigimon"
   },
   {
    "id": 282,
-   "name": "Giromon"
+   "name": "Giromon",
+   "internalName": "Giromon"
   },
   {
    "id": 283,
-   "name": "Gizamon"
+   "name": "Gizamon",
+   "internalName": "Gizamon"
   },
   {
    "id": 284,
-   "name": "GizamonXT"
+   "name": "Gizamon XT",
+   "internalName": "GizamonXT"
   },
   {
    "id": 285,
-   "name": "GizumonAT"
+   "name": "Gizumon AT",
+   "internalName": "GizumonAT"
   },
   {
    "id": 286,
-   "name": "Gladimon"
+   "name": "Gladimon",
+   "internalName": "Gladimon"
   },
   {
    "id": 287,
-   "name": "Goatmon"
+   "name": "Goatmon",
+   "internalName": "Goatmon"
   },
   {
    "id": 288,
-   "name": "Gogmamon"
+   "name": "Gogmamon",
+   "internalName": "Gogmamon"
   },
   {
    "id": 289,
-   "name": "Gokuwmon"
+   "name": "Gokuwmon",
+   "internalName": "Gokuwmon"
   },
   {
    "id": 290,
-   "name": "Gorillamon"
+   "name": "Gorillamon",
+   "internalName": "Gorillamon"
   },
   {
    "id": 291,
-   "name": "GraceNovamon"
+   "name": "GraceNovamon",
+   "internalName": "GraceNovamon"
   },
   {
    "id": 292,
-   "name": "GrandisKuwa"
+   "name": "GrandisKuwagamon",
+   "internalName": "GrandisKuwa"
   },
   {
    "id": 293,
-   "name": "Gravimon"
+   "name": "Gravimon",
+   "internalName": "Gravimon"
   },
   {
    "id": 294,
-   "name": "GreatGrizzlymon"
+   "name": "GreatGrizzlymon",
+   "internalName": "GreatGrizzlymon"
   },
   {
    "id": 295,
-   "name": "GreymonC"
+   "name": "Greymon C",
+   "internalName": "GreymonC"
   },
   {
    "id": 296,
-   "name": "GreymonX"
+   "name": "Greymon X",
+   "internalName": "GreymonX"
   },
   {
    "id": 297,
-   "name": "Grizzlymon"
+   "name": "Grizzlymon",
+   "internalName": "Grizzlymon"
   },
   {
    "id": 298,
-   "name": "Grottomon"
+   "name": "Grottomon",
+   "internalName": "Grottomon"
   },
   {
    "id": 299,
-   "name": "GrowmonX"
+   "name": "Growlmon X",
+   "internalName": "GrowmonX"
   },
   {
    "id": 300,
-   "name": "GuilmonX"
+   "name": "Guilmon X",
+   "internalName": "GuilmonX"
   },
   {
    "id": 316,
-   "name": "Gulfmon"
+   "name": "Gulfmon",
+   "internalName": "Gulfmon"
   },
   {
    "id": 318,
-   "name": "Gumdramon"
+   "name": "Gumdramon",
+   "internalName": "Gumdramon"
   },
   {
    "id": 319,
-   "name": "Gummymon"
+   "name": "Gummymon",
+   "internalName": "Gummymon"
   },
   {
    "id": 323,
-   "name": "Gundramon"
+   "name": "Gundramon",
+   "internalName": "Gundramon"
   },
   {
    "id": 324,
-   "name": "Gwappamon"
+   "name": "Gwappamon",
+   "internalName": "Gwappamon"
   },
   {
    "id": 329,
-   "name": "Halsemon"
+   "name": "Halsemon",
+   "internalName": "Halsemon"
   },
   {
    "id": 330,
-   "name": "Harpymon"
+   "name": "Harpymon",
+   "internalName": "Harpymon"
   },
   {
    "id": 331,
-   "name": "HeavyLeomon"
+   "name": "HeavyLeomon",
+   "internalName": "HeavyLeomon"
   },
   {
    "id": 332,
-   "name": "HerculesKabuX"
+   "name": "HerculesKabuterimon X",
+   "internalName": "HerculesKabuX"
   },
   {
    "id": 333,
-   "name": "Hexeblaumon"
+   "name": "Hexeblaumon",
+   "internalName": "Hexeblaumon"
   },
   {
    "id": 334,
-   "name": "HououmonX"
+   "name": "Hououmon X",
+   "internalName": "HououmonX"
   },
   {
    "id": 335,
-   "name": "Housemon"
+   "name": "Housemon",
+   "internalName": "Housemon"
   },
   {
    "id": 336,
-   "name": "Huankunmon"
+   "name": "Huankunmon",
+   "internalName": "Huankunmon"
   },
   {
    "id": 337,
-   "name": "ImperialdramonB"
+   "name": "Imperialdramon Black",
+   "internalName": "ImperialdramonB"
   },
   {
    "id": 338,
-   "name": "Indramon"
+   "name": "Indramon",
+   "internalName": "Indramon"
   },
   {
    "id": 339,
-   "name": "Jagamon"
+   "name": "Jagamon",
+   "internalName": "Jagamon"
   },
   {
    "id": 340,
-   "name": "JagerLowee"
-  },
-  {
-   "id": 350,
-   "name": "Examon_2"
+   "name": "JagerLoweemon",
+   "internalName": "JagerLowee"
   },
   {
    "id": 351,
-   "name": "Jazamon"
+   "name": "Jazamon",
+   "internalName": "Jazamon"
   },
   {
    "id": 352,
-   "name": "Jazardmon"
+   "name": "Jazardmon",
+   "internalName": "Jazardmon"
   },
   {
    "id": 353,
-   "name": "Jazarichmon"
+   "name": "Jazarichmon",
+   "internalName": "Jazarichmon"
   },
   {
    "id": 354,
-   "name": "Jellymon"
+   "name": "Jellymon",
+   "internalName": "Jellymon"
   },
   {
    "id": 355,
-   "name": "JetMervamon"
+   "name": "JetMervamon",
+   "internalName": "JetMervamon"
   },
   {
    "id": 356,
-   "name": "JetSilphymon"
+   "name": "JetSilphymon",
+   "internalName": "JetSilphymon"
   },
   {
    "id": 357,
-   "name": "JewelBeemon"
+   "name": "JewelBeemon",
+   "internalName": "JewelBeemon"
   },
   {
    "id": 358,
-   "name": "Jijimon"
-  },
-  {
-   "id": 360,
-   "name": "King Drasil_7D6"
+   "name": "Jijimon",
+   "internalName": "Jijimon"
   },
   {
    "id": 362,
-   "name": "Jokermon"
+   "name": "Jokermon",
+   "internalName": "Jokermon"
   },
   {
    "id": 366,
-   "name": "Jougamon"
+   "name": "Jougamon",
+   "internalName": "Jougamon"
   },
   {
    "id": 368,
-   "name": "JumboGamemon"
+   "name": "JumboGamemon",
+   "internalName": "JumboGamemon"
   },
   {
    "id": 371,
-   "name": "JunoHysteric"
+   "name": "Junomon (Hysteric Mode)",
+   "internalName": "JunoHysteric"
   },
   {
    "id": 372,
-   "name": "Junomon"
+   "name": "Junomon",
+   "internalName": "Junomon"
   },
   {
    "id": 373,
-   "name": "Jupitermon"
+   "name": "Jupitermon",
+   "internalName": "Jupitermon"
   },
   {
    "id": 378,
-   "name": "JupitermonWM"
+   "name": "Jupitermon Wrath",
+   "internalName": "JupitermonWM"
   },
   {
    "id": 380,
-   "name": "JustimonX"
+   "name": "Justimon X",
+   "internalName": "JustimonX"
   },
   {
    "id": 381,
-   "name": "Jyarimon"
+   "name": "Jyarimon",
+   "internalName": "Jyarimon"
   },
   {
    "id": 384,
-   "name": "Kaguyamon"
+   "name": "Kaguyamon",
+   "internalName": "Kaguyamon"
   },
   {
    "id": 386,
-   "name": "Kamemon"
+   "name": "Kamemon",
+   "internalName": "Kamemon"
   },
   {
    "id": 414,
-   "name": "Kapurimon"
+   "name": "Kapurimon",
+   "internalName": "Kapurimon"
   },
   {
    "id": 415,
-   "name": "Karatenmon"
+   "name": "Karatenmon",
+   "internalName": "Karatenmon"
   },
   {
    "id": 418,
-   "name": "Kausgammamon"
+   "name": "Kausgammamon",
+   "internalName": "Kausgammamon"
   },
   {
    "id": 430,
-   "name": "Kazemon"
+   "name": "Kazemon",
+   "internalName": "Kazemon"
   },
   {
    "id": 432,
-   "name": "KingChessmon"
+   "name": "KingChessmon",
+   "internalName": "KingChessmon"
   },
   {
    "id": 433,
-   "name": "KingWhamon"
+   "name": "KingWhamon",
+   "internalName": "KingWhamon"
   },
   {
    "id": 436,
-   "name": "Kiwimon"
+   "name": "Kiwimon",
+   "internalName": "Kiwimon"
   },
   {
    "id": 441,
-   "name": "KnightChessmonB"
+   "name": "KnightChessmon (Black)",
+   "internalName": "KnightChessmonB"
   },
   {
    "id": 442,
-   "name": "KnightChessmonW"
+   "name": "KnightChessmon (White)",
+   "internalName": "KnightChessmonW"
   },
   {
    "id": 443,
-   "name": "KoDokugumon"
+   "name": "KoDokugumon",
+   "internalName": "KoDokugumon"
   },
   {
    "id": 444,
-   "name": "Kokomon"
+   "name": "Kokomon",
+   "internalName": "Kokomon"
   },
   {
    "id": 445,
-   "name": "Kokuwamon"
+   "name": "Kokuwamon",
+   "internalName": "Kokuwamon"
   },
   {
    "id": 446,
-   "name": "Kongoumon"
+   "name": "Kongoumon",
+   "internalName": "Kongoumon"
   },
   {
    "id": 447,
-   "name": "Korikakumon"
+   "name": "Korikakumon",
+   "internalName": "Korikakumon"
   },
   {
    "id": 448,
-   "name": "Kotemon"
+   "name": "Kotemon",
+   "internalName": "Kotemon"
   },
   {
    "id": 449,
-   "name": "Kumamon"
+   "name": "Kumamon",
+   "internalName": "Kumamon"
   },
   {
    "id": 456,
-   "name": "Kumbhiramon"
+   "name": "Kumbhiramon",
+   "internalName": "Kumbhiramon"
   },
   {
    "id": 459,
-   "name": "Kunemon"
+   "name": "Kunemon",
+   "internalName": "Kunemon"
   },
   {
    "id": 460,
-   "name": "Labramon"
+   "name": "Labramon",
+   "internalName": "Labramon"
   },
   {
    "id": 461,
-   "name": "Lamortmon"
+   "name": "Lamortmon",
+   "internalName": "Lamortmon"
   },
   {
    "id": 462,
-   "name": "Lampmon"
+   "name": "Lampmon",
+   "internalName": "Lampmon"
   },
   {
    "id": 463,
-   "name": "LeviamonX"
+   "name": "Leviamon X",
+   "internalName": "LeviamonX"
   },
   {
    "id": 464,
-   "name": "Lianpumon"
+   "name": "Lianpumon",
+   "internalName": "Lianpumon"
   },
   {
    "id": 465,
-   "name": "LilimonX"
+   "name": "Lilimon X",
+   "internalName": "LilimonX"
   },
   {
    "id": 466,
-   "name": "LilithmonX"
+   "name": "Lilithmon X",
+   "internalName": "LilithmonX"
   },
   {
    "id": 467,
-   "name": "Liollmon"
+   "name": "Liollmon",
+   "internalName": "Liollmon"
   },
   {
    "id": 468,
-   "name": "LoaderLiomon"
+   "name": "LoaderLiomon",
+   "internalName": "LoaderLiomon"
   },
   {
    "id": 469,
-   "name": "Locomon"
+   "name": "Locomon",
+   "internalName": "Locomon"
   },
   {
    "id": 470,
-   "name": "LovelyAnge"
+   "name": "LovelyAngemon",
+   "internalName": "LovelyAnge"
   },
   {
    "id": 471,
-   "name": "Loweemon"
+   "name": "Loweemon",
+   "internalName": "Loweemon"
   },
   {
    "id": 472,
-   "name": "LucemonLarv"
+   "name": "Lucemon Larva",
+   "internalName": "LucemonLarv"
   },
   {
    "id": 473,
-   "name": "Lynxmon"
+   "name": "Lynxmon",
+   "internalName": "Lynxmon"
   },
   {
    "id": 474,
-   "name": "Madleomon"
+   "name": "Madleomon",
+   "internalName": "Madleomon"
   },
   {
    "id": 475,
-   "name": "MadleomonArm"
+   "name": "Madleomon Armed Mode",
+   "internalName": "MadleomonArm"
   },
   {
    "id": 476,
-   "name": "MadleomonFin"
+   "name": "MadLeomon (Final)",
+   "internalName": "MadleomonFin"
   },
   {
    "id": 477,
-   "name": "MagnaKidmon"
+   "name": "MagnaKidmon",
+   "internalName": "MagnaKidmon"
   },
   {
    "id": 478,
-   "name": "MagnadramonX"
+   "name": "Magnadramon X",
+   "internalName": "MagnadramonX"
   },
   {
    "id": 479,
-   "name": "MailBirdramon"
+   "name": "MailBirdramon",
+   "internalName": "MailBirdramon"
   },
   {
    "id": 480,
-   "name": "Maildramon"
+   "name": "Maildramon",
+   "internalName": "Maildramon"
   },
   {
    "id": 481,
-   "name": "Majiramon"
+   "name": "Majiramon",
+   "internalName": "Majiramon"
   },
   {
    "id": 482,
-   "name": "Makuramon"
+   "name": "Makuramon",
+   "internalName": "Makuramon"
   },
   {
    "id": 483,
-   "name": "MaloMyotismon"
+   "name": "MaloMyotismon",
+   "internalName": "MaloMyotismon"
   },
   {
    "id": 484,
-   "name": "Mammothmon"
+   "name": "Mammothmon",
+   "internalName": "Mammothmon"
   },
   {
    "id": 485,
-   "name": "MarinDevimon"
+   "name": "MarinDevimon",
+   "internalName": "MarinDevimon"
   },
   {
    "id": 486,
-   "name": "Marsmon"
+   "name": "Marsmon",
+   "internalName": "Marsmon"
   },
   {
    "id": 487,
-   "name": "MasterBlimpmon"
+   "name": "MasterBlimpmon",
+   "internalName": "MasterBlimpmon"
   },
   {
    "id": 488,
-   "name": "MasterTyranno"
+   "name": "MasterTyrannomon",
+   "internalName": "MasterTyranno"
   },
   {
    "id": 489,
-   "name": "MedivalGallant"
+   "name": "MedivalGallantmon",
+   "internalName": "MedivalGallant"
   },
   {
    "id": 490,
-   "name": "MegidramonX"
+   "name": "Megidramon X",
+   "internalName": "MegidramonX"
   },
   {
    "id": 491,
-   "name": "Mekanorimon"
+   "name": "Mekanorimon",
+   "internalName": "Mekanorimon"
   },
   {
    "id": 492,
-   "name": "Mephistomon"
+   "name": "Mephistomon",
+   "internalName": "Mephistomon"
   },
   {
    "id": 493,
-   "name": "Mercuremon"
+   "name": "Mercuremon",
+   "internalName": "Mercuremon"
   },
   {
    "id": 494,
-   "name": "Mervamon"
+   "name": "Mervamon",
+   "internalName": "Mervamon"
   },
   {
    "id": 495,
-   "name": "MetalGreyX"
+   "name": "MetalGreymon X",
+   "internalName": "MetalGreyX"
   },
   {
    "id": 496,
-   "name": "MetalGreymonC"
+   "name": "MetalGreymon C",
+   "internalName": "MetalGreymonC"
   },
   {
    "id": 497,
-   "name": "MetalKabuteri"
+   "name": "MetalKabuterimon",
+   "internalName": "MetalKabuteri"
   },
   {
    "id": 498,
-   "name": "Metallicdramon"
+   "name": "Metallicdramon",
+   "internalName": "Metallicdramon"
   },
   {
    "id": 499,
-   "name": "Mihiramon"
+   "name": "Mihiramon",
+   "internalName": "Mihiramon"
   },
   {
    "id": 500,
-   "name": "Mikemon"
+   "name": "Mikemon",
+   "internalName": "Mikemon"
   },
   {
    "id": 501,
-   "name": "Minotaurmon"
+   "name": "Minotaurmon",
+   "internalName": "Minotaurmon"
   },
   {
    "id": 502,
-   "name": "Mistymon"
+   "name": "Mistymon",
+   "internalName": "Mistymon"
   },
   {
    "id": 503,
-   "name": "Mitamamon"
+   "name": "Mitamamon",
+   "internalName": "Mitamamon"
   },
   {
    "id": 504,
-   "name": "Mojyamon"
+   "name": "Mojyamon",
+   "internalName": "Mojyamon"
   },
   {
    "id": 505,
-   "name": "Monitamon"
+   "name": "Monitamon",
+   "internalName": "Monitamon"
   },
   {
    "id": 506,
-   "name": "Monmon"
+   "name": "Monmon",
+   "internalName": "Monmon"
   },
   {
    "id": 507,
-   "name": "Muchomon"
+   "name": "Muchomon",
+   "internalName": "Muchomon"
   },
   {
    "id": 508,
-   "name": "Mummymon"
+   "name": "Mummymon",
+   "internalName": "Mummymon"
   },
   {
    "id": 509,
-   "name": "Murmukusmon"
+   "name": "Murmukusmon",
+   "internalName": "Murmukusmon"
   },
   {
    "id": 511,
-   "name": "Musyamon"
+   "name": "Musyamon",
+   "internalName": "Musyamon"
   },
   {
    "id": 513,
-   "name": "Neemon"
+   "name": "Neemon",
+   "internalName": "Neemon"
   },
   {
    "id": 516,
-   "name": "Nefertimon"
+   "name": "Nefertimon",
+   "internalName": "Nefertimon"
   },
   {
    "id": 517,
-   "name": "Negamon"
+   "name": "Negamon",
+   "internalName": "Negamon"
   },
   {
    "id": 518,
-   "name": "NeoDevimon"
+   "name": "NeoDevimon",
+   "internalName": "NeoDevimon"
   },
   {
    "id": 519,
-   "name": "NeoMyotismon"
+   "name": "NeoMyotismon",
+   "internalName": "NeoMyotismon"
   },
   {
    "id": 520,
-   "name": "Nezhamon"
+   "name": "Nezhamon",
+   "internalName": "Nezhamon"
   },
   {
    "id": 521,
-   "name": "NezhamonCM"
+   "name": "Nezhamon CM",
+   "internalName": "NezhamonCM"
   },
   {
    "id": 522,
-   "name": "Ninjamon"
+   "name": "Ninjamon",
+   "internalName": "Ninjamon"
   },
   {
    "id": 523,
-   "name": "NoblePump"
+   "name": "NoblePumpkinmon",
+   "internalName": "NoblePump"
   },
   {
    "id": 524,
-   "name": "Octomon"
+   "name": "Octomon",
+   "internalName": "Octomon"
   },
   {
    "id": 525,
-   "name": "Ogudomon"
+   "name": "Ogudomon",
+   "internalName": "Ogudomon"
   },
   {
    "id": 526,
-   "name": "OgudomonX"
+   "name": "Ogudomon X",
+   "internalName": "OgudomonX"
   },
   {
    "id": 527,
-   "name": "Olegmon"
+   "name": "Olegmon",
+   "internalName": "Olegmon"
   },
   {
    "id": 528,
-   "name": "Omekamon"
+   "name": "Omekamon",
+   "internalName": "Omekamon"
   },
   {
    "id": 529,
-   "name": "OphanimonFM"
+   "name": "Ophanimon FM",
+   "internalName": "OphanimonFM"
   },
   {
    "id": 530,
-   "name": "OphanimonFMX"
+   "name": "Ophanimon FM-X",
+   "internalName": "OphanimonFMX"
   },
   {
    "id": 531,
-   "name": "OphanimonX"
+   "name": "Ophanimon X",
+   "internalName": "OphanimonX"
   },
   {
    "id": 532,
-   "name": "Opossummon"
+   "name": "Opossummon",
+   "internalName": "Opossummon"
   },
   {
    "id": 533,
-   "name": "Ordinemon"
+   "name": "Ordinemon",
+   "internalName": "Ordinemon"
   },
   {
    "id": 534,
-   "name": "Ornismon"
+   "name": "Ornismon",
+   "internalName": "Ornismon"
   },
   {
    "id": 535,
-   "name": "Orochimon"
+   "name": "Orochimon",
+   "internalName": "Orochimon"
   },
   {
    "id": 536,
-   "name": "Pajiramon"
+   "name": "Pajiramon",
+   "internalName": "Pajiramon"
   },
   {
    "id": 537,
-   "name": "Paledramon"
+   "name": "Paledramon",
+   "internalName": "Paledramon"
   },
   {
    "id": 538,
-   "name": "PalmonX"
+   "name": "Palmon X",
+   "internalName": "PalmonX"
   },
   {
    "id": 539,
-   "name": "Parallelmon"
+   "name": "Parallelmon",
+   "internalName": "Parallelmon"
   },
   {
    "id": 540,
-   "name": "Parasimon"
+   "name": "Parasimon",
+   "internalName": "Parasimon"
   },
   {
    "id": 541,
-   "name": "Parrotmon"
+   "name": "Parrotmon",
+   "internalName": "Parrotmon"
   },
   {
    "id": 542,
-   "name": "PawnChessmonB"
+   "name": "PawnChessmon (Black)",
+   "internalName": "PawnChessmonB"
   },
   {
    "id": 543,
-   "name": "PawnChessmonW"
+   "name": "PawnChessmon (White)",
+   "internalName": "PawnChessmonW"
   },
   {
    "id": 544,
-   "name": "Pegasusmon"
+   "name": "Pegasusmon",
+   "internalName": "Pegasusmon"
   },
   {
    "id": 545,
-   "name": "Penguinmon"
+   "name": "Penguinmon",
+   "internalName": "Penguinmon"
   },
   {
    "id": 546,
-   "name": "Petaldramon"
+   "name": "Petaldramon",
+   "internalName": "Petaldramon"
   },
   {
    "id": 547,
-   "name": "Petitmon"
+   "name": "Petitmon",
+   "internalName": "Petitmon"
   },
   {
    "id": 549,
-   "name": "Pharaohmon"
+   "name": "Pharaohmon",
+   "internalName": "Pharaohmon"
   },
   {
    "id": 550,
-   "name": "Phascomon"
+   "name": "Phascomon",
+   "internalName": "Phascomon"
   },
   {
    "id": 551,
-   "name": "Piddomon"
+   "name": "Piddomon",
+   "internalName": "Piddomon"
   },
   {
    "id": 552,
-   "name": "Pipismon"
+   "name": "Pipismon",
+   "internalName": "Pipismon"
   },
   {
    "id": 553,
-   "name": "PlesiomonX"
+   "name": "Plesiomon X",
+   "internalName": "PlesiomonX"
   },
   {
    "id": 554,
-   "name": "Plutomon"
+   "name": "Plutomon",
+   "internalName": "Plutomon"
   },
   {
    "id": 555,
-   "name": "Pomumon"
+   "name": "Pomumon",
+   "internalName": "Pomumon"
   },
   {
    "id": 556,
-   "name": "Ponchomon"
+   "name": "Ponchomon",
+   "internalName": "Ponchomon"
   },
   {
    "id": 557,
-   "name": "Porcupamon"
+   "name": "Porcupamon",
+   "internalName": "Porcupamon"
   },
   {
    "id": 558,
-   "name": "Prairiemon"
+   "name": "Prairiemon",
+   "internalName": "Prairiemon"
   },
   {
    "id": 559,
-   "name": "PrinceMameX"
+   "name": "PrinceMamemon X",
+   "internalName": "PrinceMameX"
   },
   {
    "id": 560,
-   "name": "Proximamon"
+   "name": "Proximamon",
+   "internalName": "Proximamon"
   },
   {
    "id": 561,
-   "name": "Psychemon"
+   "name": "Psychemon",
+   "internalName": "Psychemon"
   },
   {
    "id": 562,
-   "name": "Pteromon"
+   "name": "Pteromon",
+   "internalName": "Pteromon"
   },
   {
    "id": 563,
-   "name": "Pukumon"
+   "name": "Pukumon",
+   "internalName": "Pukumon"
   },
   {
    "id": 565,
-   "name": "Pusumon"
+   "name": "Pusumon",
+   "internalName": "Pusumon"
   },
   {
    "id": 566,
-   "name": "Pusurimon"
+   "name": "Pusurimon",
+   "internalName": "Pusurimon"
   },
   {
    "id": 568,
-   "name": "Quantumon"
+   "name": "Quantumon",
+   "internalName": "Quantumon"
   },
   {
    "id": 570,
-   "name": "Quartzmon"
+   "name": "Quartzmon",
+   "internalName": "Quartzmon"
   },
   {
    "id": 571,
-   "name": "QueenChessmon"
+   "name": "QueenChessmon",
+   "internalName": "QueenChessmon"
   },
   {
    "id": 572,
-   "name": "Queenbeemon"
+   "name": "Queenbeemon",
+   "internalName": "Queenbeemon"
   },
   {
    "id": 573,
-   "name": "Quetzalmon"
+   "name": "Quetzalmon",
+   "internalName": "Quetzalmon"
   },
   {
    "id": 574,
-   "name": "Rabbitmon"
+   "name": "Rabbitmon",
+   "internalName": "Rabbitmon"
   },
   {
    "id": 575,
-   "name": "Rafflesimon"
+   "name": "Rafflesimon",
+   "internalName": "Rafflesimon"
   },
   {
    "id": 577,
-   "name": "RagnaLoardmon"
+   "name": "RagnaLoardmon",
+   "internalName": "RagnaLoardmon"
   },
   {
    "id": 578,
-   "name": "Raidramon"
+   "name": "Raidramon",
+   "internalName": "Raidramon"
   },
   {
    "id": 579,
-   "name": "Raihimon"
+   "name": "Raihimon",
+   "internalName": "Raihimon"
   },
   {
    "id": 580,
-   "name": "Ranamon"
+   "name": "Ranamon",
+   "internalName": "Ranamon"
   },
   {
    "id": 581,
-   "name": "RapidmonX"
+   "name": "Rapidmon X",
+   "internalName": "RapidmonX"
   },
   {
    "id": 583,
-   "name": "Reapermon"
+   "name": "Reapermon",
+   "internalName": "Reapermon"
   },
   {
    "id": 585,
-   "name": "Rebellimon"
+   "name": "Rebellimon",
+   "internalName": "Rebellimon"
   },
   {
    "id": 586,
-   "name": "RedVegiemon"
+   "name": "RedVegiemon",
+   "internalName": "RedVegiemon"
   },
   {
    "id": 587,
-   "name": "RhinoKabuteri"
+   "name": "RhinoKabuterimon",
+   "internalName": "RhinoKabuteri"
   },
   {
    "id": 588,
-   "name": "Roachmon"
+   "name": "Roachmon",
+   "internalName": "Roachmon"
   },
   {
    "id": 589,
-   "name": "RookChessmon"
+   "name": "RookChessmon",
+   "internalName": "RookChessmon"
   },
   {
    "id": 591,
-   "name": "RosemonX"
+   "name": "Rosemon X",
+   "internalName": "RosemonX"
   },
   {
    "id": 592,
-   "name": "Ryugumon"
+   "name": "Ryugumon",
+   "internalName": "Ryugumon"
   },
   {
    "id": 593,
-   "name": "Sagittarimon"
+   "name": "Sagittarimon",
+   "internalName": "Sagittarimon"
   },
   {
    "id": 594,
-   "name": "Sakkakumon"
+   "name": "Sakkakumon",
+   "internalName": "Sakkakumon"
   },
   {
    "id": 597,
-   "name": "SakuyamonX"
+   "name": "Sakuyamon X",
+   "internalName": "SakuyamonX"
   },
   {
    "id": 598,
-   "name": "Sandiramon"
+   "name": "Sandiramon",
+   "internalName": "Sandiramon"
   },
   {
    "id": 599,
-   "name": "Sanzomon"
+   "name": "Sanzomon",
+   "internalName": "Sanzomon"
   },
   {
    "id": 601,
-   "name": "Scorpiomon"
+   "name": "Scorpiomon",
+   "internalName": "Scorpiomon"
   },
   {
    "id": 602,
-   "name": "SealsDramon"
+   "name": "SealsDramon",
+   "internalName": "SealsDramon"
   },
   {
    "id": 603,
-   "name": "ShadowSerap"
+   "name": "ShadowSeraphimon",
+   "internalName": "ShadowSerap"
   },
   {
    "id": 604,
-   "name": "Shagaramon"
+   "name": "Shagaramon",
+   "internalName": "Shagaramon"
   },
   {
    "id": 605,
-   "name": "Shakamon"
+   "name": "Shakamon",
+   "internalName": "Shakamon"
   },
   {
    "id": 606,
-   "name": "Sharkmon"
+   "name": "Sharkmon",
+   "internalName": "Sharkmon"
   },
   {
    "id": 608,
-   "name": "Shawujinmon"
+   "name": "Shawujinmon",
+   "internalName": "Shawujinmon"
   },
   {
    "id": 609,
-   "name": "Sheepmon"
+   "name": "Sheepmon",
+   "internalName": "Sheepmon"
   },
   {
    "id": 610,
-   "name": "Shellmon"
+   "name": "Shellmon",
+   "internalName": "Shellmon"
   },
   {
    "id": 611,
-   "name": "ShoutmonX4"
+   "name": "Shoutmon X4",
+   "internalName": "ShoutmonX4"
   },
   {
    "id": 612,
-   "name": "Shurimon"
+   "name": "Shurimon",
+   "internalName": "Shurimon"
   },
   {
    "id": 613,
-   "name": "Sinduramon"
+   "name": "Sinduramon",
+   "internalName": "Sinduramon"
   },
   {
    "id": 614,
-   "name": "Sirenmon"
+   "name": "Sirenmon",
+   "internalName": "Sirenmon"
   },
   {
    "id": 615,
-   "name": "SisterNoir"
+   "name": "Sistermon Noir",
+   "internalName": "SisterNoir"
   },
   {
    "id": 616,
-   "name": "SisterNoirAW"
+   "name": "Sistermon N (Awake.)",
+   "internalName": "SisterNoirAW"
   },
   {
    "id": 617,
-   "name": "SkullBaluchimon"
+   "name": "SkullBaluchimon",
+   "internalName": "SkullBaluchimon"
   },
   {
    "id": 618,
-   "name": "SkullKnight"
+   "name": "SkullKnightmon",
+   "internalName": "SkullKnight"
   },
   {
    "id": 619,
-   "name": "SkullMammot"
+   "name": "SkullMammothmon",
+   "internalName": "SkullMammot"
   },
   {
    "id": 620,
-   "name": "SkullMammothX"
+   "name": "SkullMammoth X",
+   "internalName": "SkullMammothX"
   },
   {
    "id": 622,
-   "name": "SkullSeadramon"
+   "name": "SkullSeadramon",
+   "internalName": "SkullSeadramon"
   },
   {
    "id": 623,
-   "name": "SlashAngemon"
+   "name": "SlashAngemon",
+   "internalName": "SlashAngemon"
   },
   {
    "id": 624,
-   "name": "Snimon"
+   "name": "Snimon",
+   "internalName": "Snimon"
   },
   {
    "id": 625,
-   "name": "SnowGoblimon"
+   "name": "SnowGoblimon",
+   "internalName": "SnowGoblimon"
   },
   {
    "id": 628,
-   "name": "Soulmon"
+   "name": "Soulmon",
+   "internalName": "Soulmon"
   },
   {
    "id": 633,
-   "name": "Soundbirdmon"
+   "name": "Soundbirdmon",
+   "internalName": "Soundbirdmon"
   },
   {
    "id": 634,
-   "name": "Submarimon"
+   "name": "Submarimon",
+   "internalName": "Submarimon"
   },
   {
    "id": 635,
-   "name": "Sunarizamon"
+   "name": "Sunarizamon",
+   "internalName": "Sunarizamon"
   },
   {
    "id": 636,
-   "name": "Swanmon"
+   "name": "Swanmon",
+   "internalName": "Swanmon"
   },
   {
    "id": 637,
-   "name": "Swimmon"
+   "name": "Swimmon",
+   "internalName": "Swimmon"
   },
   {
    "id": 638,
-   "name": "Symbareang"
+   "name": "Symbareangoramon",
+   "internalName": "Symbareang"
   },
   {
    "id": 639,
-   "name": "Tactimon"
+   "name": "Tactimon",
+   "internalName": "Tactimon"
   },
   {
    "id": 640,
-   "name": "TakutoumomWM"
+   "name": "Takutoumom WM",
+   "internalName": "TakutoumomWM"
   },
   {
    "id": 641,
-   "name": "Takutoumon"
+   "name": "Takutoumon",
+   "internalName": "Takutoumon"
   },
   {
    "id": 642,
-   "name": "Tankdramon"
+   "name": "Tankdramon",
+   "internalName": "Tankdramon"
   },
   {
    "id": 643,
-   "name": "Taotiemon"
+   "name": "Taotiemon",
+   "internalName": "Taotiemon"
   },
   {
    "id": 644,
-   "name": "Taowushoumon"
+   "name": "Taowumon",
+   "internalName": "Taowushoumon"
   },
   {
    "id": 645,
-   "name": "Tapirmon"
+   "name": "Tapirmon",
+   "internalName": "Tapirmon"
   },
   {
    "id": 646,
-   "name": "Targetmon"
+   "name": "Targetmon",
+   "internalName": "Targetmon"
   },
   {
    "id": 647,
-   "name": "TeslaJellymon"
+   "name": "TeslaJellymon",
+   "internalName": "TeslaJellymon"
   },
   {
    "id": 648,
-   "name": "Thetismon"
+   "name": "Thetismon",
+   "internalName": "Thetismon"
   },
   {
    "id": 649,
-   "name": "Thundermon"
+   "name": "Thundermon",
+   "internalName": "Thundermon"
   },
   {
    "id": 650,
-   "name": "Tinkermon"
+   "name": "Tinkermon",
+   "internalName": "Tinkermon"
   },
   {
    "id": 651,
-   "name": "TogemonX"
+   "name": "Togemon X",
+   "internalName": "TogemonX"
   },
   {
    "id": 652,
-   "name": "Tortamon"
+   "name": "Tortamon",
+   "internalName": "Tortamon"
   },
   {
    "id": 653,
-   "name": "Toucanmon"
+   "name": "Toucanmon",
+   "internalName": "Toucanmon"
   },
   {
    "id": 654,
-   "name": "Troopmon"
+   "name": "Troopmon",
+   "internalName": "Troopmon"
   },
   {
    "id": 655,
-   "name": "Tsukaimon"
+   "name": "Tsukaimon",
+   "internalName": "Tsukaimon"
   },
   {
    "id": 656,
-   "name": "Tuskmon"
+   "name": "Tuskmon",
+   "internalName": "Tuskmon"
   },
   {
    "id": 657,
-   "name": "Tylomon"
+   "name": "Tylomon",
+   "internalName": "Tylomon"
   },
   {
    "id": 658,
-   "name": "Ukkomon"
+   "name": "Ukkomon",
+   "internalName": "Ukkomon"
   },
   {
    "id": 659,
-   "name": "UlforceFuture"
+   "name": "UlforceVeedramon (FM)",
+   "internalName": "UlforceFuture"
   },
   {
    "id": 660,
-   "name": "UltimateBrachio"
+   "name": "UltimateBrachiomon",
+   "internalName": "UltimateBrachio"
   },
   {
    "id": 661,
-   "name": "UltimateChaos"
+   "name": "Ultimate Chaosmon",
+   "internalName": "UltimateChaos"
   },
   {
    "id": 662,
-   "name": "Vajramon"
+   "name": "Vajramon",
+   "internalName": "Vajramon"
   },
   {
    "id": 663,
-   "name": "Venusmon"
+   "name": "Venusmon",
+   "internalName": "Venusmon"
   },
   {
    "id": 664,
-   "name": "Vikaralamon"
+   "name": "Vikaralamon",
+   "internalName": "Vikaralamon"
   },
   {
    "id": 665,
-   "name": "Vilemon"
+   "name": "Vilemon",
+   "internalName": "Vilemon"
   },
   {
    "id": 666,
-   "name": "Viximon"
-  },
-  {
-   "id": 667,
-   "name": "ViximonSmoke"
+   "name": "Viximon",
+   "internalName": "Viximon"
   },
   {
    "id": 668,
-   "name": "Volcdramon"
+   "name": "Volcdramon",
+   "internalName": "Volcdramon"
   },
   {
    "id": 669,
-   "name": "Voltobautamon"
+   "name": "Voltobautamon",
+   "internalName": "Voltobautamon"
   },
   {
    "id": 670,
-   "name": "Vulcanusmon"
+   "name": "Vulcanusmon",
+   "internalName": "Vulcanusmon"
   },
   {
    "id": 671,
-   "name": "WarGaruruX"
+   "name": "WereGarurumon X",
+   "internalName": "WarGaruruX"
   },
   {
    "id": 672,
-   "name": "WarGrowlmonB"
+   "name": "BlackWarGrowlmon",
+   "internalName": "WarGrowlmonB"
   },
   {
    "id": 673,
-   "name": "WarGrowlmonX"
+   "name": "WarGrowlmon X",
+   "internalName": "WarGrowlmonX"
   },
   {
    "id": 674,
-   "name": "WaruMonzaemon"
+   "name": "WaruMonzaemon",
+   "internalName": "WaruMonzaemon"
   },
   {
    "id": 684,
-   "name": "WaruSeadramon"
+   "name": "WaruSeadramon",
+   "internalName": "WaruSeadramon"
   },
   {
    "id": 685,
-   "name": "Wendigomon"
+   "name": "Wendigomon",
+   "internalName": "Wendigomon"
   },
   {
    "id": 686,
-   "name": "Wezengamamon"
+   "name": "Wezengamamon",
+   "internalName": "Wezengamamon"
   },
   {
    "id": 689,
-   "name": "Witchmon"
+   "name": "Witchmon",
+   "internalName": "Witchmon"
   },
   {
    "id": 690,
-   "name": "Xiangpeng"
+   "name": "Xiangpengmon",
+   "internalName": "Xiangpeng"
   },
   {
    "id": 691,
-   "name": "Xingtianmon"
+   "name": "Xingtianmon",
+   "internalName": "Xingtianmon"
   },
   {
    "id": 692,
-   "name": "Xiquemon"
+   "name": "Xiquemon",
+   "internalName": "Xiquemon"
   },
   {
    "id": 693,
-   "name": "Yaamon"
+   "name": "Yaamon",
+   "internalName": "Yaamon"
   },
   {
    "id": 694,
-   "name": "Yasyamon"
+   "name": "Yasyamon",
+   "internalName": "Yasyamon"
   },
   {
    "id": 695,
-   "name": "Yihumon"
+   "name": "Yihumon",
+   "internalName": "Yihumon"
   },
   {
    "id": 696,
-   "name": "Zanbamon"
+   "name": "Zanbamon",
+   "internalName": "Zanbamon"
   },
   {
    "id": 717,
-   "name": "Zephyrmon"
+   "name": "Zephyrmon",
+   "internalName": "Zephyrmon"
   },
   {
    "id": 724,
-   "name": "ZombiePlutomon"
-  },
-  {
-   "id": 817,
-   "name": "Security Wall"
-  },
-  {
-   "id": 818,
-   "name": "Security Wall_2"
-  },
-  {
-   "id": 819,
-   "name": "Security Wall_3"
-  },
-  {
-   "id": 820,
-   "name": "Security Wall_4"
-  },
-  {
-   "id": 821,
-   "name": "Security Wall_5"
-  },
-  {
-   "id": 822,
-   "name": "Security Wall_6"
-  },
-  {
-   "id": 823,
-   "name": "Security Wall_7"
-  },
-  {
-   "id": 824,
-   "name": "Security Wall_8"
-  },
-  {
-   "id": 900,
-   "name": "Alphamon_2"
+   "name": "ZombiePlutomon",
+   "internalName": "ZombiePlutomon"
   }
  ]
 }

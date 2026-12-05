@@ -1,0 +1,432 @@
+id,name,internal_name
+1,Abbadomon Core,Abbadomon
+7,Aegiochusmon,Aegiochusmon
+8,Aegiochusmon Blue,AegiochusmonB
+17,Aegiochusmon Dark,AegiochusmonD
+18,Aegiochusmon Green,AegiochusmonG
+28,Aegiochusmon Holy,AegiochusmonW
+29,Aegiomon,Aegiomon
+45,Aegisdramon,Aegisdramon
+46,Agumon X,AgumonX
+51,Akatorimon,Akatorimon
+52,Aldamon,Aldamon
+76,Allomon,Allomon
+89,Amaterasumon,Amaterasumon
+98,Amphimon,Amphimon
+99,AncientTroiamon,AnciantTroian
+100,AncientGarurumon,AncientGaruru
+103,AncientGreymon,AncientGrey
+108,AncientMermaidmon,AncientMermaid
+109,Ancient Sphinxmon,AncientSphinx
+110,AncientWisemon,AncientWise
+119,HolyAngemon Priest Mode,AngemonPriest
+120,Angoramon,Angoramon
+121,Anomalocarimon,Anomalocarimon
+122,Anubismon,Anubismon
+123,Apemon,Apemon
+124,Apollomon (Whispered),ApolloWhisper
+125,Apollomon,Apollomon
+131,Arbormon,Arbormon
+133,Arcturusmon,Arcturusmon
+136,Argomon (Mega),ArgomonMega
+137,Argomon (Ultimate),ArgomonUlt
+138,Arresterdramon,Arresterdra
+139,Arukenimon,Arukenimon
+141,Astamon,Astamon
+142,Asuramon,Asuramon
+144,Avenge Kidmon,AvengeKidmon
+145,Baalmon,Baalmon
+146,Babamon,Babamon
+147,Bacchusmon,Bacchusmon
+149,Bagramon,Bagramon
+152,Darkness Bagramon,BagramonDM
+153,BanchoMamemon,BanchoMamemon
+154,Barbamon X,BarbamonX
+155,Bearmon,Bearmon
+156,Beastmon,Beastmon
+157,Bebydomon,Bebydomon
+158,BeelStarmon X,BeelStarmonX
+159,Beelzemon X,BeelzemonX
+160,Beelzebumon (Xros Wars),BeelzemonXW
+161,Beetlemon,Beetlemon
+162,BeelStarmon,BelleStarmon
+163,BeoWolfmon,BeoWolfmon
+164,BigMamemon,BigMamemon
+165,BishopChessmon,BishopChessmon
+166,BlackGrowlmon,BlackGrowlmon
+167,BlackGuilmon,BlackGuilmon
+168,Bladekuwagamon,Bladekuwagamon
+169,Blastmon,Blastmon
+170,Blimpmon,Blimpmon
+171,XV-mon (Black),BlkExVeemon
+172,Bloomlordmon,Bloomlordmon
+173,Blossomon,Blossomon
+174,Boarmon,Boarmon
+176,Bokomon,Bokomon
+178,Brachiomon,Brachiomon
+179,Bullmon,Bullmon
+180,Bulucomon,Bulucomon
+181,Callismon,Callismon
+183,Calmaramon,Calmaramon
+184,Calumon,Calumon
+185,Candlemon,Candlemon
+186,Cannondramon,Cannondramon
+187,Caturamon,Caturamon
+188,Centarumon,Centarumon
+189,Cerberumon,Cerberumon
+194,Cerberusmon WM,CerberusmonWM
+195,Ceresmon,CeresmonBird
+196,Ceresmon Medium,CeresmonMed
+197,Cernumon,Cernumon
+198,Chamblemon,Chamblemon
+199,Chamelemon,Chamelemon
+200,ChaosDramon X,ChaosDramX
+201,Chapmon,Chapmon
+202,Chibomon,Chibomon
+203,ChoHakkaimon,ChoHakkaimon
+204,ClavisAngemon,ClavisAnge
+205,Commandramon,Commandra
+206,Coronamon,Coronamon
+207,Crabmon,Crabmon
+212,CrossUp Mervamon,CrossUpMerva
+216,CrysPaledramon,CrysPaledramon
+217,Cutemon,Cutemon
+219,Daemon,DaemonRobe
+220,Daipenmon,Daipenmon
+222,DarkKnightmon X,DarkKnightmonX
+223,DarkLizardmon,DarkLizardmon
+224,Dark Knightmon,DarkNightmon
+225,DarkTyrannomon,DarkTyranno
+226,DeadlyAxemon,DeadlyAxemon
+227,Deathmon,Deathmon
+228,Deltamon,Deltamon
+229,DemiMeramon,DemiMeramon
+230,DemiVeemon,DemiVeemon
+231,Demon X,DemonX
+232,Deputymon,Deputymon
+233,Deramon,Deramon
+234,Devidramon,Devidramon
+235,DiJiangmon,DiJiangmon
+236,Diablomon X,DiablomonX
+237,Diarbbitmon,Diarbbitmon
+238,Digmon,Digmon
+239,Dinohyumon,Dinohyumon
+240,Dinorexmon,Dinorexmon
+241,Dinotigermon,Dinotigermon
+242,Divermon,Divermon
+243,Dobermon,Dobermon
+244,Doggymon,Doggymon
+245,Dokugamon,Dokugamon
+246,Dokunemon,Dokunemon
+247,Dolphmon,Dolphmon
+248,Done Devimon,DoneDevimon
+249,Dorbickmon,Dorbickmon
+250,Dorimon,Dorimon
+251,Drimogemon,Drimogemon
+252,Duskmon,Duskmon
+253,Eaglemon,Eaglemon
+254,Ebidramon,Ebidramon
+255,Eldoradimon,Eldoradimon
+256,Elecmon (Violet),ElecmonViolet
+257,Enbarrmon,Enbarrmon
+258,Eosmon (Champion),EosChampion
+259,Eosmon,Eosmon
+260,Eosmon (Ultimate),EosmonUlt
+261,Erlangmon,Erlangmon
+262,Erlangmon BM,ErlangmonBM
+263,ExTyrannomon,ExTyrannomon
+264,Firamon,Firamon
+265,Flamemon,Flamemon
+266,FlareRizamon,FlareLizamon
+267,Flaremon,Flaremon
+268,Floramon,Floramon
+269,Flybeemon,Flybeemon
+270,Flymon,Flymon
+271,Fugamon,Fugamon
+272,Fujinmon,Fujinmon
+273,Gabumon X,Gabumonx
+274,Galacticmon,Galacticmon
+275,Garbagemon,Garbagemon
+276,Gargoylemon,Gargoylemon
+277,Garurumon X,GarurumonX
+278,Gesomon,Gesomon
+279,GigaSeadramon,GigaSeadramon
+280,Gigasmon,Gigasmon
+281,Gigimon,Gigimon
+282,Giromon,Giromon
+283,Gizamon,Gizamon
+284,Gizamon XT,GizamonXT
+285,Gizumon AT,GizumonAT
+286,Gladimon,Gladimon
+287,Goatmon,Goatmon
+288,Gogmamon,Gogmamon
+289,Gokuwmon,Gokuwmon
+290,Gorillamon,Gorillamon
+291,GraceNovamon,GraceNovamon
+292,GrandisKuwagamon,GrandisKuwa
+293,Gravimon,Gravimon
+294,GreatGrizzlymon,GreatGrizzlymon
+295,Greymon C,GreymonC
+296,Greymon X,GreymonX
+297,Grizzlymon,Grizzlymon
+298,Grottomon,Grottomon
+299,Growlmon X,GrowmonX
+300,Guilmon X,GuilmonX
+316,Gulfmon,Gulfmon
+318,Gumdramon,Gumdramon
+319,Gummymon,Gummymon
+323,Gundramon,Gundramon
+324,Gwappamon,Gwappamon
+329,Halsemon,Halsemon
+330,Harpymon,Harpymon
+331,HeavyLeomon,HeavyLeomon
+332,HerculesKabuterimon X,HerculesKabuX
+333,Hexeblaumon,Hexeblaumon
+334,Hououmon X,HououmonX
+335,Housemon,Housemon
+336,Huankunmon,Huankunmon
+337,Imperialdramon Black,ImperialdramonB
+338,Indramon,Indramon
+339,Jagamon,Jagamon
+340,JagerLoweemon,JagerLowee
+351,Jazamon,Jazamon
+352,Jazardmon,Jazardmon
+353,Jazarichmon,Jazarichmon
+354,Jellymon,Jellymon
+355,JetMervamon,JetMervamon
+356,JetSilphymon,JetSilphymon
+357,JewelBeemon,JewelBeemon
+358,Jijimon,Jijimon
+362,Jokermon,Jokermon
+366,Jougamon,Jougamon
+368,JumboGamemon,JumboGamemon
+371,Junomon (Hysteric Mode),JunoHysteric
+372,Junomon,Junomon
+373,Jupitermon,Jupitermon
+378,Jupitermon Wrath,JupitermonWM
+380,Justimon X,JustimonX
+381,Jyarimon,Jyarimon
+384,Kaguyamon,Kaguyamon
+386,Kamemon,Kamemon
+414,Kapurimon,Kapurimon
+415,Karatenmon,Karatenmon
+418,Kausgammamon,Kausgammamon
+430,Kazemon,Kazemon
+432,KingChessmon,KingChessmon
+433,KingWhamon,KingWhamon
+436,Kiwimon,Kiwimon
+441,KnightChessmon (Black),KnightChessmonB
+442,KnightChessmon (White),KnightChessmonW
+443,KoDokugumon,KoDokugumon
+444,Kokomon,Kokomon
+445,Kokuwamon,Kokuwamon
+446,Kongoumon,Kongoumon
+447,Korikakumon,Korikakumon
+448,Kotemon,Kotemon
+449,Kumamon,Kumamon
+456,Kumbhiramon,Kumbhiramon
+459,Kunemon,Kunemon
+460,Labramon,Labramon
+461,Lamortmon,Lamortmon
+462,Lampmon,Lampmon
+463,Leviamon X,LeviamonX
+464,Lianpumon,Lianpumon
+465,Lilimon X,LilimonX
+466,Lilithmon X,LilithmonX
+467,Liollmon,Liollmon
+468,LoaderLiomon,LoaderLiomon
+469,Locomon,Locomon
+470,LovelyAngemon,LovelyAnge
+471,Loweemon,Loweemon
+472,Lucemon Larva,LucemonLarv
+473,Lynxmon,Lynxmon
+474,Madleomon,Madleomon
+475,Madleomon Armed Mode,MadleomonArm
+476,MadLeomon (Final),MadleomonFin
+477,MagnaKidmon,MagnaKidmon
+478,Magnadramon X,MagnadramonX
+479,MailBirdramon,MailBirdramon
+480,Maildramon,Maildramon
+481,Majiramon,Majiramon
+482,Makuramon,Makuramon
+483,MaloMyotismon,MaloMyotismon
+484,Mammothmon,Mammothmon
+485,MarinDevimon,MarinDevimon
+486,Marsmon,Marsmon
+487,MasterBlimpmon,MasterBlimpmon
+488,MasterTyrannomon,MasterTyranno
+489,MedivalGallantmon,MedivalGallant
+490,Megidramon X,MegidramonX
+491,Mekanorimon,Mekanorimon
+492,Mephistomon,Mephistomon
+493,Mercuremon,Mercuremon
+494,Mervamon,Mervamon
+495,MetalGreymon X,MetalGreyX
+496,MetalGreymon C,MetalGreymonC
+497,MetalKabuterimon,MetalKabuteri
+498,Metallicdramon,Metallicdramon
+499,Mihiramon,Mihiramon
+500,Mikemon,Mikemon
+501,Minotaurmon,Minotaurmon
+502,Mistymon,Mistymon
+503,Mitamamon,Mitamamon
+504,Mojyamon,Mojyamon
+505,Monitamon,Monitamon
+506,Monmon,Monmon
+507,Muchomon,Muchomon
+508,Mummymon,Mummymon
+509,Murmukusmon,Murmukusmon
+511,Musyamon,Musyamon
+513,Neemon,Neemon
+516,Nefertimon,Nefertimon
+517,Negamon,Negamon
+518,NeoDevimon,NeoDevimon
+519,NeoMyotismon,NeoMyotismon
+520,Nezhamon,Nezhamon
+521,Nezhamon CM,NezhamonCM
+522,Ninjamon,Ninjamon
+523,NoblePumpkinmon,NoblePump
+524,Octomon,Octomon
+525,Ogudomon,Ogudomon
+526,Ogudomon X,OgudomonX
+527,Olegmon,Olegmon
+528,Omekamon,Omekamon
+529,Ophanimon FM,OphanimonFM
+530,Ophanimon FM-X,OphanimonFMX
+531,Ophanimon X,OphanimonX
+532,Opossummon,Opossummon
+533,Ordinemon,Ordinemon
+534,Ornismon,Ornismon
+535,Orochimon,Orochimon
+536,Pajiramon,Pajiramon
+537,Paledramon,Paledramon
+538,Palmon X,PalmonX
+539,Parallelmon,Parallelmon
+540,Parasimon,Parasimon
+541,Parrotmon,Parrotmon
+542,PawnChessmon (Black),PawnChessmonB
+543,PawnChessmon (White),PawnChessmonW
+544,Pegasusmon,Pegasusmon
+545,Penguinmon,Penguinmon
+546,Petaldramon,Petaldramon
+547,Petitmon,Petitmon
+549,Pharaohmon,Pharaohmon
+550,Phascomon,Phascomon
+551,Piddomon,Piddomon
+552,Pipismon,Pipismon
+553,Plesiomon X,PlesiomonX
+554,Plutomon,Plutomon
+555,Pomumon,Pomumon
+556,Ponchomon,Ponchomon
+557,Porcupamon,Porcupamon
+558,Prairiemon,Prairiemon
+559,PrinceMamemon X,PrinceMameX
+560,Proximamon,Proximamon
+561,Psychemon,Psychemon
+562,Pteromon,Pteromon
+563,Pukumon,Pukumon
+565,Pusumon,Pusumon
+566,Pusurimon,Pusurimon
+568,Quantumon,Quantumon
+570,Quartzmon,Quartzmon
+571,QueenChessmon,QueenChessmon
+572,Queenbeemon,Queenbeemon
+573,Quetzalmon,Quetzalmon
+574,Rabbitmon,Rabbitmon
+575,Rafflesimon,Rafflesimon
+577,RagnaLoardmon,RagnaLoardmon
+578,Raidramon,Raidramon
+579,Raihimon,Raihimon
+580,Ranamon,Ranamon
+581,Rapidmon X,RapidmonX
+583,Reapermon,Reapermon
+585,Rebellimon,Rebellimon
+586,RedVegiemon,RedVegiemon
+587,RhinoKabuterimon,RhinoKabuteri
+588,Roachmon,Roachmon
+589,RookChessmon,RookChessmon
+591,Rosemon X,RosemonX
+592,Ryugumon,Ryugumon
+593,Sagittarimon,Sagittarimon
+594,Sakkakumon,Sakkakumon
+597,Sakuyamon X,SakuyamonX
+598,Sandiramon,Sandiramon
+599,Sanzomon,Sanzomon
+601,Scorpiomon,Scorpiomon
+602,SealsDramon,SealsDramon
+603,ShadowSeraphimon,ShadowSerap
+604,Shagaramon,Shagaramon
+605,Shakamon,Shakamon
+606,Sharkmon,Sharkmon
+608,Shawujinmon,Shawujinmon
+609,Sheepmon,Sheepmon
+610,Shellmon,Shellmon
+611,Shoutmon X4,ShoutmonX4
+612,Shurimon,Shurimon
+613,Sinduramon,Sinduramon
+614,Sirenmon,Sirenmon
+615,Sistermon Noir,SisterNoir
+616,Sistermon N (Awake.),SisterNoirAW
+617,SkullBaluchimon,SkullBaluchimon
+618,SkullKnightmon,SkullKnight
+619,SkullMammothmon,SkullMammot
+620,SkullMammoth X,SkullMammothX
+622,SkullSeadramon,SkullSeadramon
+623,SlashAngemon,SlashAngemon
+624,Snimon,Snimon
+625,SnowGoblimon,SnowGoblimon
+628,Soulmon,Soulmon
+633,Soundbirdmon,Soundbirdmon
+634,Submarimon,Submarimon
+635,Sunarizamon,Sunarizamon
+636,Swanmon,Swanmon
+637,Swimmon,Swimmon
+638,Symbareangoramon,Symbareang
+639,Tactimon,Tactimon
+640,Takutoumom WM,TakutoumomWM
+641,Takutoumon,Takutoumon
+642,Tankdramon,Tankdramon
+643,Taotiemon,Taotiemon
+644,Taowumon,Taowushoumon
+645,Tapirmon,Tapirmon
+646,Targetmon,Targetmon
+647,TeslaJellymon,TeslaJellymon
+648,Thetismon,Thetismon
+649,Thundermon,Thundermon
+650,Tinkermon,Tinkermon
+651,Togemon X,TogemonX
+652,Tortamon,Tortamon
+653,Toucanmon,Toucanmon
+654,Troopmon,Troopmon
+655,Tsukaimon,Tsukaimon
+656,Tuskmon,Tuskmon
+657,Tylomon,Tylomon
+658,Ukkomon,Ukkomon
+659,UlforceVeedramon (FM),UlforceFuture
+660,UltimateBrachiomon,UltimateBrachio
+661,Ultimate Chaosmon,UltimateChaos
+662,Vajramon,Vajramon
+663,Venusmon,Venusmon
+664,Vikaralamon,Vikaralamon
+665,Vilemon,Vilemon
+666,Viximon,Viximon
+668,Volcdramon,Volcdramon
+669,Voltobautamon,Voltobautamon
+670,Vulcanusmon,Vulcanusmon
+671,WereGarurumon X,WarGaruruX
+672,BlackWarGrowlmon,WarGrowlmonB
+673,WarGrowlmon X,WarGrowlmonX
+674,WaruMonzaemon,WaruMonzaemon
+684,WaruSeadramon,WaruSeadramon
+685,Wendigomon,Wendigomon
+686,Wezengamamon,Wezengamamon
+689,Witchmon,Witchmon
+690,Xiangpengmon,Xiangpeng
+691,Xingtianmon,Xingtianmon
+692,Xiquemon,Xiquemon
+693,Yaamon,Yaamon
+694,Yasyamon,Yasyamon
+695,Yihumon,Yihumon
+696,Zanbamon,Zanbamon
+717,Zephyrmon,Zephyrmon
+724,ZombiePlutomon,ZombiePlutomon

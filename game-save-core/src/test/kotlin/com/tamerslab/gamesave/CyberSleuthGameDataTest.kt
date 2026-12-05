@@ -22,6 +22,8 @@ class CyberSleuthGameDataTest {
         // A retail id/name pair is never replaced by the bundled mod table.
         assertEquals("Agumon", CyberSleuthGameData.name(50))
         assertFalse(CyberSleuthGameData.loadModSpecies().containsKey(50))
+        assertEquals(431, CyberSleuthGameData.loadModSpecies().size)
+        assertEquals("Rosemon X", CyberSleuthGameData.modName(591))
     }
 
     @Test fun knownSpeciesExposeRetailBaseAndGrowthParameters() {

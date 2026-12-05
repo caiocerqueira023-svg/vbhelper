@@ -143,7 +143,7 @@ seeded, the block is authoritative for every story title, exactly like a native 
 visit.
 
 **Modded species.** A mod can add species ids the retail tables do not know. The app ships the
-**UltimateDigimonPack 5.7** Cyber Sleuth id/name table (444 species ids recovered from the SimpleDS
+**UltimateDigimonPack 5.7** Cyber Sleuth id/name table (431 species ids recovered from the SimpleDS
 Mod Manager softcode cache; Heavy Leomon is 331, Devidramon 234). With that pack installed, sending
 or importing those species needs no id entry at all. Other Cyber Sleuth mods may assign different
 ids: the generic mapping/import flow below remains the authority for them. The app matches
