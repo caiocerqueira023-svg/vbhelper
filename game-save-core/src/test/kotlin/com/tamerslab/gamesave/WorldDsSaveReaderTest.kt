@@ -29,8 +29,7 @@ class WorldDsSaveReaderTest {
         val original = bytes.copyOf()
         val result = SaveReaderRegistry().read(ByteArrayInputStream(bytes))
         assertEquals(WorldDsSaveReader.GAME_ID, result.gameId)
-        assertEquals(1, result.activeCount)
-        assertEquals(0, result.reviewCount)
+        assertEquals(1, result.records.size)
         val record = result.records.single()
         assertEquals("Test", record.storedName)
         assertEquals(SaveContainer.PARTY, record.container)
@@ -61,16 +60,20 @@ class WorldDsSaveReaderTest {
         assertEquals(2, observation.records.single().nativeParameters!!.saveBlock)
     }
 
-    @Test fun twoPopulatedBlocksRemainVisibleButNoCurrentRosterIsInvented() {
+    @Test fun twoPopulatedBlocksRemainVisibleAndTheNewestCopyIsChosenDeterministically() {
         val bytes = fixture()
         bytes.copyOfRange(0, WorldDsSaveReader.COPY_STRIDE).copyInto(bytes, WorldDsSaveReader.COPY_STRIDE)
         put(bytes, WorldDsSaveReader.COPY_STRIDE + 0x234 + 0x74, 4, 2)
+        NdsStoryCopyIntegrity.seal(bytes, 0, NdsStoryProfiles.WORLD_DS)
+        NdsStoryCopyIntegrity.seal(bytes, WorldDsSaveReader.COPY_STRIDE, NdsStoryProfiles.WORLD_DS)
         val observation = WorldDsSaveReader().read(bytes)
-        assertEquals(2, observation.reviewCount)
-        assertEquals(0, observation.activeCount)
-        assertTrue(ObservationNotice.SAVE_BLOCK_SELECTION_REQUIRED in observation.notices)
+        assertEquals(2, observation.records.size)
         assertEquals(2, observation.records.map { it.recordKey }.distinct().size)
-        assertTrue(observation.records.all { RecordIssue.AMBIGUOUS_SAVE_BLOCK in it.issues })
+        // Both copies share the same write counter in this fixture, so the lowest copy is chosen.
+        assertEquals(1, WorldDsCopySelection.authoritativeCopy(observation))
+        assertEquals(1, WorldDsCopySelection.recordsForCopy(observation, 1).size)
+        assertFalse(ObservationNotice.SAVE_BLOCK_SELECTION_REQUIRED in observation.notices)
+        assertTrue(observation.records.none { RecordIssue.AMBIGUOUS_SAVE_BLOCK in it.issues })
     }
 
     @Test fun farmAndUnassignedResidentsAreNotMislabelledAsBank() {
@@ -92,7 +95,6 @@ class WorldDsSaveReaderTest {
         anomalies.forEach { bytes ->
             val record = WorldDsSaveReader().read(bytes).records.single()
             assertTrue(RecordIssue.IMPLAUSIBLE_VALUES in record.issues)
-            assertEquals(RecordMembership.NEEDS_REVIEW, record.membership)
         }
     }
 
@@ -101,8 +103,7 @@ class WorldDsSaveReaderTest {
         val zeroed = fixture().also { it.fill(0, 0, 16) }
         for (bytes in listOf(signed, zeroed)) {
             val observation = WorldDsSaveReader().read(bytes)
-            assertEquals(1, observation.activeCount)
-            assertEquals(0, observation.reviewCount)
+            assertEquals(1, observation.records.size)
             assertEquals("Test", observation.records.single().storedName)
         }
     }
@@ -133,7 +134,6 @@ class WorldDsSaveReaderTest {
             val record = WorldDsSaveReader().read(bytes).records.single()
             assertEquals(SaveContainer.PARTY, record.container)
             assertEquals("save-local:${shape.recordId}", record.nativeIdentity)
-            assertEquals(RecordMembership.ACTIVE_RECORD, record.membership)
         }
     }
 
@@ -164,7 +164,7 @@ class WorldDsSaveReaderTest {
         raw.copyInto(headerPrefixed, WorldDsSaveReader.HEADER_BYTES)
         val viaRegistry = SaveReaderRegistry().read(ByteArrayInputStream(headerPrefixed))
         assertEquals(WorldDsSaveReader.GAME_ID, viaRegistry.gameId)
-        assertEquals(1, viaRegistry.activeCount)
+        assertEquals(1, viaRegistry.records.size)
         assertEquals(revision(headerPrefixed), viaRegistry.contentRevision)
         val withFooter = annotateWithDesmumeFooter(raw)
         val footered = WorldDsSaveReader().read(withFooter)
@@ -211,7 +211,7 @@ class WorldDsSaveReaderTest {
         val record = WorldDsSaveReader().read(bytes).records.single()
         assertTrue(record.storedName.startsWith("\uFFFD"))
         assertTrue(RecordIssue.UNKNOWN_NAME_CODES in record.issues)
-        assertEquals(RecordMembership.NEEDS_REVIEW, record.membership)
+
         assertNotNull(record.nativeRecordBase64)
     }
 

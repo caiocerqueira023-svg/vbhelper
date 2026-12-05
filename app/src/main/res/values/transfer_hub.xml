@@ -21,8 +21,8 @@
     <string name="native_progress_no_change">No differences found between these two native records.</string>
     <string name="native_progress_personal">Name or personality edit; not automatically a growth event.</string>
     <string name="native_progress_location">Location or save-copy change; not earned growth.</string>
-    <string name="native_progress_form">Species/form or partial native form-history change needs review.</string>
-    <string name="native_progress_identity">Native identity evidence changed; continuity needs review.</string>
+    <string name="native_progress_form">Species, form or partial native form-history differs from the recorded progress.</string>
+    <string name="native_progress_identity">Native identity evidence changed since the recorded progress.</string>
     <string name="native_progress_parameters">Native progression or permanent parameters changed; an equivalence policy is still required.</string>
     <string name="native_progress_temporary">Current HP/MP changed. Temporary state is kept separate from permanent growth.</string>
     <string name="native_progress_unknown">Additional unmapped native bytes changed. They remain preserved and unresolved.</string>

@@ -1,0 +1,52 @@
+package com.tamerslab.gamesave
+
+/**
+ * One revision-bound candidate produced by a [NativeSaveEditor]. An editor never writes a file and
+ * never mutates caller-owned bytes; a writer layer owns backups, journals and readback.
+ */
+interface NativeSavePendingEdit {
+    val sourceRevision: String
+    val candidateRevision: String
+    val recordKey: String
+    val candidateBytes: ByteArray
+
+    /** Native identity the edit wrote or kept, when the edit defines one. */
+    val nativeIdentity: String? get() = null
+}
+
+/**
+ * Per-format native save editor. NDS Story layouts use [NdsStorySaveEditor]; PC/console Story
+ * formats implement this directly through their own container codec. Resolve one through
+ * [NativeSaveEditors] so a writer never hardcodes a game id.
+ */
+interface NativeSaveEditor {
+    val gameId: String
+    val formatProfile: String
+    val codecVersion: Int
+
+    /** Visible party slots the game allows an insert into. NDS profiles expose this per layout. */
+    val partyVisibleCap: Int
+
+    fun read(bytes: ByteArray): SaveObservation
+
+    /** Containers an insertion may target for this layout. */
+    fun supportsContainer(container: SaveContainer): Boolean
+
+    /** True when the writer can detach this record from the save (it owns all its references). */
+    fun supportsRemoval(record: ObservedDigimon): Boolean
+
+    fun removeRecord(source: ByteArray, observedRevision: String, recordKey: String): NativeSavePendingEdit
+
+    fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer? = null): NativeSavePendingEdit
+
+    fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer? = null): NativeSavePendingEdit
+
+    fun replaceRetained(destination: ByteArray, observedRevision: String, recordBase64: String): NativeSavePendingEdit
+
+    /** Gives an existing storage record a visible party slot without changing its bytes. */
+    fun admitToParty(source: ByteArray, observedRevision: String, recordKey: String): NativeSavePendingEdit
+
+    fun restore(candidate: ByteArray, edit: NativeSavePendingEdit): ByteArray
+}

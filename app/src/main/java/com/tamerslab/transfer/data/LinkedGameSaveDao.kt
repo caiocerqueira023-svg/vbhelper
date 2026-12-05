@@ -30,9 +30,6 @@ interface LinkedGameSaveDao {
 
     @Upsert suspend fun saveObservation(observation: LinkedSaveObservation)
 
-    @Query("UPDATE LinkedGameSave SET reviewedCopyRevision=:revision, reviewedSaveCopy=:copy WHERE sourceId=:id")
-    suspend fun selectCopy(id: String, revision: String, copy: Int)
-
     @Query("UPDATE LinkedGameSave SET lastAttemptAt = :time WHERE sourceId = :id")
     suspend fun markAttempt(id: String, time: Long)
 

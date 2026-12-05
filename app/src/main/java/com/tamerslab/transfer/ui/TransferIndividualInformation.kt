@@ -1,9 +1,8 @@
-﻿package com.tamerslab.transfer.ui
+package com.tamerslab.transfer.ui
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material3.*
@@ -19,13 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tamerslab.R
-import com.tamerslab.components.VitalButton
-import com.tamerslab.components.VitalButtonStyle
 import com.tamerslab.di.TamersLabApplication
-import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordIssue
-import com.tamerslab.gamesave.RecordMembership
-import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.species.CanonicalSpeciesDto
 import com.tamerslab.species.SpeciesAppearanceRepository
 import kotlinx.coroutines.CancellationException
@@ -74,79 +67,3 @@ internal fun TransferIndividualTile(nickname: String, level: Int?, species: Cano
         }
     }
 }
-
-@Composable
-internal fun TransferIndividualInformation(record: ObservedDigimon, nickname: String, species: CanonicalSpeciesDto?,
-    artworkVersion: Any, moveIntoStorage: Boolean, moving: Boolean = false,
-    moveBlocker: Int? = R.string.transfer_native_move_unavailable, onMove: (() -> Unit)? = null,
-    onGrantAccess: (() -> Unit)? = null, onAdmitToParty: (() -> Unit)? = null, admitBlocker: Int? = null,
-    onDismiss: () -> Unit) {
-    val blocked = moveBlocker ?: when {
-        record.container == SaveContainer.UNASSIGNED && record.issues.isNotEmpty() &&
-            record.issues.all { it == RecordIssue.UNASSIGNED_LOCATION || it == RecordIssue.AMBIGUOUS_SAVE_BLOCK } -> null
-        record.container == SaveContainer.PARTY && record.issues.isNotEmpty() &&
-            record.issues.all { it == RecordIssue.AMBIGUOUS_SAVE_BLOCK } -> null
-        record.membership != RecordMembership.ACTIVE_RECORD || record.issues.isNotEmpty() -> R.string.transfer_record_needs_review
-        species == null -> R.string.transfer_species_unresolved
-        else -> null
-    }
-    AlertDialog(onDismissRequest = { if (!moving) onDismiss() },
-        title = { Text(nickname.ifBlank { species?.name ?: stringResource(R.string.transfer_unnamed_record) }) },
-        text = {
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item {
-                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        TransferSpeciesPortrait(species, artworkVersion, Modifier.size(144.dp))
-                        Text(species?.name ?: stringResource(R.string.transfer_species_unresolved),
-                            style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                    }
-                }
-                blocked?.let { item { Text(stringResource(it), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant) } }
-                if (moveBlocker == R.string.transfer_move_write_access && onGrantAccess != null) item {
-                    TextButton(onClick = onGrantAccess, enabled = !moving) {
-                        Text(stringResource(R.string.transfer_move_grant_write))
-                    }
-                }
-                if (moveIntoStorage && (admitBlocker != null || onAdmitToParty != null)) item {
-                    TextButton(onClick = { onAdmitToParty?.invoke() }, enabled = onAdmitToParty != null && !moving) {
-                        Text(stringResource(R.string.transfer_move_to_party))
-                    }
-                    admitBlocker?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                }
-                if (moveIntoStorage) item { Text(stringResource(R.string.transfer_move_experimental),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                item { InformationRow(stringResource(R.string.native_measure_level), record.level.toString()) }
-                record.nativeParameters?.let { native ->
-                    item { InformationRow(stringResource(R.string.native_measure_hp), "${native.hp} / ${native.maxHp}") }
-                    item { InformationRow(stringResource(R.string.native_measure_mp), "${native.mp} / ${native.maxMp}") }
-                    item { InformationRow(stringResource(R.string.native_measure_attack), native.attack.toString()) }
-                    item { InformationRow(stringResource(R.string.native_measure_defense), native.defense.toString()) }
-                    item { InformationRow(stringResource(R.string.native_measure_spirit), native.spirit.toString()) }
-                    item { InformationRow(stringResource(R.string.native_measure_speed), native.speed.toString()) }
-                    item { InformationRow(stringResource(R.string.native_measure_aptitude), native.aptitude.toString()) }
-                    native.expCounters.forEachIndexed { index, exp -> item {
-                        InformationRow(stringResource(R.string.native_progress_exp_channel, index + 1), exp.toString())
-                    } }
-                }
-                record.totalExp?.let { exp -> item { InformationRow(stringResource(R.string.native_measure_exp), exp.toString()) } }
-            }
-        },
-        confirmButton = {
-            VitalButton(onClick = { onMove?.invoke() }, enabled = onMove != null && !moving, style = VitalButtonStyle.PRIMARY) {
-                if (moving) CircularProgressIndicator(Modifier.size(18.dp).padding(end = 4.dp), strokeWidth = 2.dp)
-                Text(stringResource(if (moveIntoStorage) R.string.transfer_move_to_storage else R.string.transfer_move_to_game))
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss, enabled = !moving) { Text(stringResource(R.string.transfer_close)) } })
-}
-
-@Composable
-private fun InformationRow(label: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.bodyMedium)
-    }
-}
-

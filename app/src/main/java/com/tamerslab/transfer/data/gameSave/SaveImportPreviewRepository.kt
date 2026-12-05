@@ -30,8 +30,6 @@ class SaveImportPreviewRepository(
         if (fresh.contentRevision != expectedRevision) throw ImportSourceChangedException()
         db.withTransaction {
             val source = requireNotNull(db.linkedGameSaveDao().get(sourceId))
-            if (com.tamerslab.gamesave.WorldDsCopySelection.apply(fresh,
-                    source.reviewedCopyRevision, source.reviewedSaveCopy) != fresh) throw ImportSourceChangedException()
             val importedKeys = dao.importedKeys(sourceId, fresh.contentRevision, fresh.formatProfile, fresh.codecVersion).toSet()
             val preview = SnapshotImportPlanner.preview(fresh, selectedKeys, importedKeys)
             val draft = SaveImportDraft("$sourceId.${preview.fingerprint}", sourceId, source.label,

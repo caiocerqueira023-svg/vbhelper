@@ -23,12 +23,14 @@ import java.util.UUID
 import android.util.Log
 
 enum class WorldDsSendBlocker {
-    SNAPSHOT_UNAVAILABLE, CONVERSION_UNAVAILABLE, ALREADY_AWAY, FORMAT, REVIEW, STALE, WRITE_ACCESS,
+    SNAPSHOT_UNAVAILABLE, CONVERSION_UNAVAILABLE, ALREADY_AWAY, FORMAT, STALE, WRITE_ACCESS,
     IDENTITY_TAKEN, DESTINATION_FULL,
     /** The individual has no canonical species, so no game can name it. */
     SPECIES_UNKNOWN,
     /** The individual has a species that the target title's own table does not contain. */
     SPECIES_NOT_IN_GAME,
+    /** Cyber Sleuth has no public created-at-level data: the shared story block must exist first. */
+    STORY_PROGRESS_REQUIRED,
 }
 class WorldDsSendRecoveryRequired : IllegalStateException("Native send requires recovery; retained backups are available")
 data class ExperimentalWorldDsSendResult(val individualId: String, val destinationSourceId: String)
@@ -38,21 +40,11 @@ private class PreparedSend(val candidateBytes: ByteArray, val candidateRevision:
 
 /**
  * Which retained snapshots can be sent back into a game: any exact native record that still carries
- * its bytes and identity, whether it was captured from the party or from the game's storage side.
+ * its bytes and identity, whatever container it came from. Research flags never block a return.
  */
 internal object WorldDsSendPolicy {
-    /** Flags that describe the reviewed image, not live ownership of the individual. */
-    private val imageIssues = setOf(
-        RecordIssue.AMBIGUOUS_SAVE_BLOCK,
-        RecordIssue.IMPLAUSIBLE_VALUES,
-        RecordIssue.UNKNOWN_NAME_CODES,
-    )
-
-    fun nativeReturnable(record: ObservedDigimon, allowFarm: Boolean = false): Boolean =
-        record.nativeRecordBase64 != null && record.nativeIdentity != null &&
-            record.container in (if (allowFarm) setOf(SaveContainer.PARTY, SaveContainer.FARM,
-                SaveContainer.UNASSIGNED) else setOf(SaveContainer.PARTY, SaveContainer.UNASSIGNED)) &&
-            record.issues.all { it in imageIssues || it == RecordIssue.UNASSIGNED_LOCATION }
+    fun nativeReturnable(record: ObservedDigimon): Boolean =
+        record.nativeRecordBase64 != null && record.nativeIdentity != null
 }
 
 /**
@@ -79,11 +71,14 @@ class ExperimentalWorldDsSendRepository(
         GameImportAcquisitionRepository.productionProfiles.firstOrNull { it.matches(gameId, profile, codec) }
 
     /** The verified native editor for one observation's layout (World DS or Dawn/Dusk). */
-    private fun editorFor(observation: SaveObservation): NdsStorySaveEditor =
-        requireNotNull(NdsStorySaveEditors.forObservation(observation)) { "No native editor for this game save" }
+    private fun editorFor(observation: SaveObservation): NativeSaveEditor =
+        requireNotNull(NativeSaveEditors.forObservation(observation)) { "No native editor for this game save" }
 
     private fun isDs2Game(gameId: String?): Boolean = gameId == NdsStoryProfiles.DAWN_DUSK.gameId
     private fun isLeGame(gameId: String?): Boolean = gameId == NdsStoryProfiles.LOST_EVOLUTION.gameId
+    private fun isTsGame(gameId: String?): Boolean = gameId == com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID
+    private fun isCsGame(gameId: String?): Boolean =
+        gameId == com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID
 
     suspend fun backups(): List<GameMoveBackup> = journal.records().sortedByDescending { it.createdAt }.map {
         GameMoveBackup(it.operationId, db.linkedGameSaveDao().get(it.sourceId)?.label, it.createdAt)
@@ -117,6 +112,45 @@ class ExperimentalWorldDsSendRepository(
      */
     private fun destinationFull(observation: SaveObservation,
         destination: SaveContainer? = null): Boolean {
+        if (observation.gameId == com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID) {
+            fun occupied(container: SaveContainer): Int = observation.records.count {
+                it.container == container && it.issues.none { issue ->
+                    issue == com.tamerslab.gamesave.RecordIssue.INACTIVE_BOUNDARY ||
+                        issue == com.tamerslab.gamesave.RecordIssue.INACTIVE_TAIL
+                }
+            }
+            fun capacity(container: SaveContainer): Int = when (container) {
+                SaveContainer.PARTY -> 6
+                SaveContainer.BANK -> 991
+                SaveContainer.FARM -> 106
+                else -> 0
+            }
+            if (destination == null) {
+                // No container chosen yet: the destination is usable if at least one insertion
+                // container the editor supports still has a free slot.
+                val editor = editorFor(observation)
+                return listOf(SaveContainer.PARTY, SaveContainer.BANK, SaveContainer.FARM)
+                    .filter { editor.supportsContainer(it) }
+                    .all { occupied(it) >= capacity(it) }
+            }
+            return occupied(destination) >= capacity(destination)
+        }
+        if (observation.gameId == com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID) {
+            fun occupied(container: SaveContainer): Int = observation.records.count { it.container == container }
+            fun capacity(container: SaveContainer): Int = when (container) {
+                SaveContainer.PARTY -> 11
+                SaveContainer.BANK -> 300
+                SaveContainer.FARM -> 50
+                else -> 0
+            }
+            if (destination == null) {
+                val editor = editorFor(observation)
+                return listOf(SaveContainer.PARTY, SaveContainer.BANK, SaveContainer.FARM)
+                    .filter { editor.supportsContainer(it) }
+                    .all { occupied(it) >= capacity(it) }
+            }
+            return occupied(destination) >= capacity(destination)
+        }
         val blocks = observation.records.mapNotNull { it.nativeParameters?.saveBlock }.distinct()
         if (blocks.isEmpty()) return true
         val profile = NdsStoryProfiles.forObservation(observation) ?: return true
@@ -158,6 +192,7 @@ class ExperimentalWorldDsSendRepository(
                 NdsStoryProfiles.WORLD_DS.gameId,
                 NdsStoryProfiles.DAWN_DUSK.gameId,
                 NdsStoryProfiles.LOST_EVOLUTION.gameId,
+                com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID,
             )) {
                 val record = outbound(individualId, candidate)
                 if (record != null) return record
@@ -186,8 +221,24 @@ class ExperimentalWorldDsSendRepository(
         if (story == null && isLeGame(target)) {
             story = previewLeStory(individualId)
         }
-        if (story == null && !isDs2Game(target) && !isLeGame(target)) {
+        if (story == null && isTsGame(target)) {
+            story = previewTsStory(individualId)
+        }
+        if (story == null && isCsGame(target)) {
+            story = previewCsStory(individualId)
+        }
+        if (story == null && !isDs2Game(target) && !isLeGame(target) && !isTsGame(target) && !isCsGame(target)) {
             story = previewDs1Story(individualId)
+        }
+        if (isTsGame(target)) {
+            val state = tsOutboundState(individualId) ?: return retained
+            if (story == null && retained != null) return retained
+            return TimeStrangerOutboundConversion.generate(state, retained, story)
+        }
+        if (isCsGame(target)) {
+            val state = csOutboundState(individualId) ?: return retained
+            if (story == null && retained != null) return retained
+            return CyberSleuthOutboundConversion.generate(state, retained, story)
         }
         if (isDs2Game(target)) {
             val state = ds2OutboundState(individualId) ?: return retained
@@ -354,6 +405,8 @@ class ExperimentalWorldDsSendRepository(
         val preview = previewStoryFromRetained(individualId) ?: when {
             isDs2Game(targetGameId) -> previewDs2Story(individualId)
             isLeGame(targetGameId) -> previewLeStory(individualId)
+            isTsGame(targetGameId) -> previewTsStory(individualId)
+            isCsGame(targetGameId) -> previewCsStory(individualId)
             else -> previewDs1Story(individualId)
         }
         val seeded = preview ?: return
@@ -394,6 +447,8 @@ class ExperimentalWorldDsSendRepository(
         if (outbound(individualId) != null) return null
         if (outbound(individualId, NdsStoryProfiles.DAWN_DUSK.gameId) != null) return null
         if (outbound(individualId, NdsStoryProfiles.LOST_EVOLUTION.gameId) != null) return null
+        if (outbound(individualId, com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID) != null) return null
+        if (outbound(individualId, com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID) != null) return null
         val tables = speciesTables ?: return WorldDsSendBlocker.CONVERSION_UNAVAILABLE
         val catalog = runCatching { catalogProvider() }.getOrNull() ?: return WorldDsSendBlocker.CONVERSION_UNAVAILABLE
         val individual = db.digimonIndividualDao().getIndividual(individualId) ?: return WorldDsSendBlocker.SNAPSHOT_UNAVAILABLE
@@ -402,10 +457,118 @@ class ExperimentalWorldDsSendRepository(
             ?: return WorldDsSendBlocker.SPECIES_UNKNOWN
         if (WorldDsSpeciesCrosswalk.dsIdsByCanonical(tables.ds1, catalog)[canonical.id] != null ||
             WorldDsSpeciesCrosswalk.ds2IdsByCanonical(tables.ds2, catalog)[canonical.id] != null ||
-            WorldDsSpeciesCrosswalk.leIdsByCanonical(tables.le, catalog)[canonical.id] != null) {
+            WorldDsSpeciesCrosswalk.leIdsByCanonical(tables.le, catalog)[canonical.id] != null ||
+            TimeStrangerSpeciesTable.load().nativeId(canonical, catalog) != null ||
+            CyberSleuthSpeciesTable.load().nativeId(canonical, catalog) != null) {
             return WorldDsSendBlocker.SNAPSHOT_UNAVAILABLE
         }
         return WorldDsSendBlocker.SPECIES_NOT_IN_GAME
+    }
+
+    /**
+     * One-time Time Stranger bootstrap: level from the app/VB vital points, stats from the game's own
+     * created-at-level base+growth data, seeded once like every other story title.
+     */
+    private suspend fun previewTsStory(individualId: String): StoryProgressDomain? {
+        val state = tsOutboundState(individualId) ?: return null
+        val level = StoryBootstrapPolicy.levelFor(WorldDsAppStatsReader.read(db, individualId)?.appStats?.vitalPoints ?: 0)
+        val stats = TimeStrangerCreationStats().statsFor(state.speciesId, level) ?: return null
+        val now = System.currentTimeMillis()
+        return StoryProgressDomain(
+            individualId = individualId,
+            level = stats.level,
+            expTotal = 0L,
+            hp = stats.hp,
+            maxHp = stats.maxHp,
+            mp = stats.mp,
+            maxMp = stats.maxMp,
+            attack = stats.attack,
+            defense = stats.defense,
+            spirit = stats.spirit,
+            speed = stats.speed,
+            aptitude = null,
+            seededAt = now,
+            seedSource = com.tamerslab.domain.transfer.ProgressSeedSource.VB,
+            revision = 0L,
+            updatedAt = now,
+        )
+    }
+
+    /** Time Stranger projection state for a partner that has no exact retained record. */
+    private suspend fun tsOutboundState(individualId: String): TimeStrangerOutboundConversion.State? {
+        val catalog = catalogProvider() ?: return null
+        val individual = db.digimonIndividualDao().getIndividual(individualId) ?: return null
+        val reading = WorldDsAppStatsReader.read(db, individualId)
+        val canonical = canonicalFor(individual, reading, catalog) ?: return null
+        val table = TimeStrangerSpeciesTable.load()
+        val speciesId = table.nativeId(canonical, catalog) ?: return null
+        val fallback = table.name(speciesId) ?: return null
+        val personality = runCatching {
+            db.digimonIndividualDao().getPersonality(individualId)?.personalityType?.number
+        }.getOrNull() ?: 1
+        val displayName = WorldDsOutboundConversion.recordName(individual.nickname, fallback)
+        return TimeStrangerOutboundConversion.State(speciesId, canonical.id, displayName, fallback,
+            TimeStrangerOutboundConversion.defaultPersonalityId(personality))
+    }
+
+    /**
+     * One-time Cyber Sleuth bootstrap. The retail game's own base/growth/EXP tables are shipped and
+     * validated, so the shared block starts from the values the game itself would create at that
+     * level (capped to the species' max level). The block is spent once, only after a successful
+     * transfer, like every other first visit.
+     */
+    private suspend fun previewCsStory(individualId: String): StoryProgressDomain? {
+        val catalog = catalogProvider() ?: return null
+        val individual = db.digimonIndividualDao().getIndividual(individualId) ?: return null
+        val reading = WorldDsAppStatsReader.read(db, individualId)
+        val canonical = canonicalFor(individual, reading, catalog) ?: return null
+        val speciesId = CyberSleuthSpeciesTable.load().nativeId(canonical, catalog) ?: return null
+        val appStats = (reading ?: fallbackReading()).appStats
+        val level = StoryBootstrapPolicy.levelFor(appStats.vitalPoints)
+        // The shared story block keeps the partner's level; the Cyber Sleuth record is capped later
+        // by the species' stage cap when it is actually written.
+        val created = CyberSleuthCreationStats.statsFor(speciesId, level, appStats, respectLevelCap = false)
+        val now = System.currentTimeMillis()
+        return StoryProgressDomain(
+            individualId = individualId,
+            level = created.level,
+            expTotal = 0L,
+            hp = created.hp,
+            maxHp = created.hp,
+            mp = created.mp,
+            maxMp = created.mp,
+            attack = created.attack,
+            defense = created.defense,
+            spirit = created.spirit,
+            speed = created.speed,
+            aptitude = null,
+            seededAt = now,
+            seedSource = com.tamerslab.domain.transfer.ProgressSeedSource.VB,
+            revision = 0L,
+            updatedAt = now,
+        )
+    }
+
+    /** Cyber Sleuth projection state for a partner that has no exact retained record. */
+    private suspend fun csOutboundState(individualId: String): CyberSleuthOutboundConversion.State? {
+        val catalog = catalogProvider() ?: return null
+        val individual = db.digimonIndividualDao().getIndividual(individualId) ?: return null
+        val reading = WorldDsAppStatsReader.read(db, individualId)
+        val canonical = canonicalFor(individual, reading, catalog) ?: return null
+        val table = CyberSleuthSpeciesTable.load()
+        val speciesId = table.nativeId(canonical, catalog) ?: return null
+        val fallback = table.name(speciesId) ?: return null
+        val personality = runCatching {
+            db.digimonIndividualDao().getPersonality(individualId)?.personalityType?.number
+        }.getOrNull() ?: 1
+        val displayName = WorldDsOutboundConversion.recordName(individual.nickname, fallback)
+        return CyberSleuthOutboundConversion.State(
+            speciesId = speciesId,
+            canonicalId = canonical.id,
+            displayName = displayName,
+            fallbackName = fallback,
+            personalityId = CyberSleuthOutboundConversion.defaultPersonalityId(personality),
+        )
     }
 
     private suspend fun appOutboundState(individualId: String): WorldDsOutboundState? {
@@ -500,6 +663,10 @@ class ExperimentalWorldDsSendRepository(
         val canonical = canonicalFor(individual, reading, catalog)
             ?: return WorldDsSendBlocker.SPECIES_UNKNOWN
         val mapped = when {
+            isTsGame(targetGameId) ->
+                TimeStrangerSpeciesTable.load().nativeId(canonical, catalog) != null
+            isCsGame(targetGameId) ->
+                CyberSleuthSpeciesTable.load().nativeId(canonical, catalog) != null
             isDs2Game(targetGameId) ->
                 WorldDsSpeciesCrosswalk.ds2IdsByCanonical(tables.ds2, catalog)[canonical.id] != null
             isLeGame(targetGameId) ->
@@ -525,7 +692,8 @@ class ExperimentalWorldDsSendRepository(
         speciesBlocker(individualId, observation.gameId)?.let { return it }
         // Re-project for this destination: a generated record only exists once the layout is known.
         val candidate = outbound(individualId, observation.gameId)
-            ?: return WorldDsSendBlocker.CONVERSION_UNAVAILABLE
+            ?: return if (isCsGame(observation.gameId)) WorldDsSendBlocker.STORY_PROGRESS_REQUIRED
+            else WorldDsSendBlocker.CONVERSION_UNAVAILABLE
         // A synthesized record has no native identity yet; the destination assigns a fresh one on write.
         val identity = candidate.nativeIdentity ?: run {
             if (destinationFull(observation, destination)) return WorldDsSendBlocker.DESTINATION_FULL
@@ -537,7 +705,7 @@ class ExperimentalWorldDsSendRepository(
             // pre-defaults records and the archive binding proves it belongs to this individual.
             val bindings = db.nativeGameArchiveDao().bindings(view.source.sourceId, view.source.documentKey,
                 observation.gameId, observation.formatProfile, profile.identityScheme, listOf(identity))
-            if (bindings.any { it.individualId != individualId }) return WorldDsSendBlocker.REVIEW
+            if (bindings.any { it.individualId != individualId }) return WorldDsSendBlocker.IDENTITY_TAKEN
             val populated = observation.records.mapNotNull { it.nativeParameters?.saveBlock }.distinct()
             if (bindings.isEmpty() || !populated.all { block -> onDisk.any { it.nativeParameters?.saveBlock == block } } ||
                 !onDisk.all { needsSpeciesRepair(it) }) return WorldDsSendBlocker.IDENTITY_TAKEN
@@ -547,7 +715,7 @@ class ExperimentalWorldDsSendRepository(
         val identities = listOf(profile.nativeIdentity(candidate))
         val existing = db.nativeGameArchiveDao().bindings(view.source.sourceId, view.source.documentKey, observation.gameId,
             observation.formatProfile, profile.identityScheme, identities)
-        if (existing.any { it.individualId != individualId }) return WorldDsSendBlocker.REVIEW
+        if (existing.any { it.individualId != individualId }) return WorldDsSendBlocker.IDENTITY_TAKEN
         return null
     }
 
@@ -702,8 +870,8 @@ class ExperimentalWorldDsSendRepository(
             .minByOrNull { requireNotNull(it.nativeParameters).saveBlock }
             ?: throw WorldDsSendRecoveryRequired()
         check(insertedOnDisk.nativeRecordBase64 != null && insertedOnDisk.nativeIdentity != null)
-        // The stored snapshot keeps the record itself; the storage review state is never carried over.
-        val inserted = insertedOnDisk.copy(membership = RecordMembership.ACTIVE_RECORD, issues = emptyList())
+        // The stored snapshot keeps the record itself; destination-only diagnostics are not carried over.
+        val inserted = insertedOnDisk.copy(issues = emptyList())
         check(db.digimonIndividualDao().getIndividual(operation.individualId) != null) { "The sent individual no longer exists" }
         val profile = requireNotNull(profileFor(operation.observation))
         val dao = db.nativeGameArchiveDao()

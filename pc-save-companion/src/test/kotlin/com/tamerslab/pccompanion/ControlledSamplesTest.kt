@@ -16,8 +16,7 @@ class ControlledSamplesTest {
             val farm = bytes[1] == 1.toByte()
             val record = ObservedDigimon("record:1", if (farm) SaveContainer.FARM else SaveContainer.PARTY,
                 1, 10, if (bytes[0] == 1.toByte()) "Private renamed name" else "Private original name", 42, 16,
-                123, if (farm) RecordMembership.NEEDS_REVIEW else RecordMembership.ACTIVE_RECORD,
-                nativeRecordBase64 = "AQID")
+                123, nativeRecordBase64 = "AQID")
             return SaveObservation(gameId, "fixture-v1", 1, "ignored", listOf(record), listOf(ObservationNotice.IDENTITY_RESEARCH_PENDING))
         }
     }
@@ -45,7 +44,7 @@ class ControlledSamplesTest {
         assertThrows(IllegalArgumentException::class.java) { samples.capture(listOf(root), "session", "before", "0001.bin", ControlledChange.BASELINE) }
     }
 
-    @Test fun farmEvidenceCanBeInspectedWithoutPromotingReviewRowsToOwnedMatches() {
+    @Test fun farmEvidenceCanBeInspectedWithoutPromotingOwnership() {
         val root = temporary.newFolder("game").toPath()
         val slot = root.resolve("0001.bin")
         Files.write(slot, ByteArray(16))
@@ -54,7 +53,6 @@ class ControlledSamplesTest {
         Files.write(slot, ByteArray(16).also { it[1] = 1 })
         samples.capture(listOf(root), "session", "farm", "0001.bin", ControlledChange.FARM)
         val report = samples.compare("session", "party", "farm")
-        assertEquals(0, report.activeCandidatePairs)
         assertEquals(1, report.researchFarmPersistenceCandidates)
         assertFalse(report.establishesNativeIdentity)
     }

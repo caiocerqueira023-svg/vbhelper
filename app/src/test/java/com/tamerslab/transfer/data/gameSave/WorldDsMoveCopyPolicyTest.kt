@@ -1,14 +1,12 @@
 package com.tamerslab.transfer.data.gameSave
 
 import com.tamerslab.gamesave.NativeStatParameters
+import com.tamerslab.gamesave.NdsStoryCopySelection
 import com.tamerslab.gamesave.NdsStoryProfiles
-import com.tamerslab.gamesave.ObservationNotice
 import com.tamerslab.gamesave.ObservedDigimon
 import com.tamerslab.gamesave.RecordIssue
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.SaveObservation
-import com.tamerslab.gamesave.WorldDsCopySelection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -19,58 +17,33 @@ import org.junit.Test
 class WorldDsMoveCopyPolicyTest {
     private fun record(block: Int, identity: String?, base64: String?, container: SaveContainer = SaveContainer.PARTY,
         issues: List<RecordIssue> = emptyList(), sequence: Long? = null): ObservedDigimon =
-        ObservedDigimon("copy:$block:record:0", container, 1, 20, "Agumon", 3, null, 0,
-            if (issues.isEmpty()) RecordMembership.ACTIVE_RECORD else RecordMembership.NEEDS_REVIEW,
-            issues, nativeRecordBase64 = base64, nativeIdentity = identity,
+        ObservedDigimon("copy:$block:record:0", container, 1, 20, "Agumon", 3, null, 0, issues,
+            nativeRecordBase64 = base64, nativeIdentity = identity,
             nativeParameters = NativeStatParameters(1, 2, 3, 4, 5, 6, 7, 8, 9, emptyList(), block, sequence))
 
-    private fun observation(records: List<ObservedDigimon>, confirmed: Boolean = false,
+    private fun observation(records: List<ObservedDigimon>,
         copyIntegrity: Map<Int, Boolean> = emptyMap()) = SaveObservation(
         "digimon_world_ds_nds", "world-ds-usa-drastic-raw-v1", 1, "r", records,
-        if (confirmed) listOf(ObservationNotice.SAVE_COPY_USER_CONFIRMED) else emptyList(), copyIntegrity = copyIntegrity)
+        emptyList(), copyIntegrity = copyIntegrity)
 
     private val recordBase = "AAAA"
 
-    @Test fun farmResidentsAreOnlyRemovableWhereTheLayoutOptsIn() {
-        val farm = record(1, "save-local:7", recordBase, container = SaveContainer.FARM)
-        assertFalse(WorldDsMoveRecordPolicy.removable(farm))
-        assertTrue(WorldDsMoveRecordPolicy.removable(farm, farmRecordsMovable = true))
-        assertTrue(WorldDsMoveRecordPolicy.removable(farm.copy(issues = listOf(RecordIssue.AMBIGUOUS_SAVE_BLOCK)),
-            farmRecordsMovable = true))
-        assertFalse(WorldDsMoveRecordPolicy.removable(farm.copy(issues = listOf(RecordIssue.GUEST_RECORD)),
-            farmRecordsMovable = true))
+    @Test fun everyNativeContainerIsRemovableWhateverTheResearchFlagsSay() {
+        val party = record(1, "save-local:7", recordBase)
+        val farm = record(1, "save-local:8", recordBase, container = SaveContainer.FARM)
+        val storage = record(1, "save-local:9", recordBase, container = SaveContainer.UNASSIGNED)
+        assertTrue(WorldDsMoveRecordPolicy.removable(party))
+        assertTrue(WorldDsMoveRecordPolicy.removable(farm))
+        assertTrue(WorldDsMoveRecordPolicy.removable(storage))
+        assertTrue(WorldDsMoveRecordPolicy.removable(farm.copy(issues = listOf(RecordIssue.FARM_OWNERSHIP_UNVERIFIED))))
+        assertTrue(WorldDsMoveRecordPolicy.removable(party.copy(issues = listOf(RecordIssue.GUEST_RECORD,
+            RecordIssue.IMPLAUSIBLE_VALUES))))
+        assertFalse(WorldDsMoveRecordPolicy.removable(party.copy(nativeIdentity = null)))
         assertTrue(NdsStoryProfiles.LOST_EVOLUTION.farmRecordsMovable)
         assertFalse(NdsStoryProfiles.WORLD_DS.farmRecordsMovable)
-        assertFalse(NdsStoryProfiles.DAWN_DUSK.farmRecordsMovable)
-        val secondFarm = record(1, "save-local:8", recordBase, container = SaveContainer.FARM)
+        val secondFarm = record(1, "save-local:10", recordBase, container = SaveContainer.FARM)
         assertTrue(WorldDsMoveRecordPolicy.keepsUsableRecord(listOf(farm, secondFarm), farm))
         assertFalse(WorldDsMoveRecordPolicy.keepsUsableRecord(listOf(farm), farm))
-    }
-
-    @Test fun singlePopulatedCopyIsConsistent() {
-        val chosen = record(1, "save-local:7", recordBase)
-        assertTrue(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen)), chosen))
-    }
-
-    @Test fun identicalCopiesAreConsistentEvenWhenTheRawReadFlagsAmbiguity() {
-        val chosen = record(1, "save-local:7", recordBase)
-        val other = record(2, "save-local:7", recordBase, issues = listOf(RecordIssue.AMBIGUOUS_SAVE_BLOCK))
-        assertTrue(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen, other)), chosen))
-    }
-
-    @Test fun aCopyMissingTheIndividualDoesNotBlockMovingTheCopyThatHasIt() {
-        val chosen = record(1, "save-local:7", recordBase)
-        val unrelated = record(2, "save-local:8", "BBBB")
-        assertTrue(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen, unrelated)), chosen))
-    }
-
-    @Test fun unreviewedDifferingBytesWithoutAuthorityBlockButAReviewedCopyIsAuthoritative() {
-        val chosen = record(1, "save-local:7", recordBase)
-        val other = record(2, "save-local:7", "BBBB", issues = listOf(RecordIssue.AMBIGUOUS_SAVE_BLOCK))
-        val raw = observation(listOf(chosen, other))
-        assertNull(WorldDsMoveCopyPolicy.resolve(raw, chosen))
-        val reviewed = WorldDsCopySelection.apply(raw, "r", 1)
-        assertEquals("copy:1:record:0", WorldDsMoveCopyPolicy.resolve(reviewed, reviewed.records.first())?.recordKey)
     }
 
     @Test fun newestValidCopyWinsEvenWhenOlderCopiesDiffer() {
@@ -82,6 +55,14 @@ class WorldDsMoveCopyPolicyTest {
         assertEquals("copy:2:record:0", resolved!!.recordKey)
         assertEquals("BBBB", resolved.nativeRecordBase64)
         assertFalse(WorldDsMoveCopyPolicy.onlyOutsideAuthority(raw, older))
+    }
+
+    @Test fun tiedCopiesResolveToTheLowestCopyDeterministically() {
+        val first = record(1, "save-local:7", recordBase, sequence = 11)
+        val second = record(2, "save-local:7", "BBBB", sequence = 11)
+        val raw = observation(listOf(first, second), copyIntegrity = mapOf(1 to true, 2 to true))
+        assertEquals(1, NdsStoryCopySelection.authoritativeCopy(raw))
+        assertEquals("copy:1:record:0", WorldDsMoveCopyPolicy.resolve(raw, first)?.recordKey)
     }
 
     @Test fun aDigimonOnlyInAnOlderCopyResolvesToNoAuthority() {
@@ -108,49 +89,18 @@ class WorldDsMoveCopyPolicyTest {
         assertFalse(WorldDsMoveRecordPolicy.hasFreePartySlot(raw, target))
     }
 
-    @Test fun aCopiesCounterpartOutsideThePartyBlocksTheMove() {
-        val chosen = record(1, "save-local:7", recordBase)
-        val other = record(2, "save-local:7", recordBase, container = SaveContainer.FARM)
-        assertFalse(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen, other)), chosen))
-    }
-
-    @Test fun identitiesWithoutNativeKeysAreNeverConsistent() {
+    @Test fun identitiesWithoutNativeKeysHaveNoAuthority() {
         val chosen = record(1, null, null)
-        assertFalse(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen)), chosen))
-        val counterpart = record(1, null, null)
-        assertFalse(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen, counterpart.copy(recordKey = "copy:2:record:0"))), chosen))
+        assertNull(WorldDsMoveCopyPolicy.resolve(observation(listOf(chosen)), chosen))
+        assertFalse(WorldDsMoveRecordPolicy.removable(chosen))
     }
 
-    @Test fun recordsWithoutExactBytesAreNeverConsistent() {
+    @Test fun recordsWithoutExactBytesAreNotResolved() {
         val chosen = record(1, "save-local:7", null)
-        assertFalse(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen)), chosen))
+        assertNull(WorldDsMoveCopyPolicy.resolve(observation(listOf(chosen)), chosen))
     }
 
-    @Test fun storageRecordsAreConsistentAcrossCopiesRegardlessOfPartyPlacement() {
-        val issues = listOf(RecordIssue.UNASSIGNED_LOCATION)
-        val chosen = record(1, "save-local:25", recordBase, SaveContainer.UNASSIGNED, issues)
-        val other = record(2, "save-local:25", recordBase, SaveContainer.UNASSIGNED, issues)
-        assertTrue(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen, other)), chosen))
-        assertFalse(WorldDsMoveCopyPolicy.consistent(observation(listOf(chosen, other.copy(container = SaveContainer.PARTY))), chosen))
-    }
-
-    @Test fun onlyOrdinaryPartyMembersAndUnreferencedStorageRecordsAreRemovableRegardlessOfCopyReview() {
-        val clean = record(1, "save-local:7", recordBase)
-        assertTrue(WorldDsMoveRecordPolicy.removable(clean))
-        assertTrue(WorldDsMoveRecordPolicy.removable(clean.copy(issues = listOf(RecordIssue.AMBIGUOUS_SAVE_BLOCK),
-            membership = RecordMembership.NEEDS_REVIEW)))
-        assertFalse(WorldDsMoveRecordPolicy.removable(clean.copy(issues = listOf(RecordIssue.GUEST_RECORD))))
-        assertFalse(WorldDsMoveRecordPolicy.removable(clean.copy(nativeIdentity = null)))
-        val storage = record(1, "save-local:25", recordBase, SaveContainer.UNASSIGNED, listOf(RecordIssue.UNASSIGNED_LOCATION))
-        assertTrue(WorldDsMoveRecordPolicy.removable(storage))
-        assertTrue(WorldDsMoveRecordPolicy.removable(storage.copy(issues = listOf(RecordIssue.UNASSIGNED_LOCATION,
-            RecordIssue.AMBIGUOUS_SAVE_BLOCK))))
-        assertFalse(WorldDsMoveRecordPolicy.removable(storage.copy(issues = emptyList(), membership = RecordMembership.ACTIVE_RECORD)))
-        assertFalse(WorldDsMoveRecordPolicy.removable(storage.copy(issues = listOf(RecordIssue.GUEST_RECORD))))
-        assertFalse(WorldDsMoveRecordPolicy.removable(storage.copy(container = SaveContainer.FARM)))
-    }
-
-    @Test fun duplicatedCopiesCountOnceSoTheSolePartyMemberStaysProtected() {
+    @Test fun recordsOnlyCountOncePerIdentityForLastMemberSafety() {
         val ambiguous = listOf(RecordIssue.AMBIGUOUS_SAVE_BLOCK)
         val partyA = record(1, "save-local:7", recordBase, SaveContainer.PARTY, ambiguous)
         val partyACopy = partyA.copy(recordKey = "copy:2:record:0", nativeParameters = NativeStatParameters(1, 2, 3, 4, 5, 6, 7, 8, 9, emptyList(), 2))
@@ -175,4 +125,3 @@ class WorldDsMoveCopyPolicyTest {
         assertFalse(WorldDsMoveRecordPolicy.keepsUsableRecord(listOf(storage), storage))
     }
 }
-

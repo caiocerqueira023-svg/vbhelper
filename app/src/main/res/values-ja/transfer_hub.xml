@@ -21,8 +21,8 @@
     <string name="native_progress_no_change">この2つの元のレコードに差分はありません。</string>
     <string name="native_progress_personal">名前または性格の編集です。自動的に成長として扱いません。</string>
     <string name="native_progress_location">場所やセーブコピーの変更です。獲得した成長ではありません。</string>
-    <string name="native_progress_form">種族、形態、部分的な元の形態履歴の変更を確認する必要があります。</string>
-    <string name="native_progress_identity">元の個体識別情報が変わりました。継続性の確認が必要です。</string>
+    <string name="native_progress_form">種族・形態・部分的な形態履歴が記録済みの進行状況と異なります。</string>
+    <string name="native_progress_identity">記録済みの進行状況以降に元の個体識別情報が変わりました。</string>
     <string name="native_progress_parameters">元の成長値や恒久パラメータが変わりました。等価変換ルールが必要です。</string>
     <string name="native_progress_temporary">現在のHP/MPが変わりました。一時的な状態と恒久的な成長は区別します。</string>
     <string name="native_progress_unknown">未対応の元のバイト列にも変更があります。保持し、未解決のままにします。</string>

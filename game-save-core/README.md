@@ -19,7 +19,7 @@ module.
 | File / area | Role |
 |-------------|------|
 | `SaveReaderRegistry.kt` | Reader selection and the bounded read boundary; `read(InputStream)` and `capture(InputStream)` produce a `SaveObservation` plus optional source bytes and a SHA-256 `contentRevision`. |
-| `SaveModels.kt` | `SaveObservation`, `ObservedDigimon`, `SaveCapabilities`, `SaveContainer`, `RecordMembership`, `RecordIssue`, `ObservationNotice`, `SaveReadFailure`, `CapturedSave`. |
+| `SaveModels.kt` | `SaveObservation`, `ObservedDigimon`, `SaveCapabilities`, `SaveContainer`, `RecordIssue`, `ObservationNotice`, `SaveReadFailure`, `CapturedSave`. |
 | `TimeStrangerSaveReader.kt` | Time Stranger reader (encrypted document format). |
 | `NdsStorySaveReader.kt`, `NdsStoryProfile.kt`, `NdsStoryRecordCodec.kt`, `NdsStorySaveEditor.kt` | NDS Story engine-family readers/codecs/editor; World DS is the first registered profile, Dawn/Dusk the second and Lost Evolution the third. |
 | `WorldDsSaveReader.kt`, `WorldDsRecordCodec.kt`, `WorldDsCopySelection.kt`, `WorldDsPartyEdits.kt` | Digimon World DS facades and the audited party-edit byte windows. |

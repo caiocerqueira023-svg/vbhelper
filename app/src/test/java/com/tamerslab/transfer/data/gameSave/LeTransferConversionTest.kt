@@ -5,7 +5,6 @@ import com.tamerslab.gamesave.LostEvolution
 import com.tamerslab.gamesave.NdsStoryProfiles
 import com.tamerslab.gamesave.NativeStatParameters
 import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.WorldDsStatConversion
 import org.junit.Assert.assertEquals
@@ -51,7 +50,6 @@ class LeTransferConversionTest {
         val projected = LeStatConversion.toNative(stats, aptitude = 100)
         val record = ObservedDigimon(
             "copy:1:record:0", SaveContainer.PARTY, 1, 77, "Agumon", projected.level, null, 0,
-            RecordMembership.ACTIVE_RECORD,
             nativeParameters = NativeStatParameters(projected.hp, projected.maxHp, projected.mp, projected.maxMp,
                 projected.attack, projected.defense, projected.spirit, projected.speed, projected.aptitude,
                 listOf(7L), 1),
@@ -100,8 +98,7 @@ class LeTransferConversionTest {
         fun retainedAt(level: Int): ObservedDigimon {
             val bytes = LostEvolution.buildRecord(77, "Agumon", "Agumon", level, 100, 100, 50, 50, 10, 10, 10, 5, 100,
                 emptyList())
-            return ObservedDigimon("copy:1:record:0", SaveContainer.PARTY, 1, 77, "Agumon", level, null, 0,
-                RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = LostEvolution.base64Encode(bytes),
+            return ObservedDigimon("copy:1:record:0", SaveContainer.PARTY, 1, 77, "Agumon", level, null, 0, nativeRecordBase64 = LostEvolution.base64Encode(bytes),
                 nativeParameters = NativeStatParameters(1, 1, 0, 0, 1, 1, 1, 1, 100, listOf(0L), 1))
         }
         assertTrue(LeOutboundConversion.retainedCoversAppLevel(state, retainedAt(30)))

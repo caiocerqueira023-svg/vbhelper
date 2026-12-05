@@ -114,7 +114,7 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
         onOpenGame(game)
     }
     val groups = sources.orEmpty().groupBy { TransferGameCatalog.identify(it.observation?.gameId, it.source.displayName) }
-    val games = TransferGame.entries.filter { TransferGameCapabilities.readsNdsStory(it) || groups[it].orEmpty().isNotEmpty() }
+    val games = TransferGame.entries.filter { TransferGameCapabilities.readsStorySave(it) || groups[it].orEmpty().isNotEmpty() }
     Column(Modifier.fillMaxSize()) {
         if (opening) LinearProgressIndicator(Modifier.fillMaxWidth())
         when {
@@ -297,7 +297,7 @@ internal fun TransferSendScreen(characterId: Long?, archiveIndividualId: String?
         else -> R.string.transfer_send_ready
     }
     val groups = sources.orEmpty().groupBy { TransferGameCatalog.identify(it.observation?.gameId, it.source.displayName) }
-    val games = TransferGame.entries.filter { TransferGameCapabilities.readsNdsStory(it) || groups[it].orEmpty().isNotEmpty() }
+    val games = TransferGame.entries.filter { TransferGameCapabilities.readsStorySave(it) || groups[it].orEmpty().isNotEmpty() }
     // Two plain-language steps: the game must be closed for the write, then reopened to read it.
     var readyToSend by remember { mutableStateOf<Pair<LinkedSaveView, String?>?>(null) }
     var sentToGame by remember { mutableStateOf(false) }
@@ -445,10 +445,10 @@ private fun sendBlockerText(blocker: WorldDsSendBlocker): Int = when (blocker) {
     WorldDsSendBlocker.SNAPSHOT_UNAVAILABLE -> R.string.transfer_send_no_native
     WorldDsSendBlocker.SPECIES_UNKNOWN -> R.string.transfer_send_species_unknown
     WorldDsSendBlocker.SPECIES_NOT_IN_GAME -> R.string.transfer_send_species_not_in_game
+    WorldDsSendBlocker.STORY_PROGRESS_REQUIRED -> R.string.transfer_send_story_progress
     WorldDsSendBlocker.CONVERSION_UNAVAILABLE -> R.string.transfer_send_no_species
     WorldDsSendBlocker.ALREADY_AWAY -> R.string.transfer_send_away
     WorldDsSendBlocker.FORMAT -> R.string.transfer_native_move_unavailable
-    WorldDsSendBlocker.REVIEW -> R.string.transfer_record_needs_review
     WorldDsSendBlocker.STALE -> R.string.transfer_import_source_changed
     WorldDsSendBlocker.WRITE_ACCESS -> R.string.transfer_move_write_access
     WorldDsSendBlocker.IDENTITY_TAKEN -> R.string.transfer_send_identity_taken
@@ -498,5 +498,13 @@ internal fun gameTitle(game: TransferGame): Int = when (game) {
     TransferGame.SUPER_XROS_WARS_BLUE -> R.string.transfer_game_xros_blue
     TransferGame.SUPER_XROS_WARS_RED -> R.string.transfer_game_xros_red
     TransferGame.TIME_STRANGER -> R.string.transfer_time_stranger
+    TransferGame.CYBER_SLEUTH -> R.string.transfer_cyber_sleuth
+}
+
+/** Minimal "where is my save" hint shown while a PC/console save is not linked yet. */
+internal fun saveLocationHint(game: TransferGame?): Int? = when (game) {
+    TransferGame.TIME_STRANGER -> R.string.transfer_hint_time_stranger
+    TransferGame.CYBER_SLEUTH -> R.string.transfer_hint_cyber_sleuth
+    else -> null
 }
 

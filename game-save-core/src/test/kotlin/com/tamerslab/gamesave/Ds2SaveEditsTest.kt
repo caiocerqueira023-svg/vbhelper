@@ -79,7 +79,7 @@ class Ds2SaveEditsTest {
         assertEquals("digimon_world_ds2_nds", observation.gameId)
         assertEquals("ds2-usa-raw-v1", observation.formatProfile)
         assertTrue(observation.copyIntegrity[1] == true)
-        assertEquals(2, observation.activeCount)
+        assertEquals(2, observation.records.count { it.container == SaveContainer.PARTY })
         val coronamon = observation.records.single { it.storedName == "Coronamo" }
         assertEquals(SaveContainer.PARTY, coronamon.container)
         assertEquals(0x9CL, coronamon.nativeSpeciesId)
@@ -113,7 +113,7 @@ class Ds2SaveEditsTest {
         val candidate = edit.candidateBytes
         assertFalse(candidate.contentEquals(source))
         val after = NdsStoryWorldDs2Reader().read(candidate)
-        assertEquals(1, after.activeCount)
+        assertEquals(1, after.records.count { it.container == SaveContainer.PARTY })
         assertEquals("save-local:63", after.records.single().nativeIdentity)
         // party array compaction: the removed identity is gone, the keeper stays
         assertEquals(listOf(0x3FL, 0L), List(2) { index ->
@@ -149,7 +149,7 @@ class Ds2SaveEditsTest {
         val insertion = Ds2SaveEdits.insertRetainedRecord(removed.candidateBytes,
             NdsStoryWorldDs2Reader().read(removed.candidateBytes).contentRevision, base64)
         val after = NdsStoryWorldDs2Reader().read(insertion.candidateBytes)
-        assertEquals(2, after.activeCount)
+        assertEquals(2, after.records.count { it.container == SaveContainer.PARTY })
         assertTrue(after.records.any { it.nativeIdentity == "save-local:64" && it.container == SaveContainer.PARTY })
         assertArrayEquals(removed.candidateBytes, Ds2SaveEdits.restore(insertion.candidateBytes, insertion))
     }
@@ -397,7 +397,6 @@ class Ds2SaveEditsTest {
             NdsStoryCopyIntegrity.seal(image, COPY_STRIDE, profile)
         }
         val observation = NdsStoryWorldDs2Reader().read(bytes)
-        assertTrue(NdsStoryCopySelection.equivalentCopies(observation, 1, 2))
         assertEquals(1, NdsStoryCopySelection.latestCopy(observation))
         assertEquals(1, NdsStoryCopySelection.authoritativeCopy(observation))
         // and the writer can now move a record out, bumping the chosen copy into a unique newest slot
@@ -417,7 +416,7 @@ class Ds2SaveEditsTest {
         assertArrayEquals(bytes, Ds2SaveEdits.restore(edit.candidateBytes, edit))
     }
 
-    @Test fun aTieBetweenDifferentRostersStillHasNoDefensibleCopy() {
+    @Test fun aTieBetweenDifferentRostersResolvesToTheLowestCopyAndStaysEditable() {
         val bytes = fixture().also { image ->
             image.copyOfRange(0, COPY_BYTES).copyInto(image, COPY_STRIDE)
             // copy 2 lost a record the other copy still has: the copies disagree
@@ -434,11 +433,10 @@ class Ds2SaveEditsTest {
             NdsStoryCopyIntegrity.seal(image, COPY_STRIDE, profile)
         }
         val observation = NdsStoryWorldDs2Reader().read(bytes)
-        assertNull(NdsStoryCopySelection.latestCopy(observation))
-        assertNull(NdsStoryCopySelection.authoritativeCopy(observation))
-        assertThrows(IllegalArgumentException::class.java) {
-            Ds2SaveEdits.removeForResearch(bytes, observation.contentRevision, "copy:1:record:1")
-        }
+        assertEquals(1, NdsStoryCopySelection.latestCopy(observation))
+        assertEquals(1, NdsStoryCopySelection.authoritativeCopy(observation))
+        val edit = Ds2SaveEdits.removeForResearch(bytes, observation.contentRevision, "copy:1:record:1")
+        assertArrayEquals(bytes, Ds2SaveEdits.restore(edit.candidateBytes, edit))
     }
     @Test fun corruptHeaderSaveIsNotEditableButStillReadable() {
         val bytes = fixture()

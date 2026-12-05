@@ -1,7 +1,7 @@
 package com.tamerslab.gamesave
 
 enum class ImportBlocker {
-    ADAPTER_VIEW_ONLY, OWNERSHIP_UNVERIFIED, IDENTITY_UNVERIFIED, RECORD_NEEDS_REVIEW,
+    ADAPTER_VIEW_ONLY, OWNERSHIP_UNVERIFIED, IDENTITY_UNVERIFIED,
     AMBIGUOUS_IDENTITY, NATIVE_DATA_MISSING,
 }
 enum class ImportItemAction { NEW_SNAPSHOT, ALREADY_IMPORTED, BLOCKED }
@@ -32,8 +32,12 @@ object SnapshotImportPlanner {
         require(selectedKeys.isNotEmpty() && selectedKeys.distinct().size == selectedKeys.size)
         val records = observation.records.associateBy { it.recordKey }
         require(records.size == observation.records.size && selectedKeys.all { it in records })
+        // The roster the player sees is exactly the newest valid copy; stale copies never decide
+        // import identity or duplicates.
+        val authority = NdsStoryCopySelection.authoritativeCopy(observation)
+        val visible = authority?.let { NdsStoryCopySelection.recordsForCopy(observation, it) } ?: observation.records
         val identityScope = if (observation.capabilities.provisionalSnapshotCopy)
-            observation.records.filter { it.membership == RecordMembership.ACTIVE_RECORD && it.issues.isEmpty() }
+            visible.filter { it.issues.isEmpty() && it.identityEvidenceKey() != null }
             else observation.records
         val duplicates = identityScope.filter { it.identityEvidenceKey() != null }.groupingBy { it.identityEvidenceKey() }
             .eachCount().filterValues { it > 1 }.keys
@@ -44,7 +48,6 @@ object SnapshotImportPlanner {
                 if (ObservationNotice.OWNERSHIP_RESEARCH_PENDING in observation.notices ||
                     record.container == SaveContainer.FARM && ObservationNotice.FARM_RESEARCH_PENDING in observation.notices) add(ImportBlocker.OWNERSHIP_UNVERIFIED)
                 if ((ObservationNotice.IDENTITY_RESEARCH_PENDING in observation.notices && !observation.capabilities.provisionalSnapshotCopy) || record.identityEvidenceKey() == null) add(ImportBlocker.IDENTITY_UNVERIFIED)
-                if (record.membership != RecordMembership.ACTIVE_RECORD || record.issues.isNotEmpty()) add(ImportBlocker.RECORD_NEEDS_REVIEW)
                 if (record.identityEvidenceKey() in duplicates) add(ImportBlocker.AMBIGUOUS_IDENTITY)
                 if (record.nativeRecordBase64.isNullOrEmpty()) add(ImportBlocker.NATIVE_DATA_MISSING)
             }

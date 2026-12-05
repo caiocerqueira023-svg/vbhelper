@@ -45,8 +45,8 @@ data class NativeTransferOrigin(
 )
 
 enum class DestinationBlocker {
-    WRITER_UNAVAILABLE, INSERT_UNSUPPORTED, CONVERSION_UNAVAILABLE, IDENTITY_REVIEW_REQUIRED,
-    POSSIBLE_EXISTING_INDIVIDUAL, SOURCE_RECORD_UNCERTAIN, NATIVE_DATA_MISSING, FARM_OUT_OF_SCOPE,
+    WRITER_UNAVAILABLE, INSERT_UNSUPPORTED, CONVERSION_UNAVAILABLE,
+    POSSIBLE_EXISTING_INDIVIDUAL, NATIVE_DATA_MISSING, FARM_OUT_OF_SCOPE,
     PROGRESS_CONTEXT_UNAVAILABLE, NATIVE_ANCHOR_UNAVAILABLE, NATIVE_PROGRESS_UNRESOLVED,
     DESTINATION_RECORD_CHANGED, PROGRESS_MAPPING_UNAVAILABLE, BATCH_IDENTITY_CONFLICT,
 }
@@ -109,15 +109,19 @@ object DestinationPreviewPlanner {
         container: SaveContainer, extraBlockers: Set<DestinationBlocker> = emptySet()): DestinationPreview {
         require(origin.individualId.isNotBlank() && origin.snapshotKey.isNotBlank() && destinationKey.isNotBlank())
         require(origin.codecVersion > 0 && destination.codecVersion > 0)
+        // Match against the roster the player sees (newest valid copy), never stale duplicates.
+        val destinationAuthority = NdsStoryCopySelection.authoritativeCopy(destination)
+        val destinationRecords = destinationAuthority?.let { NdsStoryCopySelection.recordsForCopy(destination, it) }
+            ?: destination.records
         val same = origin.gameId == destination.gameId && origin.formatProfile == destination.formatProfile &&
             origin.codecVersion == destination.codecVersion
         val identity = origin.record.identityEvidenceKey()
-        val matches = if (same && identity != null) destination.records.count { it.identityEvidenceKey() == identity } else 0
+        val matches = if (same && identity != null) destinationRecords.count { it.identityEvidenceKey() == identity } else 0
         val originBytes = origin.record.nativeRecordBase64
         // A record that still matches the candidate identity but no longer matches retained bytes
-        // is a destination change requiring review, not a merge proposal.
+        // is a destination change, not a merge proposal.
         val differing = if (same && identity != null && originBytes != null)
-            destination.records.count { it.identityEvidenceKey() == identity &&
+            destinationRecords.count { it.identityEvidenceKey() == identity &&
                 it.nativeRecordBase64 != null && it.nativeRecordBase64 != originBytes }
         else 0
         val context = origin.progress
@@ -136,10 +140,7 @@ object DestinationPreviewPlanner {
             add(DestinationBlocker.WRITER_UNAVAILABLE)
             if (!destination.capabilities.canInsert) add(DestinationBlocker.INSERT_UNSUPPORTED)
             if (!same) add(DestinationBlocker.CONVERSION_UNAVAILABLE)
-            if (origin.provisionalIdentity) add(DestinationBlocker.IDENTITY_REVIEW_REQUIRED)
             if (matches > 0) add(DestinationBlocker.POSSIBLE_EXISTING_INDIVIDUAL)
-            if (origin.record.membership != RecordMembership.ACTIVE_RECORD || origin.record.issues.isNotEmpty())
-                add(DestinationBlocker.SOURCE_RECORD_UNCERTAIN)
             if (origin.record.nativeRecordBase64.isNullOrBlank()) add(DestinationBlocker.NATIVE_DATA_MISSING)
             if (container == SaveContainer.FARM || origin.record.container == SaveContainer.FARM)
                 add(DestinationBlocker.FARM_OUT_OF_SCOPE)
@@ -164,7 +165,7 @@ object DestinationPreviewPlanner {
             origin.gameId, origin.formatProfile, origin.codecVersion, origin.provisionalIdentity,
             origin.record.recordKey, origin.record.container, origin.record.position, origin.record.nativeSpeciesId,
             origin.record.storedName, origin.record.level, origin.record.personalityId, origin.record.identityCandidate,
-            origin.record.nativeIdentity, origin.record.membership, origin.record.issues, origin.record.totalExp,
+            origin.record.nativeIdentity, origin.record.issues, origin.record.totalExp,
             origin.record.talentRaw, origin.record.bondRaw, origin.record.previousSpeciesIds, origin.record.nativeRecordBase64,
             origin.record.nativeParameters,
             context?.accountRevision, context?.latestAppDeltaId, context?.latestNativeSnapshotId, context?.recordedChanges,

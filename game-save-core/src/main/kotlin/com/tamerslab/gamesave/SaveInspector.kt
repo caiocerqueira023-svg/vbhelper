@@ -36,7 +36,6 @@ fun main(args: Array<String>) {
         val result = IdentityEvidenceComparison.compare(read(args[1]), read(args[2]))
         println("same_revision=${result.sameRevision} candidate_pairs=${result.candidates.size} ambiguous_candidates=${result.ambiguousCandidates}")
         println("only_before=${result.onlyBefore} only_after=${result.onlyAfter} missing_before=${result.missingCandidatesBefore} missing_after=${result.missingCandidatesAfter}")
-        println("review_before=${result.reviewRecordsBefore} review_after=${result.reviewRecordsAfter}")
         ObservedField.entries.forEach { field ->
             println("changed_${field.name.lowercase()}=${result.candidates.count { field in it.changedFields }}")
         }
@@ -45,10 +44,10 @@ fun main(args: Array<String>) {
     }
     val observation = read(args[0])
     println("game=${observation.gameId} profile=${observation.formatProfile} codec=${observation.codecVersion}")
-    println("active=${observation.activeCount} review=${observation.reviewCount}")
+    println("records=${observation.records.size}")
     SaveContainer.entries.forEach { container ->
         val records = observation.records.filter { it.container == container }
-        println("${container.name.lowercase()}: active=${records.count { it.membership == RecordMembership.ACTIVE_RECORD }} review=${records.count { it.membership == RecordMembership.NEEDS_REVIEW }}")
+        println("${container.name.lowercase()}: records=${records.size}")
     }
     println(if (observation.capabilities.provisionalSnapshotCopy)
         "capabilities=provisional-snapshot-copy; import-policy-restrictions-apply; identity-review-required; game-writes-disabled"
@@ -145,7 +144,7 @@ internal fun editActivateSummary(sourceFile: String, outputDirectory: String, se
 
     return listOf(
         "edit=activate selector=$selector flag_bytes=4 diff_bytes=$diffBytes diff_outside_window=$outsideFlag",
-        "reread_active=${rereadRecord?.membership == RecordMembership.ACTIVE_RECORD} records=${reread.records.size}",
+        "reread_present=${rereadRecord != null} records=${reread.records.size}",
         "writes_to_source=false output_files=1",
     )
 }
@@ -159,8 +158,8 @@ private fun resolveSelector(observation: SaveObservation, selector: String): Str
         "party", "bank" -> {
             val container = if (parts[0] == "party") SaveContainer.PARTY else SaveContainer.BANK
             observation.records.singleOrNull {
-                it.container == container && it.position == number && it.membership == RecordMembership.ACTIVE_RECORD
-            }?.recordKey ?: throw IllegalArgumentException("No active $selector record in this document")
+                it.container == container && it.position == number
+            }?.recordKey ?: throw IllegalArgumentException("No $selector record in this document")
         }
         "inactive" -> {
             val reactivatable = observation.records.filter {
@@ -263,7 +262,6 @@ private fun recoverySummary(transitions: List<TransferJournalState>, detail: Str
 /** Desktop planning probe uses synthetic local keys, never creates real app identities or import receipts. */
 internal fun destinationPlanningSummary(origin: SaveObservation, destination: SaveObservation): List<String> {
     val records = origin.records.filter { it.container != SaveContainer.FARM &&
-        it.membership == RecordMembership.ACTIVE_RECORD && it.issues.isEmpty() &&
         it.identityEvidenceKey() != null && !it.nativeRecordBase64.isNullOrBlank() }
     val previews = records.mapIndexed { index, record ->
         DestinationPreviewPlanner.preview(NativeTransferOrigin("probe:$index", "probe:$index", origin.contentRevision,

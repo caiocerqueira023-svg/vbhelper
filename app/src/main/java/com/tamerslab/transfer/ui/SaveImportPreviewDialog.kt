@@ -104,7 +104,6 @@ internal fun SaveImportPreviewDialog(request: ImportPreviewRequest, repository: 
                                     ImportBlocker.ADAPTER_VIEW_ONLY -> R.string.transfer_import_block_adapter
                                     ImportBlocker.OWNERSHIP_UNVERIFIED -> R.string.transfer_import_block_ownership
                                     ImportBlocker.IDENTITY_UNVERIFIED -> R.string.transfer_import_block_identity
-                                    ImportBlocker.RECORD_NEEDS_REVIEW -> R.string.transfer_import_block_record
                                     ImportBlocker.AMBIGUOUS_IDENTITY -> R.string.transfer_import_block_ambiguous
                                     ImportBlocker.NATIVE_DATA_MISSING -> R.string.transfer_import_block_native
                                 }), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

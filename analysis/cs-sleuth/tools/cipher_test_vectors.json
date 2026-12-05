@@ -1,0 +1,41 @@
+{
+  "note": "plaintext(i) functions are described in the name",
+  "vectors": [
+    {
+      "name": "game_0x1000",
+      "dynamic_key_hex": "0x6E6F6D696C694C40",
+      "size": 4096,
+      "plain_sha256": "7486da8f1e13943fae21a0b043f1e99640d7d8ebafb25266478b5cddae1272b5",
+      "cipher_sha256": "0ebf04d3df82625365eb5ea8a0421e44f3ebb446d7000594ece809e6277e739d",
+      "cipher_first16": "edd418fae7444d3aa57e88853f2d7f44",
+      "cipher_last16": "339dcad06fe1d9c44398ebe6167375df"
+    },
+    {
+      "name": "slot_0x310",
+      "dynamic_key_hex": "0x6E6F6D6F6B6F5440",
+      "size": 784,
+      "plain_sha256": "a89991c616d4977aaea4e2575cf9f01e27a41a3cc0d2d8e5a7c53aa36e242dbe",
+      "cipher_sha256": "eb6adf33db933cac008b83025a214bf05c6ffd634c8ed3d4605a807f7eb5ae69",
+      "cipher_first16": "3eb984533a2cdbd3b671c364fa9b4b0b",
+      "cipher_last16": "a1876b86e10b3faefc7f2f0b7cfb0249"
+    },
+    {
+      "name": "system_0x100",
+      "dynamic_key_hex": "0x6E6F6D6F67614440",
+      "size": 256,
+      "plain_sha256": "cd6816b77f68d70001fc3eaa4d42bdd67cb5973b3151cc5292ecc02a3daac6ab",
+      "cipher_sha256": "1ba73c6ca78be04fed95de012531721f94ee91b71c5ed4f42d96d20e9791a517",
+      "cipher_first16": "7240f1db1b24310b8cb33d395a3cb3c6",
+      "cipher_last16": "a3720e40716be04d12c268d49077b8d7"
+    },
+    {
+      "name": "game_real_size",
+      "dynamic_key_hex": "0x6E6F6D696C694C40",
+      "size": 843600,
+      "plain_sha256": "7b7fea850084fb5332fb6ff28b2d8514d2a4c633bb5bc16aa94064a95fadd622",
+      "cipher_sha256": "56ce777b333cf988e53752faf97c653f5ad02c9cb756b89e664593e2ab5a4273",
+      "cipher_first16": "efc8528e0ea838cb458c21b39f0fdb9a",
+      "cipher_last16": "9a289bc3dfdae33193835013326f5893"
+    }
+  ]
+}

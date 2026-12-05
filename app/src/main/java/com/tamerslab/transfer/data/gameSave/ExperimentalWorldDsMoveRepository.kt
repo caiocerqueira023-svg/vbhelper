@@ -19,26 +19,23 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.UUID
 
-enum class WorldDsMoveBlocker { FORMAT, REVIEW, LAST_PARTY_MEMBER, COPY_DIVERGENCE, ONLY_IN_OLDER_COPY, DESTINATION_FULL, WRITE_ACCESS, STALE }
+enum class WorldDsMoveBlocker { FORMAT, LAST_PARTY_MEMBER, COPY_DIVERGENCE, ONLY_IN_OLDER_COPY, DESTINATION_FULL, WRITE_ACCESS, STALE }
 class WorldDsMoveRecoveryRequired : IllegalStateException("Native move requires recovery; retained backups are available")
 data class ExperimentalWorldDsMoveResult(val individualId: String, val materialized: Boolean)
 data class GameMoveBackup(val operationId: String, val sourceLabel: String?, val createdAt: Long)
 
 /**
- * The newest valid copy (or an explicit user-reviewed copy) is the authority. Older copies may be
- * stale, carry different bytes, or omit the individual; they are repaired or cleared on write but
- * never decide whether the move is allowed. With no defensible authority, the legacy rule remains:
- * all populated copies that contain the identity must agree exactly.
+ * The newest valid copy is the authority. Older copies may be stale, carry different bytes, or
+ * omit the individual; they are repaired or cleared on write but never decide whether a move is
+ * allowed.
  */
 internal object WorldDsMoveCopyPolicy {
     fun resolve(observation: SaveObservation, record: ObservedDigimon): ObservedDigimon? {
         val identity = record.nativeIdentity ?: return null
         val authority = WorldDsCopySelection.authoritativeCopy(observation)
-        if (authority != null) {
-            return WorldDsCopySelection.recordsForCopy(observation, authority)
-                .singleOrNull { it.nativeIdentity == identity && !it.nativeRecordBase64.isNullOrEmpty() }
-        }
-        return record.takeIf { consistent(observation, it) }
+            ?: return record.takeIf { !it.nativeRecordBase64.isNullOrEmpty() }
+        return WorldDsCopySelection.recordsForCopy(observation, authority)
+            .singleOrNull { it.nativeIdentity == identity && !it.nativeRecordBase64.isNullOrEmpty() }
     }
 
     /** True only when the identity exists elsewhere but the authoritative copy no longer owns it. */
@@ -48,40 +45,16 @@ internal object WorldDsMoveCopyPolicy {
         return WorldDsCopySelection.recordsForCopy(observation, authority).none { it.nativeIdentity == identity } &&
             observation.records.any { it.nativeIdentity == identity }
     }
-
-    /** Legacy all-copy agreement, used when no newest/reviewed copy can be determined. */
-    fun consistent(observation: SaveObservation, record: ObservedDigimon): Boolean {
-        val identity = record.nativeIdentity ?: return false
-        val bytes = record.nativeRecordBase64 ?: return false
-        val counterparts = observation.records.filter { it.nativeIdentity == identity }
-        if (counterparts.isEmpty()) return false
-        val base64 = counterparts.mapNotNull { it.nativeRecordBase64 }
-        return counterparts.all { it.container == record.container } &&
-            base64.size == counterparts.size && base64.distinct().size == 1 && base64.contains(bytes) &&
-            counterparts.any { it.nativeParameters?.saveBlock == record.nativeParameters?.saveBlock }
-    }
 }
 
 /**
- * Which records the storage move accepts: any party member or unreferenced storage record whose live
- * ownership is ordinary. Flags that only describe the source image (copy ambiguity, unusual values,
- * unmapped name glyphs) never block a move; the exact bytes are preserved either way.
+ * Which records the storage move accepts: any record the native writer can detach from the save.
+ * Research flags never block a move; the exact bytes are preserved and verified by the writer.
  */
 internal object WorldDsMoveRecordPolicy {
-    private val imageOnlyIssues = setOf(RecordIssue.AMBIGUOUS_SAVE_BLOCK, RecordIssue.IMPLAUSIBLE_VALUES,
-        RecordIssue.UNKNOWN_NAME_CODES)
-
-    fun removable(record: ObservedDigimon, farmRecordsMovable: Boolean = false): Boolean {
-        if (record.nativeIdentity == null) return false
-        val content = record.issues.filterNot { it in imageOnlyIssues }
-        return when (record.container) {
-            SaveContainer.PARTY -> content.isEmpty()
-            SaveContainer.UNASSIGNED -> content.isNotEmpty() && content.all { it == RecordIssue.UNASSIGNED_LOCATION }
-            // Only layouts whose editor clears the farm reference take part in native transfer.
-            SaveContainer.FARM -> farmRecordsMovable && content.isEmpty()
-            else -> false
-        }
-    }
+    fun removable(record: ObservedDigimon): Boolean =
+        record.nativeIdentity != null &&
+            record.container in setOf(SaveContainer.PARTY, SaveContainer.FARM, SaveContainer.UNASSIGNED)
 
     /** Only the authoritative copy decides last-member safety; stale copies never mask or create a block. */
     fun keepsUsableRecord(observation: SaveObservation, record: ObservedDigimon): Boolean {
@@ -100,25 +73,22 @@ internal object WorldDsMoveRecordPolicy {
 
     /** The game must keep one usable Digimon after a move; a party removal additionally keeps the party non-empty. */
     fun keepsUsableRecord(records: List<ObservedDigimon>, record: ObservedDigimon): Boolean {
-        val usableParty = records.filter {
-            it.container == SaveContainer.PARTY && it.issues.all { issue -> issue == RecordIssue.AMBIGUOUS_SAVE_BLOCK }
-        }
-        // Every populated save copy repeats each record; usable Digimon are counted by identity, never per copy.
-        val party = usableParty.mapNotNull { it.nativeIdentity }.distinct().size
-        val farm = records.filter {
-            it.container == SaveContainer.FARM && it.issues.all { issue -> issue == RecordIssue.AMBIGUOUS_SAVE_BLOCK }
-        }.mapNotNull { it.nativeIdentity }.distinct().size
+        // Live ownership states (guest, lent, egg, cross-DS) are not usable as the last remaining
+        // Digimon; the writer keeps the same rule from the native flags.
+        val unusable = setOf(RecordIssue.GUEST_RECORD, RecordIssue.LENT_RECORD,
+            RecordIssue.EGG_RECORD, RecordIssue.FOREIGN_RECORD)
+        fun usable(container: SaveContainer): List<String?> = records.filter {
+            it.container == container && it.issues.none { issue -> issue in unusable }
+        }.mapNotNull { it.nativeIdentity }.distinct()
+        val party = usable(SaveContainer.PARTY).size
+        val farm = usable(SaveContainer.FARM).size
         if (record.container == SaveContainer.PARTY) return party > 1
         if (record.container == SaveContainer.FARM) return party + farm > 1
-        val storage = records.filter {
-            it.container == SaveContainer.UNASSIGNED &&
-                it.issues.all { issue -> issue == RecordIssue.AMBIGUOUS_SAVE_BLOCK || issue == RecordIssue.UNASSIGNED_LOCATION }
-        }.mapNotNull { it.nativeIdentity }.distinct().size
+        val storage = usable(SaveContainer.UNASSIGNED).size + usable(SaveContainer.BANK).size
         return party + storage > 1
     }
 
-    /** Admission accepts exactly the storage records removal accepts; farm residency and live
-     *  ownership flags stay writer guards that need their own semantics. */
+    /** Admission accepts exactly the storage records removal accepts. */
     fun admissible(record: ObservedDigimon): Boolean =
         record.container == SaveContainer.UNASSIGNED && removable(record)
 }
@@ -146,8 +116,8 @@ class ExperimentalWorldDsMoveRepository(
         GameImportAcquisitionRepository.productionProfiles.firstOrNull { it.matches(observation) }
 
     /** The verified native editor for one observation's layout (World DS or Dawn/Dusk). */
-    private fun editorFor(observation: SaveObservation): NdsStorySaveEditor =
-        requireNotNull(NdsStorySaveEditors.forObservation(observation)) { "No native editor for this game save" }
+    private fun editorFor(observation: SaveObservation): NativeSaveEditor =
+        requireNotNull(NativeSaveEditors.forObservation(observation)) { "No native editor for this game save" }
 
     suspend fun backups(): List<GameMoveBackup> = journal.records().sortedByDescending { it.createdAt }.map {
         GameMoveBackup(it.operationId, db.linkedGameSaveDao().get(it.sourceId)?.label, it.createdAt)
@@ -163,6 +133,7 @@ class ExperimentalWorldDsMoveRepository(
     fun blocker(view: LinkedSaveView, record: ObservedDigimon): WorldDsMoveBlocker? {
         val observation = view.observation ?: return WorldDsMoveBlocker.FORMAT
         if (profileFor(observation) == null) return WorldDsMoveBlocker.FORMAT
+        val editor = NativeSaveEditors.forObservation(observation) ?: return WorldDsMoveBlocker.FORMAT
         // Only removal-capable titles may leave the game; insert-only writers are send-only.
         if (!TransferGameCapabilities.hasWiredMover(TransferGameCatalog.identify(observation.gameId, view.source.displayName))) {
             return WorldDsMoveBlocker.FORMAT
@@ -171,8 +142,7 @@ class ExperimentalWorldDsMoveRepository(
         val resolved = WorldDsMoveCopyPolicy.resolve(observation, record)
             ?: return if (WorldDsMoveCopyPolicy.onlyOutsideAuthority(observation, record))
                 WorldDsMoveBlocker.ONLY_IN_OLDER_COPY else WorldDsMoveBlocker.COPY_DIVERGENCE
-        val farmRecordsMovable = NdsStoryProfiles.forObservation(observation)?.farmRecordsMovable == true
-        if (!WorldDsMoveRecordPolicy.removable(resolved, farmRecordsMovable)) return WorldDsMoveBlocker.REVIEW
+        if (!editor.supportsRemoval(resolved)) return WorldDsMoveBlocker.FORMAT
         if (!WorldDsMoveRecordPolicy.keepsUsableRecord(observation, resolved)) return WorldDsMoveBlocker.LAST_PARTY_MEMBER
         if (!writer.canWrite(view.source.documentUri, view.source.grantUri)) return WorldDsMoveBlocker.WRITE_ACCESS
         return null
@@ -185,7 +155,7 @@ class ExperimentalWorldDsMoveRepository(
         val resolved = WorldDsMoveCopyPolicy.resolve(observation, record)
             ?: return if (WorldDsMoveCopyPolicy.onlyOutsideAuthority(observation, record))
                 WorldDsMoveBlocker.ONLY_IN_OLDER_COPY else WorldDsMoveBlocker.COPY_DIVERGENCE
-        if (!WorldDsMoveRecordPolicy.admissible(resolved)) return WorldDsMoveBlocker.REVIEW
+        if (!WorldDsMoveRecordPolicy.admissible(resolved)) return WorldDsMoveBlocker.FORMAT
         if (!WorldDsMoveRecordPolicy.hasFreePartySlot(observation, resolved)) return WorldDsMoveBlocker.DESTINATION_FULL
         if (!writer.canWrite(view.source.documentUri, view.source.grantUri)) return WorldDsMoveBlocker.WRITE_ACCESS
         return null
@@ -325,7 +295,7 @@ class ExperimentalWorldDsMoveRepository(
                     val candidate = admissions.candidate(operation.operationId)
                     try {
                         check(hash(original) == operation.sourceRevision && hash(candidate) == operation.candidateRevision)
-                        val editor = requireNotNull(NdsStorySaveEditors.forObservation(operation.observation))
+                        val editor = requireNotNull(NativeSaveEditors.forObservation(operation.observation))
                         val rebuilt = editor.admitToParty(original, operation.sourceRevision, operation.record.recordKey)
                         check(rebuilt.candidateBytes.contentEquals(candidate))
                     } finally { original.fill(0); candidate.fill(0) }
@@ -351,7 +321,7 @@ class ExperimentalWorldDsMoveRepository(
                     val candidate = journal.candidate(operation.operationId)
                     try {
                         check(hash(original) == operation.sourceRevision && hash(candidate) == operation.candidateRevision)
-                        val editor = requireNotNull(NdsStorySaveEditors.forObservation(operation.observation))
+                        val editor = requireNotNull(NativeSaveEditors.forObservation(operation.observation))
                         val rebuilt = editor.removeRecord(original, operation.sourceRevision, operation.record.recordKey)
                         check(rebuilt.candidateBytes.contentEquals(candidate))
                         val snapshot = try {
@@ -371,7 +341,7 @@ class ExperimentalWorldDsMoveRepository(
 
     private suspend fun acquire(operation: ExperimentalMoveRecord, original: ByteArray): Long = db.withTransaction {
         val profile = requireNotNull(profileFor(operation.observation))
-        val decoded = requireNotNull(NdsStorySaveEditors.forObservation(operation.observation)).read(original)
+        val decoded = requireNotNull(NativeSaveEditors.forObservation(operation.observation)).read(original)
         check(profile.matches(decoded) && decoded.contentRevision == operation.sourceRevision)
         // The journaled record was reviewed against a selected copy; the raw image may still flag its
         // blocks as ambiguous. Only the record's own content must match, never its review state.

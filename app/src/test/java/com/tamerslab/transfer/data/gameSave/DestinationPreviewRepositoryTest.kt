@@ -6,8 +6,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class DestinationPreviewRepositoryTest {
-    private val record = ObservedDigimon("bank:1", SaveContainer.BANK, 1, 1, "Partner", 50, 1, 10,
-        RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+    private val record = ObservedDigimon("bank:1", SaveContainer.BANK, 1, 1, "Partner", 50, 1, 10, nativeRecordBase64 = "AQID")
     private val origin = NativeTransferOrigin("individual", "1", "original", "game", "profile", 1, record, true)
     private val destination = SaveObservation("game", "profile", 1, "revision", emptyList(), emptyList())
 

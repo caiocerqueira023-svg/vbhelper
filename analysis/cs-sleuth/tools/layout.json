@@ -1,0 +1,764 @@
+{
+  "leaf_struct_sizes": {
+    "Digimon": 564,
+    "BankSaveEntry": 576,
+    "FarmSaveEntry": 580,
+    "SaveBattleBox": 6380,
+    "SettingsData": 132,
+    "UserStatsData": 380,
+    "OnlineBattleBox_sub1": 172,
+    "PlayerData": 720,
+    "InventoryItem": 24,
+    "DigilineEntry": 760,
+    "DigilineEntry2": 564,
+    "DigiFarmData": 852
+  },
+  "digimon_fields": [
+    {
+      "name": "uniqueId",
+      "offset": 0,
+      "size": 4,
+      "note": "local id of the Digimon in this save"
+    },
+    {
+      "name": "digimonId",
+      "offset": 4,
+      "size": 4,
+      "note": "species id (u32; only low 16 bits used by editors)"
+    },
+    {
+      "name": "element",
+      "offset": 8,
+      "size": 4,
+      "note": "elemental attribute 0..8 (Neutral..Dark)"
+    },
+    {
+      "name": "type",
+      "offset": 12,
+      "size": 4,
+      "note": "0 Free / 1 Virus / 2 Vaccine / 3 Data"
+    },
+    {
+      "name": "stage",
+      "offset": 16,
+      "size": 4,
+      "note": "0 Egg 1 TrainingI 2 TrainingII 3 Rookie 4 Champion 5 Ultimate 6 Mega 7 Ultra 8 Armor 9 Boss"
+    },
+    {
+      "name": "name",
+      "offset": 20,
+      "size": 72,
+      "note": "ASCII, NUL padded"
+    },
+    {
+      "name": "memoryCost",
+      "offset": 92,
+      "size": 2,
+      "note": "party memory"
+    },
+    {
+      "name": "field19_0x5e",
+      "offset": 94,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "sortType",
+      "offset": 96,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "field23_0x62",
+      "offset": 98,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "sortGeneration",
+      "offset": 100,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "sortName",
+      "offset": 102,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "level",
+      "offset": 104,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "levelCapBonus",
+      "offset": 106,
+      "size": 2,
+      "note": "editor label 'Max LVL'"
+    },
+    {
+      "name": "levelCapBase",
+      "offset": 108,
+      "size": 2,
+      "note": "editor label 'Extra Max LVL'"
+    },
+    {
+      "name": "field32_0x6e",
+      "offset": 110,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "exp",
+      "offset": 112,
+      "size": 4,
+      "note": ""
+    },
+    {
+      "name": "growthType",
+      "offset": 116,
+      "size": 4,
+      "note": "presumably growth-curve id, never written by editors"
+    },
+    {
+      "name": "personality",
+      "offset": 120,
+      "size": 4,
+      "note": "0 none, 1 Durable..8 Searcher"
+    },
+    {
+      "name": "currentHP",
+      "offset": 124,
+      "size": 4,
+      "note": ""
+    },
+    {
+      "name": "baseHP",
+      "offset": 128,
+      "size": 4,
+      "note": "display HP = stored * 10 (per editor)"
+    },
+    {
+      "name": "trainedHP",
+      "offset": 132,
+      "size": 2,
+      "note": "display bonus = stored / 100 (per editor)"
+    },
+    {
+      "name": "field43_0x86",
+      "offset": 134,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "currentSP",
+      "offset": 136,
+      "size": 4,
+      "note": ""
+    },
+    {
+      "name": "baseSP",
+      "offset": 140,
+      "size": 4,
+      "note": ""
+    },
+    {
+      "name": "trainedSP",
+      "offset": 144,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "baseATK",
+      "offset": 146,
+      "size": 2,
+      "note": "stored as baseOff_0x92 in the header"
+    },
+    {
+      "name": "trainedATK",
+      "offset": 148,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "baseDEF",
+      "offset": 150,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "trainedDEF",
+      "offset": 152,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "baseINT",
+      "offset": 154,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "trainedINT",
+      "offset": 156,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "baseSPD",
+      "offset": 158,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "trainedSPD",
+      "offset": 160,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "abi",
+      "offset": 162,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "cam",
+      "offset": 164,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "field58_0xa6",
+      "offset": 166,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "move[6]",
+      "offset": 168,
+      "size": 48,
+      "note": "equipped skills: {u32 kind; u32 skillId}"
+    },
+    {
+      "name": "learnedMoves[20]",
+      "offset": 216,
+      "size": 160,
+      "note": "learned pool"
+    },
+    {
+      "name": "overflowMoves[20]",
+      "offset": 376,
+      "size": 160,
+      "note": "not touched by any editor"
+    },
+    {
+      "name": "supportSkill",
+      "offset": 536,
+      "size": 4,
+      "note": ""
+    },
+    {
+      "name": "numEquipSlots",
+      "offset": 540,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "equip[3]",
+      "offset": 542,
+      "size": 6,
+      "note": "equipment ids"
+    },
+    {
+      "name": "accessory",
+      "offset": 548,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "leaderOfFarm",
+      "offset": 550,
+      "size": 2,
+      "note": "farm leader flag / island index"
+    },
+    {
+      "name": "totalTrainedHP",
+      "offset": 552,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "totalTrainedSP",
+      "offset": 554,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "totalTrainedATK",
+      "offset": 556,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "totalTrainedDEF",
+      "offset": 558,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "totalTrainedINT",
+      "offset": 560,
+      "size": 2,
+      "note": ""
+    },
+    {
+      "name": "totalTrainedSPD",
+      "offset": 562,
+      "size": 2,
+      "note": ""
+    }
+  ],
+  "story_fields": [
+    {
+      "name": "scanData[400]",
+      "offset": 0,
+      "size": 1600,
+      "end": 1600,
+      "note": "per-game scan rate: {u16 speciesId; u16 percent}"
+    },
+    {
+      "name": "bank[300]",
+      "offset": 1600,
+      "size": 172800,
+      "end": 174400,
+      "note": "DigiBank, 300 slots"
+    },
+    {
+      "name": "bankSize",
+      "offset": 174400,
+      "size": 4,
+      "end": 174404,
+      "note": "number of used bank slots"
+    },
+    {
+      "name": "farm[5][10]",
+      "offset": 174404,
+      "size": 29000,
+      "end": 203404,
+      "note": "DigiFarm: 5 islands x 10 residents"
+    },
+    {
+      "name": "party[11]",
+      "offset": 203404,
+      "size": 6336,
+      "end": 209740,
+      "note": "active party, 11 slots"
+    },
+    {
+      "name": "guest[2]",
+      "offset": 209740,
+      "size": 1152,
+      "end": 210892,
+      "note": "temporary story guests"
+    },
+    {
+      "name": "digiFarm",
+      "offset": 210892,
+      "size": 852,
+      "end": 211744,
+      "note": "DigiFarmData: 5 x DigiFarmEntry (0xA8) + 12"
+    },
+    {
+      "name": "inventoryBag[2000]",
+      "offset": 211744,
+      "size": 48000,
+      "end": 259744,
+      "note": "InventoryItem = 24 bytes"
+    },
+    {
+      "name": "inventoryUnk1[100]",
+      "offset": 259744,
+      "size": 2400,
+      "end": 262144,
+      "note": ""
+    },
+    {
+      "name": "inventoryUnk2[100]",
+      "offset": 262144,
+      "size": 2400,
+      "end": 264544,
+      "note": ""
+    },
+    {
+      "name": "pad1",
+      "offset": 264544,
+      "size": 16,
+      "end": 264560,
+      "note": ""
+    },
+    {
+      "name": "player",
+      "offset": 264560,
+      "size": 720,
+      "end": 265280,
+      "note": "PlayerData"
+    },
+    {
+      "name": "hackingSkills[30]",
+      "offset": 265280,
+      "size": 360,
+      "end": 265640,
+      "note": ""
+    },
+    {
+      "name": "pad2",
+      "offset": 265640,
+      "size": 8,
+      "end": 265648,
+      "note": ""
+    },
+    {
+      "name": "questUnk1[350]",
+      "offset": 265648,
+      "size": 8400,
+      "end": 274048,
+      "note": ""
+    },
+    {
+      "name": "questUnk2[350]",
+      "offset": 274048,
+      "size": 2800,
+      "end": 276848,
+      "note": ""
+    },
+    {
+      "name": "questUnk3[350]",
+      "offset": 276848,
+      "size": 2800,
+      "end": 279648,
+      "note": "same 8-byte quest_para_sub2 as questUnk2"
+    },
+    {
+      "name": "questUnk4",
+      "offset": 279648,
+      "size": 64,
+      "end": 279712,
+      "note": ""
+    },
+    {
+      "name": "digiline1[30]",
+      "offset": 279712,
+      "size": 22800,
+      "end": 302512,
+      "note": ""
+    },
+    {
+      "name": "digiline2[30]",
+      "offset": 302512,
+      "size": 22800,
+      "end": 325312,
+      "note": ""
+    },
+    {
+      "name": "digiline3[30]",
+      "offset": 325312,
+      "size": 22800,
+      "end": 348112,
+      "note": ""
+    },
+    {
+      "name": "digilineUnk[90]",
+      "offset": 348112,
+      "size": 360,
+      "end": 348472,
+      "note": ""
+    },
+    {
+      "name": "digiline4[90]",
+      "offset": 348472,
+      "size": 50760,
+      "end": 399232,
+      "note": ""
+    },
+    {
+      "name": "pad3",
+      "offset": 399232,
+      "size": 16,
+      "end": 399248,
+      "note": "modeled as 16; StorySave stride 0x617A0 implies 0x20 (16 bytes unmodeled)"
+    }
+  ],
+  "story_size_modeled": 399248,
+  "story_stride_switch": 399264,
+  "story_stride_pc": 399248,
+  "file_size_switch": 843600,
+  "file_size_pc": 843568,
+  "story_unmodeled_tail": 16,
+  "savegame_fields": [
+    {
+      "name": "version",
+      "offset": 0,
+      "size": 4,
+      "end": 4,
+      "note": "0x13 (19) on a freshly created PC save"
+    },
+    {
+      "name": "flags[626]",
+      "offset": 4,
+      "size": 2504,
+      "end": 2508,
+      "note": "story/achievement flag bitfield"
+    },
+    {
+      "name": "seenData[400]",
+      "offset": 2508,
+      "size": 3200,
+      "end": 5708,
+      "note": "Field Guide: {u32 entryId; u16 seenState; u16 pad}"
+    },
+    {
+      "name": "work[100]",
+      "offset": 5708,
+      "size": 400,
+      "end": 6108,
+      "note": ""
+    },
+    {
+      "name": "settings",
+      "offset": 6108,
+      "size": 132,
+      "end": 6240,
+      "note": "SettingsData"
+    },
+    {
+      "name": "stats",
+      "offset": 6240,
+      "size": 380,
+      "end": 6620,
+      "note": "UserStatsData"
+    },
+    {
+      "name": "battleBoxData",
+      "offset": 6620,
+      "size": 172,
+      "end": 6792,
+      "note": "OnlineBattleBox_sub1"
+    },
+    {
+      "name": "battleBoxes[6]",
+      "offset": 6792,
+      "size": 38280,
+      "end": 45072,
+      "note": "SaveBattleBox = 0x2C + 11 x BankSaveEntry"
+    },
+    {
+      "name": "saveCS",
+      "offset": 45072,
+      "size": 399264,
+      "end": 444336,
+      "note": "StorySave (Cyber Sleuth)"
+    },
+    {
+      "name": "saveHM",
+      "offset": 444336,
+      "size": 399264,
+      "end": 843600,
+      "note": "StorySave (Hacker's Memory)"
+    }
+  ],
+  "file_size_pc_hex": "0xcdf30",
+  "file_size_switch_hex": "0xcdf50",
+  "cross_checks": {
+    "CS_party0": {
+      "computed": "0x3ca9c",
+      "expected": "0x3ca9c",
+      "ok": true
+    },
+    "CS_inventory": {
+      "computed": "0x3eb30",
+      "expected": "0x3eb30",
+      "ok": true
+    },
+    "CS_player": {
+      "computed": "0x4b980",
+      "expected": "0x4b980",
+      "ok": true
+    },
+    "HM_party0": {
+      "computed": "0x9e23c",
+      "expected": "0x9e23c",
+      "ok": true
+    },
+    "HM_inventory": {
+      "computed": "0xa02d0",
+      "expected": "0xa02d0",
+      "ok": true
+    },
+    "HM_player": {
+      "computed": "0xad120",
+      "expected": "0xad120",
+      "ok": true
+    }
+  },
+  "absolute_regions": [
+    {
+      "region": "scanData[400]",
+      "story_offset": 0,
+      "cs_abs": 45072,
+      "hm_abs": 444336
+    },
+    {
+      "region": "bank[300]",
+      "story_offset": 1600,
+      "cs_abs": 46672,
+      "hm_abs": 445936
+    },
+    {
+      "region": "bankSize",
+      "story_offset": 174400,
+      "cs_abs": 219472,
+      "hm_abs": 618736
+    },
+    {
+      "region": "farm[5][10]",
+      "story_offset": 174404,
+      "cs_abs": 219476,
+      "hm_abs": 618740
+    },
+    {
+      "region": "party[11]",
+      "story_offset": 203404,
+      "cs_abs": 248476,
+      "hm_abs": 647740
+    },
+    {
+      "region": "guest[2]",
+      "story_offset": 209740,
+      "cs_abs": 254812,
+      "hm_abs": 654076
+    },
+    {
+      "region": "digiFarm",
+      "story_offset": 210892,
+      "cs_abs": 255964,
+      "hm_abs": 655228
+    },
+    {
+      "region": "inventoryBag[2000]",
+      "story_offset": 211744,
+      "cs_abs": 256816,
+      "hm_abs": 656080
+    },
+    {
+      "region": "inventoryUnk1[100]",
+      "story_offset": 259744,
+      "cs_abs": 304816,
+      "hm_abs": 704080
+    },
+    {
+      "region": "inventoryUnk2[100]",
+      "story_offset": 262144,
+      "cs_abs": 307216,
+      "hm_abs": 706480
+    },
+    {
+      "region": "pad1",
+      "story_offset": 264544,
+      "cs_abs": 309616,
+      "hm_abs": 708880
+    },
+    {
+      "region": "player",
+      "story_offset": 264560,
+      "cs_abs": 309632,
+      "hm_abs": 708896
+    },
+    {
+      "region": "hackingSkills[30]",
+      "story_offset": 265280,
+      "cs_abs": 310352,
+      "hm_abs": 709616
+    },
+    {
+      "region": "pad2",
+      "story_offset": 265640,
+      "cs_abs": 310712,
+      "hm_abs": 709976
+    },
+    {
+      "region": "questUnk1[350]",
+      "story_offset": 265648,
+      "cs_abs": 310720,
+      "hm_abs": 709984
+    },
+    {
+      "region": "questUnk2[350]",
+      "story_offset": 274048,
+      "cs_abs": 319120,
+      "hm_abs": 718384
+    },
+    {
+      "region": "questUnk3[350]",
+      "story_offset": 276848,
+      "cs_abs": 321920,
+      "hm_abs": 721184
+    },
+    {
+      "region": "questUnk4",
+      "story_offset": 279648,
+      "cs_abs": 324720,
+      "hm_abs": 723984
+    },
+    {
+      "region": "digiline1[30]",
+      "story_offset": 279712,
+      "cs_abs": 324784,
+      "hm_abs": 724048
+    },
+    {
+      "region": "digiline2[30]",
+      "story_offset": 302512,
+      "cs_abs": 347584,
+      "hm_abs": 746848
+    },
+    {
+      "region": "digiline3[30]",
+      "story_offset": 325312,
+      "cs_abs": 370384,
+      "hm_abs": 769648
+    },
+    {
+      "region": "digilineUnk[90]",
+      "story_offset": 348112,
+      "cs_abs": 393184,
+      "hm_abs": 792448
+    },
+    {
+      "region": "digiline4[90]",
+      "story_offset": 348472,
+      "cs_abs": 393544,
+      "hm_abs": 792808
+    },
+    {
+      "region": "pad3",
+      "story_offset": 399232,
+      "cs_abs": 444304,
+      "hm_abs": 843568
+    }
+  ],
+  "digimon_abs": {
+    "cs_party[0]": 248476,
+    "cs_party[10]": 254236,
+    "cs_bank[0]": 46672,
+    "cs_bank[299]": 218896,
+    "cs_farm[0][0]": 219476,
+    "cs_farm[4][9]": 247896,
+    "cs_guest[0]": 254812,
+    "hm_party[0]": 647740,
+    "hm_bank[0]": 445936,
+    "hm_farm[0][0]": 618740
+  }
+}

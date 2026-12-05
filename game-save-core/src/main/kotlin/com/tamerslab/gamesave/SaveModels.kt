@@ -2,10 +2,19 @@ package com.tamerslab.gamesave
 
 /** A location in one observation, never a permanent Digimon identity. */
 enum class SaveContainer { PARTY, BANK, FARM, UNASSIGNED }
-enum class RecordMembership { ACTIVE_RECORD, NEEDS_REVIEW }
+
+/**
+ * Research notes that explain unusual native bytes. They are diagnostics only: no flag here
+ * restricts moving, sending or acquiring a record.
+ */
 enum class RecordIssue { INACTIVE_BOUNDARY, INACTIVE_TAIL, FARM_OWNERSHIP_UNVERIFIED, MISSING_IDENTITY, DUPLICATE_IDENTITY,
     GUEST_RECORD, LENT_RECORD, EGG_RECORD, FOREIGN_RECORD, CONFLICTING_LOCATION, UNKNOWN_NAME_CODES, UNASSIGNED_LOCATION, AMBIGUOUS_SAVE_BLOCK,
     IMPLAUSIBLE_VALUES }
+
+/**
+ * Legacy markers kept only so observations cached by older builds still deserialize. The app no
+ * longer emits or displays save-copy review markers: the newest valid copy is always used.
+ */
 enum class ObservationNotice { OWNERSHIP_RESEARCH_PENDING, SPECIES_MAPPING_PENDING, FARM_RESEARCH_PENDING, IDENTITY_RESEARCH_PENDING,
     SAVE_INTEGRITY_UNVERIFIED, SAVE_BLOCK_SELECTION_REQUIRED, SAVE_COPY_AUTO_SELECTED, SAVE_COPY_USER_CONFIRMED }
 enum class SaveReadFailure { UNSUPPORTED_FORMAT, INVALID_CONTAINER, UNRECOGNIZED_LAYOUT, INPUT_TOO_LARGE, AMBIGUOUS_FORMAT }
@@ -42,7 +51,6 @@ data class ObservedDigimon(
     val level: Int,
     val personalityId: Int?,
     val identityCandidate: Long,
-    val membership: RecordMembership,
     val issues: List<RecordIssue> = emptyList(),
     val totalExp: Long? = 0,
     val talentRaw: Long? = 0,
@@ -67,10 +75,7 @@ data class SaveObservation(
     val copyIntegrity: Map<Int, Boolean> = emptyMap(),
     /** Byte offset of the save image inside the container; wrappers shift every block base by this much. */
     internal val imageBase: Int = 0,
-) {
-    val activeCount: Int get() = records.count { it.membership == RecordMembership.ACTIVE_RECORD }
-    val reviewCount: Int get() = records.size - activeCount
-}
+)
 
 interface GameSaveReader {
     val gameId: String
@@ -108,10 +113,26 @@ object SaveDiscoveryPolicy {
 
     private fun knownNdsStorySize(bytes: Long): Boolean = ndsStoryRanges.any { bytes in it }
 
+    /**
+     * Cyber Sleuth Complete Edition main saves: PC (Steam, encrypted) 843 568 B and Switch
+     * (plaintext) 843 600 B. Both are known container sizes, so they are candidates under any
+     * name; the `000X.bin` rule below additionally admits entries whose size the folder did not
+     * report.
+     */
+    private val cyberSleuthSizes: Set<Long> = setOf(
+        CyberSleuthSaveReader.FILE_BYTES_PC.toLong(),
+        CyberSleuthSaveReader.FILE_BYTES_SWITCH.toLong(),
+    )
+
+    private fun knownCyberSleuthSize(bytes: Long): Boolean = bytes in cyberSleuthSizes
+
     fun isCandidate(name: String, bytes: Long?): Boolean =
         (Regex("[0-9]{4}\\.bin", RegexOption.IGNORE_CASE).matches(name) &&
-            (bytes == null || bytes == TimeStrangerSaveReader.FILE_BYTES.toLong())) ||
-            (bytes != null && knownNdsStorySize(bytes)) ||
+            (bytes == null ||
+                bytes == TimeStrangerSaveReader.FILE_BYTES.toLong() ||
+                (bytes in 1025L..TimeStrangerSaveReader.FILE_BYTES.toLong()) ||
+                knownCyberSleuthSize(bytes))) ||
+            (bytes != null && (knownNdsStorySize(bytes) || knownCyberSleuthSize(bytes))) ||
             (name.length > 4 && (name.endsWith(".sav", ignoreCase = true) || name.endsWith(".dsv", ignoreCase = true)) &&
                 (bytes == null || knownNdsStorySize(bytes)))
 }

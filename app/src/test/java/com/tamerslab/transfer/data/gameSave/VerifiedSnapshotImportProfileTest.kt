@@ -9,7 +9,7 @@ class VerifiedSnapshotImportProfileTest {
     private val profile = VerifiedSnapshotImportProfile("fixture", "fixture-v1", 1, "controlled-fixture-id-v1",
         mapOf(16 to DigimonPersonalityType.COMPASSIONATE))
     private val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 10, "Name", 42, 16,
-        123, RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+        123, nativeRecordBase64 = "AQID")
     private val observation = SaveObservation("fixture", "fixture-v1", 1, "a".repeat(64), listOf(record),
         emptyList(), SaveCapabilities(canImportSnapshot = true))
 
@@ -32,8 +32,17 @@ class VerifiedSnapshotImportProfileTest {
     @Test fun productionSnapshotPolicyDoesNotClaimVerifiedNativeIdentityOrFarmSupport() {
         val policy = GameImportAcquisitionRepository.productionProfiles.single { it.gameId == TimeStrangerSaveReader.GAME_ID }
         assertTrue(policy.provisionalIdentity)
-        assertEquals(setOf(SaveContainer.PARTY, SaveContainer.BANK), policy.allowedSnapshotContainers)
+        assertEquals("time-stranger-record-hash-v1", policy.identityScheme)
+        assertEquals(setOf(SaveContainer.PARTY, SaveContainer.BANK, SaveContainer.FARM),
+            policy.allowedSnapshotContainers)
         assertEquals(TimeStrangerSaveReader.GAME_ID, policy.gameId)
+        val cs = GameImportAcquisitionRepository.productionProfiles.single {
+            it.gameId == com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID
+        }
+        assertTrue(cs.provisionalIdentity)
+        assertTrue(cs.appPersonalityOnly)
+        assertEquals(setOf(SaveContainer.PARTY, SaveContainer.BANK, SaveContainer.FARM),
+            cs.allowedSnapshotContainers)
     }
     @Test fun lostEvolutionProfileImportsPartyAndFarmResidents() {
         val policy = GameImportAcquisitionRepository.productionProfiles.single {
@@ -61,8 +70,9 @@ class VerifiedSnapshotImportProfileTest {
         val native = record.copy(personalityId = null, nativeIdentity = "save-local:7")
         assertTrue(policy.appPersonalityOnly)
         assertFalse(policy.crossSourceIdentityReview)
+        // App-personality-only formats ignore the native field entirely (absent or another game's id).
         assertTrue(policy.supportsPersonality(native))
-        assertFalse(policy.supportsPersonality(record))
+        assertTrue(policy.supportsPersonality(record))
         assertEquals(policy.initialAppPersonality(native, "individual"), policy.initialAppPersonality(native, "individual"))
         assertNull(native.personalityId)
         assertTrue(policy.provisionalIdentity)

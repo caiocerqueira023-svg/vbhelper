@@ -46,7 +46,6 @@ import com.tamerslab.components.VitalSectionBar
 import com.tamerslab.components.showAppFeedback
 import com.tamerslab.di.TamersLabApplication
 import com.tamerslab.gamesave.ObservationNotice
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.navigation.NavigationItems
 import com.tamerslab.navigation.TransferGame
@@ -89,7 +88,6 @@ fun TransferScreen(showHeader: Boolean = true) {
     var relinkId by rememberSaveable { mutableStateOf<String?>(null) }
     var expandedSources by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var comparisonId by rememberSaveable { mutableStateOf<String?>(null) }
-    var copyReviewId by rememberSaveable { mutableStateOf<String?>(null) }
     var repairPc by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<LinkedSaveView?>(null) }
     var unlinkTarget by remember { mutableStateOf<LinkedSaveView?>(null) }
@@ -267,7 +265,6 @@ fun TransferScreen(showHeader: Boolean = true) {
                             expanded = expanded,
                             onToggleRoster = { expandedSources = if (expanded) expandedSources - id else expandedSources + id },
                              onCompare = { comparisonId = id },
-                             onReviewCopy = { copyReviewId = id },
                             canCompare = sources.any { other -> other.source.sourceId != id && compatibleObservations(view, other) },
                             selectedCount = selected.size,
                             onPreviewImport = {
@@ -353,9 +350,6 @@ fun TransferScreen(showHeader: Boolean = true) {
         SourceComparisonDialog(target, sources.filter { it.source.sourceId != comparisonId && compatibleObservations(target, it) },
             onDismiss = { comparisonId = null })
     }
-    sources.firstOrNull { it.source.sourceId == copyReviewId }?.let { target ->
-        WorldDsCopyDialog(target, repository, onDismiss = { copyReviewId = null })
-    }
     importPreviewRequest?.let { request ->
         SaveImportPreviewDialog(request, previewRepository, application.container.gameImportAcquisition,
             onDismiss = { importPreviewRequest = null })
@@ -375,7 +369,6 @@ private fun TransferSourceCard(
     expanded: Boolean,
     onToggleRoster: () -> Unit,
     onCompare: () -> Unit,
-    onReviewCopy: () -> Unit,
     canCompare: Boolean,
     selectedCount: Int,
     onPreviewImport: () -> Unit,
@@ -392,12 +385,7 @@ private fun TransferSourceCard(
         VitalSectionBar(
             title = view.source.label,
             detail = view.observation?.let {
-                val shown = shownRecords(it)
-                stringResource(
-                    R.string.transfer_roster_counts,
-                    shown.count { record -> record.membership == RecordMembership.ACTIVE_RECORD },
-                    shown.count { record -> record.membership != RecordMembership.ACTIVE_RECORD },
-                )
+                stringResource(R.string.transfer_roster_counts, shownRecords(it).size)
             },
         )
         view.observation?.let { observation ->
@@ -446,15 +434,17 @@ private fun TransferSourceCard(
             if (canCompare) TextButton(onClick = onCompare) { Text(stringResource(R.string.transfer_compare)) }
         }
         view.observation?.let { observation ->
-            observation.notices.map { notice -> when (notice) {
+            observation.notices.filterNot {
+                it == ObservationNotice.SAVE_BLOCK_SELECTION_REQUIRED ||
+                    it == ObservationNotice.SAVE_COPY_AUTO_SELECTED ||
+                    it == ObservationNotice.SAVE_COPY_USER_CONFIRMED
+            }.map { notice -> when (notice) {
                 ObservationNotice.SPECIES_MAPPING_PENDING -> R.string.transfer_species_mapping_pending
                 ObservationNotice.OWNERSHIP_RESEARCH_PENDING, ObservationNotice.FARM_RESEARCH_PENDING -> R.string.transfer_ownership_research_pending
                 ObservationNotice.IDENTITY_RESEARCH_PENDING -> R.string.transfer_identity_research_pending
                 ObservationNotice.SAVE_INTEGRITY_UNVERIFIED -> R.string.transfer_integrity_unverified
-                ObservationNotice.SAVE_BLOCK_SELECTION_REQUIRED -> R.string.transfer_save_copy_review
-                ObservationNotice.SAVE_COPY_AUTO_SELECTED -> R.string.transfer_save_copy_auto
-                ObservationNotice.SAVE_COPY_USER_CONFIRMED -> R.string.world_ds_copy_confirmed
-            } }.distinct().forEach { notice ->
+                else -> null
+            } }.distinct().filterNotNull().forEach { notice ->
                 Text(
                     stringResource(notice),
                     style = MaterialTheme.typography.bodySmall,
@@ -472,10 +462,6 @@ private fun TransferSourceCard(
             ) {
                 Text(stringResource(
                     if (expanded) R.string.transfer_hide_roster else R.string.transfer_roster))
-            }
-            if (TransferGameCapabilities.isNdsStory(observation) &&
-                observation.records.mapNotNull { it.nativeParameters?.saveBlock }.distinct().size > 1) {
-                TextButton(onClick = onReviewCopy, enabled = !busy) { Text(stringResource(R.string.world_ds_choose_copy)) }
             }
             if (observation.capabilities.canImportSnapshot) {
                 Text(stringResource(R.string.transfer_import_select_hint), style = MaterialTheme.typography.bodySmall,

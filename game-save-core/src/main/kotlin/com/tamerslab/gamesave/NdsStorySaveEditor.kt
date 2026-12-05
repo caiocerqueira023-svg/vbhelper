@@ -1,37 +1,38 @@
 package com.tamerslab.gamesave
 
-/**
- * A revision-bound candidate produced by an [NdsStorySaveEditor]. The editor never writes a file
- * and never mutates caller-owned bytes; a writer layer owns backups, journals and readback.
- */
-interface NdsStoryPendingEdit {
-    val sourceRevision: String
-    val candidateRevision: String
-    val recordKey: String
-    val candidateBytes: ByteArray
-
-    /** Native identity the edit wrote or kept, when the edit defines one. */
-    val nativeIdentity: String? get() = null
-}
+/** Kept as the historic NDS name; every pending edit is a [NativeSavePendingEdit]. */
+typealias NdsStoryPendingEdit = NativeSavePendingEdit
 
 /**
- * Per-layout native editor seam. Writer repositories resolve one through [NdsStorySaveEditors]
- * instead of hardcoding a game id, so a second layout can never reach the World DS byte windows by
- * accident. [Ds1SaveEditor] wraps the audited World DS implementation unchanged.
+ * NDS Story per-layout native editor seam. Writer repositories resolve one through
+ * [NdsStorySaveEditors] (or the format-neutral [NativeSaveEditors]) instead of hardcoding a game
+ * id, so a second layout can never reach the World DS byte windows by accident.
+ * [Ds1SaveEditor] wraps the audited World DS implementation unchanged.
  */
-interface NdsStorySaveEditor {
+interface NdsStorySaveEditor : NativeSaveEditor {
     val profile: NdsStoryProfile
 
-    fun read(bytes: ByteArray): SaveObservation
-    fun removeRecord(source: ByteArray, observedRevision: String, recordKey: String): NdsStoryPendingEdit
+    override val gameId: String get() = profile.gameId
+    override val formatProfile: String get() = profile.formatProfile
+    override val codecVersion: Int get() = profile.codecVersion
+    override val partyVisibleCap: Int get() = profile.partyVisibleCap
+
+    override fun supportsContainer(container: SaveContainer): Boolean =
+        container == SaveContainer.PARTY || container == SaveContainer.BANK
+
+    /** Every parsed NDS Story record is detachable: the editors clear all identity references. */
+    override fun supportsRemoval(record: ObservedDigimon): Boolean = record.nativeIdentity != null
+
+    override fun read(bytes: ByteArray): SaveObservation
+    override fun removeRecord(source: ByteArray, observedRevision: String, recordKey: String): NdsStoryPendingEdit
     /** [container] selects the native destination (party/bank/farm); null keeps the layout default. */
-    fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
-        container: SaveContainer? = null): NdsStoryPendingEdit
-    fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
-        container: SaveContainer? = null): NdsStoryPendingEdit
-    fun replaceRetained(destination: ByteArray, observedRevision: String, recordBase64: String): NdsStoryPendingEdit
-    fun admitToParty(source: ByteArray, observedRevision: String, recordKey: String): NdsStoryPendingEdit
-    fun restore(candidate: ByteArray, edit: NdsStoryPendingEdit): ByteArray
+    override fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?): NdsStoryPendingEdit
+    override fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?): NdsStoryPendingEdit
+    override fun replaceRetained(destination: ByteArray, observedRevision: String, recordBase64: String): NdsStoryPendingEdit
+    override fun admitToParty(source: ByteArray, observedRevision: String, recordKey: String): NdsStoryPendingEdit
+    override fun restore(candidate: ByteArray, edit: NdsStoryPendingEdit): ByteArray
 }
 
 /** Resolves the audited editor for one layout. A layout without a verified editor returns null. */

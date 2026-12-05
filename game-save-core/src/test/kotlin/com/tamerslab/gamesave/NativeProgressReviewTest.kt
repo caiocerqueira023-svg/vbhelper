@@ -8,7 +8,7 @@ class NativeProgressReviewTest {
     private fun record(ds: Boolean = true): ObservedDigimon {
         val raw = ByteArray(if (ds) 384 else 336)
         return ObservedDigimon("copy:1:record:0", SaveContainer.PARTY, 1, 20, "Test", 3,
-            if (ds) null else 16, 7, RecordMembership.ACTIVE_RECORD,
+            if (ds) null else 16, 7,
             nativeRecordBase64 = Base64.getEncoder().encodeToString(raw),
             nativeParameters = if (ds) NativeStatParameters(100, 110, 20, 25, 30, 30, 30, 30, 25, List(8) { 0L }, 1) else null)
     }

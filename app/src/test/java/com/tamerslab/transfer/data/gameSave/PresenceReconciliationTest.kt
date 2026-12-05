@@ -2,7 +2,6 @@ package com.tamerslab.transfer.data.gameSave
 
 import com.tamerslab.domain.transfer.GameEndpointPresence
 import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -10,7 +9,7 @@ import org.junit.Test
 
 class PresenceReconciliationTest {
     private fun record(identity: String?) = ObservedDigimon("copy:2:record:0", SaveContainer.PARTY, 1, 77,
-        "Agumon", 4, null, 0, RecordMembership.ACTIVE_RECORD, nativeIdentity = identity)
+        "Agumon", 4, null, 0, nativeIdentity = identity)
 
     private fun presence(id: String, identity: String) = GameEndpointPresence(id, "source", "document",
         "digimon_story_lost_evolution_nds", identity, "operation", 0)

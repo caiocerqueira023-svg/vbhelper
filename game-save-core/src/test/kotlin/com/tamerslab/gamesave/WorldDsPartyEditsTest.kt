@@ -140,17 +140,19 @@ class WorldDsPartyEditsTest {
         }
     }
 
-    @Test fun refusesFarmGuestsUnknownTargetsAndDuplicateReferences() {
-        val cases = listOf(
-            fixture().also { put(it, 0x20C, 0); put(it, 0x3E40, 25); put(it, 0x3E40 + 0x44, 7) },
-            fixture().also { put(it, 0x234 + 0x108, 2, 2) },
-            fixture().also { put(it, 0x20C + 12, 7) },
-        )
-        cases.forEach { source ->
-            assertThrows(IllegalArgumentException::class.java) {
-                WorldDsPartyEdits.removeForResearch(source, revision(source), "copy:1:record:0")
-            }
-        }
+    @Test fun removesFarmGuestsAndDuplicateReferencesWhileClearingEveryReference() {
+        val farm = fixture().also { put(it, 0x20C, 0); put(it, 0x3E40, 8); put(it, 0x3E40 + 0x44, 7) }
+        val farmRemoval = WorldDsPartyEdits.removeForResearch(farm, revision(farm), "copy:1:record:0")
+        assertEquals(0L, u32(farmRemoval.candidateBytes, 0x3E40 + 0x44))
+        assertArrayEquals(farm, WorldDsPartyEdits.restoreResearchRemoval(farmRemoval.candidateBytes, farmRemoval))
+        val guest = fixture().also { put(it, 0x234 + 0x108, 2, 2) }
+        val guestRemoval = WorldDsPartyEdits.removeForResearch(guest, revision(guest), "copy:1:record:0")
+        assertTrue(WorldDsSaveReader().read(guestRemoval.candidateBytes).records.none { it.nativeIdentity == "save-local:7" })
+        assertArrayEquals(guest, WorldDsPartyEdits.restoreResearchRemoval(guestRemoval.candidateBytes, guestRemoval))
+        val duplicate = fixture().also { put(it, 0x20C + 12, 7) }
+        val duplicateRemoval = WorldDsPartyEdits.removeForResearch(duplicate, revision(duplicate), "copy:1:record:0")
+        assertEquals(listOf(0L, 12L, 20L, 0L), List(4) { u32(duplicateRemoval.candidateBytes, 0x20C + it * 4) })
+        assertArrayEquals(duplicate, WorldDsPartyEdits.restoreResearchRemoval(duplicateRemoval.candidateBytes, duplicateRemoval))
         val source = fixture()
         assertThrows(IllegalArgumentException::class.java) {
             WorldDsPartyEdits.removeForResearch(source, revision(source), "copy:1:record:39")
@@ -367,19 +369,19 @@ class WorldDsPartyEditsTest {
         }
     }
 
-    @Test fun storageRemovalRefusesTheLastUsableDigimonAndReferencedStorageRecords() {
+    @Test fun storageRemovalKeepsTheLastDigimonButClearsItemReferencesAndOwnershipFlags() {
         val onlyRecord = bankFixture().also { put(it, 0x20C, 0); put(it, 0x234, 0) }
         assertThrows(IllegalArgumentException::class.java) {
             WorldDsPartyEdits.removeForResearch(onlyRecord, revision(onlyRecord), "copy:1:record:1")
         }
         val itemReferenced = bankFixture().also { put(it, 0x43D8 + 4, 25) }
-        assertThrows(IllegalArgumentException::class.java) {
-            WorldDsPartyEdits.removeForResearch(itemReferenced, revision(itemReferenced), "copy:1:record:1")
-        }
+        val itemRemoval = WorldDsPartyEdits.removeForResearch(itemReferenced, revision(itemReferenced), "copy:1:record:1")
+        assertEquals(0L, u32(itemRemoval.candidateBytes, 0x43D8 + 4))
+        assertArrayEquals(itemReferenced, WorldDsPartyEdits.restoreResearchRemoval(itemRemoval.candidateBytes, itemRemoval))
         val flagged = bankFixture().also { put(it, 0x234 + 0x180 + 0x108, 2, 2) }
-        assertThrows(IllegalArgumentException::class.java) {
-            WorldDsPartyEdits.removeForResearch(flagged, revision(flagged), "copy:1:record:1")
-        }
+        val flaggedRemoval = WorldDsPartyEdits.removeForResearch(flagged, revision(flagged), "copy:1:record:1")
+        assertTrue(WorldDsSaveReader().read(flaggedRemoval.candidateBytes).records.none { it.nativeIdentity == "save-local:25" })
+        assertArrayEquals(flagged, WorldDsPartyEdits.restoreResearchRemoval(flaggedRemoval.candidateBytes, flaggedRemoval))
     }
 
     @Test fun unmodeledStatusBitsSurviveRemovalAndExactReturnVerbatim() {
@@ -393,20 +395,18 @@ class WorldDsPartyEditsTest {
         assertEquals(0x40, u16(insertion.candidateBytes, 0x3B4 + 0x108))
     }
 
-    @Test fun liveOwnershipFlagsAreStillRefusedForRemovalAndReturn() {
+    @Test fun liveOwnershipFlagsAreRemovableAndTheirBytesReturnVerbatim() {
         listOf(2, 4, 8, 0x10, 0x20).forEach { flags ->
             val flagged = bankFixture().also { put(it, 0x234 + 0x180 + 0x108, flags.toLong(), 2) }
-            assertThrows(IllegalArgumentException::class.java) {
-                WorldDsPartyEdits.removeForResearch(flagged, revision(flagged), "copy:1:record:1")
-            }
+            val removal = WorldDsPartyEdits.removeForResearch(flagged, revision(flagged), "copy:1:record:1")
+            assertArrayEquals(flagged, WorldDsPartyEdits.restoreResearchRemoval(removal.candidateBytes, removal))
         }
         val destination = minimalDestination(10, listOf(7L))
         listOf(2, 4, 8, 0x10, 0x20).forEach { flags ->
             val flagged = expectation(12).also { put(it, 0x108, flags.toLong(), 2) }
-            assertThrows(IllegalArgumentException::class.java) {
-                WorldDsPartyEdits.insertRetainedRecord(destination, revision(destination),
-                    Base64.getEncoder().encodeToString(flagged))
-            }
+            val insertion = WorldDsPartyEdits.insertRetainedRecord(destination, revision(destination),
+                Base64.getEncoder().encodeToString(flagged))
+            assertArrayEquals(flagged, insertion.candidateBytes.copyOfRange(0x3B4, 0x534))
         }
         val unmodeled = expectation(12).also { put(it, 0x108, 0x40, 2) }
         val insertion = WorldDsPartyEdits.insertRetainedRecord(destination, revision(destination),
@@ -513,12 +513,12 @@ class WorldDsPartyEditsTest {
         assertEquals(listOf(3, 4), insertion.slots)
     }
 
-    @Test fun refusesExternalItemOrSpecialSelectionReferencesToTheRemovedMember() {
+    @Test fun clearsExternalItemAndSpecialSelectionReferencesToTheRemovedMember() {
         listOf(0x43D8 + 4, 0x443C).forEach { reference ->
             val source = fixture().also { put(it, reference, 7) }
-            assertThrows(IllegalArgumentException::class.java) {
-                WorldDsPartyEdits.removeForResearch(source, revision(source), "copy:1:record:0")
-            }
+            val removal = WorldDsPartyEdits.removeForResearch(source, revision(source), "copy:1:record:0")
+            assertEquals("reference at 0x${reference.toString(16)}", 0L, u32(removal.candidateBytes, reference))
+            assertArrayEquals(source, WorldDsPartyEdits.restoreResearchRemoval(removal.candidateBytes, removal))
         }
     }
 
@@ -646,7 +646,6 @@ class WorldDsPartyEditsTest {
             generated.bytes.copyOf(383),
             generated.bytes.copyOf().also { put(it, 4, 426) },
             generated.bytes.copyOf().also { put(it, 0x74, 0, 2) },
-            generated.bytes.copyOf().also { put(it, 0x108, 2, 2) },
             generated.bytes.copyOf().also { put(it, 0x78, 100000) },
         )
         malformed.forEach { record ->
@@ -731,7 +730,6 @@ class WorldDsPartyEditsTest {
             ByteArray(383),
             expectation(0),
             expectation(12).also { put(it, 4, 426) },
-            expectation(12).also { put(it, 0x108, 2, 2) },
             expectation(12).also { put(it, 0x74, 0, 2) },
             expectation(12).also { put(it, 10, 0x63, 2) },
             expectation(12).also { put(it, 0x40, 50) },

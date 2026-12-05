@@ -60,7 +60,6 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     var choosingSave by remember { mutableStateOf(false) }
     var opening by remember { mutableStateOf(false) }
     var pendingRom by rememberSaveable { mutableStateOf<TransferGame?>(null) }
-    var reviewingCopy by remember { mutableStateOf(false) }
     var archiveId by rememberSaveable { mutableStateOf<Long?>(null) }
     var appliedContext by rememberSaveable(initialCharacterId) { mutableStateOf(false) }
     val refreshing by repository.refreshing.collectAsStateWithLifecycle()
@@ -144,8 +143,6 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
 
     Column(Modifier.fillMaxSize()) {
         if (!startInStorage) {
-            val multipleCopies = observation?.records?.mapNotNull { it.nativeParameters?.saveBlock }
-                ?.distinct()?.size ?: 0 > 1
             TransferSaveIdentityBar(
                 saveLabel = (source?.source?.label ?: stringResource(R.string.transfer_workspace_open))
                     .removeSuffix(".sav"),
@@ -163,13 +160,12 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
                 refreshing = opening || sourceId in refreshing,
                 onRefresh = { sourceId?.let { scope.launch { repository.refresh(it) } } },
                 onSwitchSaves = if (gameSources.size > 1) ({ choosingSave = true }) else null,
-                onSaveCopy = if (multipleCopies) ({ reviewingCopy = true }) else null,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
         when {
             startInStorage -> when {
-                vaultFailed -> OriginMessage(R.string.transfer_list_failed, R.string.transfer_refresh) { attempt++ }
+                vaultFailed -> OriginMessage(R.string.transfer_list_failed, R.string.transfer_refresh, onAction = { attempt++ })
                 archives == null -> OriginLoading()
                 archives.orEmpty().isEmpty() -> OriginMessage(R.string.transfer_workspace_vault_empty)
                 else -> LazyVerticalGrid(GridCells.Fixed(3), Modifier.weight(1f),
@@ -194,9 +190,10 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
                     items(placeholders, key = { "empty-$it" }) { TransferEmptySlot() }
                 }
             }
-            failed -> OriginMessage(R.string.transfer_list_failed, R.string.transfer_refresh) { attempt++ }
+            failed -> OriginMessage(R.string.transfer_list_failed, R.string.transfer_refresh, onAction = { attempt++ })
             sources == null -> OriginLoading()
-            source == null -> OriginMessage(R.string.transfer_workspace_open_hint, R.string.transfer_workspace_open) { picker.launch(arrayOf("*/*")) }
+            source == null -> OriginMessage(R.string.transfer_workspace_open_hint, R.string.transfer_workspace_open,
+                onAction = { picker.launch(arrayOf("*/*")) }, detail = saveLocationHint(game))
             observation == null -> OriginMessage(source.source.lastError?.let(::saveErrorResource) ?: R.string.transfer_never_read,
                 R.string.transfer_workspace_manage, onManageSaves)
             else -> {
@@ -229,7 +226,6 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
             }
         }, confirmButton = { TextButton(onClick = { choosingSave = false; picker.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.transfer_workspace_open)) } },
         dismissButton = { TextButton(onClick = { choosingSave = false }) { Text(stringResource(R.string.transfer_close)) } })
-    if (reviewingCopy && source != null) WorldDsCopyDialog(source, repository, onDismiss = { reviewingCopy = false })
     (movingRecord ?: observation?.records?.singleOrNull { it.recordKey == detailKey })?.let { record ->
         val blocker = source?.let { app.container.experimentalGameMoves.blocker(it, record) }
         val admissionBlocker = if (record.container == SaveContainer.UNASSIGNED && movingRecord == null)
@@ -306,7 +302,6 @@ private fun moveBlockerText(blocker: WorldDsMoveBlocker): Int = when (blocker) {
     WorldDsMoveBlocker.COPY_DIVERGENCE -> R.string.transfer_move_copy_divergence
     WorldDsMoveBlocker.ONLY_IN_OLDER_COPY -> R.string.transfer_move_copy_older_only
     WorldDsMoveBlocker.DESTINATION_FULL -> R.string.transfer_send_destination_full
-    WorldDsMoveBlocker.REVIEW -> R.string.transfer_record_needs_review
 }
 
 @Composable
@@ -315,10 +310,14 @@ private fun OriginLoading() {
 }
 
 @Composable
-private fun OriginMessage(message: Int, action: Int? = null, onAction: () -> Unit = {}) {
+private fun OriginMessage(message: Int, action: Int? = null, onAction: () -> Unit = {}, detail: Int? = null) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(stringResource(message), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            detail?.let {
+                Text(stringResource(it), style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             action?.let { Button(onClick = onAction) { Text(stringResource(it)) } }
         }
     }

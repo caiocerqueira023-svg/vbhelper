@@ -72,7 +72,6 @@ class NdsStoryProfileTest {
         val observation = WorldDsSaveReader().read(bytes)
         assertEquals(WorldDsCopySelection.latestCopy(observation), NdsStoryCopySelection.latestCopy(observation))
         assertEquals(WorldDsCopySelection.authoritativeCopy(observation), NdsStoryCopySelection.authoritativeCopy(observation))
-        assertEquals(WorldDsCopySelection.applyAutomatic(observation), NdsStoryCopySelection.applyAutomatic(observation))
     }
 
     @Test fun genericRecordCodecMatchesTheWorldDsFacade() {

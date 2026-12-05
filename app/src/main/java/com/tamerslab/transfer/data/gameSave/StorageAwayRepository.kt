@@ -36,12 +36,13 @@ class StorageAwayRepository(
         views.flatMap { view ->
             val observation = view.observation ?: return@flatMap emptyList()
             val species = presentation.sources(view)
+            val authority = com.tamerslab.gamesave.NdsStoryCopySelection.authoritativeCopy(observation)
             observation.records
                 .filter { bindingKey(view.source, it) !in bound }
-                // Both save copies are listed once per native identity; the reviewed copy wins a tie.
+                // Both save copies are listed once per native identity; the newest copy wins.
                 .groupBy { it.appIdentity() }
                 .map { (_, copies) ->
-                    copies.firstOrNull { it.nativeParameters?.saveBlock == view.source.reviewedSaveCopy }
+                    copies.firstOrNull { it.nativeParameters?.saveBlock == authority }
                         ?: copies.minBy { it.nativeParameters?.saveBlock ?: Int.MAX_VALUE }
                 }
                 .map { record ->

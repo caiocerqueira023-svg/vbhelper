@@ -24,8 +24,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.tamerslab.R
@@ -34,7 +32,6 @@ import com.tamerslab.gamesave.IdentityEvidenceReport
 import com.tamerslab.gamesave.ObservedDigimon
 import com.tamerslab.gamesave.ObservedField
 import com.tamerslab.gamesave.RecordIssue
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.transfer.data.gameSave.LinkedSaveView
 import kotlinx.coroutines.Dispatchers
@@ -62,10 +59,8 @@ internal fun containerLabel(container: SaveContainer): Int = when (container) {
 @Composable
 internal fun ObservedRecordRow(record: ObservedDigimon, modifier: Modifier = Modifier,
     selected: Boolean = false, onSelected: ((Boolean) -> Unit)? = null) {
-    val state = stringResource(if (record.membership == RecordMembership.NEEDS_REVIEW)
-        R.string.transfer_record_needs_review else R.string.transfer_candidate_record)
     val selectionModifier = if (onSelected == null) Modifier else Modifier.toggleable(selected, role = Role.Checkbox, onValueChange = onSelected)
-    Column(modifier.then(selectionModifier).padding(vertical = 4.dp).semantics { stateDescription = state },
+    Column(modifier.then(selectionModifier).padding(vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row {
             if (onSelected != null) Checkbox(selected, onCheckedChange = null)
@@ -87,10 +82,7 @@ internal fun ObservedRecordRow(record: ObservedDigimon, modifier: Modifier = Mod
             Text(stringResource(R.string.transfer_world_ds_copy, native.saveBlock), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (record.membership == RecordMembership.NEEDS_REVIEW) {
-            Text(state, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        record.issues.forEach { issue ->
+        record.issues.filterNot { it == RecordIssue.AMBIGUOUS_SAVE_BLOCK }.forEach { issue ->
             Text(stringResource(when (issue) {
                 RecordIssue.INACTIVE_BOUNDARY -> R.string.transfer_issue_boundary
                 RecordIssue.INACTIVE_TAIL -> R.string.transfer_issue_tail
@@ -150,7 +142,6 @@ internal fun SourceComparisonDialog(target: LinkedSaveView, options: List<Linked
                             if (result.sameRevision) Text(stringResource(R.string.transfer_compare_identical))
                             Text(stringResource(R.string.transfer_compare_candidates, result.candidates.size, result.ambiguousCandidates))
                             Text(stringResource(R.string.transfer_compare_unmatched, result.onlyBefore, result.onlyAfter))
-                            Text(stringResource(R.string.transfer_compare_review, result.reviewRecordsBefore, result.reviewRecordsAfter))
                             Text(stringResource(R.string.transfer_compare_missing, result.missingCandidatesBefore, result.missingCandidatesAfter))
                             ObservedField.entries.forEach { field ->
                                 val label = stringResource(when (field) {

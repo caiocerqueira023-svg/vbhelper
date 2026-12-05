@@ -1,7 +1,6 @@
 package com.tamerslab.digiline.native
 
 import com.tamerslab.domain.personality.DigimonPersonalityType
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.TimeStrangerEdits
 import com.tamerslab.gamesave.TimeStrangerSaveReader
@@ -74,9 +73,6 @@ object TimeStrangerPersonalitySync {
             ?: return NativePersonalitySyncOutcome.Refused(NativePersonalitySyncOutcome.Refusal.RECORD_NOT_FOUND)
         if (record.container == SaveContainer.FARM) {
             return NativePersonalitySyncOutcome.Refused(NativePersonalitySyncOutcome.Refusal.FARM_RECORD_UNSUPPORTED)
-        }
-        if (record.membership != RecordMembership.ACTIVE_RECORD) {
-            return NativePersonalitySyncOutcome.Refused(NativePersonalitySyncOutcome.Refusal.RECORD_NOT_EDITABLE)
         }
         if (record.personalityId == nativeId) {
             return NativePersonalitySyncOutcome.Refused(NativePersonalitySyncOutcome.Refusal.NATIVE_ALREADY_TARGET)

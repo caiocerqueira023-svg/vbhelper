@@ -56,6 +56,35 @@ internal object StoryProgressTracking {
         aptitude = native.aptitude,
     )
 
+    /** The shared values a Time Stranger record carries (game stats already base+growth+bonuses). */
+    fun fromTs(record: ObservedDigimon): StorySnapshot? {
+        val native = record.nativeParameters ?: return null
+        return StorySnapshot(
+            level = record.level.coerceIn(1, 99),
+            expTotal = record.totalExp ?: native.expCounters.sum(),
+            hp = native.hp.coerceIn(0, native.maxHp.coerceAtLeast(0)),
+            maxHp = native.maxHp.coerceAtLeast(1),
+            mp = native.mp.coerceIn(0, native.maxMp.coerceAtLeast(0)),
+            maxMp = native.maxMp.coerceAtLeast(0),
+            attack = native.attack.coerceAtLeast(0),
+            defense = native.defense.coerceAtLeast(0),
+            spirit = native.spirit.coerceAtLeast(0),
+            speed = native.speed.coerceAtLeast(0),
+            aptitude = null,
+        )
+    }
+
+    /** Story values in Time Stranger's own stat order: hp, sp, atk, def, int, spi, spd. */
+    fun toTsNative(story: StoryProgressDomain): IntArray = intArrayOf(
+        story.maxHp.coerceIn(1, 999_999),
+        story.maxMp.coerceIn(0, 99_999),
+        story.attack.coerceIn(0, 99_999),
+        story.defense.coerceIn(0, 99_999),
+        ((story.attack.coerceIn(0, 99_999) + story.spirit.coerceIn(0, 99_999)) / 2),
+        story.spirit.coerceIn(0, 99_999),
+        story.speed.coerceIn(0, 99_999),
+    )
+
     /**
      * The authoritative World DS write: the shared story values are written exactly, with the
      * normalized total EXP spread over the record's channels so the sum is preserved.
@@ -117,6 +146,24 @@ internal object StoryProgressTracking {
     /** Spreads the normalized total EXP over a title's native channels (sum preserved). */
     fun expChannels(total: Long, channels: Int): List<Long> = spreadExp(total, channels)
 
+    /** The shared values a Cyber Sleuth record carries (displayed maxima, level, EXP, ABI). */
+    fun fromCs(record: ObservedDigimon): StorySnapshot? {
+        val native = record.nativeParameters ?: return null
+        return StorySnapshot(
+            level = record.level.coerceIn(1, 99),
+            expTotal = record.totalExp ?: native.expCounters.sum(),
+            hp = native.hp.coerceIn(0, native.maxHp.coerceAtLeast(0)),
+            maxHp = native.maxHp.coerceAtLeast(1),
+            mp = native.mp.coerceIn(0, native.maxMp.coerceAtLeast(0)),
+            maxMp = native.maxMp.coerceAtLeast(0),
+            attack = native.attack.coerceAtLeast(0),
+            defense = native.defense.coerceAtLeast(0),
+            spirit = native.spirit.coerceAtLeast(0),
+            speed = native.speed.coerceAtLeast(0),
+            aptitude = native.aptitude.takeIf { it > 0 },
+        )
+    }
+
     private fun spreadExp(total: Long, channels: Int): List<Long> {
         if (channels <= 0) return emptyList()
         val bounded = total.coerceIn(0L, 99_999L * channels)
@@ -127,6 +174,10 @@ internal object StoryProgressTracking {
 
     /** Decodes a retained record from any story layout into the shared snapshot. */
     fun fromRecord(record: ObservedDigimon, gameId: String): StorySnapshot? = when {
+        gameId == com.tamerslab.gamesave.TimeStrangerSaveReader.GAME_ID ->
+            fromTs(record)
+        gameId == com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID ->
+            fromCs(record)
         gameId == com.tamerslab.gamesave.NdsStoryProfiles.LOST_EVOLUTION.gameId ->
             LeStatConversion.nativeStats(record)?.let(::fromLe)
         gameId == com.tamerslab.gamesave.NdsStoryProfiles.DAWN_DUSK.gameId ->

@@ -17,8 +17,7 @@ class AdapterNeutralityTest {
         }.reason)
     }
     @Test fun opaqueNativeKeysDoNotRequireATimeStrangerNumericHash() {
-        val record = ObservedDigimon("party:1", SaveContainer.PARTY, 1, 1, "Name", 2, 1, 0,
-            RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID", nativeIdentity = "created:abcdef:compound-key")
+        val record = ObservedDigimon("party:1", SaveContainer.PARTY, 1, 1, "Name", 2, 1, 0, nativeRecordBase64 = "AQID", nativeIdentity = "created:abcdef:compound-key")
         val source = observation.copy(records = listOf(record), capabilities = SaveCapabilities(canImportSnapshot = true))
         assertTrue(SnapshotImportPlanner.preview(source, listOf(record.recordKey)).canCommit)
         assertEquals(1, IdentityEvidenceComparison.compare(source, source).candidates.size)

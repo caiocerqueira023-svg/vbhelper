@@ -24,9 +24,8 @@ class LostEvolutionSaveReader : GameSaveReader {
         val profile = NdsStoryProfiles.LOST_EVOLUTION
         val copyBases = candidateCopies(bytes)
         if (copyBases.isEmpty()) throw SaveReadException(SaveReadFailure.UNRECOGNIZED_LAYOUT)
-        val ambiguous = copyBases.size > 1
         val copyIntegrity = copyBases.associate { base -> copyNumber(base) to NdsStoryCopyIntegrity.isValid(bytes, base, profile) }
-        val records = copyBases.flatMap { base -> readCopy(bytes, base, ambiguous) }
+        val records = copyBases.flatMap { base -> readCopy(bytes, base) }
         return SaveObservation(
             gameId = LostEvolution.GAME_ID,
             formatProfile = LostEvolution.FORMAT_PROFILE,
@@ -36,7 +35,6 @@ class LostEvolutionSaveReader : GameSaveReader {
             notices = buildList {
                 add(ObservationNotice.SPECIES_MAPPING_PENDING)
                 add(ObservationNotice.IDENTITY_RESEARCH_PENDING)
-                if (ambiguous) add(ObservationNotice.SAVE_BLOCK_SELECTION_REQUIRED)
             },
             capabilities = SaveCapabilities(canImportSnapshot = true, provisionalSnapshotCopy = true),
             copyIntegrity = copyIntegrity,
@@ -62,7 +60,7 @@ class LostEvolutionSaveReader : GameSaveReader {
     internal fun sequence(bytes: ByteArray, base: Int): Long =
         LostEvolution.u32(bytes, base + LostEvolution.SEQUENCE_OFFSET)
 
-    private fun readCopy(bytes: ByteArray, base: Int, ambiguous: Boolean): List<ObservedDigimon> {
+    private fun readCopy(bytes: ByteArray, base: Int): List<ObservedDigimon> {
         val copy = copyNumber(base)
         val sequence = sequence(bytes, base)
         val identities = (0 until LostEvolution.RECORD_COUNT).map { slot ->
@@ -113,7 +111,6 @@ class LostEvolutionSaveReader : GameSaveReader {
                 if (name.isEmpty() || name.contains('\uFFFD')) add(RecordIssue.UNKNOWN_NAME_CODES)
                 if (LostEvolution.level(native) !in 0..LostEvolution.MAX_LEVEL) add(RecordIssue.IMPLAUSIBLE_VALUES)
                 if (container == SaveContainer.UNASSIGNED) add(RecordIssue.UNASSIGNED_LOCATION)
-                if (ambiguous) add(RecordIssue.AMBIGUOUS_SAVE_BLOCK)
             }.distinct()
             records += ObservedDigimon(
                 recordKey = "copy:$copy:record:$slot",
@@ -124,7 +121,6 @@ class LostEvolutionSaveReader : GameSaveReader {
                 level = LostEvolution.level(native),
                 personalityId = null,
                 identityCandidate = 0,
-                membership = if (issues.isEmpty()) RecordMembership.ACTIVE_RECORD else RecordMembership.NEEDS_REVIEW,
                 issues = issues,
                 totalExp = LostEvolution.exp(native),
                 talentRaw = native[LostEvolution.OFFSET_VARIANT].toLong() and 0xFF,
@@ -383,10 +379,6 @@ object LostEvolutionSaveEdits {
         require(revision(source) == observedRevision) { "Source changed; read it again before planning a move" }
         val observation = LostEvolutionSaveReader().read(source)
         val record = requireNotNull(observation.records.singleOrNull { it.recordKey == recordKey }) { "No such native record" }
-        require(record.container != SaveContainer.BANK) { "Bank records are inspection-only" }
-        require(record.issues.none { it != RecordIssue.AMBIGUOUS_SAVE_BLOCK && it != RecordIssue.UNASSIGNED_LOCATION }) {
-            "Records that need review cannot move"
-        }
         val identity = requireNotNull(LostEvolution.parseIdentityText(record.nativeIdentity)) {
             "The record has no native identity"
         }
@@ -539,6 +531,10 @@ object LostEvolutionSaveEdits {
 /** Registered native editor seam for Lost Evolution. */
 object LostEvolutionSaveEditor : NdsStorySaveEditor {
     override val profile: NdsStoryProfile get() = NdsStoryProfiles.LOST_EVOLUTION
+
+    /** Lost Evolution serializes party, bank and its farm tables, so all three are insert targets. */
+    override fun supportsContainer(container: SaveContainer): Boolean =
+        container == SaveContainer.PARTY || container == SaveContainer.BANK || container == SaveContainer.FARM
 
     override fun read(bytes: ByteArray): SaveObservation = LostEvolutionSaveReader().read(bytes)
 

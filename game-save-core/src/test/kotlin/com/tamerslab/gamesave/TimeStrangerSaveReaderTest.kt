@@ -39,7 +39,7 @@ class TimeStrangerSaveReaderTest {
         val before = bytes.copyOf()
         val result = SaveReaderRegistry().read(ByteArrayInputStream(bytes))
         assertArrayEquals(before, bytes)
-        assertEquals(1, result.activeCount)
+        assertEquals(1, result.records.size)
         val individual = result.records.single()
         assertEquals("A", individual.storedName) // Single-character nicknames are valid.
         assertEquals(10L, individual.nativeSpeciesId)
@@ -101,8 +101,7 @@ class TimeStrangerSaveReaderTest {
             entry(it, 0x1000 + 9 * 0x150, "Boundary", 12, 0, active = 0)
             entry(it, 0x1000 + 10 * 0x150, "Stale", 13, 101, active = 0)
         })
-        assertEquals(2, result.activeCount)
-        assertEquals(2, result.reviewCount)
+        assertEquals(2, result.records.count { it.issues.isEmpty() })
         assertTrue(result.records.single { it.storedName == "Boundary" }.issues.contains(RecordIssue.INACTIVE_BOUNDARY))
         assertTrue(result.records.single { it.storedName == "Stale" }.issues.contains(RecordIssue.INACTIVE_TAIL))
     }
@@ -112,8 +111,7 @@ class TimeStrangerSaveReaderTest {
             entry(it, 0x1000 + 3 * 0x150, "A", 10, 0x12345678)
         })
         assertEquals(2, result.records.size)
-        assertEquals(0, result.activeCount)
-        assertTrue(result.records.all { RecordIssue.DUPLICATE_IDENTITY in it.issues })
+        assertEquals(2, result.records.count { RecordIssue.DUPLICATE_IDENTITY in it.issues })
     }
 
     @Test fun farmHashUsesItsOwnOffsetAndFarmOccupancyRemainsUnverified() {
@@ -124,7 +122,6 @@ class TimeStrangerSaveReaderTest {
         val farm = result.records.single { it.container == SaveContainer.FARM }
         assertEquals(12345L, farm.identityCandidate)
         assertEquals(0x158, java.util.Base64.getDecoder().decode(farm.nativeRecordBase64).size)
-        assertEquals(RecordMembership.NEEDS_REVIEW, farm.membership)
         assertTrue(RecordIssue.FARM_OWNERSHIP_UNVERIFIED in farm.issues)
     }
 
@@ -140,12 +137,12 @@ class TimeStrangerSaveReaderTest {
 
     @Test fun registryRejectsOversizedTruncatedAndUnrecognizedContainers() {
         assertEquals(SaveReadFailure.INPUT_TOO_LARGE, assertThrows(SaveReadException::class.java) {
-            SaveReaderRegistry().read(ByteArrayInputStream(ByteArray(TimeStrangerSaveReader.FILE_BYTES + 1)))
+            SaveReaderRegistry().read(ByteArrayInputStream(ByteArray(TimeStrangerSaveReader.FILE_BYTES + 64 * 1024 + 1)))
         }.reason)
         assertEquals(SaveReadFailure.UNSUPPORTED_FORMAT, assertThrows(SaveReadException::class.java) {
             SaveReaderRegistry().read(ByteArrayInputStream(ByteArray(720)))
         }.reason)
-        assertEquals(SaveReadFailure.INVALID_CONTAINER, assertThrows(SaveReadException::class.java) {
+        assertEquals(SaveReadFailure.UNRECOGNIZED_LAYOUT, assertThrows(SaveReadException::class.java) {
             TimeStrangerSaveReader().read(ByteArray(TimeStrangerSaveReader.FILE_BYTES))
         }.reason)
     }
@@ -160,7 +157,6 @@ class TimeStrangerSaveReaderTest {
             entry(it, 0x5C000 - 0x158, "Last farm", 13, 103, farm = true)
         })
         assertEquals(setOf("Party", "Last bank", "First farm", "Last farm"), result.records.map { it.storedName }.toSet())
-        assertEquals(RecordMembership.NEEDS_REVIEW, result.records.single { it.storedName == "Last bank" }.membership)
     }
 
     @Test fun discoveryExcludesMetadataBackupsAndWrongSizedFiles() {

@@ -298,7 +298,6 @@ internal fun TransferSaveIdentityBar(
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
     onSwitchSaves: (() -> Unit)? = null,
-    onSaveCopy: (() -> Unit)? = null,
 ) {
     Surface(
         shape = MaterialTheme.shapes.medium,
@@ -321,18 +320,13 @@ internal fun TransferSaveIdentityBar(
                     else Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.transfer_refresh))
                 }
             }
-            if (onSwitchSaves != null || onSaveCopy != null) {
+            if (onSwitchSaves != null) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     val quiet = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                     onSwitchSaves?.let {
                         TextButton(onClick = it, colors = quiet) {
                             Text(stringResource(R.string.transfer_workspace_choose_save))
-                        }
-                    }
-                    onSaveCopy?.let {
-                        TextButton(onClick = it, colors = quiet) {
-                            Text(stringResource(R.string.world_ds_choose_copy))
                         }
                     }
                 }

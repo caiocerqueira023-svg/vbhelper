@@ -5,7 +5,7 @@ import org.junit.Test
 
 class IdentityEvidenceComparisonTest {
     private fun record(key: String, candidate: Long = 12) = ObservedDigimon(
-        key, SaveContainer.PARTY, 1, 10, "Same name", 42, 1, candidate, RecordMembership.ACTIVE_RECORD)
+        key, SaveContainer.PARTY, 1, 10, "Same name", 42, 1, candidate)
 
     private fun observation(vararg records: ObservedDigimon) = SaveObservation(
         "game", "profile", 1, "a".repeat(64), records.toList(), emptyList())
@@ -30,21 +30,19 @@ class IdentityEvidenceComparisonTest {
         assertEquals(1, result.onlyAfter)
     }
 
-    @Test fun duplicatesAndReviewRowsCannotProduceCandidatePairs() {
+    @Test fun duplicateCandidateEvidenceStaysAmbiguousWithoutReviewStates() {
         val one = record("one")
         val duplicate = record("two")
-        val review = record("farm", 99).copy(membership = RecordMembership.NEEDS_REVIEW,
-            issues = listOf(RecordIssue.FARM_OWNERSHIP_UNVERIFIED))
-        val result = IdentityEvidenceComparison.compare(observation(one, duplicate, review), observation(one, record("other", 99)))
-        assertTrue(result.candidates.isEmpty())
-        assertEquals(2, result.ambiguousCandidates)
-        assertEquals(1, result.reviewRecordsBefore)
+        val farm = record("farm", 99).copy(issues = listOf(RecordIssue.FARM_OWNERSHIP_UNVERIFIED))
+        val result = IdentityEvidenceComparison.compare(observation(one, duplicate, farm), observation(one, record("other", 99)))
+        assertEquals(1, result.candidates.size)
+        assertEquals("farm", result.candidates.single().beforeRecordKey)
+        assertEquals(1, result.ambiguousCandidates)
     }
 
     @Test fun zeroIdentityAndAnActiveRowCollidingWithATailStayAmbiguous() {
         val active = record("one")
-        val tail = active.copy(recordKey = "tail", membership = RecordMembership.NEEDS_REVIEW,
-            issues = listOf(RecordIssue.INACTIVE_TAIL))
+        val tail = active.copy(recordKey = "tail", issues = listOf(RecordIssue.INACTIVE_TAIL))
         val result = IdentityEvidenceComparison.compare(observation(active, tail, record("zero", 0)), observation(active, record("zero", 0)))
         assertTrue(result.candidates.isEmpty())
         assertEquals(1, result.ambiguousCandidates)

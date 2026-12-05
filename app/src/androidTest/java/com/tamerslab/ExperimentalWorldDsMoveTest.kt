@@ -164,7 +164,7 @@ class ExperimentalWorldDsMoveTest {
         assertEquals(target.storedName, after.record?.storedName)
     }
 
-    @Test fun aReviewedConsistentSaveWritesEveryPopulatedCopyAtOnce() = runBlocking {
+    @Test fun aConsistentTwoCopySaveWritesEveryPopulatedCopyAtOnce() = runBlocking {
         val single = bytes.copyOf()
         bytes = ByteArray(65536) { 0xFF.toByte() }.also { data ->
             val copy = single.copyOfRange(0, WorldDsSaveReader.COPY_STRIDE)
@@ -174,9 +174,7 @@ class ExperimentalWorldDsMoveTest {
         sources.refresh(sourceId)
         val raw = sources.readFresh(sourceId)
         assertEquals(4, raw.records.size)
-        assertEquals(null, moves.blocker(sources.sources.first().single(), raw.records.first { it.recordKey == "copy:1:record:0" }))
-        sources.selectWorldDsCopy(sourceId, raw.contentRevision, 1)
-        val reviewed = sources.readFresh(sourceId)
+        val reviewed = raw
         val chosen = reviewed.records.single { it.recordKey == "copy:1:record:0" }
         assertEquals(null, moves.blocker(sources.sources.first().single(), chosen))
         val result = moves.move(sourceId, reviewed.contentRevision, "copy:1:record:0")
@@ -192,7 +190,7 @@ class ExperimentalWorldDsMoveTest {
         assertEquals(chosen, after.record)
     }
 
-    @Test fun divergingCopiesRequireACopyReviewAndThenMoveTheReviewedOne() = runBlocking {
+    @Test fun divergingCopiesUseOneDeterministicCopyWithoutChoice() = runBlocking {
         val single = bytes.copyOf()
         bytes = ByteArray(65536) { 0xFF.toByte() }.also { data ->
             val copy = single.copyOfRange(0, WorldDsSaveReader.COPY_STRIDE)
@@ -203,9 +201,8 @@ class ExperimentalWorldDsMoveTest {
         sources.refresh(sourceId)
         val raw = sources.readFresh(sourceId)
         val rawChosen = raw.records.single { it.recordKey == "copy:1:record:0" }
-        assertEquals(WorldDsMoveBlocker.COPY_DIVERGENCE, moves.blocker(sources.sources.first().single(), rawChosen))
-        sources.selectWorldDsCopy(sourceId, raw.contentRevision, 1)
-        val reviewed = sources.readFresh(sourceId)
+        assertNull(moves.blocker(sources.sources.first().single(), rawChosen))
+        val reviewed = raw
         val chosen = reviewed.records.single { it.recordKey == "copy:1:record:0" }
         assertNull(moves.blocker(sources.sources.first().single(), chosen))
         moves.move(sourceId, reviewed.contentRevision, "copy:1:record:0")

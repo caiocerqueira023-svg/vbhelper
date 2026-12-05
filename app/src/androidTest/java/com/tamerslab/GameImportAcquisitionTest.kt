@@ -24,7 +24,7 @@ class GameImportAcquisitionTest {
     private lateinit var previews: SaveImportPreviewRepository
     private lateinit var acquisition: GameImportAcquisitionRepository
     private val first = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 10, "Native name", 42, 16,
-        123, RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+        123, nativeRecordBase64 = "AQID")
     private val second = first.copy(recordKey = "main:2", identityCandidate = 456, storedName = "Another")
     private var observation = SaveObservation("fixture", "fixture-v1", 1, "a".repeat(64), listOf(first, second),
         listOf(ObservationNotice.SPECIES_MAPPING_PENDING), SaveCapabilities(canImportSnapshot = true))

@@ -5,7 +5,7 @@ import org.junit.Test
 
 class DestinationBatchPreviewTest {
     private fun record(candidate: Long) = ObservedDigimon("main:$candidate", SaveContainer.PARTY, 1, 20, "Partner", 3, 16,
-        candidate, RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+        candidate, nativeRecordBase64 = "AQID")
     private fun origin(candidate: Long, snapshot: String, individual: String = "individual:$candidate",
         progress: TransferProgressContext? = null) = NativeTransferOrigin(individual, snapshot, "revision:$snapshot",
         "game", "profile", 1, record(candidate), true, progress)

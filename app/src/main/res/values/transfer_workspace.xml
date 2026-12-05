@@ -61,10 +61,10 @@
     <string name="transfer_send_open_game_title">Sent — now open the game</string>
     <string name="transfer_send_open_game_body">Open the game and load your save. The Digimon is waiting for you in the party (or in the farm / Digimon list). Save in-game once you see it.</string>
     <string name="transfer_send_ok">OK</string>
-    <string name="transfer_send_no_native">No retained World DS record is available to send back.</string>
-    <string name="transfer_send_no_species">This partner\'s species is not in the game\'s list yet, so a World DS record cannot be created.</string>
+    <string name="transfer_send_no_native">No retained native record is available to send back.</string>
+    <string name="transfer_send_no_species">A matching game record cannot be created for this partner.</string>
     <string name="transfer_send_away">This Digimon is away in a game. Move it back to Storage first.</string>
-    <string name="transfer_send_identity_taken">This save already contains a Digimon with that native record.</string>
+    <string name="transfer_send_identity_taken">This save already contains that native record.</string>
     <string name="transfer_send_choose_save">Choose a receiving save</string>
     <string name="transfer_send_destination_full">This save has no free party or record space. Free a slot in the game and refresh.</string>
     <string name="transfer_game_world_ds">Digimon World DS</string>
@@ -128,4 +128,5 @@
     <string name="transfer_progress_mood">Mood</string>
     <string name="transfer_progress_training">Training HP / BP / AP</string>
     <string name="transfer_progress_record">Wins - losses</string>
+    <string name="transfer_send_story_progress">Cyber Sleuth could not prepare this partner yet. Refresh the save and try again.</string>
 </resources>

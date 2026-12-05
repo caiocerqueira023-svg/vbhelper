@@ -9,6 +9,7 @@ import com.tamerslab.domain.species.SpeciesProfile
 import com.tamerslab.domain.species.SpeciesSource
 import com.tamerslab.domain.transfer.*
 import com.tamerslab.gamesave.NdsStoryProfiles
+import com.tamerslab.gamesave.TimeStrangerSaveReader
 import com.tamerslab.gamesave.ObservedDigimon
 import com.tamerslab.gamesave.WorldDsSaveReader
 import com.tamerslab.gamesave.WorldDsStatConversion
@@ -231,6 +232,8 @@ class NativeMaterializationRepository(
     private suspend fun recordStoryDomain(individualId: String, binding: ExternalIndividualBinding,
         record: ObservedDigimon) {
         val observed = when {
+            isTsBinding(binding) -> StoryProgressTracking.fromTs(record)
+            isCsBinding(binding) -> StoryProgressTracking.fromCs(record)
             isLeBinding(binding) -> LeStatConversion.nativeStats(record)?.let(StoryProgressTracking::fromLe)
             isDs2Binding(binding) -> Ds2StatConversion.nativeStats(record)?.let(StoryProgressTracking::fromDs2)
             else -> WorldDsReceiveConversion.nativeStats(record)?.let(StoryProgressTracking::fromWorldDs)
@@ -252,9 +255,20 @@ class NativeMaterializationRepository(
         binding.gameId == NdsStoryProfiles.LOST_EVOLUTION.gameId &&
             binding.formatProfile == NdsStoryProfiles.LOST_EVOLUTION.formatProfile
 
-    /** Any registered NDS Story binding whose projection policy exists. */
+    /** Time Stranger layout gate; its own wider stat bands are versioned separately. */
+    private fun isTsBinding(binding: ExternalIndividualBinding): Boolean =
+        binding.gameId == TimeStrangerSaveReader.GAME_ID &&
+            binding.formatProfile == TimeStrangerSaveReader.PROFILE
+
+    /** Cyber Sleuth layout gate; its own wider stat bands are versioned separately. */
+    private fun isCsBinding(binding: ExternalIndividualBinding): Boolean =
+        binding.gameId == com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID &&
+            binding.formatProfile == com.tamerslab.gamesave.CyberSleuthSaveReader.PROFILE
+
+    /** Any registered Story binding whose projection policy exists. */
     private fun isNdsStoryBinding(binding: ExternalIndividualBinding): Boolean =
-        isWorldDsBinding(binding) || isDs2Binding(binding) || isLeBinding(binding)
+        isWorldDsBinding(binding) || isDs2Binding(binding) || isLeBinding(binding) ||
+            isTsBinding(binding) || isCsBinding(binding)
 
     /**
      * First materialization of a World DS or Dawn/Dusk record seeds the app partner with the
@@ -270,6 +284,14 @@ class NativeMaterializationRepository(
         val bases = reading.appStats.copy(
             stage = definition.stage.coerceIn(0, 5), baseHp = definition.baseHp, baseBp = definition.baseBp, baseAp = definition.baseAp)
         val converted = when {
+            isTsBinding(binding) -> {
+                val native = TimeStrangerStatConversion.nativeStats(record) ?: return
+                TimeStrangerStatConversion.toApp(native, bases)
+            }
+            isCsBinding(binding) -> {
+                val native = CyberSleuthStatConversion.nativeStats(record) ?: return
+                CyberSleuthStatConversion.toApp(native, bases)
+            }
             isLeBinding(binding) -> {
                 val native = LeStatConversion.nativeStats(record) ?: return
                 LeStatConversion.toApp(native, bases)
@@ -308,13 +330,19 @@ class NativeMaterializationRepository(
         if (!isNdsStoryBinding(binding)) return@withContext false
         val ds2 = isDs2Binding(binding)
         val le = isLeBinding(binding)
+        val ts = isTsBinding(binding)
+        val cs = isCsBinding(binding)
         val record = gson.fromJson(snapshot.recordJson, ObservedDigimon::class.java)
         val current = WorldDsReceiveConversion.nativeStats(record)
         val currentDs2 = Ds2StatConversion.nativeStats(record)
         val currentLe = LeStatConversion.nativeStats(record)
+        val currentTs = TimeStrangerStatConversion.nativeStats(record)
+        val currentCs = CyberSleuthStatConversion.nativeStats(record)
         if (ds2 && currentDs2 == null) return@withContext false
         if (le && currentLe == null) return@withContext false
-        if (!ds2 && !le && current == null) return@withContext false
+        if (ts && currentTs == null) return@withContext false
+        if (cs && currentCs == null) return@withContext false
+        if (!ds2 && !le && !ts && !cs && current == null) return@withContext false
         recordStoryDomain(snapshot.individualId, binding, record)
         val reading = WorldDsAppStatsReader.read(db, snapshot.individualId)
         val projection = db.transferContinuityDao().projection(snapshot.individualId)
@@ -334,6 +362,8 @@ class NativeMaterializationRepository(
         val previousStats = previous?.let(WorldDsReceiveConversion::nativeStats)
         val previousDs2 = previous?.let(Ds2StatConversion::nativeStats)
         val previousLe = previous?.let(LeStatConversion::nativeStats)
+        val previousTs = previous?.let(TimeStrangerStatConversion::nativeStats)
+        val previousCs = previous?.let(CyberSleuthStatConversion::nativeStats)
         val existingMapping = dao.mapping(snapshot.id)?.takeIf { it.nativeSpeciesId == record.nativeSpeciesId }
         val tableCanonical = NativeSpeciesResolution.tableIdentity(binding.gameId, binding.formatProfile,
             snapshot.codecVersion, record.nativeSpeciesId, speciesTables, catalog())
@@ -367,7 +397,33 @@ class NativeMaterializationRepository(
         }
         val updated = reading?.let { appReading ->
             val bases = seedBases ?: appReading.appStats
-            if (le) {
+            if (ts) {
+                val currentNative = requireNotNull(currentTs)
+                if (previousTs != null) {
+                    val delta = TimeStrangerStatConversion.applyDelta(previousTs, currentNative, bases)
+                    if (previous!!.nativeSpeciesId != record.nativeSpeciesId) {
+                        delta.copy(vitalPoints = maxOf(bases.vitalPoints,
+                            TimeStrangerStatConversion.vitalPointsForLevel(currentNative.level)))
+                    } else delta
+                } else {
+                    val seeded = TimeStrangerStatConversion.toApp(currentNative, bases)
+                    bases.copy(trainingHp = seeded.trainingHp, trainingBp = seeded.trainingBp,
+                        trainingAp = seeded.trainingAp, vitalPoints = seeded.vitalPoints, mood = seeded.mood)
+                }
+            } else if (cs) {
+                val currentNative = requireNotNull(currentCs)
+                if (previousCs != null) {
+                    val delta = CyberSleuthStatConversion.applyDelta(previousCs, currentNative, bases)
+                    if (previous!!.nativeSpeciesId != record.nativeSpeciesId) {
+                        delta.copy(vitalPoints = maxOf(bases.vitalPoints,
+                            CyberSleuthStatConversion.vitalPointsForLevel(currentNative.level)))
+                    } else delta
+                } else {
+                    val seeded = CyberSleuthStatConversion.toApp(currentNative, bases)
+                    bases.copy(trainingHp = seeded.trainingHp, trainingBp = seeded.trainingBp,
+                        trainingAp = seeded.trainingAp, vitalPoints = seeded.vitalPoints, mood = seeded.mood)
+                }
+            } else if (le) {
                 val currentNative = requireNotNull(currentLe)
                 if (previousLe != null) {
                     val delta = LeStatConversion.applyDelta(previousLe, currentNative, bases)
@@ -488,7 +544,7 @@ class NativeMaterializationRepository(
                 val baselineDeltaId = db.transferContinuityDao().lastDelta(snapshot.individualId)
                 if (projection == null) {
                     db.transferContinuityDao().saveProjection(NativeAppProjection(snapshot.individualId,
-                        snapshot.id, returnPolicyVersion(isLeBinding(binding), isDs2Binding(binding)),
+                        snapshot.id, returnPolicyVersion(le, ds2, ts, cs),
                         "APP_RETURN_VALUES", stage, baseHp, baseBp,
                         baseAp, trainingHp, trainingAp, trainingBp, vitalPoints, wins, losses, baselineDeltaId,
                         clock(), progress?.originBasisPoints ?: 10000))
@@ -506,8 +562,10 @@ class NativeMaterializationRepository(
         changed
     }
 
-    /** Projection policy id for one layout: Lost Evolution and Dawn/Dusk keep separate versions. */
-    private fun returnPolicyVersion(le: Boolean, ds2: Boolean): Int = when {
+    /** Projection policy id for one layout: every story title keeps a separate version. */
+    private fun returnPolicyVersion(le: Boolean, ds2: Boolean, ts: Boolean, cs: Boolean): Int = when {
+        cs -> CyberSleuthStatConversion.VERSION
+        ts -> TimeStrangerStatConversion.VERSION
         le -> LeStatConversion.VERSION
         ds2 -> Ds2StatConversion.VERSION
         else -> WorldDsStatConversion.VERSION

@@ -236,9 +236,7 @@ private fun DestinationBlocker.label(): Int = when (this) {
     DestinationBlocker.WRITER_UNAVAILABLE -> R.string.destination_no_writer
     DestinationBlocker.INSERT_UNSUPPORTED -> R.string.destination_no_insert
     DestinationBlocker.CONVERSION_UNAVAILABLE -> R.string.destination_no_conversion
-    DestinationBlocker.IDENTITY_REVIEW_REQUIRED -> R.string.destination_identity_review
     DestinationBlocker.POSSIBLE_EXISTING_INDIVIDUAL -> R.string.destination_existing
-    DestinationBlocker.SOURCE_RECORD_UNCERTAIN -> R.string.destination_uncertain
     DestinationBlocker.NATIVE_DATA_MISSING -> R.string.destination_missing_native
     DestinationBlocker.FARM_OUT_OF_SCOPE -> R.string.destination_farm_excluded
 }

@@ -21,8 +21,8 @@
     <string name="native_progress_no_change">Nenhuma diferença entre estes dois registros nativos.</string>
     <string name="native_progress_personal">Edição de nome ou personalidade; não é automaticamente um evento de crescimento.</string>
     <string name="native_progress_location">Mudança de local ou cópia do save; não é crescimento ganho.</string>
-    <string name="native_progress_form">Mudança de espécie, forma ou histórico nativo parcial exige revisão.</string>
-    <string name="native_progress_identity">A evidência de identidade nativa mudou; revise a continuidade.</string>
+    <string name="native_progress_form">Espécie, forma ou histórico nativo parcial difere do progresso registrado.</string>
+    <string name="native_progress_identity">A evidência de identidade nativa mudou desde o progresso registrado.</string>
     <string name="native_progress_parameters">Progressão ou parâmetros permanentes mudaram; ainda é necessária uma política de equivalência.</string>
     <string name="native_progress_temporary">HP/MP atuais mudaram. Estado temporário é separado de crescimento permanente.</string>
     <string name="native_progress_unknown">Outros bytes nativos sem mapeamento mudaram. Permanecem preservados e sem resolução.</string>

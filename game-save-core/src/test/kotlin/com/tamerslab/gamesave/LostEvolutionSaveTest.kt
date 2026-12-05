@@ -441,7 +441,7 @@ class LostEvolutionSaveTest {
         })
         val names = observation.records.map { it.storedName }.toSet()
         assertTrue("expected a known Lost Evolution roster, got $names", names.isNotEmpty())
-        for (record in observation.records.filter { it.membership == RecordMembership.ACTIVE_RECORD }) {
+        for (record in observation.records) {
             assertTrue(record.storedName.isNotBlank())
             assertTrue(record.nativeSpeciesId in 0 until LostEvolution.SPECIES_COUNT)
             assertNotNull(record.nativeRecordBase64)

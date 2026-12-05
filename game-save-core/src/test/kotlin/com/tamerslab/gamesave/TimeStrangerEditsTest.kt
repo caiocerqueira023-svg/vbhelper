@@ -109,17 +109,19 @@ class TimeStrangerEditsTest {
         }
     }
 
-    @Test fun renameRejectsFarmAndReviewRecords() {
+    @Test fun renameRejectsFarmRecordsAndKeepsInactiveRecordsEditable() {
         val farmSource = fixture { entry(it, 0x53000 + 3 * 0x158, "Farmy", 20, 12345, farm = true) }
         val farm = TimeStrangerSaveReader().read(farmSource).records.single { it.container == SaveContainer.FARM }
         assertThrows(IllegalArgumentException::class.java) {
             TimeStrangerEdits.renameIndividual(farmSource, farm.recordKey, "Ok".toByteArray())
         }
         val boundarySource = fixture { entry(it, 0x1000 + 9 * 0x150, "Edge", 11, 100, active = 0) }
-        val boundary = TimeStrangerSaveReader().read(boundarySource).records.single { it.membership == RecordMembership.NEEDS_REVIEW }
-        assertThrows(IllegalArgumentException::class.java) {
-            TimeStrangerEdits.renameIndividual(boundarySource, boundary.recordKey, "Ok".toByteArray())
-        }
+        val boundary = TimeStrangerSaveReader().read(boundarySource).records.single { it.storedName == "Edge" }
+        assertTrue(boundary.issues.any { it == RecordIssue.INACTIVE_BOUNDARY || it == RecordIssue.INACTIVE_TAIL })
+        val candidate = TimeStrangerEdits.renameIndividual(boundarySource, boundary.recordKey, "Ok".toByteArray())
+        assertFalse(boundarySource.contentEquals(candidate))
+        assertEquals("Ok", TimeStrangerSaveReader().read(candidate).records
+            .single { it.recordKey == boundary.recordKey }.storedName)
     }
 
     @Test fun activateFlipsOnlyTheStoredFlagAndReReadsAsActive() {
@@ -151,7 +153,7 @@ class TimeStrangerEditsTest {
 
         val reread = TimeStrangerSaveReader().read(candidate)
         val after = reread.records.single { it.recordKey == boundary.recordKey }
-        assertEquals(RecordMembership.ACTIVE_RECORD, after.membership)
+        assertTrue(after.issues.isEmpty())
         assertTrue(after.issues.isEmpty())
         assertEquals(SaveContainer.BANK, after.container)
         assertEquals(boundary.storedName, after.storedName)

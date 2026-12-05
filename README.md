@@ -78,7 +78,7 @@ and is history, not the current result.
 **Current development focus:** actual World DS / first Story moves between a save and
 the vault. World DS, Dawn/Dusk and Lost Evolution now read, import, move out and send back;
 Lost Evolution is the newest adapter (see [LOST_EVOLUTION_TRANSFER_PLAN.md](LOST_EVOLUTION_TRANSFER_PLAN.md)).
-Time Stranger transfer development is paused.
+Time Stranger and Cyber Sleuth transfer use the same game-first flow as the NDS titles.
 The target Transfer flow uses PKForge's game-first organization, adapted into one
 origin list with DS launcher icons, Vital Bracelet and other origins together.
 Open a game, tap a sprite-matched individual, then use Move to Storage in its information
@@ -107,7 +107,7 @@ this prototype's cover grid and copy-review UI; see sections 2, 4 and 20 of the
 [implementation plan](MULTI_GAME_TRANSFER_PLAN.md).
 
 The top-right menu keeps secondary workflows together:
-- **Manage saves:** files/folders/PCs, access repair, copy review and saved import reviews.
+- **Manage saves:** files/folders/PCs, access repair and saved import reviews.
 - **Storage tools:** native mapping, app creation, source history, native-change review
   and destination previews. Stored tiles also open their individual actions directly.
 - **Vital Bracelet:** outgoing-partner selection, bracelet preparation and NFC transfer.
@@ -120,12 +120,32 @@ retains cached observations on failure. Start the Windows companion using
 Connect local PC** on the phone. The distribution is built with
 `:pc-save-companion:installDist` / `:pc-save-companion:distZip`.
 
-Time Stranger supports inspection and **provisional party/bank snapshot copies** into
-Storage. Copies receive app-owned permanent identities and receipts; the game save
-stays intact. Possible matches to prior copies require identity review. Farm, boundary
-and tail records remain review-only. This does not establish verified game-wide native
-identity or enable game writes and managed moves. Game-specific progression conversion
-still needs validation.
+**Digimon Story: Time Stranger and Cyber Sleuth: Complete Edition save files work
+directly on the phone now — no PC companion required.** The app detects whether the
+linked file is the PC (Steam) or Nintendo Switch container, runs the game's own
+save format in memory and writes the edited save back in the *same* container, so a
+save picked from the console stays a console save and a Steam save stays a Steam
+save. Pick the main save file (`0000.bin` for Time Stranger; `0000.bin` for Cyber
+Sleuth, 843,568 B on PC or 843,600 B on Switch); the game screen shows a short hint
+with the usual PC and JKSV/Checkpoint locations while no save is linked yet. Party,
+bank and (where the title serializes it) farm records can be moved into Storage and
+sent back. Creating or deleting a record is structurally verified but its in-game
+acceptance is still experimental; keep a save backup. Cyber Sleuth's single save file
+contains both the Cyber Sleuth and Hacker's Memory story blocks, so both rosters are
+listed together for now. A partner that has never visited a story title can be sent to
+Cyber Sleuth directly: the game's own base stats, growth types, level caps and EXP
+curves are extracted from the installed PC data and validated against a real save, so
+the first transfer seeds the shared story block with the values the game itself would
+create at that level (the written record is capped to the species' retail max level,
+while the shared block keeps the partner's own level for other story titles). Only an
+unknown/modded species id falls back to a documented app-progress estimate. Once
+seeded, the block is authoritative for every story title, exactly like a native first
+visit.
+
+Time Stranger records are real owned party/bank/farm individuals with the shared story
+progress; imported copies receive app-owned permanent identities and receipts while
+the game save stays intact. Native creation/deletion remains experimental and managed
+moves are read back through the same reader before the file is replaced.
 
 **Digimon World DS (USA), DraStic raw 64 KiB `.sav` files are readable directly on the
 phone.** In **Transfer → Game saves → Link save file**, select the regular `.sav` from
@@ -139,11 +159,10 @@ stats/EXP and original records remain separate from app starting values; native
 personality stays absent and the app initializes its own personality once. Native
 checksums, global identity and native writes remain unvalidated.
 
-For saves with multiple populated copies, use **Review save copy** in Transfer. That
-authority choice applies only to the exact source revision; a changed file requires
-another review. Retrying an import does not create another individual; later native
-observations require reviewed refresh. World DS IDs are source-local, so equal IDs from
-independent linked saves are not automatically merged.
+The app always uses the newest valid save copy; there is no save-copy chooser. Retrying
+an import does not create another individual; later native observations require a
+refreshed import. World DS IDs are source-local, so equal IDs from independent linked
+saves are not automatically merged.
 
 The companion also has an offline **Digimon World DS signature-research inspector** for
 raw backup candidates and DeSmuME version-0 containers. It reports structural candidate

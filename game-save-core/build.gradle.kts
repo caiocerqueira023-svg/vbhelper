@@ -12,7 +12,10 @@ java {
 }
 kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_11 } }
 application { mainClass = "com.tamerslab.gamesave.SaveInspectorKt" }
-dependencies { testImplementation(libs.junit) }
+dependencies {
+    testImplementation(libs.junit)
+    implementation(libs.gson)
+}
 
 jacoco { toolVersion = libs.versions.jacoco.get() }
 

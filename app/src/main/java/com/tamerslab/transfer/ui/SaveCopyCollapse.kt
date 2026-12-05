@@ -1,22 +1,17 @@
 package com.tamerslab.transfer.ui
 
+import com.tamerslab.gamesave.NdsStoryCopySelection
 import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordIssue
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.SaveObservation
 import com.tamerslab.transfer.data.gameSave.TransferGameCapabilities
 
 /**
- * A DS card carries the same save twice, so both copies list the same Digimon. Lists show one
- * entry per native identity and container: the chosen copy's active record wins, then a record
- * that only needs review, then the first copy. Records without a card copy or native
- * identity stay untouched.
+ * The roster the transfer screens show for one save. The game writes the same save into two card
+ * copies, so an observation still contains both; only the newest valid copy is a roster the player
+ * recognized. Older stale copies never appear as duplicate entries and never carry a review state.
  *
- * World DS identities are save-local and therefore unique across containers. Keys that include
- * the container would still show a Digimon twice when the two copies disagree about whether it
- * is in the party, farm or storage. For readers with that single-copy authority, collapse across
- * containers as well.
+ * Observations without a copy authority (single-slot formats) keep the first entry per identity.
  */
 internal fun collapseSaveCopies(
     records: List<ObservedDigimon>,
@@ -33,22 +28,25 @@ internal fun collapseSaveCopies(
         if (existing == null) {
             shownAt[key] = shown.size
             shown += record
-        } else if (rank(record) < rank(shown[existing])) {
+        } else if (record.issues.size < shown[existing].issues.size) {
             shown[existing] = record
         }
     }
     return shown
 }
 
-/** The records a workspace tab shows after collapsing card copies. */
-internal fun shownRecords(observation: SaveObservation, container: SaveContainer? = null): List<ObservedDigimon> =
-    collapseSaveCopies(observation.records, TransferGameCapabilities.isNdsStory(observation))
-        .filter { container == null || it.container == container }
-
-private fun rank(record: ObservedDigimon): Int = when {
-    RecordIssue.AMBIGUOUS_SAVE_BLOCK in record.issues -> 3
-    record.membership == RecordMembership.ACTIVE_RECORD -> 1
-    else -> 2
+/** The records a workspace screen shows: exactly the newest valid save copy, owned records only. */
+internal fun shownRecords(observation: SaveObservation, container: SaveContainer? = null): List<ObservedDigimon> {
+    val authority = NdsStoryCopySelection.authoritativeCopy(observation)
+    val visible = if (authority != null) NdsStoryCopySelection.recordsForCopy(observation, authority)
+        else collapseSaveCopies(observation.records, TransferGameCapabilities.isNdsStory(observation))
+    return visible.filter { record ->
+        (container == null || record.container == container) &&
+            record.issues.none {
+                it == com.tamerslab.gamesave.RecordIssue.INACTIVE_BOUNDARY ||
+                    it == com.tamerslab.gamesave.RecordIssue.INACTIVE_TAIL
+            }
+    }
 }
 
 /** Every record key a list actually shows; selections outside it can never reach a preview. */

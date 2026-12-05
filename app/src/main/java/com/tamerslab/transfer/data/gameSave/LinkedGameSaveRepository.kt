@@ -9,7 +9,6 @@ import com.tamerslab.gamesave.SaveObservation
 import com.tamerslab.gamesave.SaveReadException
 import com.tamerslab.gamesave.SaveReaderRegistry
 import com.tamerslab.gamesave.CapturedSave
-import com.tamerslab.gamesave.WorldDsCopySelection
 import com.google.gson.Gson
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -152,8 +151,7 @@ class LinkedGameSaveRepository(
         try {
             captured = withTimeout(30_000) { if (capture) documents.capture(source.documentUri, registry)
                 else CapturedSave(documents.read(source.documentUri, registry), null) }
-            val reviewed = WorldDsCopySelection.apply(captured.observation, source.reviewedCopyRevision, source.reviewedSaveCopy)
-            val result = if (reviewed === captured.observation) WorldDsCopySelection.applyAutomatic(reviewed) else reviewed
+            val result = captured.observation
             val now = clock()
             db.withTransaction {
                 check(sameAccess(dao.get(id))) { "Source access changed during read" }
@@ -185,27 +183,6 @@ class LinkedGameSaveRepository(
         val cleaned = label.trim()
         require(cleaned.isNotEmpty() && cleaned.length <= 160)
         dao.rename(id, cleaned)
-    }
-
-    /** Re-read before recording authority. This affects app review only, never the game document. */
-    suspend fun selectWorldDsCopy(id: String, expectedRevision: String, copy: Int) = withContext(Dispatchers.IO) {
-        locks.getOrPut(id) { Mutex() }.withLock {
-            mutableRefreshing.update { it + id }
-            try {
-                readPermits.withPermit { readLocked(id).use { captured ->
-                    val fresh = captured.observation
-                    if (fresh.contentRevision != expectedRevision || !TransferGameCapabilities.isNdsStory(fresh))
-                        throw ImportSourceChangedException()
-                    val reviewed = WorldDsCopySelection.apply(fresh, expectedRevision, copy)
-                    db.withTransaction {
-                        check(dao.get(id) != null)
-                        dao.selectCopy(id, expectedRevision, copy)
-                        dao.saveObservation(LinkedSaveObservation(id, reviewed.contentRevision, clock(), reviewed.gameId,
-                            reviewed.formatProfile, reviewed.codecVersion, gson.toJson(reviewed)))
-                    }
-                } }
-            } finally { mutableRefreshing.update { it - id } }
-        }
     }
 
     suspend fun unlink(id: String) = locks.getOrPut(id) { Mutex() }.withLock {

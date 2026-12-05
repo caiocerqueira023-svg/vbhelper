@@ -1,6 +1,7 @@
 package com.tamerslab.navigation
 
 import com.tamerslab.gamesave.NdsStoryProfiles
+import com.tamerslab.gamesave.CyberSleuthSaveReader
 import com.tamerslab.gamesave.TimeStrangerSaveReader
 import java.util.Locale
 
@@ -16,6 +17,7 @@ enum class TransferGame(val nativeGameId: String?) {
     LOST_EVOLUTION(NdsStoryProfiles.LOST_EVOLUTION.gameId),
     SUPER_XROS_WARS_BLUE(null), SUPER_XROS_WARS_RED(null),
     TIME_STRANGER(TimeStrangerSaveReader.GAME_ID),
+    CYBER_SLEUTH(CyberSleuthSaveReader.GAME_ID),
 }
 
 /** Presentation grouping only. Filename hints never enable a reader, species mapping or writer. */
@@ -32,6 +34,8 @@ object TransferGameCatalog {
         if (!name.contains("digimon")) return null
         return when {
             name.contains("time stranger") -> TransferGame.TIME_STRANGER
+            name.contains("cyber sleuth") || name.contains("hacker s memory") ||
+                name.contains("hackers memory") -> TransferGame.CYBER_SLEUTH
             name.contains("lost evolution") -> TransferGame.LOST_EVOLUTION
             name.contains("dawn") || name.contains("sunburst") -> TransferGame.DAWN
             name.contains("dusk") || name.contains("moonlight") -> TransferGame.DUSK

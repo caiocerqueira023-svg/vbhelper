@@ -4,7 +4,6 @@ import com.tamerslab.domain.transfer.NativeAppProjection
 import com.tamerslab.gamesave.Ds2RecordCodec
 import com.tamerslab.gamesave.NativeStatParameters
 import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.WorldDsStatConversion
 
@@ -78,7 +77,6 @@ internal object Ds2OutboundConversion {
             level = native.level,
             personalityId = null,
             identityCandidate = 0,
-            membership = RecordMembership.ACTIVE_RECORD,
             nativeRecordBase64 = Ds2RecordCodec.base64(generated.bytes),
             nativeIdentity = identity,
             nativeParameters = NativeStatParameters(native.hp, native.maxHp, native.mp, native.maxMp,

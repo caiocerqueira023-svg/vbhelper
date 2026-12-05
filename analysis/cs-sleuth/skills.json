@@ -1,0 +1,3755 @@
+{
+  "source": "csee-switch-editor/Resources/Skills.txt",
+  "encoding": "skill id = u32 DigimonMove.move (record+0xB8 + 8*n); 0 = none",
+  "count": 937,
+  "skills": [
+    {
+      "id": 0,
+      "name": "(None)"
+    },
+    {
+      "id": 1,
+      "name": "Attack (1)"
+    },
+    {
+      "id": 2,
+      "name": "Attack (2)"
+    },
+    {
+      "id": 3,
+      "name": "Guard"
+    },
+    {
+      "id": 4,
+      "name": "Escape"
+    },
+    {
+      "id": 5,
+      "name": "Change"
+    },
+    {
+      "id": 6,
+      "name": "Strategy"
+    },
+    {
+      "id": 7,
+      "name": "Auto"
+    },
+    {
+      "id": 8,
+      "name": "Can't escape!"
+    },
+    {
+      "id": 9,
+      "name": "Could not escape!"
+    },
+    {
+      "id": 10,
+      "name": "No more Digimon!"
+    },
+    {
+      "id": 11,
+      "name": "nil (1)"
+    },
+    {
+      "id": 19,
+      "name": "Counter"
+    },
+    {
+      "id": 20,
+      "name": "Paralyzed!"
+    },
+    {
+      "id": 21,
+      "name": "Asleep!"
+    },
+    {
+      "id": 22,
+      "name": "Immobilized by recoil!"
+    },
+    {
+      "id": 1001,
+      "name": "Pepper Breath"
+    },
+    {
+      "id": 1002,
+      "name": "Spitfire Blast"
+    },
+    {
+      "id": 1003,
+      "name": "Diamond Shell"
+    },
+    {
+      "id": 1004,
+      "name": "Summon"
+    },
+    {
+      "id": 1005,
+      "name": "Thunder Cloud"
+    },
+    {
+      "id": 1006,
+      "name": "Lullaby Bubble"
+    },
+    {
+      "id": 1007,
+      "name": "Double Backhand"
+    },
+    {
+      "id": 1008,
+      "name": "Electric Stun Blast"
+    },
+    {
+      "id": 1009,
+      "name": "Blue Blaster"
+    },
+    {
+      "id": 1010,
+      "name": "Rock Breaker"
+    },
+    {
+      "id": 1011,
+      "name": "Blinding Ray"
+    },
+    {
+      "id": 1012,
+      "name": "Crazy Giggle"
+    },
+    {
+      "id": 1013,
+      "name": "Rock Fist"
+    },
+    {
+      "id": 1014,
+      "name": "Goblin Strike"
+    },
+    {
+      "id": 1015,
+      "name": "Marching Fishes"
+    },
+    {
+      "id": 1016,
+      "name": "Black Pearl Blast"
+    },
+    {
+      "id": 1017,
+      "name": "Terrier Tornado"
+    },
+    {
+      "id": 1018,
+      "name": "Super Shocker"
+    },
+    {
+      "id": 1019,
+      "name": "Plastic Blaze"
+    },
+    {
+      "id": 1020,
+      "name": "Metal Cannon"
+    },
+    {
+      "id": 1021,
+      "name": "Cog Crusher"
+    },
+    {
+      "id": 1022,
+      "name": "Air Shot"
+    },
+    {
+      "id": 1023,
+      "name": "Fifth Rush"
+    },
+    {
+      "id": 1024,
+      "name": "Poison Ivy"
+    },
+    {
+      "id": 1025,
+      "name": "Demi Darts"
+    },
+    {
+      "id": 1026,
+      "name": "Spiral Twister"
+    },
+    {
+      "id": 1027,
+      "name": "Ninja Blade"
+    },
+    {
+      "id": 1028,
+      "name": "Veemon Headbutt"
+    },
+    {
+      "id": 1029,
+      "name": "Puppy Howl"
+    },
+    {
+      "id": 1030,
+      "name": "Electric Shock"
+    },
+    {
+      "id": 1031,
+      "name": "Feather Slash"
+    },
+    {
+      "id": 1032,
+      "name": "Seed Blast"
+    },
+    {
+      "id": 1033,
+      "name": "Grand Cross"
+    },
+    {
+      "id": 1034,
+      "name": "Diamond Storm"
+    },
+    {
+      "id": 1035,
+      "name": "Blazing Ice"
+    },
+    {
+      "id": 1036,
+      "name": "Sticky Net"
+    },
+    {
+      "id": 1037,
+      "name": "Glide Horn"
+    },
+    {
+      "id": 1038,
+      "name": "Tail Hammer (1)"
+    },
+    {
+      "id": 1039,
+      "name": "Harpoon Torpedo"
+    },
+    {
+      "id": 1040,
+      "name": "Thunder Cloud"
+    },
+    {
+      "id": 1041,
+      "name": "Branch Drain"
+    },
+    {
+      "id": 1042,
+      "name": "Vee Laser"
+    },
+    {
+      "id": 1043,
+      "name": "Heaven's Knuckle"
+    },
+    {
+      "id": 1044,
+      "name": "Pummel Whack"
+    },
+    {
+      "id": 1045,
+      "name": "D-Grenade"
+    },
+    {
+      "id": 1046,
+      "name": "Spiral Blow"
+    },
+    {
+      "id": 1047,
+      "name": "Electro Shocker"
+    },
+    {
+      "id": 1048,
+      "name": "Mature Poop"
+    },
+    {
+      "id": 1049,
+      "name": "Dumdum Uppercut"
+    },
+    {
+      "id": 1050,
+      "name": "Fox Fire"
+    },
+    {
+      "id": 1051,
+      "name": "Will-o'-Wisp"
+    },
+    {
+      "id": 1052,
+      "name": "Exhaust Flame"
+    },
+    {
+      "id": 1053,
+      "name": "Data Crusher"
+    },
+    {
+      "id": 1054,
+      "name": "Mega Flame"
+    },
+    {
+      "id": 1055,
+      "name": "Chrono Breaker"
+    },
+    {
+      "id": 1056,
+      "name": "Scissor Claw"
+    },
+    {
+      "id": 1057,
+      "name": "Symphony Crusher"
+    },
+    {
+      "id": 1058,
+      "name": "Golden Rush"
+    },
+    {
+      "id": 1059,
+      "name": "Hyper Heat"
+    },
+    {
+      "id": 1060,
+      "name": "Sunshine Beam"
+    },
+    {
+      "id": 1061,
+      "name": "Ice Blast"
+    },
+    {
+      "id": 1062,
+      "name": "Mega Burst"
+    },
+    {
+      "id": 1063,
+      "name": "Poop"
+    },
+    {
+      "id": 1064,
+      "name": "Meteor Shower"
+    },
+    {
+      "id": 1065,
+      "name": "Spiking Strike"
+    },
+    {
+      "id": 1066,
+      "name": "Crystal Cloud"
+    },
+    {
+      "id": 1067,
+      "name": "Hyper Cannon"
+    },
+    {
+      "id": 1068,
+      "name": "Fire Breath"
+    },
+    {
+      "id": 1069,
+      "name": "Lightning Paw"
+    },
+    {
+      "id": 1070,
+      "name": "Death Claw"
+    },
+    {
+      "id": 1071,
+      "name": "Needle Spray"
+    },
+    {
+      "id": 1072,
+      "name": "Power Metal"
+    },
+    {
+      "id": 1073,
+      "name": "Poop Dunk"
+    },
+    {
+      "id": 1074,
+      "name": "Poop Toss"
+    },
+    {
+      "id": 1075,
+      "name": "Meteor Wing"
+    },
+    {
+      "id": 1076,
+      "name": "Death Charm"
+    },
+    {
+      "id": 1077,
+      "name": "V-Nova Blast"
+    },
+    {
+      "id": 1078,
+      "name": "Rare Metal Poop"
+    },
+    {
+      "id": 1079,
+      "name": "Lightning Paw"
+    },
+    {
+      "id": 1080,
+      "name": "Super Stinky Jet"
+    },
+    {
+      "id": 1081,
+      "name": "Kunai Wing"
+    },
+    {
+      "id": 1082,
+      "name": "Burning Fist"
+    },
+    {
+      "id": 1083,
+      "name": "Sub-zero Ice Punch"
+    },
+    {
+      "id": 1084,
+      "name": "Fist of the Beast King"
+    },
+    {
+      "id": 1085,
+      "name": "Razor Wind"
+    },
+    {
+      "id": 1086,
+      "name": "Turbo Stinger"
+    },
+    {
+      "id": 1087,
+      "name": "Horn Buster"
+    },
+    {
+      "id": 1088,
+      "name": "Bunny Blades"
+    },
+    {
+      "id": 1089,
+      "name": "Spiral Sword"
+    },
+    {
+      "id": 1090,
+      "name": "Galactic Flare"
+    },
+    {
+      "id": 1091,
+      "name": "Spider Shooter"
+    },
+    {
+      "id": 1092,
+      "name": "Night Raid"
+    },
+    {
+      "id": 1093,
+      "name": "Dragon Impulse (1)"
+    },
+    {
+      "id": 1094,
+      "name": "Love Serenade"
+    },
+    {
+      "id": 1095,
+      "name": "Celestial Arrow"
+    },
+    {
+      "id": 1096,
+      "name": "Double Scissor Claw"
+    },
+    {
+      "id": 1097,
+      "name": "Shadow Wing"
+    },
+    {
+      "id": 1098,
+      "name": "Genocidal Gears"
+    },
+    {
+      "id": 1099,
+      "name": "Nitro Stinger"
+    },
+    {
+      "id": 1100,
+      "name": "The King of Fists"
+    },
+    {
+      "id": 1101,
+      "name": "Desolation Claw"
+    },
+    {
+      "id": 1102,
+      "name": "Disaster Blaster"
+    },
+    {
+      "id": 1103,
+      "name": "Cherry Bomb"
+    },
+    {
+      "id": 1104,
+      "name": "Top Gun"
+    },
+    {
+      "id": 1105,
+      "name": "Superstar Uppercut"
+    },
+    {
+      "id": 1106,
+      "name": "Oblivion Bird"
+    },
+    {
+      "id": 1107,
+      "name": "Vulcan's Hammer"
+    },
+    {
+      "id": 1108,
+      "name": "Talisman of Light"
+    },
+    {
+      "id": 1109,
+      "name": "Wind Cutter Sword"
+    },
+    {
+      "id": 1110,
+      "name": "Nightmare Syndrome"
+    },
+    {
+      "id": 1111,
+      "name": "Heavy Metal Fire"
+    },
+    {
+      "id": 1112,
+      "name": "Musical Fist"
+    },
+    {
+      "id": 1113,
+      "name": "Metal Meteor"
+    },
+    {
+      "id": 1114,
+      "name": "Berserk Sword (1)"
+    },
+    {
+      "id": 1115,
+      "name": "Digital Bomb"
+    },
+    {
+      "id": 1116,
+      "name": "Death Parade Blaster"
+    },
+    {
+      "id": 1117,
+      "name": "Fist of Ice"
+    },
+    {
+      "id": 1118,
+      "name": "Trick or Treat"
+    },
+    {
+      "id": 1119,
+      "name": "Pit Bomb"
+    },
+    {
+      "id": 1120,
+      "name": "Dark Pupil"
+    },
+    {
+      "id": 1121,
+      "name": "Cold Flame (1)"
+    },
+    {
+      "id": 1122,
+      "name": "Unidentified Flying Kiss"
+    },
+    {
+      "id": 1123,
+      "name": "Tidal Wave"
+    },
+    {
+      "id": 1124,
+      "name": "Heaven's Gate"
+    },
+    {
+      "id": 1125,
+      "name": "Winning Knuckle"
+    },
+    {
+      "id": 1126,
+      "name": "Smile Bomber"
+    },
+    {
+      "id": 1127,
+      "name": "Lightning Javelin"
+    },
+    {
+      "id": 1128,
+      "name": "Genocide Attack"
+    },
+    {
+      "id": 1129,
+      "name": "Atomic Blaster"
+    },
+    {
+      "id": 1130,
+      "name": "Giga Destroyer"
+    },
+    {
+      "id": 1131,
+      "name": "Revenge Flame"
+    },
+    {
+      "id": 1132,
+      "name": "Nuclear Laser"
+    },
+    {
+      "id": 1133,
+      "name": "Energy Bomb"
+    },
+    {
+      "id": 1134,
+      "name": "Hearts Attack (1)"
+    },
+    {
+      "id": 1135,
+      "name": "Savage Emperor"
+    },
+    {
+      "id": 1136,
+      "name": "Trident Revolver"
+    },
+    {
+      "id": 1137,
+      "name": "Lila Shower"
+    },
+    {
+      "id": 1138,
+      "name": "Golden Triangle"
+    },
+    {
+      "id": 1139,
+      "name": "Flower Cannon"
+    },
+    {
+      "id": 1140,
+      "name": "Dead or Alive"
+    },
+    {
+      "id": 1141,
+      "name": "Darkness Wave"
+    },
+    {
+      "id": 1142,
+      "name": "Wolf Claw"
+    },
+    {
+      "id": 1143,
+      "name": "Pandora Dialogue (1)"
+    },
+    {
+      "id": 1144,
+      "name": "Blade of the Dragon King (1)"
+    },
+    {
+      "id": 1145,
+      "name": "The Ray of Victory (1)"
+    },
+    {
+      "id": 1146,
+      "name": "Brain Rupture"
+    },
+    {
+      "id": 1147,
+      "name": "Megadeath"
+    },
+    {
+      "id": 1148,
+      "name": "Positron Laser"
+    },
+    {
+      "id": 1149,
+      "name": "Arctic Blizzard"
+    },
+    {
+      "id": 1150,
+      "name": "Venom Infusion"
+    },
+    {
+      "id": 1151,
+      "name": "Terra Force"
+    },
+    {
+      "id": 1152,
+      "name": "Pendragon's Glory (1)"
+    },
+    {
+      "id": 1153,
+      "name": "Eden's Javelin"
+    },
+    {
+      "id": 1154,
+      "name": "Will-O'-Wisp Slash (1)"
+    },
+    {
+      "id": 1155,
+      "name": "Demonic Disaster (1)"
+    },
+    {
+      "id": 1156,
+      "name": "Quake!Blast!Fire!Father! (1)"
+    },
+    {
+      "id": 1157,
+      "name": "Taizoukai Mandala"
+    },
+    {
+      "id": 1158,
+      "name": "Dimension Scissor"
+    },
+    {
+      "id": 1159,
+      "name": "Destruction Crush"
+    },
+    {
+      "id": 1160,
+      "name": "Waltz's End (1)"
+    },
+    {
+      "id": 1161,
+      "name": "Heaven's Judgment"
+    },
+    {
+      "id": 1162,
+      "name": "Howling Crusher"
+    },
+    {
+      "id": 1163,
+      "name": "Amethyst Mandala"
+    },
+    {
+      "id": 1164,
+      "name": "GeoGrey Sword"
+    },
+    {
+      "id": 1165,
+      "name": "Justice Kick"
+    },
+    {
+      "id": 1166,
+      "name": "Bifrost"
+    },
+    {
+      "id": 1167,
+      "name": "Strike of the Seven Stars"
+    },
+    {
+      "id": 1168,
+      "name": "Burst Shot"
+    },
+    {
+      "id": 1169,
+      "name": "Mach Stinger V (1)"
+    },
+    {
+      "id": 1170,
+      "name": "Soul Core Attack"
+    },
+    {
+      "id": 1171,
+      "name": "Catastrophe Cannon (1)"
+    },
+    {
+      "id": 1172,
+      "name": "Flame Inferno"
+    },
+    {
+      "id": 1173,
+      "name": "Lightning Joust"
+    },
+    {
+      "id": 1174,
+      "name": "Wyvern's Breath (1)"
+    },
+    {
+      "id": 1175,
+      "name": "Extinction Wave"
+    },
+    {
+      "id": 1176,
+      "name": "Atomic Ray"
+    },
+    {
+      "id": 1177,
+      "name": "Judgement of the Blade (1)"
+    },
+    {
+      "id": 1178,
+      "name": "Pandemonium Lost (1)"
+    },
+    {
+      "id": 1179,
+      "name": "Flashy Boss Punch (1)"
+    },
+    {
+      "id": 1180,
+      "name": "Trump Sword"
+    },
+    {
+      "id": 1181,
+      "name": "Puppet Pummel"
+    },
+    {
+      "id": 1182,
+      "name": "Platinum Junk"
+    },
+    {
+      "id": 1183,
+      "name": "Dark Terra Force"
+    },
+    {
+      "id": 1184,
+      "name": "Smile Warhead"
+    },
+    {
+      "id": 1185,
+      "name": "Sorrow Blue"
+    },
+    {
+      "id": 1186,
+      "name": "Giga Blaster"
+    },
+    {
+      "id": 1187,
+      "name": "Double Impact (1)"
+    },
+    {
+      "id": 1188,
+      "name": "Eternal Nightmare"
+    },
+    {
+      "id": 1189,
+      "name": "Starlight Explosion"
+    },
+    {
+      "id": 1190,
+      "name": "Fire Tornado"
+    },
+    {
+      "id": 1191,
+      "name": "Tomahawk Stinger (1)"
+    },
+    {
+      "id": 1192,
+      "name": "Chaos Degradation"
+    },
+    {
+      "id": 1193,
+      "name": "Ocean Love"
+    },
+    {
+      "id": 1194,
+      "name": "Strike Roll"
+    },
+    {
+      "id": 1195,
+      "name": "Full Moon Blaster"
+    },
+    {
+      "id": 1196,
+      "name": "Infinity Cannon (1)"
+    },
+    {
+      "id": 1197,
+      "name": "Banana Slip"
+    },
+    {
+      "id": 1198,
+      "name": "Ice Wolf Claw"
+    },
+    {
+      "id": 1199,
+      "name": "Garuru Tomahawk"
+    },
+    {
+      "id": 1200,
+      "name": "River of Power"
+    },
+    {
+      "id": 1201,
+      "name": "Terrors Cluster"
+    },
+    {
+      "id": 1202,
+      "name": "Biting Crush (1)"
+    },
+    {
+      "id": 1203,
+      "name": "Phantom Pain (2)"
+    },
+    {
+      "id": 1204,
+      "name": "Celestial Blade"
+    },
+    {
+      "id": 1205,
+      "name": "Spiral Masquerade (1)"
+    },
+    {
+      "id": 1206,
+      "name": "Thorn Whip"
+    },
+    {
+      "id": 1207,
+      "name": "Seven's Fantasia"
+    },
+    {
+      "id": 1208,
+      "name": "Omni Sword"
+    },
+    {
+      "id": 1209,
+      "name": "Transcendent Sword (1)"
+    },
+    {
+      "id": 1210,
+      "name": "Supreme Cannon (1)"
+    },
+    {
+      "id": 1211,
+      "name": "Vulcan Crusher"
+    },
+    {
+      "id": 1212,
+      "name": "Gift of Darkness (1)"
+    },
+    {
+      "id": 1213,
+      "name": "Divine Atonement"
+    },
+    {
+      "id": 1214,
+      "name": "Flaming Fist"
+    },
+    {
+      "id": 1215,
+      "name": "S-Gold Solar Storm"
+    },
+    {
+      "id": 1216,
+      "name": "Golden Triangle"
+    },
+    {
+      "id": 1223,
+      "name": "L Express Attack"
+    },
+    {
+      "id": 1224,
+      "name": "Shield of the Just"
+    },
+    {
+      "id": 1225,
+      "name": "Table Flip"
+    },
+    {
+      "id": 1226,
+      "name": "Victory Sword"
+    },
+    {
+      "id": 1227,
+      "name": "Soul Digitalization"
+    },
+    {
+      "id": 1228,
+      "name": "Plasma Shot"
+    },
+    {
+      "id": 1229,
+      "name": "Odin's Breath"
+    },
+    {
+      "id": 1230,
+      "name": "Breath of the Gods"
+    },
+    {
+      "id": 1231,
+      "name": "Dragon's Roar (1)"
+    },
+    {
+      "id": 1232,
+      "name": "Fist of Athena (1)"
+    },
+    {
+      "id": 1233,
+      "name": "Dragonic Impact (1)"
+    },
+    {
+      "id": 1234,
+      "name": "Black Aura Blast"
+    },
+    {
+      "id": 1235,
+      "name": "Weltgeist"
+    },
+    {
+      "id": 1236,
+      "name": "Great Tornado"
+    },
+    {
+      "id": 1237,
+      "name": "Black Tornado"
+    },
+    {
+      "id": 1238,
+      "name": "Judecca Prison"
+    },
+    {
+      "id": 1239,
+      "name": "Good Night Moon"
+    },
+    {
+      "id": 1240,
+      "name": "Bubbles (1)"
+    },
+    {
+      "id": 1241,
+      "name": "Bit Fire"
+    },
+    {
+      "id": 1242,
+      "name": "Little Horn"
+    },
+    {
+      "id": 1243,
+      "name": "Freeze Fang"
+    },
+    {
+      "id": 1244,
+      "name": "Full Moon Kick"
+    },
+    {
+      "id": 1245,
+      "name": "Shiny Ring"
+    },
+    {
+      "id": 1246,
+      "name": "Hyper Smell"
+    },
+    {
+      "id": 1247,
+      "name": "Frozen Claw"
+    },
+    {
+      "id": 1248,
+      "name": "Lightning Spear"
+    },
+    {
+      "id": 1249,
+      "name": "Corona Destroyer"
+    },
+    {
+      "id": 1250,
+      "name": "Dark Roar"
+    },
+    {
+      "id": 1251,
+      "name": "Bantyo Blade"
+    },
+    {
+      "id": 1252,
+      "name": "Dark Prominence"
+    },
+    {
+      "id": 1253,
+      "name": "Fenrir Sword"
+    },
+    {
+      "id": 1254,
+      "name": "Final Shining Burst"
+    },
+    {
+      "id": 1255,
+      "name": "Full Moon Meteor Impact"
+    },
+    {
+      "id": 1256,
+      "name": "Mourning Dance"
+    },
+    {
+      "id": 1257,
+      "name": "Aguichant Lèvres"
+    },
+    {
+      "id": 1258,
+      "name": "Data Drain"
+    },
+    {
+      "id": 1259,
+      "name": "Soul Absorption"
+    },
+    {
+      "id": 1260,
+      "name": "Eye of Nightmares"
+    },
+    {
+      "id": 1261,
+      "name": "Gear Stinger"
+    },
+    {
+      "id": 1262,
+      "name": "Knuckle Beater"
+    },
+    {
+      "id": 1263,
+      "name": "Tearing Shot"
+    },
+    {
+      "id": 1264,
+      "name": "Pyro Punch"
+    },
+    {
+      "id": 1265,
+      "name": "Prison Fist"
+    },
+    {
+      "id": 1266,
+      "name": "Zwei Sieger"
+    },
+    {
+      "id": 1267,
+      "name": "Spinning Needle"
+    },
+    {
+      "id": 1268,
+      "name": "Crimson Curse"
+    },
+    {
+      "id": 1269,
+      "name": "Sticker Blade"
+    },
+    {
+      "id": 1270,
+      "name": "Fossil Bite"
+    },
+    {
+      "id": 1271,
+      "name": "Fang Strike"
+    },
+    {
+      "id": 1272,
+      "name": "Fif Cross"
+    },
+    {
+      "id": 1273,
+      "name": "Volcanic Strike"
+    },
+    {
+      "id": 1274,
+      "name": "Ambush Crunch"
+    },
+    {
+      "id": 1275,
+      "name": "Sludge"
+    },
+    {
+      "id": 1276,
+      "name": "Moon Night Bomb"
+    },
+    {
+      "id": 1277,
+      "name": "Dot Matrix"
+    },
+    {
+      "id": 1278,
+      "name": "Corona Blaster"
+    },
+    {
+      "id": 1279,
+      "name": "Speed Star"
+    },
+    {
+      "id": 1280,
+      "name": "Miracle Bomb"
+    },
+    {
+      "id": 1281,
+      "name": "Cross Blade"
+    },
+    {
+      "id": 1282,
+      "name": "Lunatic Dance"
+    },
+    {
+      "id": 1283,
+      "name": "Nail Bone"
+    },
+    {
+      "id": 1284,
+      "name": "Trident Saber"
+    },
+    {
+      "id": 1285,
+      "name": "Forbidden Trident"
+    },
+    {
+      "id": 1286,
+      "name": "Hell Masquerade"
+    },
+    {
+      "id": 1287,
+      "name": "Tri-Horn Attack"
+    },
+    {
+      "id": 1288,
+      "name": "Heat Wave"
+    },
+    {
+      "id": 1289,
+      "name": "Big Bang Voice"
+    },
+    {
+      "id": 1290,
+      "name": "Earth-Shattering Stomp"
+    },
+    {
+      "id": 1291,
+      "name": "Dot Matrix"
+    },
+    {
+      "id": 1292,
+      "name": "Exile Spear"
+    },
+    {
+      "id": 1293,
+      "name": "Aurora Undulation"
+    },
+    {
+      "id": 1294,
+      "name": "Firedrake Strike"
+    },
+    {
+      "id": 1295,
+      "name": "Crystal Revolution (1)"
+    },
+    {
+      "id": 1296,
+      "name": "Supersonic Voice"
+    },
+    {
+      "id": 1297,
+      "name": "God Flame"
+    },
+    {
+      "id": 1298,
+      "name": "Shine of Bee"
+    },
+    {
+      "id": 1299,
+      "name": "Invincible Sword"
+    },
+    {
+      "id": 1300,
+      "name": "Quo Vadis"
+    },
+    {
+      "id": 1301,
+      "name": "Brave Metal"
+    },
+    {
+      "id": 1302,
+      "name": "Vortex Penetration"
+    },
+    {
+      "id": 1303,
+      "name": "Volcanic Driver (1)"
+    },
+    {
+      "id": 1304,
+      "name": "Machinegun Destroyer"
+    },
+    {
+      "id": 1305,
+      "name": "Megiddo Flame"
+    },
+    {
+      "id": 1306,
+      "name": "Thousand Fists"
+    },
+    {
+      "id": 1307,
+      "name": "Black Rain"
+    },
+    {
+      "id": 1308,
+      "name": "Ultimate Flare"
+    },
+    {
+      "id": 1309,
+      "name": "God Matrix (1)"
+    },
+    {
+      "id": 1310,
+      "name": "Dystopia Lances"
+    },
+    {
+      "id": 1311,
+      "name": "Aurora Blaster"
+    },
+    {
+      "id": 1312,
+      "name": "Celestial Blade"
+    },
+    {
+      "id": 1313,
+      "name": "Heaven's Thunder"
+    },
+    {
+      "id": 1314,
+      "name": "Baby Breath"
+    },
+    {
+      "id": 1315,
+      "name": "Fungus Crusher (1)"
+    },
+    {
+      "id": 1316,
+      "name": "Iceball Bomb"
+    },
+    {
+      "id": 1317,
+      "name": "D-Grenade"
+    },
+    {
+      "id": 1318,
+      "name": "Blue Flare Breath"
+    },
+    {
+      "id": 1319,
+      "name": "Green Flare Breath"
+    },
+    {
+      "id": 1320,
+      "name": "Great Weight"
+    },
+    {
+      "id": 1321,
+      "name": "Holy Shot"
+    },
+    {
+      "id": 1322,
+      "name": "Blaze Sonic Breath"
+    },
+    {
+      "id": 1323,
+      "name": "Scrapless Claw"
+    },
+    {
+      "id": 1324,
+      "name": "Animal Nail"
+    },
+    {
+      "id": 1325,
+      "name": "Soul Chopper"
+    },
+    {
+      "id": 1326,
+      "name": "Hyper Infinity Cannon"
+    },
+    {
+      "id": 1327,
+      "name": "Destroyed Hook"
+    },
+    {
+      "id": 1328,
+      "name": "Monkey Wrench"
+    },
+    {
+      "id": 1329,
+      "name": "Divine Dragon Slash"
+    },
+    {
+      "id": 1330,
+      "name": "Destroyed Rush"
+    },
+    {
+      "id": 1331,
+      "name": "Ultimate Ouryuken"
+    },
+    {
+      "id": 1332,
+      "name": "Miracle Bomb"
+    },
+    {
+      "id": 1333,
+      "name": "Mickey Bullet"
+    },
+    {
+      "id": 1334,
+      "name": "Bless Fire"
+    },
+    {
+      "id": 1335,
+      "name": "Divine Pierce"
+    },
+    {
+      "id": 1336,
+      "name": "Protect Wave"
+    },
+    {
+      "id": 1337,
+      "name": "Divine Pierce (Awake)"
+    },
+    {
+      "id": 1338,
+      "name": "Protect Wave (Awake)"
+    },
+    {
+      "id": 1339,
+      "name": "Mickey Bullet (Awake)"
+    },
+    {
+      "id": 1340,
+      "name": "Bless Fire (Awake)"
+    },
+    {
+      "id": 1341,
+      "name": "Fiery Fastball"
+    },
+    {
+      "id": 1342,
+      "name": "Hard Rock Spirit"
+    },
+    {
+      "id": 1343,
+      "name": "Flame Cannon"
+    },
+    {
+      "id": 1344,
+      "name": "Transcendent Sword (2)"
+    },
+    {
+      "id": 1345,
+      "name": "Supreme Cannon (2)"
+    },
+    {
+      "id": 1346,
+      "name": "Infinity Dream (1)"
+    },
+    {
+      "id": 1347,
+      "name": "Infinity Dream (2)"
+    },
+    {
+      "id": 1348,
+      "name": "Twenty Dive"
+    },
+    {
+      "id": 1349,
+      "name": "Vantheon"
+    },
+    {
+      "id": 1350,
+      "name": "Blinded"
+    },
+    {
+      "id": 1351,
+      "name": "Zwei Glänze"
+    },
+    {
+      "id": 1352,
+      "name": "Starlight Velocity"
+    },
+    {
+      "id": 1353,
+      "name": "Blade of the Dragon King (2)"
+    },
+    {
+      "id": 1354,
+      "name": "Bubble Blow"
+    },
+    {
+      "id": 1355,
+      "name": "Super Bubble Blow"
+    },
+    {
+      "id": 1356,
+      "name": "Adhesive Bubble Blow"
+    },
+    {
+      "id": 1357,
+      "name": "Glare Eye"
+    },
+    {
+      "id": 1358,
+      "name": "Smile Fang"
+    },
+    {
+      "id": 1359,
+      "name": "Bubbles (2)"
+    },
+    {
+      "id": 1360,
+      "name": "Bite"
+    },
+    {
+      "id": 1361,
+      "name": "Elastic Bubbles"
+    },
+    {
+      "id": 1362,
+      "name": "Soap Flower"
+    },
+    {
+      "id": 1363,
+      "name": "Air Bubbles"
+    },
+    {
+      "id": 1364,
+      "name": "Fox Tail"
+    },
+    {
+      "id": 1365,
+      "name": "Poison Bubbles"
+    },
+    {
+      "id": 1366,
+      "name": "Nail Scratch"
+    },
+    {
+      "id": 1367,
+      "name": "Cheese Bomb"
+    },
+    {
+      "id": 1368,
+      "name": "Ninja Claw"
+    },
+    {
+      "id": 1369,
+      "name": "Freezing Breath"
+    },
+    {
+      "id": 1370,
+      "name": "Eye of the Gorgon (1)"
+    },
+    {
+      "id": 1371,
+      "name": "Flying Kick"
+    },
+    {
+      "id": 1374,
+      "name": "Lightning Joust"
+    },
+    {
+      "id": 1375,
+      "name": "Shield of the Just"
+    },
+    {
+      "id": 1376,
+      "name": "Soul Digitalization"
+    },
+    {
+      "id": 1377,
+      "name": "Spiral Masquerade (2)"
+    },
+    {
+      "id": 1378,
+      "name": "Fist of Athena (2)"
+    },
+    {
+      "id": 1379,
+      "name": "Katana Attack"
+    },
+    {
+      "id": 1380,
+      "name": "Metal Armor Blade"
+    },
+    {
+      "id": 1381,
+      "name": "Legendary Dragon Blade"
+    },
+    {
+      "id": 1382,
+      "name": "Eiseiryuoujin"
+    },
+    {
+      "id": 1383,
+      "name": "Darkness Zone"
+    },
+    {
+      "id": 3000,
+      "name": "Wolkenapalm I"
+    },
+    {
+      "id": 3001,
+      "name": "Wolkenapalm II"
+    },
+    {
+      "id": 3002,
+      "name": "Wolkenapalm III"
+    },
+    {
+      "id": 3003,
+      "name": "Burst Flame I"
+    },
+    {
+      "id": 3004,
+      "name": "Burst Flame II"
+    },
+    {
+      "id": 3005,
+      "name": "Burst Flame III"
+    },
+    {
+      "id": 3006,
+      "name": "Meteor Fall I"
+    },
+    {
+      "id": 3007,
+      "name": "Meteor Fall II"
+    },
+    {
+      "id": 3008,
+      "name": "Meteor Fall III"
+    },
+    {
+      "id": 3009,
+      "name": "Ice Archery I"
+    },
+    {
+      "id": 3010,
+      "name": "Ice Archery II"
+    },
+    {
+      "id": 3011,
+      "name": "Ice Archery III (1)"
+    },
+    {
+      "id": 3012,
+      "name": "Hydro Water I"
+    },
+    {
+      "id": 3013,
+      "name": "Hydro Water II"
+    },
+    {
+      "id": 3014,
+      "name": "Hydro Water III"
+    },
+    {
+      "id": 3015,
+      "name": "Ocean Wave I"
+    },
+    {
+      "id": 3016,
+      "name": "Ocean Wave II"
+    },
+    {
+      "id": 3017,
+      "name": "Ocean Wave III"
+    },
+    {
+      "id": 3018,
+      "name": "Crescent Leaf I"
+    },
+    {
+      "id": 3019,
+      "name": "Crescent Leaf II"
+    },
+    {
+      "id": 3020,
+      "name": "Crescent Leaf III"
+    },
+    {
+      "id": 3021,
+      "name": "Gaia Element I"
+    },
+    {
+      "id": 3022,
+      "name": "Gaia Element II"
+    },
+    {
+      "id": 3023,
+      "name": "Gaia Element III"
+    },
+    {
+      "id": 3024,
+      "name": "Rune Forest I"
+    },
+    {
+      "id": 3025,
+      "name": "Rune Forest II"
+    },
+    {
+      "id": 3026,
+      "name": "Rune Forest III"
+    },
+    {
+      "id": 3027,
+      "name": "Nanomachine Break I"
+    },
+    {
+      "id": 3028,
+      "name": "Nanomachine Break II"
+    },
+    {
+      "id": 3029,
+      "name": "Nanomachine Break III"
+    },
+    {
+      "id": 3030,
+      "name": "Heaven's Thunder I"
+    },
+    {
+      "id": 3031,
+      "name": "Heaven's Thunder II"
+    },
+    {
+      "id": 3032,
+      "name": "Heaven's Thunder III"
+    },
+    {
+      "id": 3033,
+      "name": "Thunder Fall I"
+    },
+    {
+      "id": 3034,
+      "name": "Thunder Fall II"
+    },
+    {
+      "id": 3035,
+      "name": "Thunder Fall III"
+    },
+    {
+      "id": 3036,
+      "name": "Comet Hammer I"
+    },
+    {
+      "id": 3037,
+      "name": "Comet Hammer II"
+    },
+    {
+      "id": 3038,
+      "name": "Comet Hammer III"
+    },
+    {
+      "id": 3039,
+      "name": "Grand Rock I"
+    },
+    {
+      "id": 3040,
+      "name": "Grand Rock II"
+    },
+    {
+      "id": 3041,
+      "name": "Grand Rock III"
+    },
+    {
+      "id": 3042,
+      "name": "Awesome Quake I"
+    },
+    {
+      "id": 3043,
+      "name": "Awesome Quake II"
+    },
+    {
+      "id": 3044,
+      "name": "Awesome Quake III (1)"
+    },
+    {
+      "id": 3045,
+      "name": "Wind Claw I"
+    },
+    {
+      "id": 3046,
+      "name": "Wind Claw II"
+    },
+    {
+      "id": 3047,
+      "name": "Wind Claw III"
+    },
+    {
+      "id": 3048,
+      "name": "Sonic Void I"
+    },
+    {
+      "id": 3049,
+      "name": "Sonic Void II"
+    },
+    {
+      "id": 3050,
+      "name": "Sonic Void III"
+    },
+    {
+      "id": 3051,
+      "name": "Gale Storm I"
+    },
+    {
+      "id": 3052,
+      "name": "Gale Storm II"
+    },
+    {
+      "id": 3053,
+      "name": "Gale Storm III"
+    },
+    {
+      "id": 3054,
+      "name": "Saint Knuckle I"
+    },
+    {
+      "id": 3055,
+      "name": "Saint Knuckle II"
+    },
+    {
+      "id": 3056,
+      "name": "Saint Knuckle III"
+    },
+    {
+      "id": 3057,
+      "name": "Holy Light I"
+    },
+    {
+      "id": 3058,
+      "name": "Holy Light II"
+    },
+    {
+      "id": 3059,
+      "name": "Holy Light III"
+    },
+    {
+      "id": 3060,
+      "name": "Shining Laser I"
+    },
+    {
+      "id": 3061,
+      "name": "Shining Laser II"
+    },
+    {
+      "id": 3062,
+      "name": "Shining Laser III"
+    },
+    {
+      "id": 3063,
+      "name": "Destruction Cannon I"
+    },
+    {
+      "id": 3064,
+      "name": "Destruction Cannon II"
+    },
+    {
+      "id": 3065,
+      "name": "Destruction Cannon III (1)"
+    },
+    {
+      "id": 3066,
+      "name": "Nightmare I"
+    },
+    {
+      "id": 3067,
+      "name": "Nightmare II"
+    },
+    {
+      "id": 3068,
+      "name": "Nightmare III"
+    },
+    {
+      "id": 3069,
+      "name": "Hell Crusher I"
+    },
+    {
+      "id": 3070,
+      "name": "Hell Crusher II (1)"
+    },
+    {
+      "id": 3071,
+      "name": "Hell Crusher III (1)"
+    },
+    {
+      "id": 3072,
+      "name": "Heavy Strike I"
+    },
+    {
+      "id": 3073,
+      "name": "Heavy Strike II"
+    },
+    {
+      "id": 3074,
+      "name": "Heavy Strike III (1)"
+    },
+    {
+      "id": 3075,
+      "name": "Power Energy I"
+    },
+    {
+      "id": 3076,
+      "name": "Power Energy II"
+    },
+    {
+      "id": 3077,
+      "name": "Power Energy III"
+    },
+    {
+      "id": 3078,
+      "name": "Mach Rush I"
+    },
+    {
+      "id": 3079,
+      "name": "Mach Rush II"
+    },
+    {
+      "id": 3080,
+      "name": "Mach Rush III"
+    },
+    {
+      "id": 3081,
+      "name": "Venom Trap"
+    },
+    {
+      "id": 3082,
+      "name": "Panic Wisp"
+    },
+    {
+      "id": 3083,
+      "name": "Ripping Net"
+    },
+    {
+      "id": 3084,
+      "name": "Idle Bubble"
+    },
+    {
+      "id": 3085,
+      "name": "Shock"
+    },
+    {
+      "id": 3086,
+      "name": "Texture Blow"
+    },
+    {
+      "id": 3087,
+      "name": "Character Reversal"
+    },
+    {
+      "id": 3088,
+      "name": "Destruction"
+    },
+    {
+      "id": 3089,
+      "name": "Support End"
+    },
+    {
+      "id": 3090,
+      "name": "Attack Charge"
+    },
+    {
+      "id": 3091,
+      "name": "Guard Charge"
+    },
+    {
+      "id": 3092,
+      "name": "Mental Charge"
+    },
+    {
+      "id": 3093,
+      "name": "Speed Charge"
+    },
+    {
+      "id": 3094,
+      "name": "Agility Charge"
+    },
+    {
+      "id": 3095,
+      "name": "Critical Charge"
+    },
+    {
+      "id": 3096,
+      "name": "Attack Break"
+    },
+    {
+      "id": 3097,
+      "name": "Guard Break"
+    },
+    {
+      "id": 3098,
+      "name": "Mental Break"
+    },
+    {
+      "id": 3099,
+      "name": "Speed Break"
+    },
+    {
+      "id": 3100,
+      "name": "Attack Charge Field (1)"
+    },
+    {
+      "id": 3101,
+      "name": "Guard Charge Field (1)"
+    },
+    {
+      "id": 3102,
+      "name": "Mental Charge Field (1)"
+    },
+    {
+      "id": 3103,
+      "name": "Speed Charge Field (1)"
+    },
+    {
+      "id": 3104,
+      "name": "Attack Break Field"
+    },
+    {
+      "id": 3105,
+      "name": "Guard Break Field"
+    },
+    {
+      "id": 3106,
+      "name": "Mental Break Field"
+    },
+    {
+      "id": 3107,
+      "name": "Speed Break Field"
+    },
+    {
+      "id": 3108,
+      "name": "Heal"
+    },
+    {
+      "id": 3109,
+      "name": "X-Heal (1)"
+    },
+    {
+      "id": 3110,
+      "name": "Final Heal"
+    },
+    {
+      "id": 3111,
+      "name": "Aura"
+    },
+    {
+      "id": 3112,
+      "name": "X-Aura"
+    },
+    {
+      "id": 3113,
+      "name": "Final Aura"
+    },
+    {
+      "id": 3114,
+      "name": "Revive"
+    },
+    {
+      "id": 3115,
+      "name": "Perfect Revival (1)"
+    },
+    {
+      "id": 3116,
+      "name": "Anti-Poison"
+    },
+    {
+      "id": 3117,
+      "name": "Anti-Paralysis"
+    },
+    {
+      "id": 3118,
+      "name": "Anti-Sleep"
+    },
+    {
+      "id": 3119,
+      "name": "Anti-Panic"
+    },
+    {
+      "id": 3120,
+      "name": "Anti-Stun"
+    },
+    {
+      "id": 3121,
+      "name": "Antidote"
+    },
+    {
+      "id": 3122,
+      "name": "Anti-Bug"
+    },
+    {
+      "id": 3123,
+      "name": "Restore"
+    },
+    {
+      "id": 3124,
+      "name": "Cross-Counter"
+    },
+    {
+      "id": 3125,
+      "name": "Mirror Reflection"
+    },
+    {
+      "id": 3127,
+      "name": "Chain Plus"
+    },
+    {
+      "id": 3128,
+      "name": "Chain Minus"
+    },
+    {
+      "id": 3129,
+      "name": "Chain Max"
+    },
+    {
+      "id": 3130,
+      "name": "Chain Loss"
+    },
+    {
+      "id": 3131,
+      "name": "Physical Drain"
+    },
+    {
+      "id": 3132,
+      "name": "Spirit Drain"
+    },
+    {
+      "id": 3133,
+      "name": "Status Barrier"
+    },
+    {
+      "id": 3134,
+      "name": "Safety Guard"
+    },
+    {
+      "id": 3135,
+      "name": "Acceleration Boost"
+    },
+    {
+      "id": 3136,
+      "name": "Escape Dash"
+    },
+    {
+      "id": 3137,
+      "name": "Hit Charge"
+    },
+    {
+      "id": 3138,
+      "name": "Dispel"
+    },
+    {
+      "id": 3500,
+      "name": "Logon"
+    },
+    {
+      "id": 3501,
+      "name": "Overheat"
+    },
+    {
+      "id": 3502,
+      "name": "Shooting..."
+    },
+    {
+      "id": 3503,
+      "name": "Auto Repair"
+    },
+    {
+      "id": 3504,
+      "name": "Can you feel it?"
+    },
+    {
+      "id": 3505,
+      "name": "Spirit Crash"
+    },
+    {
+      "id": 3506,
+      "name": "Sweat, beautiful sweat! (1)"
+    },
+    {
+      "id": 3507,
+      "name": "Sweat, beautiful sweat! (2)"
+    },
+    {
+      "id": 3508,
+      "name": "Sweat, beautiful sweat! (3)"
+    },
+    {
+      "id": 3509,
+      "name": "Sweat, beautiful sweat! (4)"
+    },
+    {
+      "id": 3510,
+      "name": "Sweat, beautiful sweat! (5)"
+    },
+    {
+      "id": 3511,
+      "name": "Fool..."
+    },
+    {
+      "id": 3512,
+      "name": "Hell Crusher II (2)"
+    },
+    {
+      "id": 3513,
+      "name": "Hell Crusher III (3)"
+    },
+    {
+      "id": 3514,
+      "name": "X-Heal (2)"
+    },
+    {
+      "id": 3515,
+      "name": "[f1あそぶ]"
+    },
+    {
+      "id": 3516,
+      "name": "[f1へんしん]"
+    },
+    {
+      "id": 3517,
+      "name": "[f1なおす]"
+    },
+    {
+      "id": 3518,
+      "name": "[f1もどす]"
+    },
+    {
+      "id": 3519,
+      "name": "Observing... (1)"
+    },
+    {
+      "id": 3520,
+      "name": "Texture Field"
+    },
+    {
+      "id": 3521,
+      "name": "Life Drain"
+    },
+    {
+      "id": 3522,
+      "name": "Magic Binge!"
+    },
+    {
+      "id": 3523,
+      "name": "I will eat you up!"
+    },
+    {
+      "id": 3524,
+      "name": "Come whenever!"
+    },
+    {
+      "id": 3525,
+      "name": "Do you want to play?"
+    },
+    {
+      "id": 3526,
+      "name": "You seem down."
+    },
+    {
+      "id": 3527,
+      "name": "Feeding Frenzy"
+    },
+    {
+      "id": 3528,
+      "name": "Temptation"
+    },
+    {
+      "id": 3529,
+      "name": "Plaything"
+    },
+    {
+      "id": 3530,
+      "name": "Belphemon is sleeping..."
+    },
+    {
+      "id": 3531,
+      "name": "Lightweight"
+    },
+    {
+      "id": 3532,
+      "name": "Battle"
+    },
+    {
+      "id": 3533,
+      "name": "Breathing is labored..."
+    },
+    {
+      "id": 3534,
+      "name": "Ambrose of Demise"
+    },
+    {
+      "id": 3535,
+      "name": "Caledfwlch Rage"
+    },
+    {
+      "id": 3536,
+      "name": "Playtime is over!"
+    },
+    {
+      "id": 3537,
+      "name": "Caledfwlch Rage"
+    },
+    {
+      "id": 3538,
+      "name": "Assault Stance (1)"
+    },
+    {
+      "id": 3539,
+      "name": "Guard Stance (1)"
+    },
+    {
+      "id": 3540,
+      "name": "Destabilizing Stance (1)"
+    },
+    {
+      "id": 3541,
+      "name": "Assault Stance (2)"
+    },
+    {
+      "id": 3542,
+      "name": "Guard Stance (2)"
+    },
+    {
+      "id": 3543,
+      "name": "Destabilizing Stance (2)"
+    },
+    {
+      "id": 3544,
+      "name": "Not here..."
+    },
+    {
+      "id": 3545,
+      "name": "Show me your strength."
+    },
+    {
+      "id": 3546,
+      "name": "It's hot!"
+    },
+    {
+      "id": 3547,
+      "name": "Power Lust"
+    },
+    {
+      "id": 3548,
+      "name": "Power Impulse"
+    },
+    {
+      "id": 3549,
+      "name": "Power Runaway"
+    },
+    {
+      "id": 3550,
+      "name": "Tranquility"
+    },
+    {
+      "id": 3551,
+      "name": "Gallantmon's Inheritance (1)"
+    },
+    {
+      "id": 3552,
+      "name": "Omnimon's Inheritance (1)"
+    },
+    {
+      "id": 3553,
+      "name": "Gallantmon's Inheritance (2)"
+    },
+    {
+      "id": 3554,
+      "name": "Alphamon's Inheritance (1)"
+    },
+    {
+      "id": 3555,
+      "name": "Final Holy Knight"
+    },
+    {
+      "id": 3556,
+      "name": "Omnimon's Inheritance (2)"
+    },
+    {
+      "id": 3557,
+      "name": "Alphamon's Inheritance (2)"
+    },
+    {
+      "id": 3558,
+      "name": "Ephemeral Humming Bird"
+    },
+    {
+      "id": 3559,
+      "name": "Start charging!"
+    },
+    {
+      "id": 3560,
+      "name": "Lost balance! (1)"
+    },
+    {
+      "id": 3561,
+      "name": "Regained balance! (1)"
+    },
+    {
+      "id": 3562,
+      "name": "Lost balance! (2)"
+    },
+    {
+      "id": 3563,
+      "name": "Regained balance! (1)"
+    },
+    {
+      "id": 3564,
+      "name": "Arrogant..."
+    },
+    {
+      "id": 3565,
+      "name": "Do your best, Omnimon!"
+    },
+    {
+      "id": 3566,
+      "name": "Crazed Meteor Fall"
+    },
+    {
+      "id": 3567,
+      "name": "Requiem Ocean Wave"
+    },
+    {
+      "id": 3568,
+      "name": "Violated Rune Forest"
+    },
+    {
+      "id": 3569,
+      "name": "Crucified Thunder Fall"
+    },
+    {
+      "id": 3570,
+      "name": "Blackout Awesome Quake"
+    },
+    {
+      "id": 3571,
+      "name": "Purging Gale Storm"
+    },
+    {
+      "id": 3572,
+      "name": "Regression Shining Laser"
+    },
+    {
+      "id": 3573,
+      "name": "Condemning Hell Crusher"
+    },
+    {
+      "id": 3574,
+      "name": "Banishing Mach Rush"
+    },
+    {
+      "id": 3575,
+      "name": "Power Sacrifice"
+    },
+    {
+      "id": 3576,
+      "name": "Magic Sacrifice"
+    },
+    {
+      "id": 3577,
+      "name": "Falling Bloom"
+    },
+    {
+      "id": 3578,
+      "name": "Final Blow"
+    },
+    {
+      "id": 3579,
+      "name": "I'm mad!"
+    },
+    {
+      "id": 3580,
+      "name": "I'm really mad!"
+    },
+    {
+      "id": 3581,
+      "name": "I'm really, really mad!"
+    },
+    {
+      "id": 3582,
+      "name": "I am worried..."
+    },
+    {
+      "id": 3583,
+      "name": "Resting..."
+    },
+    {
+      "id": 3584,
+      "name": "Starting up again..."
+    },
+    {
+      "id": 3585,
+      "name": "5..."
+    },
+    {
+      "id": 3586,
+      "name": "4..."
+    },
+    {
+      "id": 3587,
+      "name": "3..."
+    },
+    {
+      "id": 3588,
+      "name": "2..."
+    },
+    {
+      "id": 3589,
+      "name": "1..."
+    },
+    {
+      "id": 3590,
+      "name": "Let's end this..."
+    },
+    {
+      "id": 3591,
+      "name": "See y'all later!"
+    },
+    {
+      "id": 3592,
+      "name": "Entering is forbidden..."
+    },
+    {
+      "id": 3593,
+      "name": "Resentment"
+    },
+    {
+      "id": 3594,
+      "name": "Resentment -Serious-"
+    },
+    {
+      "id": 3595,
+      "name": "Resentment -Extreme-"
+    },
+    {
+      "id": 3596,
+      "name": "Sleep Status"
+    },
+    {
+      "id": 3597,
+      "name": "Hinukamuy HQ"
+    },
+    {
+      "id": 3598,
+      "name": "At Rene Pol Relief"
+    },
+    {
+      "id": 3599,
+      "name": "Full Moon"
+    },
+    {
+      "id": 3600,
+      "name": "New Moon"
+    },
+    {
+      "id": 3601,
+      "name": "Moon Blessing"
+    },
+    {
+      "id": 3602,
+      "name": "Analysis Complete (1)"
+    },
+    {
+      "id": 3603,
+      "name": "Analysis Complete (2)"
+    },
+    {
+      "id": 3604,
+      "name": "Analysis Complete (3)"
+    },
+    {
+      "id": 3605,
+      "name": "Analysis Complete (4)"
+    },
+    {
+      "id": 3606,
+      "name": "Duel"
+    },
+    {
+      "id": 3607,
+      "name": "Break my illusion!"
+    },
+    {
+      "id": 3608,
+      "name": "Show me your power."
+    },
+    {
+      "id": 3609,
+      "name": "The forefathers' sword?"
+    },
+    {
+      "id": 3610,
+      "name": "Amazing..."
+    },
+    {
+      "id": 3611,
+      "name": "I will nullify all attacks!"
+    },
+    {
+      "id": 3612,
+      "name": "Loss of Power"
+    },
+    {
+      "id": 3613,
+      "name": "All power is lost."
+    },
+    {
+      "id": 3614,
+      "name": "Silence"
+    },
+    {
+      "id": 3615,
+      "name": "End Times"
+    },
+    {
+      "id": 3616,
+      "name": "I will eradicate you..."
+    },
+    {
+      "id": 3617,
+      "name": "Ruinous Destruction"
+    },
+    {
+      "id": 3618,
+      "name": "I'm delighted!"
+    },
+    {
+      "id": 3619,
+      "name": "I'm angry!"
+    },
+    {
+      "id": 3620,
+      "name": "I'm sad!"
+    },
+    {
+      "id": 3621,
+      "name": "I'm happy!"
+    },
+    {
+      "id": 3622,
+      "name": "Observing... (2)"
+    },
+    {
+      "id": 3623,
+      "name": "Operation"
+    },
+    {
+      "id": 3624,
+      "name": "Upgrade"
+    },
+    {
+      "id": 3625,
+      "name": "Build Arm"
+    },
+    {
+      "id": 3626,
+      "name": "Clap Hand"
+    },
+    {
+      "id": 3627,
+      "name": "Stop (1)"
+    },
+    {
+      "id": 3628,
+      "name": "Restart (1)"
+    },
+    {
+      "id": 3629,
+      "name": "Stop (2)"
+    },
+    {
+      "id": 3630,
+      "name": "Restart (2)"
+    },
+    {
+      "id": 3631,
+      "name": "Reverse Field"
+    },
+    {
+      "id": 3632,
+      "name": "Connect Chain"
+    },
+    {
+      "id": 3633,
+      "name": "Chaos Power Absorb"
+    },
+    {
+      "id": 3634,
+      "name": "Holy Knight Power Absorb"
+    },
+    {
+      "id": 3635,
+      "name": "Data is converging! (1)"
+    },
+    {
+      "id": 3636,
+      "name": "Data is converging! (2)"
+    },
+    {
+      "id": 3637,
+      "name": "Undo"
+    },
+    {
+      "id": 3638,
+      "name": "Repair"
+    },
+    {
+      "id": 3639,
+      "name": "Life Drain"
+    },
+    {
+      "id": 3640,
+      "name": "Attack Charge Field (2)"
+    },
+    {
+      "id": 3641,
+      "name": "Guard Charge Field (2)"
+    },
+    {
+      "id": 3642,
+      "name": "Mental Charge Field (2)"
+    },
+    {
+      "id": 3643,
+      "name": "Speed Charge Field (2)"
+    },
+    {
+      "id": 3644,
+      "name": "Repel Program On..."
+    },
+    {
+      "id": 3645,
+      "name": "Erase Program On..."
+    },
+    {
+      "id": 3646,
+      "name": "20% Complete..."
+    },
+    {
+      "id": 3647,
+      "name": "40% Complete..."
+    },
+    {
+      "id": 3648,
+      "name": "80% Complete..."
+    },
+    {
+      "id": 3649,
+      "name": "100% Complete."
+    },
+    {
+      "id": 3650,
+      "name": "100% Complete."
+    },
+    {
+      "id": 3651,
+      "name": "Cleanup"
+    },
+    {
+      "id": 3652,
+      "name": "System Update (1)"
+    },
+    {
+      "id": 3653,
+      "name": "System Update (2)"
+    },
+    {
+      "id": 3654,
+      "name": "System Update (3)"
+    },
+    {
+      "id": 3655,
+      "name": "System Update (4)"
+    },
+    {
+      "id": 3656,
+      "name": "System Update (5)"
+    },
+    {
+      "id": 3657,
+      "name": "System Update (6)"
+    },
+    {
+      "id": 3658,
+      "name": "System Update (7)"
+    },
+    {
+      "id": 3659,
+      "name": "System Update (8)"
+    },
+    {
+      "id": 3660,
+      "name": "I'll Show You! (1)"
+    },
+    {
+      "id": 3661,
+      "name": "Out of The Way! (1)"
+    },
+    {
+      "id": 3662,
+      "name": "Out of The Way! (2)"
+    },
+    {
+      "id": 3663,
+      "name": "Disappear!"
+    },
+    {
+      "id": 3664,
+      "name": "Enraged Escape (1)"
+    },
+    {
+      "id": 3665,
+      "name": "Enraged Escape (2)"
+    },
+    {
+      "id": 3666,
+      "name": "Consuming All"
+    },
+    {
+      "id": 3667,
+      "name": "Vampiric Cajolery"
+    },
+    {
+      "id": 3668,
+      "name": "Having Fun? (1)"
+    },
+    {
+      "id": 3669,
+      "name": "Having Fun? (2)"
+    },
+    {
+      "id": 3670,
+      "name": "I Won't Lose!"
+    },
+    {
+      "id": 3671,
+      "name": "Excitement"
+    },
+    {
+      "id": 3672,
+      "name": "Groooan..."
+    },
+    {
+      "id": 3673,
+      "name": "Shutdown"
+    },
+    {
+      "id": 3674,
+      "name": "Mandate"
+    },
+    {
+      "id": 3675,
+      "name": "Self-Restore"
+    },
+    {
+      "id": 3676,
+      "name": "Countdown \"3\" (1)"
+    },
+    {
+      "id": 3677,
+      "name": "Countdown \"2\" (1)"
+    },
+    {
+      "id": 3678,
+      "name": "Countdown \"1\" (1)"
+    },
+    {
+      "id": 3679,
+      "name": "Countdown \"3\" (2)"
+    },
+    {
+      "id": 3680,
+      "name": "Countdown \"2\" (2)"
+    },
+    {
+      "id": 3681,
+      "name": "Countdown \"1\" (2)"
+    },
+    {
+      "id": 3682,
+      "name": "Countdown Halted"
+    },
+    {
+      "id": 3683,
+      "name": "Malfunction"
+    },
+    {
+      "id": 3684,
+      "name": "Countdown #1 Start"
+    },
+    {
+      "id": 3685,
+      "name": "Countdown #2 Start"
+    },
+    {
+      "id": 3686,
+      "name": "You Want to Go Home..."
+    },
+    {
+      "id": 3687,
+      "name": "Form Change: Magic"
+    },
+    {
+      "id": 3688,
+      "name": "Form Change: Destruction"
+    },
+    {
+      "id": 3689,
+      "name": "Load Memory (1)"
+    },
+    {
+      "id": 3690,
+      "name": "Memory Fragment (1)"
+    },
+    {
+      "id": 3691,
+      "name": "Load Memory (2)"
+    },
+    {
+      "id": 3692,
+      "name": "Memory Fragment (2)"
+    },
+    {
+      "id": 3693,
+      "name": "Load Memory (3)"
+    },
+    {
+      "id": 3694,
+      "name": "Memory Fragment (3)"
+    },
+    {
+      "id": 3695,
+      "name": "Load Memory (4)"
+    },
+    {
+      "id": 3696,
+      "name": "Memory Fragment (4)"
+    },
+    {
+      "id": 3697,
+      "name": "Release Memory"
+    },
+    {
+      "id": 3698,
+      "name": "Energy Stock \"2\""
+    },
+    {
+      "id": 3699,
+      "name": "Energy Stock \"1\""
+    },
+    {
+      "id": 3700,
+      "name": "Energy Stock \"0\""
+    },
+    {
+      "id": 3701,
+      "name": "Protected... (1)"
+    },
+    {
+      "id": 3702,
+      "name": "Protected... (2)"
+    },
+    {
+      "id": 3703,
+      "name": "Protection Gone!"
+    },
+    {
+      "id": 3704,
+      "name": "Self-Restore"
+    },
+    {
+      "id": 3705,
+      "name": "Tekeli-li"
+    },
+    {
+      "id": 3706,
+      "name": "Curse"
+    },
+    {
+      "id": 3707,
+      "name": "Younger Sister Love"
+    },
+    {
+      "id": 3708,
+      "name": "Older Sister Love"
+    },
+    {
+      "id": 3709,
+      "name": "Normalize"
+    },
+    {
+      "id": 3710,
+      "name": "I'll Show You! (2)"
+    },
+    {
+      "id": 3711,
+      "name": "I'll Use This, Thanks."
+    },
+    {
+      "id": 3712,
+      "name": "Awesome Quake III (2)"
+    },
+    {
+      "id": 3713,
+      "name": "God Matrix (2)"
+    },
+    {
+      "id": 3714,
+      "name": "Overclock (1)"
+    },
+    {
+      "id": 3715,
+      "name": "Recovery Code (1)"
+    },
+    {
+      "id": 3716,
+      "name": "Ones and Zeroes"
+    },
+    {
+      "id": 3717,
+      "name": "Breath of Valor"
+    },
+    {
+      "id": 3718,
+      "name": "Special Defense"
+    },
+    {
+      "id": 3719,
+      "name": "Forgetting Myself"
+    },
+    {
+      "id": 3720,
+      "name": "Number of the Beast"
+    },
+    {
+      "id": 3721,
+      "name": "Raise the Roof"
+    },
+    {
+      "id": 3722,
+      "name": "Six Actions, Six Boosts"
+    },
+    {
+      "id": 3723,
+      "name": "Immortal King"
+    },
+    {
+      "id": 3724,
+      "name": "Dubious Smile"
+    },
+    {
+      "id": 3725,
+      "name": "Let's Play A Bit..."
+    },
+    {
+      "id": 3726,
+      "name": "Regeneration"
+    },
+    {
+      "id": 3727,
+      "name": "Destruction Cannon III (2)"
+    },
+    {
+      "id": 3728,
+      "name": "Ice Archery III (2)"
+    },
+    {
+      "id": 3729,
+      "name": "Heavy Strike III (2)"
+    },
+    {
+      "id": 3730,
+      "name": "Return to Power (1)"
+    },
+    {
+      "id": 3731,
+      "name": "Return to Power (2)"
+    },
+    {
+      "id": 3732,
+      "name": "Return to Power (3)"
+    },
+    {
+      "id": 3733,
+      "name": "I'm not done yet"
+    },
+    {
+      "id": 3734,
+      "name": "Don't underestimate me!"
+    },
+    {
+      "id": 3735,
+      "name": "Leave it to Lily (1)"
+    },
+    {
+      "id": 3736,
+      "name": "Leave it to Lily (2)"
+    },
+    {
+      "id": 3737,
+      "name": "No holding back"
+    },
+    {
+      "id": 3738,
+      "name": "Here goes"
+    },
+    {
+      "id": 3739,
+      "name": "Holy Dragon Trial"
+    },
+    {
+      "id": 3740,
+      "name": "Evil Dragon Trial"
+    },
+    {
+      "id": 3741,
+      "name": "Divine Dragon Trial"
+    },
+    {
+      "id": 3742,
+      "name": "Performance"
+    },
+    {
+      "id": 3743,
+      "name": "Finishing Hold"
+    },
+    {
+      "id": 4000,
+      "name": "HP Capsule C"
+    },
+    {
+      "id": 4001,
+      "name": "HP Capsule B"
+    },
+    {
+      "id": 4002,
+      "name": "HP Capsule A"
+    },
+    {
+      "id": 4003,
+      "name": "HP Spray C"
+    },
+    {
+      "id": 4004,
+      "name": "HP Spray B"
+    },
+    {
+      "id": 4005,
+      "name": "HP Spray A"
+    },
+    {
+      "id": 4006,
+      "name": "SP Capsule C"
+    },
+    {
+      "id": 4007,
+      "name": "SP Capsule B"
+    },
+    {
+      "id": 4008,
+      "name": "SP Capsule A"
+    },
+    {
+      "id": 4009,
+      "name": "SP Spray B"
+    },
+    {
+      "id": 4010,
+      "name": "SP Spray A"
+    },
+    {
+      "id": 4011,
+      "name": "Medical Spray"
+    },
+    {
+      "id": 4012,
+      "name": "Medical Spray DX"
+    },
+    {
+      "id": 4013,
+      "name": "Poison Recovery"
+    },
+    {
+      "id": 4014,
+      "name": "Panic Recovery"
+    },
+    {
+      "id": 4015,
+      "name": "Paralysis Recovery"
+    },
+    {
+      "id": 4016,
+      "name": "Sleep Recovery"
+    },
+    {
+      "id": 4017,
+      "name": "Stun Recovery"
+    },
+    {
+      "id": 4018,
+      "name": "Sprite Recovery"
+    },
+    {
+      "id": 4019,
+      "name": "Bug Recovery"
+    },
+    {
+      "id": 4020,
+      "name": "Multi-Recovery"
+    },
+    {
+      "id": 4021,
+      "name": "Multi-Recovery DX"
+    },
+    {
+      "id": 4022,
+      "name": "Revival Capsule"
+    },
+    {
+      "id": 4023,
+      "name": "Revival Capsule DX"
+    },
+    {
+      "id": 4024,
+      "name": "Full Revival Spray"
+    },
+    {
+      "id": 4025,
+      "name": "ATK Boost"
+    },
+    {
+      "id": 4026,
+      "name": "DEF Boost"
+    },
+    {
+      "id": 4027,
+      "name": "INT Boost"
+    },
+    {
+      "id": 4028,
+      "name": "SPD Boost"
+    },
+    {
+      "id": 4029,
+      "name": "HIT Boost"
+    },
+    {
+      "id": 4030,
+      "name": "AGL Boost"
+    },
+    {
+      "id": 4031,
+      "name": "CRT Boost"
+    },
+    {
+      "id": 4032,
+      "name": "Escape Gate"
+    },
+    {
+      "id": 4033,
+      "name": "System Defrag"
+    },
+    {
+      "id": 4034,
+      "name": "Overclock (2)"
+    },
+    {
+      "id": 4035,
+      "name": "Recovery Code (2)"
+    },
+    {
+      "id": 4036,
+      "name": "Kyoko's Coffee (Rainbow)"
+    },
+    {
+      "id": 4037,
+      "name": "Yuuko's Grand Feast"
+    },
+    {
+      "id": 4038,
+      "name": "DVD: Wicked Dragon"
+    },
+    {
+      "id": 4039,
+      "name": "High Recovery Code"
+    },
+    {
+      "id": 4040,
+      "name": "Overclock (3)"
+    },
+    {
+      "id": 4043,
+      "name": "Erika's Tarte Tatin"
+    },
+    {
+      "id": 4044,
+      "name": "Ryuji's Bento"
+    },
+    {
+      "id": 4045,
+      "name": "Chitose's Cookie"
+    },
+    {
+      "id": 4046,
+      "name": "Yu's Chocolate Cake"
+    },
+    {
+      "id": 4047,
+      "name": "Yuuko's Omelet"
+    },
+    {
+      "id": 4048,
+      "name": "Fei's Warabimochi"
+    },
+    {
+      "id": 4049,
+      "name": "Date's Bun"
+    },
+    {
+      "id": 4050,
+      "name": "Matayoshi's Milk"
+    },
+    {
+      "id": 4051,
+      "name": "Nokia's Kuzumochi"
+    },
+    {
+      "id": 4052,
+      "name": "Agumon & Gabumon's Meat"
+    },
+    {
+      "id": 4053,
+      "name": "Arata's Muffin"
+    },
+    {
+      "id": 4054,
+      "name": "Lillymon's Meat"
+    },
+    {
+      "id": 4055,
+      "name": "Renamon's Meat"
+    },
+    {
+      "id": 4056,
+      "name": "Beelzemon's Meat"
+    },
+    {
+      "id": 4057,
+      "name": "Leomon's Meat"
+    },
+    {
+      "id": 4058,
+      "name": "nil (2)"
+    },
+    {
+      "id": 4059,
+      "name": "Infinity Cannon (2)"
+    },
+    {
+      "id": 5000,
+      "name": "Attack (3)"
+    },
+    {
+      "id": 6000,
+      "name": "Huge Crystal (1)"
+    },
+    {
+      "id": 6001,
+      "name": "Erode Terminal (1)"
+    },
+    {
+      "id": 6002,
+      "name": "Melt Processor (1)"
+    },
+    {
+      "id": 6003,
+      "name": "Memory Divide"
+    },
+    {
+      "id": 6004,
+      "name": "Mastermind Port"
+    },
+    {
+      "id": 6005,
+      "name": "Interrupt Handler"
+    },
+    {
+      "id": 6006,
+      "name": "Tyrant Cluster"
+    },
+    {
+      "id": 6007,
+      "name": "Vanquish Drive"
+    },
+    {
+      "id": 6008,
+      "name": "World Restart"
+    },
+    {
+      "id": 6009,
+      "name": "Inspect Handler"
+    },
+    {
+      "id": 6010,
+      "name": "Pendragon's Glory (2)"
+    },
+    {
+      "id": 6011,
+      "name": "Pandora Dialogue (2)"
+    },
+    {
+      "id": 6012,
+      "name": "Dragonic Impact (2)"
+    },
+    {
+      "id": 6013,
+      "name": "Erode Terminal (2)"
+    },
+    {
+      "id": 6014,
+      "name": "Melt Processor (2)"
+    },
+    {
+      "id": 6015,
+      "name": "Spiral Masquerade (3)"
+    },
+    {
+      "id": 6016,
+      "name": "Fist of Athena (3)"
+    },
+    {
+      "id": 6017,
+      "name": "Huge Crystal (2)"
+    },
+    {
+      "id": 6018,
+      "name": "Huge Crystal (3)"
+    },
+    {
+      "id": 6019,
+      "name": "Huge Crystal (4)"
+    },
+    {
+      "id": 6020,
+      "name": "Wyvern's Breath (2)"
+    },
+    {
+      "id": 6021,
+      "name": "Dragon's Roar (2)"
+    },
+    {
+      "id": 6022,
+      "name": "Pandemonium Lost (2)"
+    },
+    {
+      "id": 6023,
+      "name": "Pandemonium Lost (3)"
+    },
+    {
+      "id": 6024,
+      "name": "Mach Stinger V (2)"
+    },
+    {
+      "id": 6025,
+      "name": "Pendragon's Glory (3)"
+    },
+    {
+      "id": 6026,
+      "name": "Dragonic Impact (3)"
+    },
+    {
+      "id": 6027,
+      "name": "Flashy Boss Punch (2)"
+    },
+    {
+      "id": 6028,
+      "name": "Flashy Boss Punch (3)"
+    },
+    {
+      "id": 6029,
+      "name": "Transcendent Sword (3)"
+    },
+    {
+      "id": 6030,
+      "name": "The Ray of Victory (2)"
+    },
+    {
+      "id": 6031,
+      "name": "Waltz's End (2)"
+    },
+    {
+      "id": 6032,
+      "name": "Will-O'-Wisp Slash (2)"
+    },
+    {
+      "id": 6033,
+      "name": "Flame Inferno (1)"
+    },
+    {
+      "id": 6034,
+      "name": "Flame Inferno (2)"
+    },
+    {
+      "id": 6035,
+      "name": "Flame Inferno (3)"
+    },
+    {
+      "id": 6036,
+      "name": "Biting Crush (2)"
+    },
+    {
+      "id": 6037,
+      "name": "Double Impact (2)"
+    },
+    {
+      "id": 6038,
+      "name": "Quake!Blast!Fire!Father! (2)"
+    },
+    {
+      "id": 6039,
+      "name": "Judgement of the Blade (2)"
+    },
+    {
+      "id": 6040,
+      "name": "Omni Sword (2)"
+    },
+    {
+      "id": 6041,
+      "name": "Hearts Attack (2)"
+    },
+    {
+      "id": 6042,
+      "name": "Supreme Cannon (3)"
+    },
+    {
+      "id": 6043,
+      "name": "Demonic Disaster (2)"
+    },
+    {
+      "id": 6044,
+      "name": "Catastrophe Cannon (2)"
+    },
+    {
+      "id": 6045,
+      "name": "Cold Flame (2)"
+    },
+    {
+      "id": 6046,
+      "name": "Tomahawk Stinger (2)"
+    },
+    {
+      "id": 6047,
+      "name": "Berserk Sword (2)"
+    },
+    {
+      "id": 6048,
+      "name": "Phantom Pain (2)"
+    },
+    {
+      "id": 6049,
+      "name": "Gift of Darkness (2)"
+    },
+    {
+      "id": 6050,
+      "name": "Repel Program α"
+    },
+    {
+      "id": 6051,
+      "name": "Repel Program β"
+    },
+    {
+      "id": 6052,
+      "name": "Repel Program γ"
+    },
+    {
+      "id": 6053,
+      "name": "Repel Program δ"
+    },
+    {
+      "id": 6054,
+      "name": "Erase Program α"
+    },
+    {
+      "id": 6055,
+      "name": "Erase Program β"
+    },
+    {
+      "id": 6056,
+      "name": "Erase Program γ"
+    },
+    {
+      "id": 6057,
+      "name": "Erase Program δ"
+    },
+    {
+      "id": 6058,
+      "name": "Assault Rush"
+    },
+    {
+      "id": 6059,
+      "name": "Spread Shot"
+    },
+    {
+      "id": 6060,
+      "name": "Memory Leak"
+    },
+    {
+      "id": 6061,
+      "name": "World Nostalgic (1)"
+    },
+    {
+      "id": 6062,
+      "name": "World Nostalgic (2)"
+    },
+    {
+      "id": 6063,
+      "name": "World Nostalgic (3)"
+    },
+    {
+      "id": 6064,
+      "name": "Ain Soph Aur"
+    },
+    {
+      "id": 6065,
+      "name": "Lost Paradise"
+    },
+    {
+      "id": 6066,
+      "name": "Tail Hammer (2)"
+    },
+    {
+      "id": 6067,
+      "name": "Infinity Dream (3)"
+    },
+    {
+      "id": 6068,
+      "name": "Fungus Crusher (2)"
+    },
+    {
+      "id": 6069,
+      "name": "Eye of the Gorgon (2)"
+    },
+    {
+      "id": 6070,
+      "name": "Crystal Revolution (2)"
+    },
+    {
+      "id": 6071,
+      "name": "Crystal Revolution (3)"
+    },
+    {
+      "id": 6072,
+      "name": "Eye of the Gorgon (3)"
+    },
+    {
+      "id": 6073,
+      "name": "Crystal Revolution (4)"
+    },
+    {
+      "id": 6074,
+      "name": "Volcanic Driver (2)"
+    },
+    {
+      "id": 8000,
+      "name": "Physical Damage"
+    },
+    {
+      "id": 8001,
+      "name": "Magic Damage"
+    },
+    {
+      "id": 8002,
+      "name": "DEF-Immune Damage"
+    },
+    {
+      "id": 8003,
+      "name": "INT-Immune Damage"
+    },
+    {
+      "id": 8004,
+      "name": "HP % Damage"
+    },
+    {
+      "id": 8005,
+      "name": "SP % Damage"
+    },
+    {
+      "id": 8006,
+      "name": "Fixed Damage"
+    },
+    {
+      "id": 8007,
+      "name": "HP Recovery"
+    },
+    {
+      "id": 8008,
+      "name": "HP % Recovery"
+    },
+    {
+      "id": 8009,
+      "name": "SP % Recovery"
+    },
+    {
+      "id": 8010,
+      "name": "HP/SP % Recovery"
+    },
+    {
+      "id": 8011,
+      "name": "Fixed HP Recovery"
+    },
+    {
+      "id": 8012,
+      "name": "Fixed SP Recovery"
+    },
+    {
+      "id": 8013,
+      "name": "Revival"
+    },
+    {
+      "id": 8014,
+      "name": "Force HP 1"
+    },
+    {
+      "id": 8015,
+      "name": "Debug: Destroy All Foes"
+    },
+    {
+      "id": 8016,
+      "name": "Debug: All Foe Debuffs"
+    },
+    {
+      "id": 8017,
+      "name": "Debug: All Foes Dead"
+    },
+    {
+      "id": 8018,
+      "name": "Debug: Kill Ally"
+    },
+    {
+      "id": 8019,
+      "name": "Debug: CRT Single Atk 1"
+    },
+    {
+      "id": 8020,
+      "name": "Debug: CRT All Atk 2"
+    },
+    {
+      "id": 8021,
+      "name": "Test Skill 1"
+    },
+    {
+      "id": 8022,
+      "name": "Test Skill 2"
+    },
+    {
+      "id": 8023,
+      "name": "Test Skill 3"
+    },
+    {
+      "id": 8024,
+      "name": "Test Skill 4"
+    },
+    {
+      "id": 9001,
+      "name": "Perfect Revival (2)"
+    },
+    {
+      "id": 9002,
+      "name": "Blade of the Dragon King (3)"
+    },
+    {
+      "id": 9003,
+      "name": "Bubbles (3)"
+    },
+    {
+      "id": 9004,
+      "name": "Dragon Impulse (2)"
+    },
+    {
+      "id": 65535,
+      "name": "(Empty)"
+    }
+  ]
+}

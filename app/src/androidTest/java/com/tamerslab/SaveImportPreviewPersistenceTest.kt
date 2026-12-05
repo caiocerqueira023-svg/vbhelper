@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
 class SaveImportPreviewPersistenceTest {
     private lateinit var db: AppDatabase
     private val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 10, "Kept name", 42, 16,
-        123, RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+        123, nativeRecordBase64 = "AQID")
     private var observation = SaveObservation("game", "profile", 1, "a".repeat(64), listOf(record),
         listOf(ObservationNotice.OWNERSHIP_RESEARCH_PENDING, ObservationNotice.IDENTITY_RESEARCH_PENDING))
     private lateinit var sources: LinkedGameSaveRepository

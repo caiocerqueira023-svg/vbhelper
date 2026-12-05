@@ -54,7 +54,6 @@
     <string name="transfer_import_block_adapter">Este formato permite apenas visualização no momento.</string>
     <string name="transfer_import_block_ownership">A posse precisa ser verificada na lista do jogo.</string>
     <string name="transfer_import_block_identity">A continuidade da identidade nativa não foi verificada.</string>
-    <string name="transfer_import_block_record">Este registro precisa de revisão antes da aquisição.</string>
     <string name="transfer_import_block_ambiguous">O candidato a identidade aparece em mais de um registro.</string>
     <string name="transfer_import_block_native">O registro nativo está ausente. É necessária uma nova leitura compatível.</string>
     <string name="transfer_title">Transferência</string>
@@ -90,9 +89,7 @@
     <string name="transfer_error_refresh_needed">Acesso atualizado. Atualize para ler o save atual.</string>
     <string name="transfer_roster">Mostrar registros observados</string>
     <string name="transfer_hide_roster">Ocultar registros observados</string>
-    <string name="transfer_roster_counts">%1$d candidatos ativos · %2$d para revisão</string>
-    <string name="transfer_record_needs_review">Requer revisão</string>
-    <string name="transfer_candidate_record">Candidato a registro ativo; posse não verificada</string>
+    <string name="transfer_roster_counts">%1$d registros observados</string>
     <string name="transfer_view_only">Somente visualização. A importação para o Armazenamento e a gravação no jogo ainda não estão disponíveis para este formato.</string>
     <string name="transfer_species_mapping_pending">Mapeamento de espécies pendente — exibindo o ID numérico do jogo.</string>
     <string name="transfer_ownership_research_pending">A posse dos registros ainda está sendo verificada; estas observações não criam parceiros no Armazenamento.</string>
@@ -115,7 +112,6 @@
     <string name="transfer_compare_identical">O conteúdo observado dos arquivos é idêntico.</string>
     <string name="transfer_compare_candidates">Possíveis correspondências: %1$d · Candidatos ambíguos: %2$d</string>
     <string name="transfer_compare_unmatched">Candidatos somente no primeiro: %1$d · Somente no segundo: %2$d</string>
-    <string name="transfer_compare_review">Registros para revisão: primeiro %1$d · segundo %2$d</string>
     <string name="transfer_compare_missing">Registros sem evidência de identidade: primeiro %1$d · segundo %2$d</string>
     <string name="transfer_compare_changes">Mudanças de %1$s nas possíveis correspondências: %2$d</string>
     <string name="transfer_compare_unverified">As correspondências candidatas não comprovam identidade, posse ou uma partida em comum. As fontes continuam separadas.</string>
@@ -127,4 +123,7 @@
     <string name="transfer_watch_section">Vital Bracelet</string>
     <string name="transfer_watch_hint">Envie parceiros para a pulseira ou receba-os de volta, como antes.</string>
     <string name="transfer_open_watch">Abrir transferência do Vital Bracelet</string>
+    <string name="transfer_cyber_sleuth">Digimon Story Cyber Sleuth · Complete Edition</string>
+    <string name="transfer_hint_time_stranger">PC: Steam → steamapps\common\Digimon Story Time Stranger\gamedata\savedata\&lt;SteamID&gt;\0000.bin. Switch: backup JKSV/Checkpoint → 0000.bin. O app grava de volta na mesma plataforma.</string>
+    <string name="transfer_hint_cyber_sleuth">PC: AppData\Local\BANDAI NAMCO Entertainment\Digimon Story Cyber Sleuth Complete Edition\Saved\SaveGames\&lt;SteamID&gt;\0000.bin. Switch: savedata do JKSV/Checkpoint \ 0000.bin (843.600 bytes).</string>
 </resources>

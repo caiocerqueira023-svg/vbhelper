@@ -60,9 +60,9 @@
     <string name="transfer_send_open_game_title">送信しました — ゲームを開いてください</string>
     <string name="transfer_send_open_game_body">ゲームを開いてセーブをロードしてください。デジモンはパーティ（またはファーム／デジモン一覧）にいます。見つけたらゲーム内でセーブしてください。</string>
     <string name="transfer_send_ok">OK</string>
-    <string name="transfer_send_no_native">é€ã‚Šè¿”ã›ã‚‹World DSã®ãƒã‚¤ãƒ†ã‚£ãƒ–è¨˜éŒ²ãŒã‚ã‚Šã¾ã›ã‚“ã€‚</string>
+    <string name="transfer_send_no_native">送り返せる保持済みのネイティブレコードがありません。</string>
     <string name="transfer_send_away">ã“ã®ãƒ‡ã‚¸ãƒ¢ãƒ³ã¯ã‚²ãƒ¼ãƒ å†…ã«ã„ã¾ã™ã€‚å…ˆã«Storageã¸æˆ»ã—ã¦ãã ã•ã„ã€‚</string>
-    <string name="transfer_send_identity_taken">ã“ã®ã‚»ãƒ¼ãƒ–ã«ã¯åŒã˜ãƒã‚¤ãƒ†ã‚£ãƒ–è¨˜éŒ²ã®ãƒ‡ã‚¸ãƒ¢ãƒ³ãŒã™ã§ã«ã„ã¾ã™ã€‚</string>
+    <string name="transfer_send_identity_taken">このセーブにはそのネイティブレコードが既にあります。</string>
     <string name="transfer_send_choose_save">å—ã‘å…¥ã‚Œå…ˆã®ã‚»ãƒ¼ãƒ–ã‚’é¸æŠž</string>
     <string name="transfer_game_world_ds">デジモンストーリー</string>
     <string name="transfer_game_dawn">デジモンストーリー サンバースト</string>
@@ -125,4 +125,5 @@
     <string name="transfer_progress_mood">ムード</string>
     <string name="transfer_progress_training">トレーニング HP / BP / AP</string>
     <string name="transfer_progress_record">勝敗</string>
+    <string name="transfer_send_story_progress">サイバースルゥースでこのパートナーの準備ができませんでした。セーブを更新して再試行してください。</string>
 </resources>

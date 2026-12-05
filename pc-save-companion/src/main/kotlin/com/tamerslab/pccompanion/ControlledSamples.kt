@@ -9,7 +9,7 @@ import java.nio.file.attribute.BasicFileAttributes
 enum class ControlledChange { BASELINE, RESAVE, CROSS_SLOT, RENAME, PERSONALITY, REORDER, PARTY_BANK, FARM, EVOLUTION, PROGRESSION, DUPLICATES, RESTORE_BRANCH }
 data class ControlledCaptureSummary(val session: String, val label: String, val sourceFileName: String, val expectedChange: ControlledChange,
     val gameId: String, val formatProfile: String, val codecVersion: Int, val contentRevision: String, val byteCount: Int,
-    val capturedAt: Long, val activeCandidates: Int, val reviewRecords: Int)
+    val capturedAt: Long, val recordCount: Int)
 data class ControlledComparisonReport(val gameId: String, val formatProfile: String, val codecVersion: Int,
     val expectedChange: ControlledChange, val expectedChangeObserved: Boolean, val identicalDocuments: Boolean,
     val activeCandidatePairs: Int, val ambiguousCandidates: Int, val researchUniqueCandidatePairs: Int,
@@ -17,7 +17,7 @@ data class ControlledComparisonReport(val gameId: String, val formatProfile: Str
     val missingIdentityRecordsBefore: Int, val missingIdentityRecordsAfter: Int, val renamedCandidates: Int,
     val personalityChangedCandidates: Int, val speciesChangedCandidates: Int, val reorderedCandidates: Int,
     val containerChangedCandidates: Int, val progressionChangedCandidates: Int, val regressionCandidates: Int,
-    val activeBefore: Int, val activeAfter: Int, val reviewBefore: Int, val reviewAfter: Int,
+    val recordsBefore: Int, val recordsAfter: Int,
     val nativeRecordBytesChangedCandidates: Int,
     val analysisDiffersFromCapture: Boolean,
     val establishesNativeIdentity: Boolean = false)
@@ -69,7 +69,7 @@ class ControlledSamples(private val state: Path, private val registry: SaveReade
             val bytes = requireNotNull(captured.container)
             val summary = ControlledCaptureSummary(session, label, sourceFileName, expected, observation.gameId,
                 observation.formatProfile, observation.codecVersion, observation.contentRevision, bytes.size,
-                System.currentTimeMillis(), observation.activeCount, observation.reviewCount)
+                System.currentTimeMillis(), observation.records.size)
             Files.write(destination, bytes, StandardOpenOption.CREATE_NEW)
             try { Files.write(metadata, gson.toJson(summary).toByteArray(Charsets.UTF_8), StandardOpenOption.CREATE_NEW) }
             catch (failure: Exception) { Files.deleteIfExists(destination); throw failure }
@@ -133,8 +133,8 @@ class ControlledSamples(private val state: Path, private val registry: SaveReade
         return ControlledComparisonReport(before.gameId, before.formatProfile, before.codecVersion, afterInfo.expectedChange,
             expectedObserved, safe.sameRevision, safe.candidates.size, safe.ambiguousCandidates, pairs.size, farms,
             old.values.count { it.size > 1 }, new.values.count { it.size > 1 }, safe.missingCandidatesBefore, safe.missingCandidatesAfter,
-            renamed, personalities, species, reordered, containers, progressed, regressions, before.activeCount, after.activeCount,
-            before.reviewCount, after.reviewCount, rawChanged,
+            renamed, personalities, species, reordered, containers, progressed, regressions, before.records.size, after.records.size,
+            rawChanged,
             beforeInfo.codecVersion != before.codecVersion || afterInfo.codecVersion != after.codecVersion ||
                 beforeInfo.formatProfile != before.formatProfile || afterInfo.formatProfile != after.formatProfile)
     }

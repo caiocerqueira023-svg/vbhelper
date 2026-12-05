@@ -25,12 +25,13 @@ on any record value outside the observed ranges. The user-facing rule is:
    `INPUT_TOO_LARGE`) is reserved for files with no recognizable structure at all. Anything structurally
    recognizable must be reported, even when content is anomalous: new species IDs, higher level caps,
    missing name terminators, dangling references, unknown flags and implausible values become
-   `RecordIssue`s / `ObservationNotice`s with `NEEDS_REVIEW` membership — never a whole-file rejection.
+   `RecordIssue`s / `ObservationNotice`s — never a whole-file rejection.
    Unknown text codes stay explicit (`\uFFFD`) and exact bytes are always retained.
 4. **Write safety is independent of read tolerance.** Every write path re-derives its own observations from
-   exact source bytes under a content revision and independently verifies the bytes it edits. Records with
-   review issues are blocked from moves/sends; capability flags stay experimental/false until verified
-   in-game. Tolerance in reads must never loosen writes.
+   exact source bytes under a content revision and independently verifies the bytes it edits. Research
+   flags are diagnostics only and never block a move, send or import; the native writer clears every
+   identity reference it owns and verifies the readback. Capability flags stay experimental/false until
+   verified in-game. Tolerance in reads must never loosen writes.
 5. **Revision binding.** `contentRevision` hashes the exact source-container bytes, including any wrapper,
    because that is what the user actually keeps on disk.
 6. **Discovery is per game and content-first.** Known exact container sizes are candidates under any name;
@@ -54,6 +55,19 @@ on any record value outside the observed ranges. The user-facing rule is:
 ## Reference implementation
 
 `WorldDsSaveReader` (`game-save-core/src/main/kotlin/.../WorldDsSaveReader.kt`) with
-`WorldDsSaveReaderTest` demonstrates the standard: 64 KiB raw, `0x7C`-prefixed and DeSmuME
-footer-annotated containers; per-record `IMPLAUSIBLE_VALUES` flagging; blank-copy vs. shapeless-file
-distinction; size-family discovery under any name.
+`WorldDsSaveReaderTest` demonstrates the standard for NDS containers: 64 KiB raw, `0x7C`-prefixed and
+DeSmuME footer-annotated containers; per-record `IMPLAUSIBLE_VALUES` flagging; blank-copy vs.
+shapeless-file distinction; size-family discovery under any name.
+
+PC/console formats extend the same standard through their own containers:
+
+- `TimeStrangerSaveReader` — PC save is AES-128-ECB over a 1,024-byte header + 3,097,152-byte
+  payload; the Switch save is the same header followed by one raw LZ4 block of the same payload.
+  One decrypted layout serves both platforms; the writer re-encodes the source platform.
+- `CyberSleuthSaveReader` — the Switch dump is plaintext (843,600 B); the Steam file is the same
+  struct obfuscated in place (843,568 B, `@Lilimon` key) and never changes length on write.
+  Both story blocks (Cyber Sleuth and Hacker's Memory) are read from one file.
+
+Both keep unknown/modded species ids readable (diagnostics only) and write only their documented
+windows; `TimeStrangerEditorTest` / `CyberSleuthSaveReaderTest` / `CyberSleuthSaveEditorTest` cover
+container round-trips, read-back and byte-exact undo.

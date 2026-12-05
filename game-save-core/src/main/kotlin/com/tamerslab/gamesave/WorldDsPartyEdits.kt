@@ -22,6 +22,8 @@ class WorldDsResearchRemoval internal constructor(
     /** Original bytes that occupied each copy's removed slot (copies may differ), for byte-identical undo. */
     internal val slotBytesBase64: List<String?>,
     internal val partiesBase64: List<String>,
+    /** Each populated copy's farm/items/misc reference region before removal, for byte-identical undo. */
+    internal val referencesBase64: List<String>? = null,
     /** Each populated copy's integrity header exactly as the source left it, for byte-identical undo. */
     internal val headersBase64: List<String>,
     candidate: ByteArray,
@@ -127,11 +129,7 @@ object WorldDsPartyEdits {
         require(revision(source) == observedRevision) { "Source changed; read it again before planning a move" }
         val before = WorldDsSaveReader().read(source)
         val record = requireNotNull(before.records.singleOrNull { it.recordKey == recordKey }) { "No such native record" }
-        val storage = record.container == SaveContainer.UNASSIGNED
-        require((record.container == SaveContainer.PARTY || storage) && record.issues.all { it in removableIssues(storage) }) {
-            "Removal requires an ordinary party member or an unreferenced storage record"
-        }
-        val identity = requireNotNull(record.nativeIdentity)
+        val identity = requireNotNull(record.nativeIdentity) { "The record has no native identity" }
         val id = requireNotNull(identity.removePrefix("save-local:").toLongOrNull()) { "The record has no native identity" }
         val populated = before.records.mapNotNull { it.nativeParameters?.saveBlock }.distinct().sorted()
         require(populated.isNotEmpty()) { "The source has no populated save copy" }
@@ -163,11 +161,10 @@ object WorldDsPartyEdits {
         }
         val authorityParty = partyAt(authorityBase)
         val authorityIsParty = authorityParty.any { it == id }
-        require(authorityIsParty == (record.container == SaveContainer.PARTY)) {
-            "The authoritative copy's container does not match the selected record"
-        }
+        // The reader labels a record UNASSIGNED when party and farm references conflict; the
+        // authoritative copy's own reference table decides the last-member rule.
         // Last-member safety belongs to the authoritative copy only. Older copies may be stale and
-        // must never turn a valid move into a copy-divergence block.
+        // must never turn a valid move into a block.
         val remainingParty = remainingParty(authorityBase, authorityParty)
         val remainingStorage = remainingStorage(authorityBase, authorityParty)
         require(if (authorityIsParty) remainingParty > 0 else remainingParty + remainingStorage > 0) {
@@ -176,37 +173,56 @@ object WorldDsPartyEdits {
         }
         val originalParties = bases.map { source.copyOfRange(it + PARTY, it + RECORDS) }
         val originalHeaders = bases.map { source.copyOfRange(it, it + HEADER_BYTES) }
+        val farm = requireNotNull(PROFILE.farm)
+        // Farm residents/visitors, item references and the special-selection id are all cleared the
+        // way the game's delete path does. The whole reference region is retained for exact undo.
+        val referenceStart = farm.base
+        val referenceEnd = listOfNotNull(
+            farm.base + farm.groups * farm.stride,
+            PROFILE.item?.let { item -> item.base + item.slots * item.stride },
+            PROFILE.miscReferenceOffset?.plus(4),
+        ).max()
+        val originalReferences = bases.map { source.copyOfRange(it + referenceStart, it + referenceEnd) }
         val changedParties = mutableListOf<IntRange>()
+        val changedReferences = mutableListOf<IntRange>()
         val candidate = source.copyOf()
         try {
             bases.forEachIndexed { index, base ->
                 val at = slots[index]?.let { base + RECORDS + it * STRIDE }
-                if (at != null) {
-                    // Live ownership flags (guest, lent, locked, egg, cross-DS) and external
-                    // references need their own removal semantics.
-                    require((u16(source, at + 0x108) and LIVE_OWNERSHIP_FLAGS) == 0) { "Native ownership flags are not supported for removal" }
-                    require((0 until 8).none { u32(source, base + 0x43D8 + it * 12 + 4) == id } &&
-                        u32(source, base + 0x443C) != id) { "Native item or special-selection references require review" }
-                }
+                if (at != null) candidate.fill(0, at, at + STRIDE)
                 val party = partyAt(base)
-                require(party.count { it == id } <= 1) { "Party references must be unique" }
-                require((0 until 4).none { farm ->
-                    (0 until 8).any { u32(source, base + 0x3E40 + farm * 0x6C + 0x44 + it * 4) == id } }) {
-                    "Farm residents require their own removal semantics"
-                }
-                if (at == null) {
-                    // A stale older copy may still reference an identity it no longer carries.
-                    // Clear that dangling reference instead of letting it veto the move.
-                    if (party.any { it == id }) {
-                        repeat(PARTY_COUNT) { put32(candidate, base + PARTY + it * 4, if (party[it] == id) 0L else party[it]) }
-                        changedParties += base + PARTY until base + RECORDS
-                    }
-                    return@forEachIndexed
-                }
-                candidate.fill(0, at, at + STRIDE)
                 if (party.any { it == id }) {
                     repeat(PARTY_COUNT) { put32(candidate, base + PARTY + it * 4, if (party[it] == id) 0L else party[it]) }
                     changedParties += base + PARTY until base + RECORDS
+                }
+                var farmChanged = false
+                for (group in 0 until farm.groups) {
+                    val groupBase = base + farm.base + group * farm.stride
+                    for (resident in 0 until farm.residents) {
+                        val residentAt = groupBase + farm.residentOffset + resident * 4
+                        if (u32(source, residentAt) == id) { put32(candidate, residentAt, 0L); farmChanged = true }
+                    }
+                    val visitorAt = groupBase + farm.lastVisitorOffset
+                    if (u32(source, visitorAt) == id) { put32(candidate, visitorAt, 0L); farmChanged = true }
+                }
+                if (farmChanged) changedReferences += base + farm.base until base + farm.base + farm.groups * farm.stride
+                PROFILE.item?.let { item ->
+                    var itemsChanged = false
+                    for (slot in 0 until item.slots) {
+                        val idAt = base + item.base + slot * item.stride + item.idOffset
+                        if (u32(source, idAt) == id) {
+                            candidate.fill(0, base + item.base + slot * item.stride,
+                                base + item.base + (slot + 1) * item.stride)
+                            itemsChanged = true
+                        }
+                    }
+                    if (itemsChanged) changedReferences += base + item.base until base + item.base + item.slots * item.stride
+                }
+                PROFILE.miscReferenceOffset?.let { misc ->
+                    if (u32(source, base + misc) == id) {
+                        put32(candidate, base + misc, 0L)
+                        changedReferences += base + misc until base + misc + 4
+                    }
                 }
             }
             resealHeaders(candidate, bases)
@@ -222,7 +238,7 @@ object WorldDsPartyEdits {
                     slots[index]?.let { add(base + RECORDS + it * STRIDE until base + RECORDS + it * STRIDE + STRIDE) }
                     add(base until base + HEADER_BYTES)
                 }
-            } + changedParties
+            } + changedParties + changedReferences
             check(source.indices.all { index -> windows.any { index in it } || source[index] == candidate[index] }) {
                 "Removal changed unrelated save bytes"
             }
@@ -230,10 +246,12 @@ object WorldDsPartyEdits {
                 requireNotNull(record.nativeRecordBase64), bases, requireNotNull(slots.firstOrNull { it != null }), slots,
                 slotBytes.map { bytes -> bytes?.let { Base64.getEncoder().encodeToString(it) } },
                 originalParties.map { Base64.getEncoder().encodeToString(it) },
+                originalReferences.map { Base64.getEncoder().encodeToString(it) },
                 originalHeaders.map { Base64.getEncoder().encodeToString(it) }, candidate)
         } finally {
             slotBytes.forEach { it?.fill(0) }
             originalParties.forEach { it.fill(0) }
+            originalReferences.forEach { it.fill(0) }
             candidate.fill(0)
         }
     }
@@ -507,8 +525,7 @@ object WorldDsPartyEdits {
         require(revision(source) == observedRevision) { "Source changed; read it again before planning a move" }
         val before = WorldDsSaveReader().read(source)
         val record = requireNotNull(before.records.singleOrNull { it.recordKey == recordKey }) { "No such native record" }
-        require(record.container == SaveContainer.UNASSIGNED &&
-            record.issues.all { it == RecordIssue.AMBIGUOUS_SAVE_BLOCK || it == RecordIssue.UNASSIGNED_LOCATION }) {
+        require(record.container == SaveContainer.UNASSIGNED) {
             "Admission requires an unreferenced storage record"
         }
         val identity = requireNotNull(record.nativeIdentity)
@@ -664,16 +681,20 @@ object WorldDsPartyEdits {
         require(revision(candidate) == removal.candidateRevision) { "Candidate changed; an old return cannot be applied" }
         val slotBytes = removal.slotBytesBase64.map { it?.let { bytes -> Base64.getDecoder().decode(bytes) } }
         val parties = removal.partiesBase64.map { Base64.getDecoder().decode(it) }
+        val references = removal.referencesBase64?.map { Base64.getDecoder().decode(it) }
         val headers = removal.headersBase64.map { Base64.getDecoder().decode(it) }
         val restored = candidate.copyOf()
         try {
             require(slotBytes.size == removal.bases.size && removal.slots.size == removal.bases.size &&
                 parties.size == removal.bases.size && parties.all { it.size == PARTY_COUNT * 4 } &&
+                (references == null || (references.size == removal.bases.size &&
+                    references.all { it.size == references.first().size })) &&
                 headers.size == removal.bases.size && headers.all { it.size == HEADER_BYTES })
             removal.bases.forEachIndexed { index, base ->
                 val slot = removal.slots[index]
                 if (slot != null) requireNotNull(slotBytes[index]).copyInto(restored, base + RECORDS + slot * STRIDE)
                 parties[index].copyInto(restored, base + PARTY)
+                references?.let { it[index].copyInto(restored, base + referenceRegionStart()) }
                 headers[index].copyInto(restored, base)
             }
             check(revision(restored) == removal.sourceRevision) { "Native removal/return was not byte-identical" }
@@ -685,9 +706,13 @@ object WorldDsPartyEdits {
         } finally {
             slotBytes.forEach { it?.fill(0) }
             parties.forEach { it.fill(0) }
+            references?.forEach { it.fill(0) }
             headers.forEach { it.fill(0) }
         }
     }
+
+    /** Start of the retained farm/items/misc reference region used by removal undo. */
+    private fun referenceRegionStart(): Int = requireNotNull(PROFILE.farm).base
 
     /** Only the exact unmodified research candidate can be undone; the party table returns byte-identically. */
     fun restoreResearchAdmission(candidate: ByteArray, admission: WorldDsResearchAdmission): ByteArray {
@@ -714,21 +739,10 @@ object WorldDsPartyEdits {
         }
     }
 
-    /** Removal/admission only need the record bytes; these flags describe the source image, not ownership. */
-    private fun removableIssues(storage: Boolean): Set<RecordIssue> = buildSet {
-        add(RecordIssue.AMBIGUOUS_SAVE_BLOCK)
-        add(RecordIssue.IMPLAUSIBLE_VALUES)
-        add(RecordIssue.UNKNOWN_NAME_CODES)
-        if (storage) add(RecordIssue.UNASSIGNED_LOCATION)
-    }
-
     /** Mirrors the reader's validated ranges so a return can never store an out-of-range record. */
     private fun validateRetainedRecord(native: ByteArray) {
         require(u32(native, 0) != 0L) { "A retained record must carry a nonzero local identity" }
         require(u32(native, 4) in 0L..425L) { "The retained native species is outside the validated range" }
-        require((u16(native, 0x108) and LIVE_OWNERSHIP_FLAGS) == 0) {
-            "Only native records without live ownership flags can be returned"
-        }
         val nameCodes = List(9) { u16(native, 8 + it * 2) }
         require(nameCodes.any { it == 0xFFFF }) { "The retained name codes have no terminator" }
         require(u16(native, 0x74).toShort().toInt() in 1..99 && u16(native, 0x52).toShort().toInt() in 0..999) {

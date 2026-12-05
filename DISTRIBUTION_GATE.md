@@ -40,6 +40,7 @@ those seeds — never verbatim dataset text.
 | **`app/src/main/assets/freechat/v1/en/database_fallback.json`** | runtime (licensed dataset dialogue used only as the last-resort answer layer) | **REMOVE OR REWRITE BEFORE DISTRIBUTION** — this is raw third-party dataset text (Cornell research-only, OASST1 Apache-2.0, SODA CC BY 4.0). Regenerate the pack without `databaseFallback`/the file, or replace every pair with project-authored text, then re-run build + validator. The engine falls back to the generated ladder when the layer is absent. |
 | `app/src/main/assets/digiline/v1/en/*.json` (existing DigiLine v2 packs) | runtime | Project-authored content; keep |
 | `app/src/main/assets/species_catalog.json` | runtime | Bundled game data already used by the app; keep |
+| **`app/src/main/assets/game_icons/{time_stranger,cyber_sleuth}_switch.jpg`** | runtime (transfer game plate placeholders) | **REPLACE BEFORE PUBLIC DISTRIBUTION** — official Nintendo Switch square store art for Digimon Story: Time Stranger and Digimon Story Cyber Sleuth: Complete Edition, downloaded from Nintendo's public store media on 2026-12-04. Used only as a temporary personal-build placeholder where a ROM banner cannot be extracted; artwork remains © Bandai Namco Entertainment / Akiyoshi Hongo, Toei Animation. |
 
 ## 4. Failure policy
 

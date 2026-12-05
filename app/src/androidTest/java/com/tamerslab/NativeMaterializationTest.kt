@@ -70,8 +70,7 @@ class NativeMaterializationTest {
             .addCallback(IndividualIntegrity.callback).build()
         graphics = SpritePreferenceRepository(preferences)
         db.participation = PartnerParticipationGate(db, { catalog })
-        val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 10, "Source name", 42, 16, 123,
-            RecordMembership.ACTIVE_RECORD, totalExp = 999999, nativeRecordBase64 = "AQID")
+        val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 10, "Source name", 42, 16, 123, totalExp = 999999, nativeRecordBase64 = "AQID")
         val observed = SaveObservation("fixture", "fixture-v1", 1, "a".repeat(64), listOf(record), emptyList(), SaveCapabilities(canImportSnapshot = true))
         val sources = LinkedGameSaveRepository(db, SaveDocumentAccess { _, _ -> observed })
         val previews = SaveImportPreviewRepository(db, sources)
@@ -107,8 +106,7 @@ class NativeMaterializationTest {
             defaults = WorldDsRecordDefaults(unk1A = 0, unk50 = 0, ability = 1,
                 skills = listOf(1, 2, 3, 4), resistances = List(7) { 500 }),
         ).bytes
-        val record = ObservedDigimon("copy:1:record:0", SaveContainer.PARTY, 1, 20, "Test", 3, null, 0,
-            RecordMembership.ACTIVE_RECORD, totalExp = null, talentRaw = null, bondRaw = null,
+        val record = ObservedDigimon("copy:1:record:0", SaveContainer.PARTY, 1, 20, "Test", 3, null, 0, totalExp = null, talentRaw = null, bondRaw = null,
             nativeRecordBase64 = WorldDsRecordCodec.base64(nativeBytes), nativeIdentity = "save-local:7",
             nativeParameters = NativeStatParameters(100, 110, 20, 25, 30, 30, 30, 30, 25, List(8) { 11L }, 1))
         val observed = SaveObservation(WorldDsSaveReader.GAME_ID, WorldDsSaveReader.PROFILE, 1, "d".repeat(64),

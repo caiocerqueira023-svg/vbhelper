@@ -61,9 +61,9 @@
     <string name="transfer_send_open_game_title">Enviado — agora abra o jogo</string>
     <string name="transfer_send_open_game_body">Abra o jogo e carregue seu save. O Digimon estará esperando no time (ou no farm / lista de Digimon). Salve no jogo quando vê-lo.</string>
     <string name="transfer_send_ok">OK</string>
-    <string name="transfer_send_no_native">Nenhum registro nativo de World DS está disponível para enviar de volta.</string>
+    <string name="transfer_send_no_native">Nenhum registro nativo retido está disponível para enviar de volta.</string>
     <string name="transfer_send_away">Este Digimon está em um jogo. Traga-o de volta ao Storage primeiro.</string>
-    <string name="transfer_send_identity_taken">Este save já contém um Digimon com esse registro nativo.</string>
+    <string name="transfer_send_identity_taken">Este save já contém esse registro nativo.</string>
     <string name="transfer_send_choose_save">Escolher save de destino</string>
     <string name="transfer_game_world_ds">Digimon World DS</string>
     <string name="transfer_game_dawn">Digimon World Dawn</string>
@@ -126,4 +126,5 @@
     <string name="transfer_progress_mood">Humor</string>
     <string name="transfer_progress_training">Treino HP / BP / AP</string>
     <string name="transfer_progress_record">Vitórias - derrotas</string>
+    <string name="transfer_send_story_progress">O Cyber Sleuth ainda não conseguiu preparar este parceiro. Atualize o save e tente novamente.</string>
 </resources>

@@ -2,7 +2,6 @@ package com.tamerslab.transfer.data.gameSave
 
 import com.tamerslab.gamesave.NativeStatParameters
 import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.WorldDsStatConversion
 import org.junit.Assert.*
@@ -12,7 +11,7 @@ class WorldDsReceiveConversionTest {
     private fun record(level: Int = 30, aptitude: Int = 25, exp: List<Long> = listOf(1, 2, 3, 4200, 4, 5, 6, 7)) = ObservedDigimon(
         recordKey = "copy:1:record:0", container = SaveContainer.PARTY, position = 1, nativeSpeciesId = 20,
         storedName = "AGUMON", level = level, personalityId = null, identityCandidate = 0,
-        membership = RecordMembership.ACTIVE_RECORD, nativeIdentity = "save-local:7",
+        nativeIdentity = "save-local:7",
         nativeParameters = NativeStatParameters(hp = 1000, maxHp = 1200, mp = 200, maxMp = 240,
             attack = 150, defense = 120, spirit = 90, speed = 110, aptitude = aptitude, expCounters = exp, saveBlock = 1))
 

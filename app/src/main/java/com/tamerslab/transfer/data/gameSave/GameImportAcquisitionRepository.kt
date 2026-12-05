@@ -38,8 +38,13 @@ class VerifiedSnapshotImportProfile(
     fun matches(observation: SaveObservation) = matches(observation.gameId, observation.formatProfile, observation.codecVersion)
     fun matches(game: String, profile: String, codec: Int) = gameId == game && formatProfile == profile && codecVersion == codec
     fun personality(record: ObservedDigimon): DigimonPersonalityType = requireNotNull(personalityMap[record.personalityId]) { "Unverified personality mapping" }
+
+    /**
+     * App-personality-only formats ignore the native personality field entirely (it may be absent on
+     * NDS records or carry a different game's id on PC/console saves); the app initializes its own.
+     */
     fun supportsPersonality(record: ObservedDigimon): Boolean =
-        if (appPersonalityOnly) record.personalityId == null else personalityMap.containsKey(record.personalityId)
+        appPersonalityOnly || personalityMap.containsKey(record.personalityId)
 
     /** Initialized once from the new app UUID, not inferred from native stats or rerolled on refresh. */
     fun initialAppPersonality(record: ObservedDigimon, individualId: String): DigimonPersonalityType {
@@ -142,8 +147,6 @@ class GameImportAcquisitionRepository(
         db.withTransaction {
             val source = requireNotNull(db.linkedGameSaveDao().get(draft.sourceId))
             check(source.documentKey == draft.documentKey)
-            if (WorldDsCopySelection.apply(fresh, source.reviewedCopyRevision, source.reviewedSaveCopy) != fresh)
-                throw ImportSourceChangedException()
             val receiptsDao = db.saveImportDraftDao()
             val keys = saved.preview.items.map { it.record.recordKey }
             val existing = receiptsDao.receipts(draft.sourceId, fresh.contentRevision, fresh.formatProfile, fresh.codecVersion)
@@ -200,8 +203,6 @@ class GameImportAcquisitionRepository(
         if (fresh.contentRevision != draft.contentRevision || !profile.matches(draft.gameId, draft.formatProfile, draft.codecVersion)) throw ImportSourceChangedException()
         val source = requireNotNull(db.linkedGameSaveDao().get(draft.sourceId))
         if (source.documentKey != draft.documentKey) throw ImportPreviewInvalidException()
-        if (WorldDsCopySelection.apply(fresh, source.reviewedCopyRevision, source.reviewedSaveCopy) != fresh)
-            throw ImportSourceChangedException()
         val keys = saved.preview.items.map { it.record.recordKey }
         val imported = db.saveImportDraftDao().importedKeys(source.sourceId, fresh.contentRevision, fresh.formatProfile, fresh.codecVersion).toSet()
         val current = SnapshotImportPlanner.preview(fresh, keys, imported)
@@ -296,9 +297,16 @@ class GameImportAcquisitionRepository(
     companion object {
         /** Main-array snapshot copies only. This does not register a native writer or globally verified identity. */
         val productionProfiles: List<VerifiedSnapshotImportProfile> get() = listOf(VerifiedSnapshotImportProfile(
-            TimeStrangerSaveReader.GAME_ID, TimeStrangerSaveReader.PROFILE, 1, "time-stranger-main-candidate-v1",
+            TimeStrangerSaveReader.GAME_ID, TimeStrangerSaveReader.PROFILE, 1, "time-stranger-record-hash-v1",
             DigimonPersonalityType.entries.associateBy { it.number }, nativeLevelRange = 1..99,
-            provisionalIdentity = true, allowedSnapshotContainers = setOf(SaveContainer.PARTY, SaveContainer.BANK)),
+            provisionalIdentity = true,
+            allowedSnapshotContainers = setOf(SaveContainer.PARTY, SaveContainer.BANK, SaveContainer.FARM),
+            crossSourceIdentityReview = false),
+            VerifiedSnapshotImportProfile(com.tamerslab.gamesave.CyberSleuthSaveReader.GAME_ID,
+                com.tamerslab.gamesave.CyberSleuthSaveReader.PROFILE, 1, "cyber-sleuth-uid-v1",
+                emptyMap(), nativeLevelRange = 1..99, provisionalIdentity = true,
+                allowedSnapshotContainers = setOf(SaveContainer.PARTY, SaveContainer.BANK, SaveContainer.FARM),
+                appPersonalityOnly = true, crossSourceIdentityReview = false),
             VerifiedSnapshotImportProfile(WorldDsSaveReader.GAME_ID, WorldDsSaveReader.PROFILE, 1, "world-ds-source-local-v1",
                 emptyMap(), nativeLevelRange = 1..99, provisionalIdentity = true, allowedSnapshotContainers = setOf(SaveContainer.PARTY),
                 appPersonalityOnly = true, crossSourceIdentityReview = false),

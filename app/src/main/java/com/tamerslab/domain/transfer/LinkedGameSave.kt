@@ -20,6 +20,8 @@ data class LinkedGameSave(
     val lastAttemptAt: Long? = null,
     val lastSuccessAt: Long? = null,
     val lastError: String? = null,
+    // Legacy columns from the removed save-copy review flow; kept so existing databases open
+    // without a schema migration. The app never reads or writes them.
     val reviewedCopyRevision: String? = null,
     val reviewedSaveCopy: Int? = null,
 )

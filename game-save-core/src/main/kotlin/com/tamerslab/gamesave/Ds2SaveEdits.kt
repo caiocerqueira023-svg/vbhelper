@@ -99,26 +99,28 @@ object Ds2SaveEdits {
     }
 
     /**
-     * Removes one party member: clears its party reference and empties the record slot, exactly the
-     * shape the game itself leaves behind (id 0, species -1). Refuses the last usable party member.
+     * Removes one individual: clears its party references and empties the record slot, exactly the
+     * shape the game itself leaves behind (id 0, species -1). Party and storage records are both
+     * removable; the party table is the only reference list this layout serializes. Refuses the
+     * last usable party member and the last remaining individual.
      */
     fun removeForResearch(source: ByteArray, observedRevision: String, recordKey: String): Edit {
         require(revision(source) == observedRevision) { "Source changed; read it again before planning a move" }
         val observation = WorldDs2SaveReader().read(source)
         val record = requireNotNull(observation.records.singleOrNull { it.recordKey == recordKey }) { "No such native record" }
-        require(record.container == SaveContainer.PARTY) {
-            "Only party members can move out; DigiFarm and other records stay inspection-only"
-        }
-        require(record.issues.none { it != RecordIssue.AMBIGUOUS_SAVE_BLOCK && it != RecordIssue.UNKNOWN_NAME_CODES }) {
-            "Records that need review cannot move"
-        }
         val id = requireNotNull(record.nativeIdentity).removePrefix("save-local:").toLongOrNull()
         requireNotNull(id) { "The record has no native identity" }
         val copies = populatedCopies(observation)
         val copy = authority(observation)
         val authorityBase = copyBase(observation, copy)
-        val partyIds = (0 until PARTY_SLOTS).map { u32(source, authorityBase + PARTY + it * 4) }.filter { it != 0L }
-        require(partyIds.count { it != id } >= 1) { "The last usable party member cannot move" }
+        val authorityRecords = observation.records.filter { it.nativeParameters?.saveBlock == copy }
+        if (record.container == SaveContainer.PARTY) {
+            val partyIds = (0 until PARTY_SLOTS).map { u32(source, authorityBase + PARTY + it * 4) }.filter { it != 0L }
+            require(partyIds.count { it != id } >= 1) { "The last usable party member cannot move" }
+        }
+        require(authorityRecords.count { it.nativeIdentity != record.nativeIdentity } >= 1) {
+            "The last individual in the save cannot move"
+        }
         require((0 until RECORD_COUNT).any { u32(source, authorityBase + RECORDS + it * STRIDE) == id }) {
             "The record is not in the authoritative copy"
         }

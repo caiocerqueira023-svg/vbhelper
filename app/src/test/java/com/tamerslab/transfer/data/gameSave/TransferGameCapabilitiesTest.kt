@@ -34,10 +34,37 @@ class TransferGameCapabilitiesTest {
             TransferGameCapabilities.writerProfile(TransferGame.LOST_EVOLUTION)?.profile)
     }
 
-    @Test fun unregisteredTitleEntriesStayShells() {
+    @Test fun nativeSendDestinationsFollowEachLayoutsOwnContainers() {
+        val worldDs = TransferGameCapabilities.sendDestinations(TransferGame.WORLD_DS)
+        assertEquals(listOf(com.tamerslab.gamesave.SaveContainer.PARTY,
+            com.tamerslab.gamesave.SaveContainer.BANK), worldDs)
+        assertFalse(com.tamerslab.gamesave.SaveContainer.FARM in worldDs)
+        val le = TransferGameCapabilities.sendDestinations(TransferGame.LOST_EVOLUTION)
+        assertEquals(com.tamerslab.gamesave.SaveContainer.FARM, le.first())
+        assertTrue(com.tamerslab.gamesave.SaveContainer.PARTY in le)
+        val ts = TransferGameCapabilities.sendDestinations(TransferGame.TIME_STRANGER)
+        assertEquals(listOf(com.tamerslab.gamesave.SaveContainer.PARTY,
+            com.tamerslab.gamesave.SaveContainer.BANK), ts)
+        val cs = TransferGameCapabilities.sendDestinations(TransferGame.CYBER_SLEUTH)
+        assertTrue(com.tamerslab.gamesave.SaveContainer.PARTY in cs)
+        assertTrue(com.tamerslab.gamesave.SaveContainer.BANK in cs)
+        assertTrue(com.tamerslab.gamesave.SaveContainer.FARM in cs)
+    }
+
+    @Test fun unregisteredTitleEntriesStayShellsButPcStoryTitlesAreWired() {
         assertFalse(TransferGameCapabilities.readsNdsStory(TransferGame.SUPER_XROS_WARS_BLUE))
-        assertFalse(TransferGameCapabilities.hasNativeWriter(TransferGame.TIME_STRANGER))
+        assertFalse(TransferGameCapabilities.readsStorySave(TransferGame.SUPER_XROS_WARS_BLUE))
+        assertFalse(TransferGameCapabilities.hasNativeWriter(TransferGame.SUPER_XROS_WARS_BLUE))
+        for (game in listOf(TransferGame.TIME_STRANGER, TransferGame.CYBER_SLEUTH)) {
+            assertTrue(TransferGameCapabilities.readsStorySave(game))
+            assertTrue(TransferGameCapabilities.hasNativeWriter(game))
+            assertTrue(TransferGameCapabilities.hasWiredWriter(game))
+            assertTrue(TransferGameCapabilities.hasWiredMover(game))
+            assertTrue(TransferGameCapabilities.sendDestinations(game).isNotEmpty())
+        }
+        // The NDS-only writer-profile accessor stays null for the PC/console titles.
         assertNull(TransferGameCapabilities.writerProfile(TransferGame.TIME_STRANGER))
+        assertNull(TransferGameCapabilities.writerProfile(TransferGame.CYBER_SLEUTH))
     }
 
     @Test fun observationsAreClassifiedByTheirFullProfileTriple() {

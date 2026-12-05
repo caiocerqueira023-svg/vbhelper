@@ -54,7 +54,6 @@
     <string name="transfer_import_block_adapter">現在、この形式は表示のみに対応しています。</string>
     <string name="transfer_import_block_ownership">ゲーム内の一覧と照合して所有状態を検証する必要があります。</string>
     <string name="transfer_import_block_identity">ネイティブ個体識別の継続性は未検証です。</string>
-    <string name="transfer_import_block_record">取得前にこのレコードの確認が必要です。</string>
     <string name="transfer_import_block_ambiguous">識別候補が複数のレコードにあります。</string>
     <string name="transfer_import_block_native">ネイティブレコードがありません。対応した読み取りをやり直す必要があります。</string>
     <string name="transfer_title">転送</string>
@@ -90,9 +89,7 @@
     <string name="transfer_error_refresh_needed">アクセスを更新しました。更新ボタンで現在のセーブを読み取ってください。</string>
     <string name="transfer_roster">観測した一覧を表示</string>
     <string name="transfer_hide_roster">観測した一覧を閉じる</string>
-    <string name="transfer_roster_counts">有効候補 %1$d · 要確認 %2$d</string>
-    <string name="transfer_record_needs_review">要確認</string>
-    <string name="transfer_candidate_record">有効レコードの候補・所有未確認</string>
+    <string name="transfer_roster_counts">観測レコード %1$d</string>
     <string name="transfer_view_only">表示のみ。この形式のストレージへの取り込みとゲームへの書き込みはまだ利用できません。</string>
     <string name="transfer_species_mapping_pending">種族の対応付けは未完了です。ゲーム内の数値IDを表示します。</string>
     <string name="transfer_ownership_research_pending">所有状態は検証中です。観測しただけではストレージにパートナーは作成されません。</string>
@@ -115,7 +112,6 @@
     <string name="transfer_compare_identical">観測したファイルの内容は同一です。</string>
     <string name="transfer_compare_candidates">一致の可能性 %1$d · 曖昧な候補 %2$d</string>
     <string name="transfer_compare_unmatched">最初のみにある候補 %1$d · 次のみにある候補 %2$d</string>
-    <string name="transfer_compare_review">要確認レコード：最初 %1$d · 次 %2$d</string>
     <string name="transfer_compare_missing">識別の証拠がないレコード：最初 %1$d · 次 %2$d</string>
     <string name="transfer_compare_changes">一致候補の%1$s変更数：%2$d</string>
     <string name="transfer_compare_unverified">一致候補は個体識別、所有、同じプレイ履歴を証明しません。リンク元は別々に保持されます。</string>
@@ -127,4 +123,7 @@
     <string name="transfer_watch_section">Vital Bracelet</string>
     <string name="transfer_watch_hint">これまでと同様に、パートナーをブレスレットに送信したり受信したりできます。</string>
     <string name="transfer_open_watch">Vital Braceletの転送を開く</string>
+    <string name="transfer_cyber_sleuth">デジモンストーリー サイバースルゥース · コンプリートエディション</string>
+    <string name="transfer_hint_time_stranger">PC: Steam → steamapps\common\Digimon Story Time Stranger\gamedata\savedata\&lt;SteamID&gt;\0000.bin。Switch: JKSV/Checkpoint のバックアップ → 0000.bin。同じプラットフォームのまま書き戻します。</string>
+    <string name="transfer_hint_cyber_sleuth">PC: AppData\Local\BANDAI NAMCO Entertainment\Digimon Story Cyber Sleuth Complete Edition\Saved\SaveGames\&lt;SteamID&gt;\0000.bin。Switch: JKSV/Checkpoint の savedata \ 0000.bin（843,600 バイト）。</string>
 </resources>

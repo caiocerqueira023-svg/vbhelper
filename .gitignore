@@ -90,6 +90,32 @@ analysis/vb-lab-aa/*.log
 analysis/vb-lab-apk/logs/
 analysis/refs/
 
+# Time Stranger research clones: third-party repositories (icon packs and a 32 MB datamined
+# database) plus raw HTTPS copies of their sources. Only the written research and the extracted
+# tables belong in the tree (analysis/time-stranger/SPEC.md, STATUS.md, species*.json, curves.json,
+# tools/).
+analysis/time-stranger/DSTS-Save-Editor/
+analysis/time-stranger/Digimon-Story-Time-Stranger-Save-Converter/
+analysis/time-stranger/raw-dsts/
+analysis/time-stranger/raw-converter/
+analysis/time-stranger/db/
+analysis/time-stranger/dstsrc/
+analysis/time-stranger/conv-self/
+
+# Cyber Sleuth / Hacker's Memory save-format research clones: third-party repositories cloned for
+# reading only. Only the written research and the extracted tables belong in the tree
+# (analysis/cs-sleuth/SPEC.md, STATUS.md, species.json, skills.json, tools/).
+analysis/cs-sleuth/csee-switch-editor/
+analysis/cs-sleuth/dscstools/
+analysis/cs-sleuth/giowgist/
+analysis/cs-sleuth/refs/
+analysis/cs-sleuth/analogman/
+analysis/cs-sleuth/edizon/
+# Unpacked retail game data (multi-GB models/UI/text) and the MVGLTools binary used to extract it.
+# Only the written research and derived tables belong in the tree.
+analysis/cs-sleuth/extract/
+analysis/cs-sleuth/tools/mvgltools/
+
 # Local command logs and scratch run outputs.
 .plan/
 analysis/dsle/*run*.log

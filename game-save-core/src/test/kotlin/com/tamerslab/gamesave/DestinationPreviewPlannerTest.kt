@@ -5,7 +5,7 @@ import org.junit.Test
 
 class DestinationPreviewPlannerTest {
     private val record = ObservedDigimon("main:2", SaveContainer.BANK, 1, 10, "Partner", 42, 1,
-        123, RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+        123, nativeRecordBase64 = "AQID")
     private val native = NativeTransferOrigin("individual", "snapshot:1", "origin-revision", "game", "profile", 1, record, true)
     private val destination = SaveObservation("game", "profile", 1, "destination-revision", emptyList(), emptyList())
 
@@ -14,7 +14,6 @@ class DestinationPreviewPlannerTest {
         assertTrue(preview.sameNativeFormat)
         assertTrue(DestinationBlocker.WRITER_UNAVAILABLE in preview.blockers)
         assertTrue(DestinationBlocker.INSERT_UNSUPPORTED in preview.blockers)
-        assertTrue(DestinationBlocker.IDENTITY_REVIEW_REQUIRED in preview.blockers)
         assertFalse(preview.canExecute)
         assertEquals(TransferFieldDisposition.RETAINED_IN_STORAGE, preview.fields.getValue(TransferField.NATIVE_RECORD))
         assertEquals(TransferFieldDisposition.UNVALIDATED, preview.fields.getValue(TransferField.PROGRESSION))
@@ -46,7 +45,7 @@ class DestinationPreviewPlannerTest {
 
     @Test fun candidatePresenceIsReviewEvidenceEvenInReviewRowsAndNeverAnAutomaticMerge() {
         val preview = DestinationPreviewPlanner.preview(native, "save", destination.copy(records = listOf(
-            record, record.copy(recordKey = "farm:1", container = SaveContainer.FARM, membership = RecordMembership.NEEDS_REVIEW))), SaveContainer.BANK)
+            record, record.copy(recordKey = "farm:1", container = SaveContainer.FARM))), SaveContainer.BANK)
         assertEquals(2, preview.possibleNativeMatches)
         assertTrue(DestinationBlocker.POSSIBLE_EXISTING_INDIVIDUAL in preview.blockers)
         assertFalse(preview.canExecute)
@@ -59,9 +58,8 @@ class DestinationPreviewPlannerTest {
 
     @Test fun missingNativeBytesAndUncertainSourceStayBlocked() {
         val preview = DestinationPreviewPlanner.preview(native.copy(record = record.copy(
-            nativeRecordBase64 = null, membership = RecordMembership.NEEDS_REVIEW)), "save", destination, SaveContainer.BANK)
+            nativeRecordBase64 = null)), "save", destination, SaveContainer.BANK)
         assertTrue(DestinationBlocker.NATIVE_DATA_MISSING in preview.blockers)
-        assertTrue(DestinationBlocker.SOURCE_RECORD_UNCERTAIN in preview.blockers)
     }
 
     @Test fun fingerprintDetectsDestinationSourcePolicyAndNativeChanges() {
@@ -92,10 +90,10 @@ class DestinationPreviewPlannerTest {
 
     @Test fun desktopProbeExcludesFarmAndDoesNotLeakNamesNativeValuesOrFingerprints() {
         val source = destination.copy(records = listOf(record, record.copy(recordKey = "farm:1", container = SaveContainer.FARM),
-            record.copy(recordKey = "tail:1", membership = RecordMembership.NEEDS_REVIEW)))
+            record.copy(recordKey = "tail:1")))
         val lines = destinationPlanningSummary(source, destination.copy(records = listOf(record)))
-        assertTrue(lines.contains("planning_only=true eligible_main=1 farm_excluded=1"))
-        assertTrue(lines.contains("same_format=1 with_possible_matches=1 executable=0"))
+        assertTrue(lines.contains("planning_only=true eligible_main=2 farm_excluded=1"))
+        assertTrue(lines.contains("same_format=2 with_possible_matches=2 executable=0"))
         assertFalse(lines.joinToString().contains("Partner"))
         assertFalse(lines.joinToString().contains("AQID"))
         assertTrue(destinationPlanningSummary(destination, destination).contains("same_format=0 with_possible_matches=0 executable=0"))

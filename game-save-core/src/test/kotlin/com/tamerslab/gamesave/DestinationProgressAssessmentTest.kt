@@ -4,8 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class DestinationProgressAssessmentTest {
-    private val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 20, "Test", 3, 16, 7,
-        RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+    private val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 20, "Test", 3, 16, 7, nativeRecordBase64 = "AQID")
     private val anchor = RetainedNativeAnchor("game", "profile", 1, "1", "original", true, true)
     private val progress = TransferProgressContext(0, 0, 0, ProgressVector.of(), emptyList(), listOf(anchor))
     private val origin = NativeTransferOrigin("individual", "snapshot:1", "original", "game", "profile", 1, record, true, progress)

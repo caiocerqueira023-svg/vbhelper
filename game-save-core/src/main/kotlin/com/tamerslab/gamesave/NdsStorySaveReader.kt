@@ -29,7 +29,6 @@ class NdsStorySaveReader(private val profile: NdsStoryProfile) : GameSaveReader 
             if (found.isNotEmpty()) { imageBase = base; resolved = found; break }
         }
         val blocks = resolved ?: throw (lastFailure ?: SaveReadException(SaveReadFailure.UNRECOGNIZED_LAYOUT))
-        val ambiguous = blocks.size > 1
         val copyIntegrity = blocks.associate { block ->
             (block.offset - imageBase) / profile.copyStride + 1 to
                 NdsStoryCopyIntegrity.isValid(bytes, block.offset, profile)
@@ -53,7 +52,6 @@ class NdsStorySaveReader(private val profile: NdsStoryProfile) : GameSaveReader 
                     if (native.location == DsResearchLocation.UNASSIGNED) add(RecordIssue.UNASSIGNED_LOCATION)
                     if (decodedName.contains('\uFFFD')) add(RecordIssue.UNKNOWN_NAME_CODES)
                     if (!isPlausible(native, lastId)) add(RecordIssue.IMPLAUSIBLE_VALUES)
-                    if (ambiguous) add(RecordIssue.AMBIGUOUS_SAVE_BLOCK)
                 }
                 val stats = native.stats
                 val container = when (native.location) {
@@ -69,7 +67,7 @@ class NdsStorySaveReader(private val profile: NdsStoryProfile) : GameSaveReader 
                 val recordBase = block.offset + profile.recordRegion.base + native.index * profile.recordRegion.stride
                 ObservedDigimon("copy:$slot:record:${native.index}", container,
                     position, native.nativeSpeciesId, decodedName, native.level, personalityId = null,
-                    identityCandidate = 0, membership = if (issues.isEmpty()) RecordMembership.ACTIVE_RECORD else RecordMembership.NEEDS_REVIEW,
+                    identityCandidate = 0,
                     issues = issues, totalExp = null, talentRaw = null, bondRaw = null,
                     previousSpeciesIds = previousSpeciesIds(bytes, recordBase, native.nativeSpeciesId),
                     nativeRecordBase64 = native.nativeRecordBase64, nativeIdentity = "save-local:${native.localId}",
@@ -82,7 +80,6 @@ class NdsStorySaveReader(private val profile: NdsStoryProfile) : GameSaveReader 
                 add(ObservationNotice.SAVE_INTEGRITY_UNVERIFIED)
                 add(ObservationNotice.SPECIES_MAPPING_PENDING)
                 add(ObservationNotice.IDENTITY_RESEARCH_PENDING)
-                if (ambiguous) add(ObservationNotice.SAVE_BLOCK_SELECTION_REQUIRED)
             }, SaveCapabilities(canImportSnapshot = true, provisionalSnapshotCopy = true), copyIntegrity, imageBase)
     }
 

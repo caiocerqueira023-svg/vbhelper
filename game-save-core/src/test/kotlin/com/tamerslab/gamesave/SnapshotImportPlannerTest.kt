@@ -5,7 +5,7 @@ import org.junit.Test
 
 class SnapshotImportPlannerTest {
     private val record = ObservedDigimon("main:1", SaveContainer.PARTY, 1, 10, "Nickname", 42, 16,
-        123, RecordMembership.ACTIVE_RECORD, nativeRecordBase64 = "AQID")
+        123, nativeRecordBase64 = "AQID")
     private val observation = SaveObservation("game", "format", 1, "a".repeat(64), listOf(record),
         emptyList(), SaveCapabilities(canImportSnapshot = true))
 
@@ -31,17 +31,19 @@ class SnapshotImportPlannerTest {
     }
 
     @Test fun duplicateCandidateInAReviewTailBlocksAnOtherwiseActiveSelection() {
-        val tail = record.copy(recordKey = "tail", membership = RecordMembership.NEEDS_REVIEW)
+        val tail = record.copy(recordKey = "tail")
         val preview = SnapshotImportPlanner.preview(observation.copy(records = listOf(record, tail)), listOf(record.recordKey))
         assertFalse(preview.canCommit)
         assertTrue(ImportBlocker.AMBIGUOUS_IDENTITY in preview.items.single().blockers)
     }
 
-    @Test fun reviewOnlyAndMissingSnapshotRecordsCannotBeImported() {
-        val source = observation.copy(records = listOf(record.copy(membership = RecordMembership.NEEDS_REVIEW, nativeRecordBase64 = null)))
+    @Test fun missingSnapshotBytesCannotBeImportedWhileFlagsDoNotBlock() {
+        val source = observation.copy(records = listOf(record.copy(nativeRecordBase64 = null)))
         val item = SnapshotImportPlanner.preview(source, listOf(record.recordKey)).items.single()
-        assertTrue(ImportBlocker.RECORD_NEEDS_REVIEW in item.blockers)
         assertTrue(ImportBlocker.NATIVE_DATA_MISSING in item.blockers)
+        val flagged = observation.copy(records = listOf(record.copy(issues = listOf(RecordIssue.FARM_OWNERSHIP_UNVERIFIED))))
+        assertFalse(SnapshotImportPlanner.preview(flagged, listOf(record.recordKey)).items.single().blockers
+            .any { it == ImportBlocker.OWNERSHIP_UNVERIFIED || it == ImportBlocker.IDENTITY_UNVERIFIED })
     }
 
     @Test fun exactItemReceiptsPreventRepeatedAcquisitionButDoNotBlockOtherSelections() {
@@ -75,7 +77,7 @@ class SnapshotImportPlannerTest {
 
     @Test fun provisionalCopyScopesCandidateMatchingToEligibleRowsWithoutPromotingFarmReviewData() {
         val farm = record.copy(recordKey = "farm:1", container = SaveContainer.FARM, nativeSpeciesId = 99,
-            membership = RecordMembership.NEEDS_REVIEW, issues = listOf(RecordIssue.FARM_OWNERSHIP_UNVERIFIED))
+            issues = listOf(RecordIssue.FARM_OWNERSHIP_UNVERIFIED))
         val source = observation.copy(records = listOf(record, farm),
             notices = listOf(ObservationNotice.IDENTITY_RESEARCH_PENDING, ObservationNotice.FARM_RESEARCH_PENDING),
             capabilities = SaveCapabilities(canImportSnapshot = true, provisionalSnapshotCopy = true))

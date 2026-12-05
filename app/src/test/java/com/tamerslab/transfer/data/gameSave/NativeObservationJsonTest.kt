@@ -10,7 +10,7 @@ class NativeObservationJsonTest {
 
     @Test fun cachedWorldDsObservationRetainsNativeParametersAndAbsentFields() {
         val record = ObservedDigimon("copy:1:record:0", SaveContainer.PARTY, 1, 20, "Test", 3,
-            null, 0, RecordMembership.ACTIVE_RECORD, totalExp = null, talentRaw = null, bondRaw = null,
+            null, 0, totalExp = null, talentRaw = null, bondRaw = null,
             nativeRecordBase64 = "AQID", nativeIdentity = "save-local:7",
             nativeParameters = NativeStatParameters(100, 110, 20, 25, 30, 30, 30, 30, 25,
                 listOf(0L, 11L, 22L, 33L, 44L, 55L, 66L, 77L), 1, 11))

@@ -41,7 +41,6 @@ object TimeStrangerEdits {
         val record = observation.records.singleOrNull { it.recordKey == recordKey }
             ?: throw IllegalArgumentException("No record $recordKey in this document")
         require(record.container != SaveContainer.FARM) { "Farm records are outside transfer scope" }
-        require(record.membership == RecordMembership.ACTIVE_RECORD) { "Only active party/bank records are editable" }
 
         val decoded = TimeStrangerContainer.decode(sourceBytes)
         val plain = decoded.copyOf()
@@ -80,7 +79,9 @@ object TimeStrangerEdits {
         val record = observation.records.singleOrNull { it.recordKey == recordKey }
             ?: throw IllegalArgumentException("No record $recordKey in this document")
         require(record.container != SaveContainer.FARM) { "Farm records are outside transfer scope" }
-        require(record.membership == RecordMembership.ACTIVE_RECORD) { "Only active party/bank records are editable" }
+        require(record.issues.none { it == RecordIssue.INACTIVE_BOUNDARY || it == RecordIssue.INACTIVE_TAIL }) {
+            "Only owned records can be edited"
+        }
         require(record.personalityId != nativePersonalityId) {
             "Record $recordKey already stores personality $nativePersonalityId"
         }
@@ -134,8 +135,8 @@ object TimeStrangerEdits {
         check(updated.personalityId == expectedPersonalityId) {
             "Candidate re-read personality ${updated.personalityId}, expected $expectedPersonalityId"
         }
-        check(updated.membership == RecordMembership.ACTIVE_RECORD) {
-            "Candidate re-read is not an active record"
+        check(updated.issues == sourceRecord.issues) {
+            "Candidate re-read changed record issues"
         }
         check(updated.container == sourceRecord.container) { "Candidate re-read changed container" }
         check(updated.storedName == sourceRecord.storedName &&
@@ -206,8 +207,8 @@ object TimeStrangerEdits {
         val reread = TimeStrangerSaveReader().read(candidate)
         val updated = reread.records.singleOrNull { it.recordKey == sourceRecord.recordKey }
             ?: throw IllegalStateException("Candidate lost record ${sourceRecord.recordKey}")
-        check(updated.membership == RecordMembership.ACTIVE_RECORD && updated.issues.isEmpty()) {
-            "Candidate re-read is not an active bank record"
+        check(updated.issues.isEmpty()) {
+            "Candidate re-read is not a clean bank record"
         }
         check(updated.storedName == sourceRecord.storedName && updated.nativeSpeciesId == sourceRecord.nativeSpeciesId &&
             updated.identityCandidate == sourceRecord.identityCandidate && updated.level == sourceRecord.level) {

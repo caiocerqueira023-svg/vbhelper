@@ -17,7 +17,8 @@ class SaveReaderRegistry(private val readers: List<GameSaveReader> = defaultRead
         fun defaultReaders(): List<GameSaveReader> =
             listOf(TimeStrangerSaveReader()) +
                 NdsStoryProfiles.all.filter { it.gameId != LostEvolution.GAME_ID }.map { NdsStorySaveReader(it) } +
-                LostEvolutionSaveReader()
+                LostEvolutionSaveReader() +
+                CyberSleuthSaveReader()
     }
 
     /** Registration order is a contract: broad readers first, specific readers last (see SAVE_READING_STANDARD.md). */

@@ -112,7 +112,6 @@ class StoryProgressTrackingTest {
             recordKey = "retained", container = com.tamerslab.gamesave.SaveContainer.PARTY, position = 0,
             nativeSpeciesId = 2, storedName = "CAIO", level = 42,
             personalityId = null, identityCandidate = 0,
-            membership = com.tamerslab.gamesave.RecordMembership.ACTIVE_RECORD,
             nativeRecordBase64 = null, nativeIdentity = "save-local:7", nativeParameters = parameters,
         )
         val worldDs = requireNotNull(StoryProgressTracking.fromRecord(

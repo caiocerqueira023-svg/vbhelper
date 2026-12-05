@@ -3,7 +3,6 @@ package com.tamerslab.transfer.data.gameSave
 import com.tamerslab.domain.transfer.NativeAppProjection
 import com.tamerslab.gamesave.NativeStatParameters
 import com.tamerslab.gamesave.ObservedDigimon
-import com.tamerslab.gamesave.RecordMembership
 import com.tamerslab.gamesave.SaveContainer
 import com.tamerslab.gamesave.WorldDsRecordCodec
 import com.tamerslab.gamesave.WorldDsRecordDefaults
@@ -80,7 +79,6 @@ internal object WorldDsOutboundConversion {
             level = native.level,
             personalityId = null,
             identityCandidate = 0,
-            membership = RecordMembership.ACTIVE_RECORD,
             nativeRecordBase64 = WorldDsRecordCodec.base64(generated.bytes),
             nativeIdentity = identity,
             nativeParameters = NativeStatParameters(native.hp, native.maxHp, native.mp, native.maxMp,
