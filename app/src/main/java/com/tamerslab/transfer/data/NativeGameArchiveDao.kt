@@ -37,6 +37,8 @@ interface NativeGameArchiveDao {
     @Query("SELECT * FROM ExternalIndividualBinding WHERE gameId=:game AND formatProfile=:profile AND identityScheme=:scheme AND nativeIdentity IN (:identities)")
     suspend fun possibleBindings(game: String, profile: String, scheme: String, identities: List<String>): List<ExternalIndividualBinding>
     @Insert suspend fun insertBinding(binding: ExternalIndividualBinding)
+    @Query("UPDATE ExternalIndividualBinding SET individualId=:individualId WHERE bindingId=:bindingId")
+    suspend fun updateBindingIndividual(bindingId: String, individualId: String)
     @Insert suspend fun insertSnapshot(snapshot: NativeGameSnapshot): Long
 
     @Query("SELECT * FROM NativeGameSnapshot s WHERE bindingId IN (:bindings) AND NOT EXISTS (SELECT 1 FROM NativeGameSnapshot n WHERE n.bindingId = s.bindingId AND n.id > s.id)")

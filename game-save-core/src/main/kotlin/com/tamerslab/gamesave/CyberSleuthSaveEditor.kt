@@ -102,19 +102,27 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
 
     override fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer?): NativeSavePendingEdit =
-        insert(destination, observedRevision, recordBase64, container, story = null)
+        insert(destination, observedRevision, recordBase64, container, story = null, identityFloor = 0)
 
     override fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer?): NativeSavePendingEdit =
-        insert(destination, observedRevision, recordBase64, container, story = null)
+        insert(destination, observedRevision, recordBase64, container, story = null, identityFloor = 0)
 
     override fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer?, story: Int?): NativeSavePendingEdit =
-        insert(destination, observedRevision, recordBase64, container, story)
+        insert(destination, observedRevision, recordBase64, container, story, identityFloor = 0)
 
     override fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
         container: SaveContainer?, story: Int?): NativeSavePendingEdit =
-        insert(destination, observedRevision, recordBase64, container, story)
+        insert(destination, observedRevision, recordBase64, container, story, identityFloor = 0)
+
+    override fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?, identityFloor: Long): NativeSavePendingEdit =
+        insert(destination, observedRevision, recordBase64, container, story, identityFloor)
+
+    override fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?, identityFloor: Long): NativeSavePendingEdit =
+        insert(destination, observedRevision, recordBase64, container, story, identityFloor)
 
     override fun replaceRetained(destination: ByteArray, observedRevision: String,
         recordBase64: String): NativeSavePendingEdit {
@@ -182,7 +190,7 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
     // ── insertion ───────────────────────────────────────────────────────
 
     private fun insert(source: ByteArray, observedRevision: String, recordBase64: String,
-        container: SaveContainer?, story: Int? = null): NativeSavePendingEdit {
+        container: SaveContainer?, story: Int? = null, identityFloor: Long = 0): NativeSavePendingEdit {
         val decoded = CyberSleuthContainer.decodeDetected(source)
         val plain = decoded.plain
         try {
@@ -203,7 +211,9 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
             val storyBase = CyberSleuthLayout.storyBase(block, decoded.platform)
             val slot = firstFreeSlot(plain, storyBase, kind)
                 ?: throw IllegalArgumentException("The Cyber Sleuth ${kind.prefix} is full")
-            val uniqueId = nextUniqueId(observation)
+            // Keep the new uid above every id already bound in the app archive for this document, so
+            // restoring an older save cannot make a new send reuse a stale archive identity.
+            val uniqueId = maxOf(nextUniqueId(observation), identityFloor + 1)
             val edited = plain.copyOf()
             val offset = CyberSleuthLayout.recordOffset(storyBase, kind, slot)
             normalizeForContainer(raw, kind, uniqueId).copyInto(edited, offset)

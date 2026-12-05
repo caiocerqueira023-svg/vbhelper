@@ -123,6 +123,14 @@ class CyberSleuthSaveEditorTest {
         }
     }
 
+    @Test fun insertionStaysAboveAStaleArchiveBindingFloor() {
+        val original = CyberSleuthFixtures.switchImage()
+        val generated = CyberSleuthFixtures.record(speciesId = 234, name = "Devidramon", uniqueId = 0)
+        val insertion = editor.insertGenerated(original, CyberSleuthFixtures.revisionOf(original),
+            base64(generated), SaveContainer.BANK, null, 7L)
+        assertEquals("cs-uid:8", insertion.nativeIdentity)
+    }
+
     @Test fun insertCanTargetHackersMemoryExplicitly() {
         val original = CyberSleuthFixtures.switchImage()
         val generated = CyberSleuthFixtures.record(speciesId = 143, name = "Agumon (Blk)", uniqueId = 0)

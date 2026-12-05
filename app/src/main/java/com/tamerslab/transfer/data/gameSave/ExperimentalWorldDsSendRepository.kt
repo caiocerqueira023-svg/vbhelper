@@ -831,14 +831,17 @@ class ExperimentalWorldDsSendRepository(
                         it.nativeIdentity == outbound.nativeIdentity &&
                             (authority == null || it.nativeParameters?.saveBlock == authority)
                     }
+                // A restored older save can leave archive bindings above the document max uid;
+                // reserve those ids so a fresh insert never collides with an old binding at commit.
+                val identityFloor = csIdentityFloor(sourceId, source.documentKey, observed.gameId)
                 val edit = when {
                     generated -> editorFor(observed).insertGenerated(original, observed.contentRevision, recordBase64,
-                        destination, csStory)
+                        destination, csStory, identityFloor)
                         .let { PreparedSend(it.candidateBytes, it.candidateRevision, it.recordKey, requireNotNull(it.nativeIdentity)) }
                     replacing -> editorFor(observed).replaceRetained(original, observed.contentRevision, recordBase64)
                         .let { PreparedSend(it.candidateBytes, it.candidateRevision, it.recordKey, requireNotNull(it.nativeIdentity)) }
                     else -> editorFor(observed).insertRetained(original, observed.contentRevision, recordBase64,
-                        destination, csStory)
+                        destination, csStory, identityFloor)
                         .let { PreparedSend(it.candidateBytes, it.candidateRevision, it.recordKey, requireNotNull(it.nativeIdentity)) }
                 }
                 val candidate = edit.candidateBytes
@@ -877,6 +880,15 @@ class ExperimentalWorldDsSendRepository(
                 } finally { original.fill(0); candidate.fill(0) }
             }
         } } }
+
+    /** Highest CS uid already bound to this source/document, so new inserts never reuse a stale id. */
+    private suspend fun csIdentityFloor(sourceId: String, documentKey: String, gameId: String): Long {
+        if (gameId != CyberSleuthSaveReader.GAME_ID) return 0L
+        return db.nativeGameArchiveDao().allBindings().asSequence()
+            .filter { it.gameId == gameId && (it.sourceId == sourceId || it.documentKey == documentKey) }
+            .mapNotNull { it.nativeIdentity.substringAfterLast(':').toLongOrNull() }
+            .maxOrNull() ?: 0L
+    }
 
     /** Resume finalization only after exact candidate persistence; never overwrite a newer external save. */
     suspend fun recover(sourceId: String) = withContext(Dispatchers.IO) {
@@ -956,7 +968,20 @@ class ExperimentalWorldDsSendRepository(
         val recorded = dao.bindings(operation.sourceId, operation.documentKey, operation.observation.gameId,
             operation.observation.formatProfile, profile.identityScheme, listOf(identity))
         check(recorded.size <= 1)
-        val binding = recorded.singleOrNull() ?: ExternalIndividualBinding(operation.bindingId, operation.sourceId,
+        var recordedBinding = recorded.singleOrNull()
+        if (recordedBinding != null && recordedBinding.individualId != operation.individualId) {
+            // An older archive row can still claim a fresh per-document id (for example after the
+            // player restored a pre-send save). A generated insert with no such record on disk and
+            // no away presence is a stale claim; move it to this individual instead of failing after
+            // the bytes were already written. A retained/away identity stays a real conflict.
+            val stale = operation.generated && !operation.replaced &&
+                decoded.records.none { it.nativeIdentity == identity } &&
+                db.nativeMaterializationDao().presence(recordedBinding.individualId) == null
+            check(stale) { "The destination identity is already bound to another individual" }
+            dao.updateBindingIndividual(recordedBinding.bindingId, operation.individualId)
+            recordedBinding = recordedBinding.copy(individualId = operation.individualId)
+        }
+        val binding = recordedBinding ?: ExternalIndividualBinding(operation.bindingId, operation.sourceId,
             operation.documentKey, operation.observation.gameId, operation.observation.formatProfile,
             profile.identityScheme, identity, operation.individualId, operation.createdAt, "PROVISIONAL").also {
             dao.insertBinding(it)

@@ -58,6 +58,19 @@ interface NativeSaveEditor {
         container: SaveContainer?, story: Int?): NativeSavePendingEdit =
         insertGenerated(destination, observedRevision, recordBase64, container)
 
+    /**
+     * Formats that assign a fresh per-document identity on insertion can reserve ids already known
+     * to the app archive (for example a stale binding left after restoring an older save), so a new
+     * mapped Digimon is never written with an identity another archive row claims.
+     */
+    fun insertRetained(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?, identityFloor: Long): NativeSavePendingEdit =
+        insertRetained(destination, observedRevision, recordBase64, container, story)
+
+    fun insertGenerated(destination: ByteArray, observedRevision: String, recordBase64: String,
+        container: SaveContainer?, story: Int?, identityFloor: Long): NativeSavePendingEdit =
+        insertGenerated(destination, observedRevision, recordBase64, container, story)
+
     fun replaceRetained(destination: ByteArray, observedRevision: String, recordBase64: String): NativeSavePendingEdit
 
     /** Gives an existing storage record a visible party slot without changing its bytes. */
