@@ -142,7 +142,11 @@ unknown/modded species id falls back to a documented app-progress estimate. Once
 seeded, the block is authoritative for every story title, exactly like a native first
 visit.
 
-**Modded species.** A mod can add species ids the retail tables do not know. The app matches
+**Modded species.** A mod can add species ids the retail tables do not know. The app ships the
+**UltimateDigimonPack 5.7** Cyber Sleuth id/name table (444 species ids recovered from the SimpleDS
+Mod Manager softcode cache; Heavy Leomon is 331, Devidramon 234). With that pack installed, sending
+or importing those species needs no id entry at all. Other Cyber Sleuth mods may assign different
+ids: the generic mapping/import flow below remains the authority for them. The app matches
 names wherever the game gives one: every record in a linked modded save stores its species id
 next to the stored name, so a species already present in that save is bound automatically with no
 typing. For species not yet present in the save, the send confirmation offers **Import mod species

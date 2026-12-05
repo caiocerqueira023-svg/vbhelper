@@ -17,14 +17,16 @@ class CyberSleuthSpeciesTable private constructor() : NdsStorySpeciesSource {
     private var mapCatalog: CanonicalSpeciesCatalog? = null
     private var canonicalToNative: Map<String, Long> = emptyMap()
 
-    override fun name(speciesId: Long): String? = CyberSleuthGameData.name(speciesId)
+    override fun name(speciesId: Long): String? =
+        CyberSleuthGameData.name(speciesId) ?: CyberSleuthGameData.modName(speciesId)
 
     override fun lineage(speciesId: Long): List<Long> = emptyList()
 
-    fun isKnown(speciesId: Long): Boolean = CyberSleuthGameData.isKnownSpecies(speciesId)
+    fun isKnown(speciesId: Long): Boolean =
+        CyberSleuthGameData.isKnownSpecies(speciesId) || CyberSleuthGameData.loadModSpecies().containsKey(speciesId)
 
     fun canonicalId(speciesId: Long, catalog: CanonicalSpeciesCatalog): String? {
-        val name = CyberSleuthGameData.name(speciesId) ?: return null
+        val name = name(speciesId) ?: return null
         return SpeciesNameResolver.resolve(catalog, name)?.id
     }
 
@@ -42,6 +44,12 @@ class CyberSleuthSpeciesTable private constructor() : NdsStorySpeciesSource {
             val canonical = SpeciesNameResolver.resolve(catalog, name) ?: continue
             val existing = built[canonical.id]
             if (existing == null || id < existing) built[canonical.id] = id
+        }
+        // Ids added by the bundled UltimateDigimonPack table are only a fallback: a retail id always
+        // wins, and a name the catalog cannot resolve stays available through name()/modName().
+        for ((id, name) in CyberSleuthGameData.loadModSpecies()) {
+            val canonical = SpeciesNameResolver.resolve(catalog, name) ?: continue
+            if (built[canonical.id] == null) built[canonical.id] = id
         }
         mapCatalog = catalog
         canonicalToNative = built

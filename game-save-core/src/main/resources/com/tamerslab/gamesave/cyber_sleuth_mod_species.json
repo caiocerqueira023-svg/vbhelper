@@ -1,0 +1,1783 @@
+{
+ "schemaVersion": 1,
+ "source": "UltimateDigimonPack 5.7 (dantles1992) — SimpleDS CS Mod Manager softcode cache",
+ "tableKind": "cyber-sleuth-mod-species",
+ "species": [
+  {
+   "id": 1,
+   "name": "Abbadomon"
+  },
+  {
+   "id": 7,
+   "name": "Aegiochusmon"
+  },
+  {
+   "id": 8,
+   "name": "AegiochusmonB"
+  },
+  {
+   "id": 17,
+   "name": "AegiochusmonD"
+  },
+  {
+   "id": 18,
+   "name": "AegiochusmonG"
+  },
+  {
+   "id": 28,
+   "name": "AegiochusmonW"
+  },
+  {
+   "id": 29,
+   "name": "Aegiomon"
+  },
+  {
+   "id": 45,
+   "name": "Aegisdramon"
+  },
+  {
+   "id": 46,
+   "name": "AgumonX"
+  },
+  {
+   "id": 51,
+   "name": "Akatorimon"
+  },
+  {
+   "id": 52,
+   "name": "Aldamon"
+  },
+  {
+   "id": 76,
+   "name": "Allomon"
+  },
+  {
+   "id": 89,
+   "name": "Amaterasumon"
+  },
+  {
+   "id": 98,
+   "name": "Amphimon"
+  },
+  {
+   "id": 99,
+   "name": "AnciantTroian"
+  },
+  {
+   "id": 100,
+   "name": "AncientGaruru"
+  },
+  {
+   "id": 103,
+   "name": "AncientGrey"
+  },
+  {
+   "id": 108,
+   "name": "AncientMermaid"
+  },
+  {
+   "id": 109,
+   "name": "AncientSphinx"
+  },
+  {
+   "id": 110,
+   "name": "AncientWise"
+  },
+  {
+   "id": 119,
+   "name": "AngemonPriest"
+  },
+  {
+   "id": 120,
+   "name": "Angoramon"
+  },
+  {
+   "id": 121,
+   "name": "Anomalocarimon"
+  },
+  {
+   "id": 122,
+   "name": "Anubismon"
+  },
+  {
+   "id": 123,
+   "name": "Apemon"
+  },
+  {
+   "id": 124,
+   "name": "ApolloWhisper"
+  },
+  {
+   "id": 125,
+   "name": "Apollomon"
+  },
+  {
+   "id": 131,
+   "name": "Arbormon"
+  },
+  {
+   "id": 133,
+   "name": "Arcturusmon"
+  },
+  {
+   "id": 136,
+   "name": "ArgomonMega"
+  },
+  {
+   "id": 137,
+   "name": "ArgomonUlt"
+  },
+  {
+   "id": 138,
+   "name": "Arresterdra"
+  },
+  {
+   "id": 139,
+   "name": "Arukenimon"
+  },
+  {
+   "id": 141,
+   "name": "Astamon"
+  },
+  {
+   "id": 142,
+   "name": "Asuramon"
+  },
+  {
+   "id": 144,
+   "name": "AvengeKidmon"
+  },
+  {
+   "id": 145,
+   "name": "Baalmon"
+  },
+  {
+   "id": 146,
+   "name": "Babamon"
+  },
+  {
+   "id": 147,
+   "name": "Bacchusmon"
+  },
+  {
+   "id": 149,
+   "name": "Bagramon"
+  },
+  {
+   "id": 152,
+   "name": "BagramonDM"
+  },
+  {
+   "id": 153,
+   "name": "BanchoMamemon"
+  },
+  {
+   "id": 154,
+   "name": "BarbamonX"
+  },
+  {
+   "id": 155,
+   "name": "Bearmon"
+  },
+  {
+   "id": 156,
+   "name": "Beastmon"
+  },
+  {
+   "id": 157,
+   "name": "Bebydomon"
+  },
+  {
+   "id": 158,
+   "name": "BeelStarmonX"
+  },
+  {
+   "id": 159,
+   "name": "BeelzemonX"
+  },
+  {
+   "id": 160,
+   "name": "BeelzemonXW"
+  },
+  {
+   "id": 161,
+   "name": "Beetlemon"
+  },
+  {
+   "id": 162,
+   "name": "BelleStarmon"
+  },
+  {
+   "id": 163,
+   "name": "BeoWolfmon"
+  },
+  {
+   "id": 164,
+   "name": "BigMamemon"
+  },
+  {
+   "id": 165,
+   "name": "BishopChessmon"
+  },
+  {
+   "id": 166,
+   "name": "BlackGrowlmon"
+  },
+  {
+   "id": 167,
+   "name": "BlackGuilmon"
+  },
+  {
+   "id": 168,
+   "name": "Bladekuwagamon"
+  },
+  {
+   "id": 169,
+   "name": "Blastmon"
+  },
+  {
+   "id": 170,
+   "name": "Blimpmon"
+  },
+  {
+   "id": 171,
+   "name": "BlkExVeemon"
+  },
+  {
+   "id": 172,
+   "name": "Bloomlordmon"
+  },
+  {
+   "id": 173,
+   "name": "Blossomon"
+  },
+  {
+   "id": 174,
+   "name": "Boarmon"
+  },
+  {
+   "id": 176,
+   "name": "Bokomon"
+  },
+  {
+   "id": 178,
+   "name": "Brachiomon"
+  },
+  {
+   "id": 179,
+   "name": "Bullmon"
+  },
+  {
+   "id": 180,
+   "name": "Bulucomon"
+  },
+  {
+   "id": 181,
+   "name": "Callismon"
+  },
+  {
+   "id": 183,
+   "name": "Calmaramon"
+  },
+  {
+   "id": 184,
+   "name": "Calumon"
+  },
+  {
+   "id": 185,
+   "name": "Candlemon"
+  },
+  {
+   "id": 186,
+   "name": "Cannondramon"
+  },
+  {
+   "id": 187,
+   "name": "Caturamon"
+  },
+  {
+   "id": 188,
+   "name": "Centarumon"
+  },
+  {
+   "id": 189,
+   "name": "Cerberumon"
+  },
+  {
+   "id": 194,
+   "name": "CerberusmonWM"
+  },
+  {
+   "id": 195,
+   "name": "CeresmonBird"
+  },
+  {
+   "id": 196,
+   "name": "CeresmonMed"
+  },
+  {
+   "id": 197,
+   "name": "Cernumon"
+  },
+  {
+   "id": 198,
+   "name": "Chamblemon"
+  },
+  {
+   "id": 199,
+   "name": "Chamelemon"
+  },
+  {
+   "id": 200,
+   "name": "ChaosDramX"
+  },
+  {
+   "id": 201,
+   "name": "Chapmon"
+  },
+  {
+   "id": 202,
+   "name": "Chibomon"
+  },
+  {
+   "id": 203,
+   "name": "ChoHakkaimon"
+  },
+  {
+   "id": 204,
+   "name": "ClavisAnge"
+  },
+  {
+   "id": 205,
+   "name": "Commandra"
+  },
+  {
+   "id": 206,
+   "name": "Coronamon"
+  },
+  {
+   "id": 207,
+   "name": "Crabmon"
+  },
+  {
+   "id": 212,
+   "name": "CrossUpMerva"
+  },
+  {
+   "id": 216,
+   "name": "CrysPaledramon"
+  },
+  {
+   "id": 217,
+   "name": "Cutemon"
+  },
+  {
+   "id": 219,
+   "name": "DaemonRobe"
+  },
+  {
+   "id": 220,
+   "name": "Daipenmon"
+  },
+  {
+   "id": 221,
+   "name": "Dantles"
+  },
+  {
+   "id": 222,
+   "name": "DarkKnightmonX"
+  },
+  {
+   "id": 223,
+   "name": "DarkLizardmon"
+  },
+  {
+   "id": 224,
+   "name": "DarkNightmon"
+  },
+  {
+   "id": 225,
+   "name": "DarkTyranno"
+  },
+  {
+   "id": 226,
+   "name": "DeadlyAxemon"
+  },
+  {
+   "id": 227,
+   "name": "Deathmon"
+  },
+  {
+   "id": 228,
+   "name": "Deltamon"
+  },
+  {
+   "id": 229,
+   "name": "DemiMeramon"
+  },
+  {
+   "id": 230,
+   "name": "DemiVeemon"
+  },
+  {
+   "id": 231,
+   "name": "DemonX"
+  },
+  {
+   "id": 232,
+   "name": "Deputymon"
+  },
+  {
+   "id": 233,
+   "name": "Deramon"
+  },
+  {
+   "id": 234,
+   "name": "Devidramon"
+  },
+  {
+   "id": 235,
+   "name": "DiJiangmon"
+  },
+  {
+   "id": 236,
+   "name": "DiablomonX"
+  },
+  {
+   "id": 237,
+   "name": "Diarbbitmon"
+  },
+  {
+   "id": 238,
+   "name": "Digmon"
+  },
+  {
+   "id": 239,
+   "name": "Dinohyumon"
+  },
+  {
+   "id": 240,
+   "name": "Dinorexmon"
+  },
+  {
+   "id": 241,
+   "name": "Dinotigermon"
+  },
+  {
+   "id": 242,
+   "name": "Divermon"
+  },
+  {
+   "id": 243,
+   "name": "Dobermon"
+  },
+  {
+   "id": 244,
+   "name": "Doggymon"
+  },
+  {
+   "id": 245,
+   "name": "Dokugamon"
+  },
+  {
+   "id": 246,
+   "name": "Dokunemon"
+  },
+  {
+   "id": 247,
+   "name": "Dolphmon"
+  },
+  {
+   "id": 248,
+   "name": "DoneDevimon"
+  },
+  {
+   "id": 249,
+   "name": "Dorbickmon"
+  },
+  {
+   "id": 250,
+   "name": "Dorimon"
+  },
+  {
+   "id": 251,
+   "name": "Drimogemon"
+  },
+  {
+   "id": 252,
+   "name": "Duskmon"
+  },
+  {
+   "id": 253,
+   "name": "Eaglemon"
+  },
+  {
+   "id": 254,
+   "name": "Ebidramon"
+  },
+  {
+   "id": 255,
+   "name": "Eldoradimon"
+  },
+  {
+   "id": 256,
+   "name": "ElecmonViolet"
+  },
+  {
+   "id": 257,
+   "name": "Enbarrmon"
+  },
+  {
+   "id": 258,
+   "name": "EosChampion"
+  },
+  {
+   "id": 259,
+   "name": "Eosmon"
+  },
+  {
+   "id": 260,
+   "name": "EosmonUlt"
+  },
+  {
+   "id": 261,
+   "name": "Erlangmon"
+  },
+  {
+   "id": 262,
+   "name": "ErlangmonBM"
+  },
+  {
+   "id": 263,
+   "name": "ExTyrannomon"
+  },
+  {
+   "id": 264,
+   "name": "Firamon"
+  },
+  {
+   "id": 265,
+   "name": "Flamemon"
+  },
+  {
+   "id": 266,
+   "name": "FlareLizamon"
+  },
+  {
+   "id": 267,
+   "name": "Flaremon"
+  },
+  {
+   "id": 268,
+   "name": "Floramon"
+  },
+  {
+   "id": 269,
+   "name": "Flybeemon"
+  },
+  {
+   "id": 270,
+   "name": "Flymon"
+  },
+  {
+   "id": 271,
+   "name": "Fugamon"
+  },
+  {
+   "id": 272,
+   "name": "Fujinmon"
+  },
+  {
+   "id": 273,
+   "name": "Gabumonx"
+  },
+  {
+   "id": 274,
+   "name": "Galacticmon"
+  },
+  {
+   "id": 275,
+   "name": "Garbagemon"
+  },
+  {
+   "id": 276,
+   "name": "Gargoylemon"
+  },
+  {
+   "id": 277,
+   "name": "GarurumonX"
+  },
+  {
+   "id": 278,
+   "name": "Gesomon"
+  },
+  {
+   "id": 279,
+   "name": "GigaSeadramon"
+  },
+  {
+   "id": 280,
+   "name": "Gigasmon"
+  },
+  {
+   "id": 281,
+   "name": "Gigimon"
+  },
+  {
+   "id": 282,
+   "name": "Giromon"
+  },
+  {
+   "id": 283,
+   "name": "Gizamon"
+  },
+  {
+   "id": 284,
+   "name": "GizamonXT"
+  },
+  {
+   "id": 285,
+   "name": "GizumonAT"
+  },
+  {
+   "id": 286,
+   "name": "Gladimon"
+  },
+  {
+   "id": 287,
+   "name": "Goatmon"
+  },
+  {
+   "id": 288,
+   "name": "Gogmamon"
+  },
+  {
+   "id": 289,
+   "name": "Gokuwmon"
+  },
+  {
+   "id": 290,
+   "name": "Gorillamon"
+  },
+  {
+   "id": 291,
+   "name": "GraceNovamon"
+  },
+  {
+   "id": 292,
+   "name": "GrandisKuwa"
+  },
+  {
+   "id": 293,
+   "name": "Gravimon"
+  },
+  {
+   "id": 294,
+   "name": "GreatGrizzlymon"
+  },
+  {
+   "id": 295,
+   "name": "GreymonC"
+  },
+  {
+   "id": 296,
+   "name": "GreymonX"
+  },
+  {
+   "id": 297,
+   "name": "Grizzlymon"
+  },
+  {
+   "id": 298,
+   "name": "Grottomon"
+  },
+  {
+   "id": 299,
+   "name": "GrowmonX"
+  },
+  {
+   "id": 300,
+   "name": "GuilmonX"
+  },
+  {
+   "id": 316,
+   "name": "Gulfmon"
+  },
+  {
+   "id": 318,
+   "name": "Gumdramon"
+  },
+  {
+   "id": 319,
+   "name": "Gummymon"
+  },
+  {
+   "id": 323,
+   "name": "Gundramon"
+  },
+  {
+   "id": 324,
+   "name": "Gwappamon"
+  },
+  {
+   "id": 329,
+   "name": "Halsemon"
+  },
+  {
+   "id": 330,
+   "name": "Harpymon"
+  },
+  {
+   "id": 331,
+   "name": "HeavyLeomon"
+  },
+  {
+   "id": 332,
+   "name": "HerculesKabuX"
+  },
+  {
+   "id": 333,
+   "name": "Hexeblaumon"
+  },
+  {
+   "id": 334,
+   "name": "HououmonX"
+  },
+  {
+   "id": 335,
+   "name": "Housemon"
+  },
+  {
+   "id": 336,
+   "name": "Huankunmon"
+  },
+  {
+   "id": 337,
+   "name": "ImperialdramonB"
+  },
+  {
+   "id": 338,
+   "name": "Indramon"
+  },
+  {
+   "id": 339,
+   "name": "Jagamon"
+  },
+  {
+   "id": 340,
+   "name": "JagerLowee"
+  },
+  {
+   "id": 350,
+   "name": "Examon_2"
+  },
+  {
+   "id": 351,
+   "name": "Jazamon"
+  },
+  {
+   "id": 352,
+   "name": "Jazardmon"
+  },
+  {
+   "id": 353,
+   "name": "Jazarichmon"
+  },
+  {
+   "id": 354,
+   "name": "Jellymon"
+  },
+  {
+   "id": 355,
+   "name": "JetMervamon"
+  },
+  {
+   "id": 356,
+   "name": "JetSilphymon"
+  },
+  {
+   "id": 357,
+   "name": "JewelBeemon"
+  },
+  {
+   "id": 358,
+   "name": "Jijimon"
+  },
+  {
+   "id": 360,
+   "name": "King Drasil_7D6"
+  },
+  {
+   "id": 362,
+   "name": "Jokermon"
+  },
+  {
+   "id": 366,
+   "name": "Jougamon"
+  },
+  {
+   "id": 368,
+   "name": "JumboGamemon"
+  },
+  {
+   "id": 371,
+   "name": "JunoHysteric"
+  },
+  {
+   "id": 372,
+   "name": "Junomon"
+  },
+  {
+   "id": 373,
+   "name": "Jupitermon"
+  },
+  {
+   "id": 378,
+   "name": "JupitermonWM"
+  },
+  {
+   "id": 380,
+   "name": "JustimonX"
+  },
+  {
+   "id": 381,
+   "name": "Jyarimon"
+  },
+  {
+   "id": 384,
+   "name": "Kaguyamon"
+  },
+  {
+   "id": 386,
+   "name": "Kamemon"
+  },
+  {
+   "id": 414,
+   "name": "Kapurimon"
+  },
+  {
+   "id": 415,
+   "name": "Karatenmon"
+  },
+  {
+   "id": 418,
+   "name": "Kausgammamon"
+  },
+  {
+   "id": 430,
+   "name": "Kazemon"
+  },
+  {
+   "id": 432,
+   "name": "KingChessmon"
+  },
+  {
+   "id": 433,
+   "name": "KingWhamon"
+  },
+  {
+   "id": 436,
+   "name": "Kiwimon"
+  },
+  {
+   "id": 441,
+   "name": "KnightChessmonB"
+  },
+  {
+   "id": 442,
+   "name": "KnightChessmonW"
+  },
+  {
+   "id": 443,
+   "name": "KoDokugumon"
+  },
+  {
+   "id": 444,
+   "name": "Kokomon"
+  },
+  {
+   "id": 445,
+   "name": "Kokuwamon"
+  },
+  {
+   "id": 446,
+   "name": "Kongoumon"
+  },
+  {
+   "id": 447,
+   "name": "Korikakumon"
+  },
+  {
+   "id": 448,
+   "name": "Kotemon"
+  },
+  {
+   "id": 449,
+   "name": "Kumamon"
+  },
+  {
+   "id": 456,
+   "name": "Kumbhiramon"
+  },
+  {
+   "id": 459,
+   "name": "Kunemon"
+  },
+  {
+   "id": 460,
+   "name": "Labramon"
+  },
+  {
+   "id": 461,
+   "name": "Lamortmon"
+  },
+  {
+   "id": 462,
+   "name": "Lampmon"
+  },
+  {
+   "id": 463,
+   "name": "LeviamonX"
+  },
+  {
+   "id": 464,
+   "name": "Lianpumon"
+  },
+  {
+   "id": 465,
+   "name": "LilimonX"
+  },
+  {
+   "id": 466,
+   "name": "LilithmonX"
+  },
+  {
+   "id": 467,
+   "name": "Liollmon"
+  },
+  {
+   "id": 468,
+   "name": "LoaderLiomon"
+  },
+  {
+   "id": 469,
+   "name": "Locomon"
+  },
+  {
+   "id": 470,
+   "name": "LovelyAnge"
+  },
+  {
+   "id": 471,
+   "name": "Loweemon"
+  },
+  {
+   "id": 472,
+   "name": "LucemonLarv"
+  },
+  {
+   "id": 473,
+   "name": "Lynxmon"
+  },
+  {
+   "id": 474,
+   "name": "Madleomon"
+  },
+  {
+   "id": 475,
+   "name": "MadleomonArm"
+  },
+  {
+   "id": 476,
+   "name": "MadleomonFin"
+  },
+  {
+   "id": 477,
+   "name": "MagnaKidmon"
+  },
+  {
+   "id": 478,
+   "name": "MagnadramonX"
+  },
+  {
+   "id": 479,
+   "name": "MailBirdramon"
+  },
+  {
+   "id": 480,
+   "name": "Maildramon"
+  },
+  {
+   "id": 481,
+   "name": "Majiramon"
+  },
+  {
+   "id": 482,
+   "name": "Makuramon"
+  },
+  {
+   "id": 483,
+   "name": "MaloMyotismon"
+  },
+  {
+   "id": 484,
+   "name": "Mammothmon"
+  },
+  {
+   "id": 485,
+   "name": "MarinDevimon"
+  },
+  {
+   "id": 486,
+   "name": "Marsmon"
+  },
+  {
+   "id": 487,
+   "name": "MasterBlimpmon"
+  },
+  {
+   "id": 488,
+   "name": "MasterTyranno"
+  },
+  {
+   "id": 489,
+   "name": "MedivalGallant"
+  },
+  {
+   "id": 490,
+   "name": "MegidramonX"
+  },
+  {
+   "id": 491,
+   "name": "Mekanorimon"
+  },
+  {
+   "id": 492,
+   "name": "Mephistomon"
+  },
+  {
+   "id": 493,
+   "name": "Mercuremon"
+  },
+  {
+   "id": 494,
+   "name": "Mervamon"
+  },
+  {
+   "id": 495,
+   "name": "MetalGreyX"
+  },
+  {
+   "id": 496,
+   "name": "MetalGreymonC"
+  },
+  {
+   "id": 497,
+   "name": "MetalKabuteri"
+  },
+  {
+   "id": 498,
+   "name": "Metallicdramon"
+  },
+  {
+   "id": 499,
+   "name": "Mihiramon"
+  },
+  {
+   "id": 500,
+   "name": "Mikemon"
+  },
+  {
+   "id": 501,
+   "name": "Minotaurmon"
+  },
+  {
+   "id": 502,
+   "name": "Mistymon"
+  },
+  {
+   "id": 503,
+   "name": "Mitamamon"
+  },
+  {
+   "id": 504,
+   "name": "Mojyamon"
+  },
+  {
+   "id": 505,
+   "name": "Monitamon"
+  },
+  {
+   "id": 506,
+   "name": "Monmon"
+  },
+  {
+   "id": 507,
+   "name": "Muchomon"
+  },
+  {
+   "id": 508,
+   "name": "Mummymon"
+  },
+  {
+   "id": 509,
+   "name": "Murmukusmon"
+  },
+  {
+   "id": 511,
+   "name": "Musyamon"
+  },
+  {
+   "id": 513,
+   "name": "Neemon"
+  },
+  {
+   "id": 516,
+   "name": "Nefertimon"
+  },
+  {
+   "id": 517,
+   "name": "Negamon"
+  },
+  {
+   "id": 518,
+   "name": "NeoDevimon"
+  },
+  {
+   "id": 519,
+   "name": "NeoMyotismon"
+  },
+  {
+   "id": 520,
+   "name": "Nezhamon"
+  },
+  {
+   "id": 521,
+   "name": "NezhamonCM"
+  },
+  {
+   "id": 522,
+   "name": "Ninjamon"
+  },
+  {
+   "id": 523,
+   "name": "NoblePump"
+  },
+  {
+   "id": 524,
+   "name": "Octomon"
+  },
+  {
+   "id": 525,
+   "name": "Ogudomon"
+  },
+  {
+   "id": 526,
+   "name": "OgudomonX"
+  },
+  {
+   "id": 527,
+   "name": "Olegmon"
+  },
+  {
+   "id": 528,
+   "name": "Omekamon"
+  },
+  {
+   "id": 529,
+   "name": "OphanimonFM"
+  },
+  {
+   "id": 530,
+   "name": "OphanimonFMX"
+  },
+  {
+   "id": 531,
+   "name": "OphanimonX"
+  },
+  {
+   "id": 532,
+   "name": "Opossummon"
+  },
+  {
+   "id": 533,
+   "name": "Ordinemon"
+  },
+  {
+   "id": 534,
+   "name": "Ornismon"
+  },
+  {
+   "id": 535,
+   "name": "Orochimon"
+  },
+  {
+   "id": 536,
+   "name": "Pajiramon"
+  },
+  {
+   "id": 537,
+   "name": "Paledramon"
+  },
+  {
+   "id": 538,
+   "name": "PalmonX"
+  },
+  {
+   "id": 539,
+   "name": "Parallelmon"
+  },
+  {
+   "id": 540,
+   "name": "Parasimon"
+  },
+  {
+   "id": 541,
+   "name": "Parrotmon"
+  },
+  {
+   "id": 542,
+   "name": "PawnChessmonB"
+  },
+  {
+   "id": 543,
+   "name": "PawnChessmonW"
+  },
+  {
+   "id": 544,
+   "name": "Pegasusmon"
+  },
+  {
+   "id": 545,
+   "name": "Penguinmon"
+  },
+  {
+   "id": 546,
+   "name": "Petaldramon"
+  },
+  {
+   "id": 547,
+   "name": "Petitmon"
+  },
+  {
+   "id": 549,
+   "name": "Pharaohmon"
+  },
+  {
+   "id": 550,
+   "name": "Phascomon"
+  },
+  {
+   "id": 551,
+   "name": "Piddomon"
+  },
+  {
+   "id": 552,
+   "name": "Pipismon"
+  },
+  {
+   "id": 553,
+   "name": "PlesiomonX"
+  },
+  {
+   "id": 554,
+   "name": "Plutomon"
+  },
+  {
+   "id": 555,
+   "name": "Pomumon"
+  },
+  {
+   "id": 556,
+   "name": "Ponchomon"
+  },
+  {
+   "id": 557,
+   "name": "Porcupamon"
+  },
+  {
+   "id": 558,
+   "name": "Prairiemon"
+  },
+  {
+   "id": 559,
+   "name": "PrinceMameX"
+  },
+  {
+   "id": 560,
+   "name": "Proximamon"
+  },
+  {
+   "id": 561,
+   "name": "Psychemon"
+  },
+  {
+   "id": 562,
+   "name": "Pteromon"
+  },
+  {
+   "id": 563,
+   "name": "Pukumon"
+  },
+  {
+   "id": 565,
+   "name": "Pusumon"
+  },
+  {
+   "id": 566,
+   "name": "Pusurimon"
+  },
+  {
+   "id": 568,
+   "name": "Quantumon"
+  },
+  {
+   "id": 570,
+   "name": "Quartzmon"
+  },
+  {
+   "id": 571,
+   "name": "QueenChessmon"
+  },
+  {
+   "id": 572,
+   "name": "Queenbeemon"
+  },
+  {
+   "id": 573,
+   "name": "Quetzalmon"
+  },
+  {
+   "id": 574,
+   "name": "Rabbitmon"
+  },
+  {
+   "id": 575,
+   "name": "Rafflesimon"
+  },
+  {
+   "id": 577,
+   "name": "RagnaLoardmon"
+  },
+  {
+   "id": 578,
+   "name": "Raidramon"
+  },
+  {
+   "id": 579,
+   "name": "Raihimon"
+  },
+  {
+   "id": 580,
+   "name": "Ranamon"
+  },
+  {
+   "id": 581,
+   "name": "RapidmonX"
+  },
+  {
+   "id": 583,
+   "name": "Reapermon"
+  },
+  {
+   "id": 585,
+   "name": "Rebellimon"
+  },
+  {
+   "id": 586,
+   "name": "RedVegiemon"
+  },
+  {
+   "id": 587,
+   "name": "RhinoKabuteri"
+  },
+  {
+   "id": 588,
+   "name": "Roachmon"
+  },
+  {
+   "id": 589,
+   "name": "RookChessmon"
+  },
+  {
+   "id": 591,
+   "name": "RosemonX"
+  },
+  {
+   "id": 592,
+   "name": "Ryugumon"
+  },
+  {
+   "id": 593,
+   "name": "Sagittarimon"
+  },
+  {
+   "id": 594,
+   "name": "Sakkakumon"
+  },
+  {
+   "id": 597,
+   "name": "SakuyamonX"
+  },
+  {
+   "id": 598,
+   "name": "Sandiramon"
+  },
+  {
+   "id": 599,
+   "name": "Sanzomon"
+  },
+  {
+   "id": 601,
+   "name": "Scorpiomon"
+  },
+  {
+   "id": 602,
+   "name": "SealsDramon"
+  },
+  {
+   "id": 603,
+   "name": "ShadowSerap"
+  },
+  {
+   "id": 604,
+   "name": "Shagaramon"
+  },
+  {
+   "id": 605,
+   "name": "Shakamon"
+  },
+  {
+   "id": 606,
+   "name": "Sharkmon"
+  },
+  {
+   "id": 608,
+   "name": "Shawujinmon"
+  },
+  {
+   "id": 609,
+   "name": "Sheepmon"
+  },
+  {
+   "id": 610,
+   "name": "Shellmon"
+  },
+  {
+   "id": 611,
+   "name": "ShoutmonX4"
+  },
+  {
+   "id": 612,
+   "name": "Shurimon"
+  },
+  {
+   "id": 613,
+   "name": "Sinduramon"
+  },
+  {
+   "id": 614,
+   "name": "Sirenmon"
+  },
+  {
+   "id": 615,
+   "name": "SisterNoir"
+  },
+  {
+   "id": 616,
+   "name": "SisterNoirAW"
+  },
+  {
+   "id": 617,
+   "name": "SkullBaluchimon"
+  },
+  {
+   "id": 618,
+   "name": "SkullKnight"
+  },
+  {
+   "id": 619,
+   "name": "SkullMammot"
+  },
+  {
+   "id": 620,
+   "name": "SkullMammothX"
+  },
+  {
+   "id": 622,
+   "name": "SkullSeadramon"
+  },
+  {
+   "id": 623,
+   "name": "SlashAngemon"
+  },
+  {
+   "id": 624,
+   "name": "Snimon"
+  },
+  {
+   "id": 625,
+   "name": "SnowGoblimon"
+  },
+  {
+   "id": 628,
+   "name": "Soulmon"
+  },
+  {
+   "id": 633,
+   "name": "Soundbirdmon"
+  },
+  {
+   "id": 634,
+   "name": "Submarimon"
+  },
+  {
+   "id": 635,
+   "name": "Sunarizamon"
+  },
+  {
+   "id": 636,
+   "name": "Swanmon"
+  },
+  {
+   "id": 637,
+   "name": "Swimmon"
+  },
+  {
+   "id": 638,
+   "name": "Symbareang"
+  },
+  {
+   "id": 639,
+   "name": "Tactimon"
+  },
+  {
+   "id": 640,
+   "name": "TakutoumomWM"
+  },
+  {
+   "id": 641,
+   "name": "Takutoumon"
+  },
+  {
+   "id": 642,
+   "name": "Tankdramon"
+  },
+  {
+   "id": 643,
+   "name": "Taotiemon"
+  },
+  {
+   "id": 644,
+   "name": "Taowushoumon"
+  },
+  {
+   "id": 645,
+   "name": "Tapirmon"
+  },
+  {
+   "id": 646,
+   "name": "Targetmon"
+  },
+  {
+   "id": 647,
+   "name": "TeslaJellymon"
+  },
+  {
+   "id": 648,
+   "name": "Thetismon"
+  },
+  {
+   "id": 649,
+   "name": "Thundermon"
+  },
+  {
+   "id": 650,
+   "name": "Tinkermon"
+  },
+  {
+   "id": 651,
+   "name": "TogemonX"
+  },
+  {
+   "id": 652,
+   "name": "Tortamon"
+  },
+  {
+   "id": 653,
+   "name": "Toucanmon"
+  },
+  {
+   "id": 654,
+   "name": "Troopmon"
+  },
+  {
+   "id": 655,
+   "name": "Tsukaimon"
+  },
+  {
+   "id": 656,
+   "name": "Tuskmon"
+  },
+  {
+   "id": 657,
+   "name": "Tylomon"
+  },
+  {
+   "id": 658,
+   "name": "Ukkomon"
+  },
+  {
+   "id": 659,
+   "name": "UlforceFuture"
+  },
+  {
+   "id": 660,
+   "name": "UltimateBrachio"
+  },
+  {
+   "id": 661,
+   "name": "UltimateChaos"
+  },
+  {
+   "id": 662,
+   "name": "Vajramon"
+  },
+  {
+   "id": 663,
+   "name": "Venusmon"
+  },
+  {
+   "id": 664,
+   "name": "Vikaralamon"
+  },
+  {
+   "id": 665,
+   "name": "Vilemon"
+  },
+  {
+   "id": 666,
+   "name": "Viximon"
+  },
+  {
+   "id": 667,
+   "name": "ViximonSmoke"
+  },
+  {
+   "id": 668,
+   "name": "Volcdramon"
+  },
+  {
+   "id": 669,
+   "name": "Voltobautamon"
+  },
+  {
+   "id": 670,
+   "name": "Vulcanusmon"
+  },
+  {
+   "id": 671,
+   "name": "WarGaruruX"
+  },
+  {
+   "id": 672,
+   "name": "WarGrowlmonB"
+  },
+  {
+   "id": 673,
+   "name": "WarGrowlmonX"
+  },
+  {
+   "id": 674,
+   "name": "WaruMonzaemon"
+  },
+  {
+   "id": 684,
+   "name": "WaruSeadramon"
+  },
+  {
+   "id": 685,
+   "name": "Wendigomon"
+  },
+  {
+   "id": 686,
+   "name": "Wezengamamon"
+  },
+  {
+   "id": 689,
+   "name": "Witchmon"
+  },
+  {
+   "id": 690,
+   "name": "Xiangpeng"
+  },
+  {
+   "id": 691,
+   "name": "Xingtianmon"
+  },
+  {
+   "id": 692,
+   "name": "Xiquemon"
+  },
+  {
+   "id": 693,
+   "name": "Yaamon"
+  },
+  {
+   "id": 694,
+   "name": "Yasyamon"
+  },
+  {
+   "id": 695,
+   "name": "Yihumon"
+  },
+  {
+   "id": 696,
+   "name": "Zanbamon"
+  },
+  {
+   "id": 717,
+   "name": "Zephyrmon"
+  },
+  {
+   "id": 724,
+   "name": "ZombiePlutomon"
+  },
+  {
+   "id": 817,
+   "name": "Security Wall"
+  },
+  {
+   "id": 818,
+   "name": "Security Wall_2"
+  },
+  {
+   "id": 819,
+   "name": "Security Wall_3"
+  },
+  {
+   "id": 820,
+   "name": "Security Wall_4"
+  },
+  {
+   "id": 821,
+   "name": "Security Wall_5"
+  },
+  {
+   "id": 822,
+   "name": "Security Wall_6"
+  },
+  {
+   "id": 823,
+   "name": "Security Wall_7"
+  },
+  {
+   "id": 824,
+   "name": "Security Wall_8"
+  },
+  {
+   "id": 900,
+   "name": "Alphamon_2"
+  }
+ ]
+}

@@ -14,6 +14,8 @@ class GameSpeciesTableAliasTest {
         CanonicalSpeciesDto("digimon.agumonblack", "Agumon (Black)"),
         CanonicalSpeciesDto("digimon.volcamon", "Volcamon"),
         CanonicalSpeciesDto("digimon.ryudamon", "Ryudamon"),
+        CanonicalSpeciesDto("digimon.heavyleomon", "Heavy Leomon"),
+        CanonicalSpeciesDto("digimon.devidramon", "Devidramon"),
     )))
 
     @Test fun timeStrangerResolvesBurstModeShortName() {
@@ -26,6 +28,13 @@ class GameSpeciesTableAliasTest {
         val table = CyberSleuthSpeciesTable.load()
         assertEquals("digimon.agumonblack", table.canonicalId(143, catalog))
         assertEquals(143L, table.nativeId(catalog.speciesById.getValue("digimon.agumonblack"), catalog))
+    }
+
+    @Test fun bundledUltimateDigimonPackIdsResolveWithoutTyping() {
+        val table = CyberSleuthSpeciesTable.load()
+        assertEquals(331L, table.nativeId(catalog.speciesById.getValue("digimon.heavyleomon"), catalog))
+        assertEquals("digimon.heavyleomon", table.canonicalId(331, catalog))
+        assertEquals("Devidramon", table.name(234))
     }
 
     @Test fun knownNameAlsoStillResolvesThroughTheTable() {

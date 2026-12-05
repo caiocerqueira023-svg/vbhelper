@@ -28,6 +28,7 @@ import java.io.InputStreamReader
 object CyberSleuthGameData {
     const val NAMES_RESOURCE = "/com/tamerslab/gamesave/cyber_sleuth_data.json"
     const val STATS_RESOURCE = "/com/tamerslab/gamesave/cyber_sleuth_stats.json"
+    const val MOD_SPECIES_RESOURCE = "/com/tamerslab/gamesave/cyber_sleuth_mod_species.json"
 
     /** One playable species' retail parameters. */
     class Species internal constructor(
@@ -65,12 +66,21 @@ object CyberSleuthGameData {
 
     @Volatile private var names: Names? = null
     @Volatile private var stats: Stats? = null
+    @Volatile private var modSpecies: Map<Long, String>? = null
 
     fun load(): Names = names ?: synchronized(this) { names ?: parseNames().also { names = it } }
 
     fun loadStats(): Stats = stats ?: synchronized(this) { stats ?: parseStats().also { stats = it } }
 
+    /** Native ids and English names added by the bundled UltimateDigimonPack table. */
+    fun loadModSpecies(): Map<Long, String> = modSpecies ?: synchronized(this) {
+        modSpecies ?: parseModSpecies().also { modSpecies = it }
+    }
+
     fun name(id: Long): String? = load().species[id]
+
+    /** A bundled mod table name, used only when the retail name table has no entry. */
+    fun modName(id: Long): String? = loadModSpecies()[id]
 
     fun skillName(id: Long): String? = load().skills[id]
 
@@ -116,6 +126,17 @@ object CyberSleuthGameData {
             }
         }
         return Names(table("species"), table("skills"))
+    }
+
+    private fun parseModSpecies(): Map<Long, String> {
+        val root = runCatching { parseResource(MOD_SPECIES_RESOURCE) }.getOrNull() ?: return emptyMap()
+        val array = root.getAsJsonArray("species") ?: return emptyMap()
+        return buildMap {
+            for (element in array) {
+                val row = element.asJsonObject
+                put(row.get("id").asLong, row.get("name").asString)
+            }
+        }
     }
 
     private fun parseStats(): Stats {

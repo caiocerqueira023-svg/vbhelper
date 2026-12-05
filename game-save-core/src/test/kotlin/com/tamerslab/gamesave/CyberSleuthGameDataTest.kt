@@ -1,6 +1,7 @@
 package com.tamerslab.gamesave
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -12,6 +13,17 @@ import org.junit.Test
  * `CyberSleuthRealSaveValidationTest`), so this test pins the extraction to observed game data.
  */
 class CyberSleuthGameDataTest {
+    @Test fun bundledModTableAddsUltimateDigimonPackIdsWithoutOverridingRetailNames() {
+        assertEquals("HeavyLeomon", CyberSleuthGameData.modName(331))
+        assertEquals("Devidramon", CyberSleuthGameData.modName(234))
+        // These ids are absent from the retail playable-name table; the mod table owns them.
+        assertNull(CyberSleuthGameData.name(331))
+        assertNull(CyberSleuthGameData.name(234))
+        // A retail id/name pair is never replaced by the bundled mod table.
+        assertEquals("Agumon", CyberSleuthGameData.name(50))
+        assertFalse(CyberSleuthGameData.loadModSpecies().containsKey(50))
+    }
+
     @Test fun knownSpeciesExposeRetailBaseAndGrowthParameters() {
         val angewomon = CyberSleuthGameData.species(148)
         assertNotNull(angewomon)
