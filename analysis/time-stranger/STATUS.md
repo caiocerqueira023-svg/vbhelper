@@ -233,21 +233,26 @@ Reproduction: unpack `app_0`/`patch`/`addcont_*.dx11.mvgl` with `MVGLToolsCLI --
 (`TS_SAVE_DIR=<savedata folder>`). A companion always-on regression test is
 `TimeStrangerGameDataTest`.
 
-## 11. What a created record needs to render in-game (2026-12-04)
+## 11. The "blank Digimon" report and what a created record needs (2026-12-04)
 
-A structurally readable record inserted into a real save still rendered blank in the game's
-configuration screen. Comparing with the reference editor (create_digimon) found three missing
-pieces in the first implementation:
+An in-game configuration screen appeared to show a blank subject near the end of the bank, so the
+first assumption was that a created record was missing required fields. Byte inspection of the
+actual save (`0001.bin`) settled it:
 
-1. **Per-Digimon identity stamp** in the 64-byte block at record+0x24..0x64: the game writes
-   `AN\x01`, 17 per-Digimon random bytes, then a 44-byte save-wide tail shared by every captured
-   record. A zeroed block is read as an empty/invalid subject by the UI. The editor now copies the
-   shared tail from an existing record and randomises the per-Digimon part.
-2. **EXP on the species curve**: level 3 with EXP 0 (the shared story counter) is not a valid
-   displayed record. The writer must store `experience_curves[species.exp_curve][level]`.
-3. **Bond offset**: the float belongs at record+0x140 (name-relative +0x13C), not +0x13C.
+* the empty-looking entry at the end of the bank is a normal empty bank slot (`active=0`,
+  `species=0`, `level=0`), present after the last real record;
+* the app-created Ryudamon from that transfer (no per-Digimon identity-stamp block, EXP 0) renders
+  and behaves normally in-game, so neither the 64-byte `AN\x01` stamp nor EXP-on-the-curve is a
+  requirement for the game to display a record.
 
-The record also needs the active flag (+0x144), party flag (+0x120), creation hash (+0x14C),
-talent (+0x104), personality packed/byte at +0xF0/+0xF2/+0xF4/+0xFC, white/current HP/SP and the
-usual species/name fields. This is now covered by TimeStrangerEditorTest and the app outbound
-conversion.
+Two real points were fixed anyway to match the reference editor and keep writes tidy:
+
+1. **Bond offset**: the bond float belongs at record+0x140 (name-relative +0x13C), not +0x13C.
+2. **Reference parity on creation**: the editor now copies the shared `AN\x01` identity tail from a
+   real record (randomising only the per-Digimon middle), and the outbound conversion writes
+   `experience_curves[species.exp_curve][level]` instead of the shared story counter.
+
+A displayed record needs the normal active flag (+0x144), party flag (+0x120), creation hash
+(+0x14C), species copy (+0x108), talent (+0x104), personality packed/byte at
++0xF0/+0xF2/+0xF4/+0xFC, white/current HP/SP and species/name/level fields. This is covered by
+`TimeStrangerEditorTest`.
