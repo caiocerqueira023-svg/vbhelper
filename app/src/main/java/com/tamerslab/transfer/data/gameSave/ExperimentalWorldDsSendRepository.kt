@@ -246,60 +246,83 @@ class ExperimentalWorldDsSendRepository(
         }
         if (isTsGame(target)) {
             val state = tsOutboundState(individualId) ?: return retained
-            if (story == null && retained != null) return retained
-            return TimeStrangerOutboundConversion.generate(state, retained, story)
+            // The app species (evolution) is authoritative: a retained record from the last story
+            // visit must not be reused after the individual evolved into another species.
+            val speciesChanged = retained != null && retained.nativeSpeciesId != state.speciesId
+            if (story == null && retained != null && !speciesChanged) return retained
+            return TimeStrangerOutboundConversion.generate(state, if (speciesChanged) null else retained, story)
         }
         if (isCsGame(target)) {
             val state = csOutboundState(individualId) ?: return retained
-            if (story == null && retained != null) return retained
-            return CyberSleuthOutboundConversion.generate(state, retained, story)
+            val speciesChanged = retained != null && retained.nativeSpeciesId != state.speciesId
+            if (story == null && retained != null && !speciesChanged) return retained
+            val generated = CyberSleuthOutboundConversion.generate(state, if (speciesChanged) null else retained, story)
+            // An evolved individual keeps its old native slot but gets the new species: patch the
+            // generated record to the retained identity so the send replaces the stale record
+            // instead of leaving a second Digimon with the old species in the party/box.
+            if (speciesChanged && retained?.identityCandidate != null && generated?.nativeRecordBase64 != null) {
+                val raw = java.util.Base64.getDecoder().decode(generated.nativeRecordBase64)
+                val patched = CyberSleuthRecordFactory.withUniqueId(raw, retained.identityCandidate)
+                return generated.copy(
+                    nativeRecordBase64 = java.util.Base64.getEncoder().encodeToString(patched),
+                    nativeIdentity = retained.nativeIdentity,
+                    identityCandidate = retained.identityCandidate,
+                )
+            }
+            return generated
         }
         if (isDs2Game(target)) {
             val state = ds2OutboundState(individualId) ?: return retained
+            val speciesChanged = retained != null && retained.nativeSpeciesId != state.dsSpeciesId
+            val sourceRetained = if (speciesChanged) null else retained
             // Existing records written before the species fields existed stay unusable until the
             // record itself is regenerated; matchBaseline alone would keep returning broken bytes.
-            if (story == null && retained != null && !needsSpeciesRepair(retained) && projection != null &&
+            if (story == null && sourceRetained != null && !needsSpeciesRepair(sourceRetained) && projection != null &&
                 Ds2OutboundConversion.matchesBaseline(state, projection) &&
-                Ds2OutboundConversion.retainedCoversAppLevel(state, retained)) return retained
-            // A seeded record keeps its native species: the app species mapping only matters for a
-            // brand-new record (identity and evolution state stay the game's authority).
-            val seeded = if (retained == null) state else {
+                Ds2OutboundConversion.retainedCoversAppLevel(state, sourceRetained)) return sourceRetained
+            // A seeded record of the same species keeps its native species: the app species mapping
+            // only matters for a brand-new or evolved record.
+            val seeded = if (sourceRetained == null) state else {
                 val table = speciesTables?.ds2
-                val defaults = table?.let { Ds2OutboundConversion.defaultsOf(it, retained.nativeSpeciesId) }
+                val defaults = table?.let { Ds2OutboundConversion.defaultsOf(it, sourceRetained.nativeSpeciesId) }
                     ?: state.defaults
-                state.copy(dsSpeciesId = retained.nativeSpeciesId, defaults = defaults,
-                    lineage = table?.lineage(retained.nativeSpeciesId).orEmpty(), fallbackName = state.fallbackName)
+                state.copy(dsSpeciesId = sourceRetained.nativeSpeciesId, defaults = defaults,
+                    lineage = table?.lineage(sourceRetained.nativeSpeciesId).orEmpty(), fallbackName = state.fallbackName)
             }
-            return Ds2OutboundConversion.generate(seeded, retained?.nativeRecordBase64,
+            return Ds2OutboundConversion.generate(seeded, sourceRetained?.nativeRecordBase64,
                 nativeStats = story?.let(StoryProgressTracking::toDs2Native),
                 expCounters = story?.let { StoryProgressTracking.expChannels(it.expTotal, Ds2StatConversion.EXP_CHANNELS) }
                     .orEmpty())
         }
         if (isLeGame(target)) {
             val state = leOutboundState(individualId) ?: return retained
-            if (story == null && retained != null && !needsSpeciesRepair(retained) && projection != null &&
+            val speciesChanged = retained != null && retained.nativeSpeciesId != state.dsSpeciesId
+            val sourceRetained = if (speciesChanged) null else retained
+            if (story == null && sourceRetained != null && !needsSpeciesRepair(sourceRetained) && projection != null &&
                 LeOutboundConversion.matchesBaseline(state, projection) &&
-                LeOutboundConversion.retainedCoversAppLevel(state, retained)) return retained
-            // A seeded record keeps its native species and identity; only a brand-new record uses
-            // the app species mapping.
-            val seeded = if (retained == null) state else {
+                LeOutboundConversion.retainedCoversAppLevel(state, sourceRetained)) return sourceRetained
+            // A seeded record keeps its native species and identity only while the app species is
+            // unchanged; only a brand-new or evolved record uses the app mapping.
+            val seeded = if (sourceRetained == null) state else {
                 val table = speciesTables?.le
-                state.copy(dsSpeciesId = retained.nativeSpeciesId,
-                    defaults = table?.defaults(retained.nativeSpeciesId) ?: state.defaults,
-                    fallbackName = table?.name(retained.nativeSpeciesId) ?: state.fallbackName)
+                state.copy(dsSpeciesId = sourceRetained.nativeSpeciesId,
+                    defaults = table?.defaults(sourceRetained.nativeSpeciesId) ?: state.defaults,
+                    fallbackName = table?.name(sourceRetained.nativeSpeciesId) ?: state.fallbackName)
             }
-            return LeOutboundConversion.generate(seeded, retained?.nativeRecordBase64,
+            return LeOutboundConversion.generate(seeded, sourceRetained?.nativeRecordBase64,
                 nativeStats = story?.let(StoryProgressTracking::toLeNative),
                 expTotal = story?.expTotal ?: 0L)
         }
         val state = appOutboundState(individualId) ?: return retained
-        if (story == null && retained != null && !needsSpeciesRepair(retained) && projection != null &&
+        val speciesChanged = retained != null && retained.nativeSpeciesId != state.dsSpeciesId
+        val sourceRetained = if (speciesChanged) null else retained
+        if (story == null && sourceRetained != null && !needsSpeciesRepair(sourceRetained) && projection != null &&
             WorldDsOutboundConversion.matchesBaseline(state, projection) &&
-            WorldDsOutboundConversion.retainedCoversAppLevel(state, retained)) return retained
-        val speciesId = retained?.nativeSpeciesId ?: state.dsSpeciesId
+            WorldDsOutboundConversion.retainedCoversAppLevel(state, sourceRetained)) return sourceRetained
+        val speciesId = sourceRetained?.nativeSpeciesId ?: state.dsSpeciesId
         val defaults = speciesTables?.ds1?.defaults(speciesId)
         val lineage = speciesTables?.ds1?.lineage(speciesId).orEmpty()
-        return WorldDsOutboundConversion.generate(state, retained?.nativeRecordBase64, defaults, lineage,
+        return WorldDsOutboundConversion.generate(state, sourceRetained?.nativeRecordBase64, defaults, lineage,
             nativeStats = story?.let(StoryProgressTracking::toWorldDsNative))
     }
 

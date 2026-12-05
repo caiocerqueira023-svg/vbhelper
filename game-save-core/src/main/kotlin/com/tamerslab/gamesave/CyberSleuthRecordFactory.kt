@@ -200,6 +200,22 @@ object CyberSleuthRecordFactory {
         }
     }
 
+    /**
+     * Rewrites the per-save unique id of an existing main/farm record. Used when an individual
+     * evolved since its last story visit: the new species is generated but keeps the old native slot.
+     */
+    fun withUniqueId(record: ByteArray, uniqueId: Long): ByteArray {
+        require(uniqueId in 0L..0xFFFF_FFFFL) { "Cyber Sleuth uniqueId must fit the stored u32" }
+        val digimon = when (record.size) {
+            CyberSleuthLayout.RECORD_BYTES -> CyberSleuthLayout.DIGIMON_OFFSET_MAIN
+            CyberSleuthLayout.FARM_RECORD_BYTES -> CyberSleuthLayout.DIGIMON_OFFSET_FARM
+            else -> throw IllegalArgumentException("A Cyber Sleuth record is 0x240 or 0x244 bytes")
+        }
+        val copy = record.copyOf()
+        CyberSleuthLayout.putU32(copy, digimon + CyberSleuthLayout.D_UNIQUE_ID, uniqueId)
+        return copy
+    }
+
     /** Normalizes a supplied stat block to `hp, sp, atk, def, int, spd`; null means all zeroes. */
     internal fun statTotals(totals: IntArray?): IntArray {
         if (totals == null) return IntArray(6)

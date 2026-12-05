@@ -70,6 +70,19 @@ class ModdedOutboundConversionTest {
         // The exact move/support words are pinned by CyberSleuthGameDataTest in core.
         assertNotNull(generated.nativeRecordBase64)
     }
+    @Test fun anEvolvedSpeciesIsProjectedEvenWhenTheRetainedRecordIsTheOldSpecies() {
+        val stale = com.tamerslab.gamesave.ObservedDigimon(
+            recordKey = "cs:party:8", container = com.tamerslab.gamesave.SaveContainer.PARTY,
+            position = 8, nativeSpeciesId = 413, storedName = "MetalMamemon", level = 40,
+            personalityId = 1, identityCandidate = 4275344775L, nativeIdentity = "cs-uid:4275344775",
+            nativeRecordBase64 = "AA==")
+        val generated = CyberSleuthOutboundConversion.generate(
+            CyberSleuthOutboundConversion.State(331, "digimon.heavyleomon", "HeavyLeomon",
+                "HeavyLeomon", 4), retained = stale, story = story(level = 40))
+        assertEquals(331L, generated!!.nativeSpeciesId)
+        assertEquals("HeavyLeomon", generated.storedName)
+    }
+
     @Test fun noStoryStillReusesARetainedSameLayoutRecord() {
         // Defensive: the mod registry only changes generated records; exact native returns stay verbatim.
         assertNull(TimeStrangerOutboundConversion.generate(

@@ -146,6 +146,16 @@ class CyberSleuthGameDataTest {
         assertEquals(2, repaired[base + CyberSleuthLayout.D_NUM_EQUIP_SLOTS].toInt())
     }
 
+    @Test fun anEvolvedRecordCanKeepItsOldNativeSlot() {
+        val evolved = CyberSleuthRecordFactory.createFromGameData(
+            speciesId = 331, name = "HeavyLeomon", level = 40, personalityId = 4)
+        val patched = CyberSleuthRecordFactory.withUniqueId(evolved, 4275344775L)
+        val base = CyberSleuthLayout.DIGIMON_OFFSET_MAIN
+        assertEquals(4275344775L, CyberSleuthLayout.u32(patched, base + CyberSleuthLayout.D_UNIQUE_ID))
+        assertEquals(331L, CyberSleuthLayout.u32(patched, base + CyberSleuthLayout.D_SPECIES))
+        assertEquals(40, CyberSleuthLayout.u16(patched, base + CyberSleuthLayout.D_LEVEL))
+    }
+
     @Test fun aMoveSetThatAlreadyHasMovesIsNeverOverwritten() {
         val generated = CyberSleuthRecordFactory.createFromGameData(
             speciesId = 148, name = "Angewomon", level = 17, personalityId = 4)
