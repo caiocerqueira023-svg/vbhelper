@@ -356,6 +356,7 @@ class NativeMaterializationRepository(
                 previousRecordJson = previousSnapshot?.recordJson,
                 currentRecordJson = snapshot.recordJson,
                 latestWatchCapturedAt = db.watchTransferDao().latestSnapshot(snapshot.individualId)?.capturedAt,
+                latestAppFormChangedAt = db.userCharacterDao().latestTransformationDate(snapshot.individualId),
             )
         ) return@withContext false
         val previous = previousSnapshot?.let { gson.fromJson(it.recordJson, ObservedDigimon::class.java) }
@@ -372,9 +373,8 @@ class NativeMaterializationRepository(
         // 2) If the table has no entry for this DS form, create a synthetic definition for the DS name.
         // 3) Only fall back to a caller-supplied canonical if the table has no entry AND it's a user confirmation.
         val canonical: String? = when {
-            tableCanonical != null && canonicalAuthority != "USER_CONFIRMED" -> tableCanonical
-            tableCanonical != null -> tableCanonical
             canonicalSpeciesId != null && canonicalAuthority == "USER_CONFIRMED" -> canonicalSpeciesId
+            tableCanonical != null -> tableCanonical
             else -> null
         }
         val target = canonical?.let { id -> runCatching { NativeCanonicalMappingPolicy.target(catalog(), id) }.getOrNull() }

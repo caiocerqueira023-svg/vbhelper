@@ -1,4 +1,4 @@
-﻿package com.tamerslab.storage.data
+package com.tamerslab.storage.data
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -310,6 +310,9 @@ interface UserCharacterDao {
 
     @Query("UPDATE UserCharacter SET charId = :stageId, vitalPoints = 0 WHERE id = :characterId")
     fun degenerateCharacter(characterId: Long, stageId: Long)
+
+    @Query("SELECT MAX(th.transformationDate) FROM TransformationHistory th JOIN UserCharacter uc ON uc.id = th.monId WHERE uc.individualId = :individualId")
+    suspend fun latestTransformationDate(individualId: String): Long?
 
     @Query("SELECT * FROM TransformationHistory WHERE monId = :characterId AND id = :historyId")
     fun getTransformationHistoryEntry(characterId: Long, historyId: Long): TransformationHistory?

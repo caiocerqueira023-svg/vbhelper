@@ -35,6 +35,25 @@ class NativeReconcilePolicyTest {
         ))
     }
 
+    @Test fun anAppFormChangeAfterTheArchivedRecordAlsoSupersedesIt() {
+        // Without a watch-transfer row, the transformation history still proves the app form is
+        // newer than the archived native record.
+        assertTrue(NativeReconcilePolicy.unchangedNativeRecordRevertsAppForm(
+            previousSnapshotImportedAt = snapshotImportedAt,
+            previousRecordJson = """{"species":1}""",
+            currentRecordJson = """{"species":1}""",
+            latestWatchCapturedAt = null,
+            latestAppFormChangedAt = watchAfterSnapshot,
+        ))
+        assertFalse(NativeReconcilePolicy.unchangedNativeRecordRevertsAppForm(
+            previousSnapshotImportedAt = snapshotImportedAt,
+            previousRecordJson = """{"species":1}""",
+            currentRecordJson = """{"species":1}""",
+            latestWatchCapturedAt = null,
+            latestAppFormChangedAt = watchBeforeSnapshot,
+        ))
+    }
+
     @Test fun aChangedGameRecordStaysAuthoritative() {
         assertFalse(NativeReconcilePolicy.unchangedNativeRecordRevertsAppForm(
             previousSnapshotImportedAt = snapshotImportedAt,

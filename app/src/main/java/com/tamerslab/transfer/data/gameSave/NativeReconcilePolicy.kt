@@ -32,6 +32,8 @@ internal object NativeReconcilePolicy {
         previousRecordJson: String?,
         currentRecordJson: String,
         latestWatchCapturedAt: Long?,
+        latestAppFormChangedAt: Long? = null,
     ): Boolean = previousSnapshotImportedAt != null && previousRecordJson == currentRecordJson &&
-        watchObservationSupersedesSnapshot(previousSnapshotImportedAt, latestWatchCapturedAt)
+        (watchObservationSupersedesSnapshot(previousSnapshotImportedAt, latestWatchCapturedAt) ||
+            latestAppFormChangedAt != null && latestAppFormChangedAt > previousSnapshotImportedAt)
 }
