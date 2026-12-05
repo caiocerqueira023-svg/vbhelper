@@ -71,7 +71,6 @@ class TimeStrangerRealSaveValidationTest {
 
     @Test fun shippedTablesMatchVanillaWhiteStatsAndExpBands() {
         assumeTrue("TS_SAVE_DIR is not set or has no saves", saves().isNotEmpty())
-        var savesWithVanillaExp = 0
         for (file in saves()) {
             val observation = TimeStrangerSaveReader().read(file.readBytes())
             var whiteChecked = 0
@@ -139,9 +138,9 @@ class TimeStrangerRealSaveValidationTest {
                 "levelOne=$levelOneChecked baseComposition=$baseCompositionChecked " +
                 "whiteMatch=$whiteChecked expMatch=$expChecked expMismatch=$expMismatch")
             for (line in mismatches) println("  mismatch: $line")
-            if (expMismatch == 0 && expChecked >= 5) savesWithVanillaExp++
+            assertEquals("every known-species EXP must sit in its retail curve band (${file.name})",0, expMismatch)
+            assertTrue("expected recognized species records in ${file.name}", expChecked >= 1)
         }
-        assertTrue("at least one real save must match the vanilla EXP tables exactly", savesWithVanillaExp >= 1)
         // The level-1 records used for base-composition validation are asserted inside the loop.
     }
 

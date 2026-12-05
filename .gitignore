@@ -101,6 +101,9 @@ analysis/time-stranger/raw-converter/
 analysis/time-stranger/db/
 analysis/time-stranger/dstsrc/
 analysis/time-stranger/conv-self/
+# Unpacked retail Time Stranger data (models/UI/audio, multi-GB) and the MBE CSV output.
+# Only the written research, derived tables and extraction tools belong in the tree.
+analysis/time-stranger/extract/
 
 # Cyber Sleuth / Hacker's Memory save-format research clones: third-party repositories cloned for
 # reading only. Only the written research and the extracted tables belong in the tree

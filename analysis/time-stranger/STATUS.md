@@ -184,9 +184,10 @@ about `next_db_id` (it never reads it) and no change at all to its offsets.
   projects and the app's own prior research, not re-derived from bytes here.
 - The `.gitignore` entry for `analysis/time-stranger/` was added so the 86 MB editor clone
   (mostly icons and the 32 MB database) never enters the repository.
-- Regeneration of the extracted data: `python analysis/time-stranger/tools/extract_species.py`
+- Regeneration of the older DB-derived research files: `python analysis/time-stranger/tools/extract_species.py`
   (reads `DSTS-Save-Editor/data/anamnesis.db`, writes `species.json`, `species_meta.json`,
-  `curves.json`).
+  `curves.json`). The **shipped** data is newer and comes from the retail game archives, see §10
+  and `analysis/time-stranger/tools/extract_game_tables.py`.
 
 ---
 
@@ -204,24 +205,30 @@ about `next_db_id` (it never reads it) and no change at all to its offsets.
 
 ---
 
-## 10. Real-save validation (2026-12-04)
+## 10. Real-save validation and retail-data correction (2026-12-04)
 
-Seven real PC saves were provided locally (gamedata/savedata/76561197960271872/0000..0006.bin,
-each 3,098,176 B). They were only read in memory; no file was modified. The game had Reloaded-II
-mods installed, which is itself useful: the reader must tolerate modded species.
+Seven real PC saves were provided locally (`gamedata/savedata/76561197960271872/0000..0006.bin`,
+each 3,098,176 B). They were only read in memory; no file was modified. The game has Reloaded-II
+mods installed, which is useful: the reader must tolerate ids that are genuinely not in the
+vanilla tables (two per modded save in this set).
 
 | check | result |
 |---|---|
 | PC container decode/re-encode | all 7 saves round-trip byte-exactly (AES-ECB deterministic) |
 | Switch container | each real payload re-wrapped as Switch LZ4 and decoded back to the identical payload |
 | Reader | all 7 saves read: 42/42/41/42/20/27/27 records, unique keys, exact native bytes retained |
-| Modded species | 2�4 records per save have species ids absent from the vanilla 475-row table (e.g. 840, 841, 65); they are read and reported, never rejected |
-| EXP tables | 5 of 7 saves have every vanilla-species record inside its curve band; the 2 modded saves have exactly one mismatching record (Omnimon Alter-B level 37, EXP in the curve-3 band instead of curve-4 � a data-modifying mod, not an off-by-one) |
+| Vanilla DLC species | the first run flagged 4 ids per save as unknown. The retail DLC archives (`addcont_01/02/03/06/17`) contain `digimon_status_dlc*.mbe` tables that prove they are vanilla DLC: e.g. Agumon (Bond of Bravery) id 840 and Gabumon (Bond of Friendship) id 841, plus Omnimon Alter-B and the other Alter/MM forms. They are now part of the shipped table. Two ids per modded save remain genuinely modded and are read/reported, never rejected. |
+| EXP tables | the old ANAMNESIS DB had the wrong `exp_curve` for 8 DLC forms: Omnimon Alter-B (4→3), Omnimon MM (4→3), Omnimon Alter-S (4→3), Omnimon Zwart Defeat (4→3), BanchoStingmon/Lillymon/Golemon/Mamemon (3→2). After rebuilding the data from the retail `digimon_status`/`digimon_status_dlc*` rows, **every known-species record in all 7 saves is inside its EXP curve band (0 mismatches)**. |
+| Retail parameter layout | `digimon_status_data.csv` columns: stage 4, attribute 6, personality 61, base stats 64..70, growth type 71, EXP curve 120. `digimon_growth.mbe` = 18 growth curves × 99 levels; `experience_table.csv` = 4 EXP curves. The retail curves are identical to the old datamine curves; only the per-species `exp_curve`/DLC rows were wrong. |
 | Level-1 creation convention | every level-1 record has white stats all zero (creation = base only), matching the shipped creation rule |
 | Editor | remove + insert on a real save read back correctly, and undo restored the exact original bytes |
-| White-stat authority | leveled records differ from pure growth sums in some stats (personality growth bonuses/training/mod effects); level-1 records confirm the zero baseline. �7 experiment 7 is still worth doing to pin the personality contribution exactly. |
+| White-stat authority | leveled records differ from pure growth sums in some stats; level-1 records confirm the zero baseline. §7 experiment 7 is still worth doing to pin the personality growth contribution exactly. |
 | Switch hardware file | not available here; the Switch path is covered by the converter source, crypto/container tests and the real-payload re-wrap above |
 | In-game acceptance of a created record | still unverified; needs booting the game with a disposable save |
 
-Opt-in test: game-save-core/src/test/kotlin/com/tamerslab/gamesave/TimeStrangerRealSaveValidationTest.kt
-(TS_SAVE_DIR=<savedata folder>).
+Reproduction: unpack `app_0`/`patch`/`addcont_*.dx11.mvgl` with `MVGLToolsCLI --game=dsts
+--mode=unpack-mvgl(-file)`, unpack the MBE tables, then run
+`python analysis/time-stranger/tools/extract_game_tables.py`. Opt-in test:
+`game-save-core/src/test/kotlin/com/tamerslab/gamesave/TimeStrangerRealSaveValidationTest.kt`
+(`TS_SAVE_DIR=<savedata folder>`). A companion always-on regression test is
+`TimeStrangerGameDataTest`.
