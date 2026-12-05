@@ -74,13 +74,36 @@ interface WorldSpawnDao {
     /**
      * Removes encounters that only have the neutral placeholder artwork. Those characters are app
      * data markers, not Digimon, and used to show up on the Radar as the placeholder's diamond.
+     * [keepCardCharacterIds] are catalog species whose VB artwork ships in the app: their stored sprite
+     * is the placeholder but the radar draws the bundled frames, so they stay.
      */
     @Query("""
         DELETE FROM WorldSpawn
         WHERE cardCharacterId IN (SELECT id FROM CardCharacter WHERE spriteId = -1)
+          AND cardCharacterId NOT IN (:keepCardCharacterIds)
           AND NOT EXISTS(SELECT 1 FROM WorldParticipationClaim WHERE spawnId = WorldSpawn.id)
     """)
-    suspend fun deletePlaceholderSpawns(): Int
+    suspend fun deletePlaceholderSpawns(keepCardCharacterIds: List<Long>): Int
+
+    /**
+     * Purges wild encounters the current encounter-pool rule would never create: catalog species
+     * outside the app-baked VB set, and imported characters that are unidentified or belong to a
+     * disabled card. Claimed, chatted and quest-target encounters are preserved.
+     */
+    @Query("""
+        DELETE FROM WorldSpawn
+        WHERE recruitmentState = 'WILD' AND interacted = 0
+          AND NOT EXISTS(SELECT 1 FROM WorldParticipationClaim WHERE spawnId = WorldSpawn.id)
+          AND NOT EXISTS(SELECT 1 FROM QuestObjective WHERE targetIndividualId = WorldSpawn.individualId)
+          AND (
+            EXISTS(SELECT 1 FROM CardCharacter cc WHERE cc.id = WorldSpawn.cardCharacterId
+                AND cc.catalogSpeciesId IS NOT NULL AND cc.speciesId NOT IN (:bakedSpeciesIds))
+            OR EXISTS(SELECT 1 FROM CardCharacter cc WHERE cc.id = WorldSpawn.cardCharacterId
+                AND cc.cardId IS NOT NULL AND (cc.speciesId IS NULL
+                    OR NOT EXISTS(SELECT 1 FROM Card c WHERE c.id = cc.cardId AND c.worldSpawnsEnabled = 1)))
+          )
+    """)
+    suspend fun deleteUnsupportedWildSpawns(bakedSpeciesIds: List<String>): Int
 
     @Query(
         """

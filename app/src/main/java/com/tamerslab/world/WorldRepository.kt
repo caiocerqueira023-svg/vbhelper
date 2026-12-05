@@ -40,7 +40,10 @@ class WorldRepository(private val db: AppDatabase,
                        private val debugEnabled: () -> Boolean = { false },
                        private val allowAnyDistance: () -> Boolean = { false },
                        /** Applies the VB-first shipped-art priority to the spawn sprite bytes. */
-                       private val appearances: com.tamerslab.species.SpeciesAppearanceRepository? = null) {
+                       private val appearances: com.tamerslab.species.SpeciesAppearanceRepository? = null,
+                       /** Restricts wild encounters to app-baked VB artwork and identified loaded DiMs. */
+                       private val spawnPool: WorldSpawnPool? = null) {
+    private val encounterPool by lazy { spawnPool ?: WorldSpawnPool(db, appearances) }
     private val spawnDao: WorldSpawnDao = db.worldSpawnDao()
     private val biomeDetector = OpenStreetMapBiomeDetector()
     val interactions = WorldInteractionRepository(db, scanPercentagePerDefeat, allowAnyDistance, clock)
@@ -89,12 +92,25 @@ class WorldRepository(private val db: AppDatabase,
     /** External input resolution is deliberately separate from the coordinator's mutation gate. */
     suspend fun resolveSpawnBiome(position: GeoPoint): WorldBiome = biomeDetector.biomeAt(position.latitude, position.longitude)
 
-    /** Resolve bundled artwork before entering the Radar coordinator's database transaction. */
+    /** Resolve bundled artwork and the allowed encounter pool before the Radar transaction. */
     suspend fun prepareSpawns() {
         db.expandedCatalog?.ensureReadyDefinitions()
-        // Clean encounters that would otherwise render as the placeholder marker forever.
-        spawnDao.deletePlaceholderSpawns()
+        // Clean encounters that would otherwise render as the placeholder marker forever. Catalog
+        // species whose VB frames ship in the app keep their spawns; their artwork is bundled.
+        val selection = encounterPool.selection()
+        spawnDao.deletePlaceholderSpawns(selection.placeholderExemptCharacterIds.toList())
+        // One-time sweep after the rule change: drop wild encounters the current pool would never
+        // create (unbaked catalog species, unidentified/disabled-card imports). Claims and quest
+        // targets are preserved.
+        if (!unsupportedSpawnsPurged) {
+            appearances?.let { appearance ->
+                spawnDao.deleteUnsupportedWildSpawns(appearance.bundledVbSpeciesIds().toList())
+                unsupportedSpawnsPurged = true
+            }
+        }
     }
+
+    @Volatile private var unsupportedSpawnsPurged = false
 
     suspend fun ensureSpawnsForBiome(latitude: Double, longitude: Double, biome: WorldBiome) {
         if (GeoPoint.fromOrNull(latitude, longitude) == null) return
@@ -116,6 +132,9 @@ class WorldRepository(private val db: AppDatabase,
         val catalog = db.expandedCatalog ?: return null
         if (db.firstPartnerDao().current()?.completedAt != null) return null
         val starter = catalog.starterDefinition()
+        // The guaranteed first partner must also belong to the app-baked VB artwork set.
+        val starterSpecies = starter.speciesId
+        if (appearances != null && (starterSpecies == null || starterSpecies !in appearances.bundledVbSpeciesIds())) return null
         if (db.participation?.snapshot()?.card(starter.id)?.usable == false) return null
         val now = clock()
         val individualId = IndividualIdentity.generate()
@@ -263,10 +282,10 @@ class WorldRepository(private val db: AppDatabase,
 
         // Resolve the pool before evicting anything. If the user has disabled every
         // DiM, the map should preserve its current encounters rather than removing
-        // them without being able to replace them.
-        val loadedCharacters = (db.characterDao().getCharactersForWorldSpawns() + db.characterDao().getCatalogDefinitions())
-            .distinctBy { it.speciesId ?: it.id.toString() }
-            .filter { it.spriteId != com.tamerslab.species.PlaceholderSprite.ID.toLong() }
+        // them without being able to replace them. The pool only contains app-baked VB
+        // species plus identified characters from the owner's enabled DiMs.
+        val selection = encounterPool.selection()
+        val loadedCharacters = selection.characters
         if (loadedCharacters.isEmpty()) return
         val speciesNames = db.speciesProfileDao().getAll().associate { profile ->
             profile.cardCharacterId to (profile.matchedName ?: profile.speciesName)
@@ -298,7 +317,8 @@ class WorldRepository(private val db: AppDatabase,
             val character = WorldSpawnSelector.selectCharacter(
                 characters = loadedCharacters,
                 speciesNames = speciesNames,
-                favoredAttribute = biome.favoredAttribute
+                favoredAttribute = biome.favoredAttribute,
+                placeholderAllowedIds = selection.placeholderExemptCharacterIds,
             )
                 ?: return@repeat
 

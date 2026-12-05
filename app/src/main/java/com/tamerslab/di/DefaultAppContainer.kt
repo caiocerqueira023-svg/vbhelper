@@ -201,6 +201,8 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
         com.tamerslab.species.SpeciesAppearanceRepository(db, dotSpriteLibrary) { spritePreferenceRepository.current }
     }
     val storageRepository by lazy { com.tamerslab.storage.data.StorageRepository(db, speciesAppearance) }
+    /** Wild-encounter allow list: app-baked VB species plus identified characters from enabled DiMs. */
+    val worldSpawnPool by lazy { com.tamerslab.world.WorldSpawnPool(db, speciesAppearance) }
     val gameplayRepository by lazy { com.tamerslab.items.data.GameplayRepository(db, currencyRepository) }
 
     /** Pending V-Pet reads that still need a canonical species or a participation retry (D7). */
@@ -221,7 +223,7 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     val vpetRepository: VpetRepository by lazy { ContainerVpetRepository(this) }
 
     override val questRepository by lazy { com.tamerslab.quests.QuestRepository(db, currencyRepository,
-        allowAnyDistance = { debugSettingsRepository.allowAnyDistance }) }
+        allowAnyDistance = { debugSettingsRepository.allowAnyDistance }, worldSpawnPool = worldSpawnPool) }
 
     override val validatedCardManager by lazy {
         ValidatedCardManager(db.validatedCardDao())
@@ -283,7 +285,8 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
         scanPercentagePerDefeat = { debugSettingsRepository.state.value.percentagePerDefeat },
         debugEnabled = { debugSettingsRepository.enabled },
         allowAnyDistance = { debugSettingsRepository.allowAnyDistance },
-        appearances = speciesAppearance) }
+        appearances = speciesAppearance,
+        spawnPool = worldSpawnPool) }
     override val digifarmRepository by lazy { DigifarmRepository(db, speciesAppearance) }
     override val farmConversationOrchestrator by lazy { digifarmRepository.conversationOwner(chatRepository) }
     override val farmSessionCoordinator by lazy { FarmSessionCoordinator(digifarmRepository).also {

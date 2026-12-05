@@ -59,6 +59,20 @@ interface CharacterDao {
     )
     suspend fun getCharactersForWorldSpawns(): List<CardCharacter>
 
+    /**
+     * Characters from the owner's enabled DiM/BEM cards that the app identified to a canonical
+     * species. Unidentified custom cards never enter the World/Radar encounter pool.
+     */
+    @Query(
+        """
+        SELECT cc.*
+        FROM CardCharacter cc
+        JOIN Card c ON c.id = cc.cardId
+        WHERE c.worldSpawnsEnabled = 1 AND cc.speciesId IS NOT NULL
+        """
+    )
+    suspend fun getIdentifiedCharactersForWorldSpawns(): List<CardCharacter>
+
     @Query("SELECT * FROM CardCharacter WHERE id = :id")
     suspend fun getById(id: Long): CardCharacter?
 

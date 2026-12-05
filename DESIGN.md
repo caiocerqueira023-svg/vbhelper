@@ -585,6 +585,13 @@ Oxanium labels, cyan for live signals, no nested cards).
   shake the world. Because the authored world grid is a translucent mesh and now slides under the ground
   markings, the metre-ring decal and the interaction ring claim late Filament render priorities (5 and
   6, where 7 renders last) instead of relying on depth sorting.
+- **Encounter pool:** the wild population is drawn only from Digimon the app can actually present:
+  catalog species whose VB sprite frames ship inside the app, plus characters from the owner's
+  enabled DiM/BEM cards that the app identified to a canonical species. Unidentified cards,
+  artwork-less species and the neutral placeholder marker never spawn; a catalog species whose stored
+  row is the placeholder is still allowed when its bundled VB frames exist, and its radar artwork is
+  the bundled frames. Quest targets are created from the same pool, and the guaranteed first partner
+  must also be an app-baked VB species.
 - **Cardboard sprites:** wild Digimon use the farm/battle cardboard treatment: the extruded slab turns
   toward its real-world travel heading and is camera-assisted so it is never edge-on and mostly faces
   the camera (the radar clamps the assist to ±15°, tighter than the farm, because the radar camera is

@@ -156,6 +156,35 @@ class WorldSpawnSelectorTest {
         assertTrue(WorldSpawnSelector.selectCharacter(listOf(placeholderOnly)) == null)
     }
 
+    @Test
+    fun `placeholder rows spawn only when the app bakes their VB artwork`() {
+        val bakedCatalogSpecies = character(
+            id = 1,
+            cardId = 0,
+            name = byteArrayOf(1),
+            spriteId = com.tamerslab.species.PlaceholderSprite.ID.toLong()
+        )
+        val appMarker = character(
+            id = 2,
+            cardId = 0,
+            name = byteArrayOf(2),
+            spriteId = com.tamerslab.species.PlaceholderSprite.ID.toLong()
+        )
+        val imported = character(id = 3, cardId = 3, name = byteArrayOf(3))
+        val names = mapOf(1L to "Agumon", 2L to "Marker", 3L to "Gabumon")
+
+        repeat(2_000) { seed ->
+            val selected = WorldSpawnSelector.selectCharacter(
+                characters = listOf(bakedCatalogSpecies, appMarker, imported),
+                speciesNames = names,
+                placeholderAllowedIds = setOf(bakedCatalogSpecies.id),
+                random = Random(seed)
+            )
+            // The baked species draws its bundled VB frames; any other placeholder stays out.
+            assertTrue(selected != null && selected.id in setOf(1L, 3L))
+        }
+    }
+
     private fun character(
         id: Long,
         cardId: Long,

@@ -22,7 +22,9 @@ data class QuestActionResult(val questId: String, val type: QuestActionType, val
 
 class QuestRepository(private val db: AppDatabase, private val currency: CurrencyRepository? = null,
                       private val allowAnyDistance: () -> Boolean = { false },
-                      private val clock: () -> Long = System::currentTimeMillis) {
+                      private val clock: () -> Long = System::currentTimeMillis,
+                      /** Quest targets are drawn from the same restricted pool as World/Radar spawns. */
+                      private val worldSpawnPool: com.tamerslab.world.WorldSpawnPool? = null) {
     private val dao get() = db.questDao()
     private val progress get() = QuestProgress(db)
     fun observeAll(): Flow<List<QuestWithObjectives>> = dao.observeAll()
@@ -152,8 +154,9 @@ class QuestRepository(private val db: AppDatabase, private val currency: Currenc
         val random = Random(seed)
         val items = db.itemDao().questItems()
         val supplies = items.filter { it.quantity > 0 }
-        val worldCharacters = (db.characterDao().getCharactersForWorldSpawns() + db.characterDao().getCatalogDefinitions())
-            .distinctBy { it.speciesId ?: it.id.toString() }
+        val worldCharacters = (worldSpawnPool?.characters()
+            ?: (db.characterDao().getCharactersForWorldSpawns() + db.characterDao().getCatalogDefinitions())
+                .distinctBy { it.speciesId ?: it.id.toString() })
             .filter { eligibility?.card(it.id)?.usable != false }.sortedBy { it.id }
         val candidates = worldCharacters.filter { it.stage in 2..(active?.let {
             db.characterDao().getById(it.charId)?.stage?.plus(1)

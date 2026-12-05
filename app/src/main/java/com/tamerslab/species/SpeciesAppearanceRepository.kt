@@ -67,6 +67,21 @@ class SpeciesAppearanceRepository(
         return withContext(Dispatchers.IO) { library.bundledVbSprites.sprite(assetId, poses) }
     }
 
+    /**
+     * Canonical Digimon identities whose presentable VB frames ship inside the APK. This is the
+     * app-owned artwork set the World/Radar may materialize without the owner importing that DiM.
+     * The catalog is immutable, so the set is computed once. Call on IO.
+     */
+    fun bundledVbSpeciesIds(): Set<String> = cachedBundledVbSpeciesIds ?: library.catalogBlocking().let { catalog ->
+        catalog.data.species.asSequence()
+            .filter { it.kind == "DIGIMON" && catalog.bundledVbAssetIds(it).isNotEmpty() }
+            .map { it.id }
+            .toSet()
+            .also { cachedBundledVbSpeciesIds = it }
+    }
+
+    @Volatile private var cachedBundledVbSpeciesIds: Set<String>? = null
+
     /** Shared read-only portrait path: source rosters must not install artwork rows just to browse. */
     suspend fun portrait(nameOrId: String): Bitmap? = withContext(Dispatchers.IO) {
         val catalog = library.catalog()

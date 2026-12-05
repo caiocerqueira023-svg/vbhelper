@@ -33,11 +33,18 @@ internal object WorldSpawnSelector {
         characters: List<CardCharacter>,
         speciesNames: Map<Long, String?> = emptyMap(),
         favoredAttribute: NfcCharacter.Attribute? = null,
-        random: Random = Random.Default
+        random: Random = Random.Default,
+        /**
+         * Characters allowed to spawn even though their stored sprite is the placeholder: catalog
+         * species whose VB artwork ships inside the app, so the radar can draw their bundled frames.
+         */
+        placeholderAllowedIds: Set<Long> = emptySet(),
     ): CardCharacter? {
         // A character that only has the neutral placeholder artwork can never be a wild encounter:
         // it would appear as the app's own "no artwork" marker on the radar, not as a Digimon.
-        val spawnable = characters.filter { it.spriteId != PlaceholderSprite.ID.toLong() }
+        val spawnable = characters.filter {
+            it.spriteId != PlaceholderSprite.ID.toLong() || it.id in placeholderAllowedIds
+        }
         if (spawnable.isEmpty()) return null
         val speciesByStage = spawnable
             .groupBy { it.stage }
