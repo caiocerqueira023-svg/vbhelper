@@ -12,7 +12,7 @@ closes the app, opens the game, and the change is already there. No manual file 
    `SaveGames` folder and `gamedata/savedata` folders under common game locations automatically.
    If the game is installed somewhere unusual, pass `--save-dir "<folder>"` or drag the folder onto
    the batch file.
-3. Paste the printed pairing link in the phone and pair. The phone discovers the save files.
+3. Scan the QR code shown in the companion window from the phone (Connect local PC → Scan QR code), or paste the printed pairing link. The phone discovers the save files.
 4. Link the active save. It is now a **writable** source.
 5. Close the game, send/move a Digimon in the app, then open the game. The PC file was replaced
    atomically.

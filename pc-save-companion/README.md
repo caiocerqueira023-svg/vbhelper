@@ -20,7 +20,7 @@ listing), plus Gson. It is a desktop distribution, not an Android dependency of 
    `pc-save-companion\build\install\pc-save-companion\bin\`.
 4. Keep the PC and phone on the same local network. If Windows asks, allow Java
    on that private network. The default TCP port is **7428** (`--port` overrides it).
-5. In phone **Transfer → Connect local PC**, paste one of the printed pairing links.
+5. In phone **Transfer → open Cyber Sleuth or Time Stranger → Connect local PC**, scan the QR code shown in the companion window (or paste one of the printed pairing links).
    The link contains the local address, certificate fingerprint and read-access token.
 6. Leave the companion running. Transfer refresh discovers new slots and rereads linked files. A linked PC save is writable: send/move in the app and the PC file is updated. Close the game first; backups are stored under `%USERPROFILE%\.vbhelper-companion\save-backups`. Stopping the companion makes sources unavailable while preserving their last successful phone observations and imported provenance.
 
