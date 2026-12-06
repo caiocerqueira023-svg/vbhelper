@@ -14,7 +14,7 @@
     <string name="pc_save_companion">Salvar companheiro do PC (.zip)</string>
     <string name="pc_companion_saved">Companheiro do PC salvo. Extraia no PC, execute start-pc-companion.bat e cole o link de pareamento.</string>
     <string name="pc_companion_failed">Não foi possível salvar o companheiro do PC.</string>
-    <string name="pc_sync_steps">1. Salve o companheiro do PC abaixo.\n2. No PC, extraia e execute start-pc-companion.bat.\n3. Cole o link de pareamento aqui.</string>
+    <string name="pc_sync_steps">1. Salve o companheiro do PC abaixo.\n2. No PC, extraia, execute start-pc-companion.bat e escolha a pasta de saves quando solicitado.\n3. Cole o link de pareamento aqui.</string>
     <string name="pc_sync_read_only">O companheiro do PC está em modo somente leitura. Inicie sem --read-only para permitir sincronização.</string>
     <string name="pc_sync_conflict">O save do PC mudou desde a leitura. Atualize e tente novamente.</string>
     <string name="pc_sync_game_running">Feche o jogo no PC antes de sincronizar.</string>

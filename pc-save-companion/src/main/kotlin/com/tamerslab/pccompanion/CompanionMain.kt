@@ -19,8 +19,11 @@ fun main(args: Array<String>) {
     val roots = mutableListOf<Path>()
     var state = Path.of(System.getProperty("user.home"), ".vbhelper-companion")
     var port = 7428
+    var portExplicit = false
     var rotate = false
     var allowWrite = true
+    var interactive = false
+    var noPrompt = false
     val gameProcesses = mutableSetOf<String>()
     var capture: String? = null
     var session = "controlled"
@@ -33,9 +36,11 @@ fun main(args: Array<String>) {
         when (args[index++]) {
             "--save-dir" -> roots.add(Path.of(value()))
             "--state-dir" -> state = Path.of(value())
-            "--port" -> port = value().toInt().also { require(it in 1..65535) }
+            "--port" -> { port = value().toInt().also { require(it in 1..65535) }; portExplicit = true }
             "--rotate-pairing" -> rotate = true
             "--read-only" -> allowWrite = false
+            "--interactive" -> interactive = true
+            "--no-prompt" -> noPrompt = true
             "--game-process" -> gameProcesses.add(value().trim().lowercase(Locale.ROOT))
             "--capture" -> capture = value()
             "--session" -> session = value()
@@ -59,18 +64,55 @@ fun main(args: Array<String>) {
         return
     }
     if (roots.isEmpty()) {
-        roots += CompanionSaveLocator.detect()
+        val detected = CompanionSaveLocator.detect()
+        roots += if (interactive && !noPrompt) {
+            chooseSaveFolders(detected) ?: run {
+                println("No save folder selected. Run the companion again and choose your save folder.")
+                return
+            }
+        } else detected
         if (roots.isEmpty()) {
-            error("No Digimon Story save folder was found. Pass --save-dir \"<save folder>\" once.")
+            println("No Digimon Story save folder was found.")
+            println("Run start-pc-companion.bat again and paste the save folder when prompted, or pass --save-dir \"<folder>\".")
+            return
         }
-        println("Detected save folders:")
+        println("Save folders:")
         roots.forEach { println("  $it") }
     }
+    val instanceLock = CompanionInstanceLock.acquire(state)
+    if (instanceLock == null) {
+        println("Tamers Lab PC Companion is already running with this state folder.")
+        println("Use the pairing link in that window, or close it before starting another instance.")
+        return
+    }
     val identity = CompanionIdentity.load(state, rotate)
-    val server = ReadOnlyCompanionServer(identity, roots, port, allowWrites = allowWrite,
-        backupDirectory = state.resolve("save-backups"),
-        gameProcessNames = GameProcessGuard.DEFAULT_PROCESSES + gameProcesses)
-    Runtime.getRuntime().addShutdownHook(Thread { server.close() })
+    var server: ReadOnlyCompanionServer? = null
+    var bindFailure: Exception? = null
+    val candidates = if (portExplicit) listOf(port) else (port..minOf(65535, port + 9)).toList()
+    for (candidate in candidates) {
+        try {
+            server = ReadOnlyCompanionServer(identity, roots, candidate, allowWrites = allowWrite,
+                backupDirectory = state.resolve("save-backups"),
+                gameProcessNames = GameProcessGuard.DEFAULT_PROCESSES + gameProcesses)
+            break
+        } catch (failure: java.net.BindException) {
+            bindFailure = failure
+        }
+    }
+    if (server == null) {
+        instanceLock.close()
+        println(if (portExplicit) {
+            "Port $port is already in use. Close the program using it or pass --port <another port>."
+        } else {
+            "Could not open a local companion port. Another program may be using ports $port to ${candidates.last()}."
+        })
+        bindFailure?.message?.takeIf { it.isNotBlank() }?.let { println("Details: $it") }
+        return
+    }
+    if (server.port != port) {
+        println("Port $port was already in use; using ${server.port} instead. Paste the new link below.")
+    }
+    Runtime.getRuntime().addShutdownHook(Thread { server.close(); instanceLock.close() })
     server.start()
     if (allowWrite) {
         println("Tamers Lab local companion: WRITE-ENABLED. Saves are backed up under ${state.resolve("save-backups")} before replacement.")
@@ -84,4 +126,21 @@ fun main(args: Array<String>) {
     for (address in addresses) println(CompanionPairing(identity.serverId, address.hostAddress, port, identity.pin, identity.token).link())
     if (addresses.isEmpty()) println("No local-network IPv4 address is available. Connect this PC to the phone's local network.")
     CountDownLatch(1).await()
+}
+
+private fun chooseSaveFolders(detected: List<Path>): List<Path>? {
+    repeat(3) {
+        if (detected.isNotEmpty()) {
+            println("Detected save folders:")
+            detected.forEachIndexed { index, path -> println("  [${index + 1}] $path") }
+        }
+        print(if (detected.isEmpty())
+            "Paste the save folder path (or drag the folder here, then press Enter): "
+        else "Press Enter to use all detected folders, choose a number, or paste/drag another save folder: ")
+        System.out.flush()
+        val input = readlnOrNull()
+        CompanionSaveChoice.resolve(detected, input)?.let { return it }
+        println("That folder was not found. Try again.")
+    }
+    return detected.ifEmpty { null }
 }

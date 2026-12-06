@@ -14,7 +14,7 @@ listing), plus Gson. It is a desktop distribution, not an Android dependency of 
    `.\gradlew.bat :pc-save-companion:distZip`, or extract a prebuilt distribution ZIP.
 3. Run, for example:
 
-   `.\bin\pc-save-companion.bat`  (auto-detects standard folders)\n\n   Or `.\bin\pc-save-companion.bat --save-dir "C:\Games\Digimon Story - Time Stranger\gamedata\savedata\YOUR_PROFILE"`\n\n   The APK ships a self-contained Windows build under `start-pc-companion.bat`; no Java install is required for that build.
+   `.\bin\pc-save-companion.bat`  (auto-detects standard folders)\n\n   Or `.\bin\pc-save-companion.bat --save-dir "C:\Games\Digimon Story - Time Stranger\gamedata\savedata\YOUR_PROFILE"`\n\n   The APK ships a self-contained Windows build under `start-pc-companion.bat`; no Java install is required for that build. On launch it lists the folders it detected and prompts: press Enter to accept, choose a number, or drag/paste any save folder. `--no-prompt` keeps scripted startup non-interactive.
 
    From this repository the launcher is under
    `pc-save-companion\build\install\pc-save-companion\bin\`.
