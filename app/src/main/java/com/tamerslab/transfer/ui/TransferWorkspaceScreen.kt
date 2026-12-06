@@ -177,6 +177,8 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
             )
         }
         if (!startInStorage && (game == TransferGame.CYBER_SLEUTH || game == TransferGame.TIME_STRANGER)) {
+            PcConnectionBadge(onManage = { showPcSync = true },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             val pcSources = gameSources.filter { it.source.documentUri.startsWith("companion://") }
             TransferWidePlate(
                 title = stringResource(R.string.pc_connect),

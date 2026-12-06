@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface TransferContinuityDao {
     @Query("SELECT * FROM CompanionConnection WHERE connectionId = :id") suspend fun connection(id: String): CompanionConnection?
+    @Query("SELECT * FROM CompanionConnection ORDER BY pairedAt") suspend fun connections(): List<CompanionConnection>
     @Query("SELECT * FROM CompanionConnection WHERE serverId = :id") suspend fun byServer(id: String): CompanionConnection?
     @Upsert suspend fun saveConnection(connection: CompanionConnection)
     @Query("DELETE FROM CompanionConnection WHERE connectionId = :id") suspend fun forgetConnection(id: String)

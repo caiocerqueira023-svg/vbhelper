@@ -72,6 +72,16 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
         connection.inputStream.use { CompanionProtocol.listing(CompanionProtocol.bounded(it, CompanionProtocol.MAX_LISTING_BYTES), pairing) }
     }
 
+    suspend fun connections() = dao.connections()
+
+    suspend fun isReachable(connectionId: String): Boolean = withTimeoutOrNull(4_000) {
+        val connection = dao.connection(connectionId) ?: return@withTimeoutOrNull false
+        runCatching { listing(pairing(connection)) }.isSuccess
+    } ?: false
+
+    suspend fun anyReachable(connectionIds: Collection<String>): Boolean =
+        connectionIds.any { isReachable(it) }
+
     suspend fun discover(id: String): SaveFolderResult = withContext(Dispatchers.IO) {
         val connection = dao.connection(id) ?: throw SecurityException("Companion was forgotten")
         val found = listing(pairing(connection))

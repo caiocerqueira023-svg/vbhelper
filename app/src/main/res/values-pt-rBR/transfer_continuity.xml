@@ -22,6 +22,10 @@
     <string name="pc_sync_active">Sincronização com o PC ativa · transferências gravam direto no save do PC</string>
     <string name="pc_sync_connect_hint">Conecte seu PC para sincronizar este save automaticamente</string>
     <string name="pc_scan_qr">Escanear QR code</string>
+    <string name="pc_status_connected">PC conectado</string>
+    <string name="pc_status_offline">PC offline</string>
+    <string name="pc_status_checking">Verificando PC…</string>
+    <string name="pc_status_manage">Gerenciar</string>
     <string name="pc_pairing_link">Link de pareamento do companheiro</string>
     <string name="pc_pair">Parear e descobrir saves</string>
     <string name="pc_repair">Reconectar PC</string>

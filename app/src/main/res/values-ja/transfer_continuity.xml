@@ -22,6 +22,10 @@
     <string name="pc_sync_active">PCセーブ同期が有効 Â· 転送内容はPCのセーブへ直接書き込まれます</string>
     <string name="pc_sync_connect_hint">PCを接続してこのセーブを自動同期します</string>
     <string name="pc_scan_qr">QRコードをスキャン</string>
+    <string name="pc_status_connected">PC接続中</string>
+    <string name="pc_status_offline">PCオフライン</string>
+    <string name="pc_status_checking">PCを確認中…</string>
+    <string name="pc_status_manage">管理</string>
     <string name="pc_pairing_link">コンパニオンのペアリングリンク</string>
     <string name="pc_pair">ペアリングしてセーブを検索</string>
     <string name="pc_repair">PCに再接続</string>

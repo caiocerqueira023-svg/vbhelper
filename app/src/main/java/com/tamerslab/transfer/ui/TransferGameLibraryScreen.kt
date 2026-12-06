@@ -78,6 +78,7 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
     var opening by remember { mutableStateOf(false) }
     var pendingRom by rememberSaveable { mutableStateOf<TransferGame?>(null) }
     var iconRevision by remember { mutableIntStateOf(0) }
+    var showPcPairing by remember { mutableStateOf(false) }
     LaunchedEffect(repository, attempt) {
         try { repository.sources.collect { sources = it; failed = false } }
         catch (cancelled: CancellationException) { throw cancelled }
@@ -149,6 +150,7 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
                                 },
                                 enabled = !opening,
                             )
+                            PcConnectionBadge(onManage = { showPcPairing = true })
                         }
                     }
                     items(games, key = { it.name }) { game ->
@@ -198,6 +200,7 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
             }
         }
     }
+    if (showPcPairing) PcPairingDialog { showPcPairing = false }
 }
 
 /** Destination selection for a stored individual; only exact retained World DS records can return. */

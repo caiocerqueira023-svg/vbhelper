@@ -22,6 +22,10 @@
     <string name="pc_sync_active">PC save sync active · transfers write directly to the PC save</string>
     <string name="pc_sync_connect_hint">Connect your PC to sync this save automatically</string>
     <string name="pc_scan_qr">Scan QR code</string>
+    <string name="pc_status_connected">PC connected</string>
+    <string name="pc_status_offline">PC offline</string>
+    <string name="pc_status_checking">Checking PC…</string>
+    <string name="pc_status_manage">Manage</string>
     <string name="pc_pairing_link">Companion pairing link</string>
     <string name="pc_pair">Pair and discover saves</string>
     <string name="pc_repair">Reconnect PC</string>
