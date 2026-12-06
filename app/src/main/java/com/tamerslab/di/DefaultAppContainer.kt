@@ -146,6 +146,10 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     override val spritePreferenceRepository = com.tamerslab.settings.data.SpritePreferenceRepository(context)
     val localSaveDocuments by lazy { com.tamerslab.transfer.data.gameSave.AndroidSaveDocuments(context) }
     val localCompanion by lazy { com.tamerslab.transfer.data.gameSave.LocalCompanionClient(db) }
+    val linkedSaveWrites by lazy {
+        com.tamerslab.transfer.data.gameSave.LinkedSaveDocumentWrite(
+            com.tamerslab.transfer.data.gameSave.AndroidSaveDocumentWrite(context), localCompanion)
+    }
     val saveLocations by lazy { com.tamerslab.transfer.data.gameSave.SaveLocationRepository(db, localSaveDocuments, localCompanion) }
     val progressDomains by lazy {
         com.tamerslab.transfer.data.ProgressDomainRepository(db.progressDomainDao())
@@ -183,7 +187,7 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     }
     val experimentalGameMoves by lazy {
         com.tamerslab.transfer.data.gameSave.ExperimentalWorldDsMoveRepository(db, linkedGameSaves,
-            com.tamerslab.transfer.data.gameSave.AndroidSaveDocumentWrite(context),
+            linkedSaveWrites,
             java.io.File(context.filesDir, "experimental-game-moves"), nativeMaterialization,
             nativeSpeciesPresentation)
     }
@@ -193,7 +197,7 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     }
     val experimentalGameSends by lazy {
         com.tamerslab.transfer.data.gameSave.ExperimentalWorldDsSendRepository(db, linkedGameSaves,
-            com.tamerslab.transfer.data.gameSave.AndroidSaveDocumentWrite(context),
+            linkedSaveWrites,
             java.io.File(context.filesDir, "experimental-game-sends"),
             com.tamerslab.transfer.data.gameSave.NdsStorySpeciesTables.load(context),
             { dotSpriteLibrary.catalog() }, modSpecies)

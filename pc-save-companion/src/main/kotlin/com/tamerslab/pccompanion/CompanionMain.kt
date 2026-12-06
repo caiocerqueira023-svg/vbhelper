@@ -20,6 +20,8 @@ fun main(args: Array<String>) {
     var state = Path.of(System.getProperty("user.home"), ".vbhelper-companion")
     var port = 7428
     var rotate = false
+    var allowWrite = true
+    val gameProcesses = mutableSetOf<String>()
     var capture: String? = null
     var session = "controlled"
     var label: String? = null
@@ -33,12 +35,14 @@ fun main(args: Array<String>) {
             "--state-dir" -> state = Path.of(value())
             "--port" -> port = value().toInt().also { require(it in 1..65535) }
             "--rotate-pairing" -> rotate = true
+            "--read-only" -> allowWrite = false
+            "--game-process" -> gameProcesses.add(value().trim().lowercase(Locale.ROOT))
             "--capture" -> capture = value()
             "--session" -> session = value()
             "--label" -> label = value()
             "--expected" -> expected = ControlledChange.valueOf(value().uppercase(Locale.ROOT).replace('-', '_'))
             "--compare-captures" -> comparison = value() to value()
-            else -> error("Usage: pc-save-companion --save-dir <authorized folder> [--state-dir <private folder>] [--port 7428] [--rotate-pairing]; or --capture <0001.bin> --session <id> --label <label> --expected <action>; or --compare-captures <before-label> <after-label> --session <id>; or --inspect-world-ds <save-file>")
+            else -> error("Usage: pc-save-companion --save-dir <authorized folder> [--state-dir <private folder>] [--port 7428] [--rotate-pairing] [--read-only] [--game-process <exe>]; or --capture <0001.bin> --session <id> --label <label> --expected <action>; or --compare-captures <before-label> <after-label> --session <id>; or --inspect-world-ds <save-file>")
         }
     }
     require(capture == null || comparison == null) { "Choose capture or comparison, not both" }
@@ -54,13 +58,27 @@ fun main(args: Array<String>) {
         println("Research evidence only: candidate matches, farm persistence and expected-action flags do not establish native identity or ownership.")
         return
     }
-    require(roots.isNotEmpty()) { "Select at least one authorized save folder with --save-dir" }
+    if (roots.isEmpty()) {
+        roots += CompanionSaveLocator.detect()
+        if (roots.isEmpty()) {
+            error("No Digimon Story save folder was found. Pass --save-dir \"<save folder>\" once.")
+        }
+        println("Detected save folders:")
+        roots.forEach { println("  $it") }
+    }
     val identity = CompanionIdentity.load(state, rotate)
-    val server = ReadOnlyCompanionServer(identity, roots, port)
+    val server = ReadOnlyCompanionServer(identity, roots, port, allowWrites = allowWrite,
+        backupDirectory = state.resolve("save-backups"),
+        gameProcessNames = GameProcessGuard.DEFAULT_PROCESSES + gameProcesses)
     Runtime.getRuntime().addShutdownHook(Thread { server.close() })
     server.start()
-    println("Tamers Lab local companion: read-only saved files; no game writes or live-memory access.")
-    println("Paste one pairing link into Transfer on the phone. Pairing links grant read access; keep them private.")
+    if (allowWrite) {
+        println("Tamers Lab local companion: WRITE-ENABLED. Saves are backed up under ${state.resolve("save-backups")} before replacement.")
+        println("Close the game before syncing; recognized running game processes block writes.")
+    } else {
+        println("Tamers Lab local companion: read-only saved files; no game writes or live-memory access.")
+    }
+    println("Paste one pairing link into Transfer on the phone. Pairing links grant read/write access; keep them private.")
     val addresses = NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
         .flatMap { it.inetAddresses.toList() }.filter { it.address.size == 4 && CompanionProtocol.local(it) }
     for (address in addresses) println(CompanionPairing(identity.serverId, address.hostAddress, port, identity.pin, identity.token).link())

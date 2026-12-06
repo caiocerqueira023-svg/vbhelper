@@ -1,9 +1,6 @@
 # Tamers Lab local PC save companion (`:pc-save-companion`)
 
-This is a **read-only local-network** companion. The phone remains the main UI.
-It exposes only supported candidate files under the save folders explicitly supplied
-on the command line. The phone uses the shared decoder and refreshes persisted files;
-neither emulator RAM nor save states are inspected. No game-save write endpoint exists.
+This is a **local-network** companion. The phone remains the main UI. It exposes only supported candidate files under the save folders selected on the PC. The phone uses the shared decoder and refreshes persisted files; neither emulator RAM nor save states are inspected. Write mode is enabled by default: a paired phone may replace one authorized save after an exact SHA-256 match, with a private backup and a running-game guard. Use `--read-only` to disable writes.
 
 Module facts: Kotlin/JVM (`org.jetbrains.kotlin.jvm` + `application`), Java 11 target,
 main class `com.tamerslab.pccompanion.CompanionMainKt`. It depends on
@@ -17,7 +14,7 @@ listing), plus Gson. It is a desktop distribution, not an Android dependency of 
    `.\gradlew.bat :pc-save-companion:distZip`, or extract a prebuilt distribution ZIP.
 3. Run, for example:
 
-   `.\bin\pc-save-companion.bat --save-dir "C:\Games\Digimon Story - Time Stranger\gamedata\savedata\YOUR_PROFILE"`
+   `.\bin\pc-save-companion.bat`  (auto-detects standard folders)\n\n   Or `.\bin\pc-save-companion.bat --save-dir "C:\Games\Digimon Story - Time Stranger\gamedata\savedata\YOUR_PROFILE"`\n\n   The APK ships a self-contained Windows build under `start-pc-companion.bat`; no Java install is required for that build.
 
    From this repository the launcher is under
    `pc-save-companion\build\install\pc-save-companion\bin\`.
@@ -25,9 +22,7 @@ listing), plus Gson. It is a desktop distribution, not an Android dependency of 
    on that private network. The default TCP port is **7428** (`--port` overrides it).
 5. In phone **Transfer → Connect local PC**, paste one of the printed pairing links.
    The link contains the local address, certificate fingerprint and read-access token.
-6. Leave the companion running. Transfer refresh discovers new slots and rereads
-   linked files. Stopping the companion makes sources unavailable while preserving
-   their last successful phone observations and imported provenance.
+6. Leave the companion running. Transfer refresh discovers new slots and rereads linked files. A linked PC save is writable: send/move in the app and the PC file is updated. Close the game first; backups are stored under `%USERPROFILE%\.vbhelper-companion\save-backups`. Stopping the companion makes sources unavailable while preserving their last successful phone observations and imported provenance.
 
 Repeat `--save-dir` to authorize additional folders. Discovery is bounded to 32
 candidate saves/2,000 entries and excludes `backups` directories and symlink files.

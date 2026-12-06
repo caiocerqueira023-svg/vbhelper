@@ -9,7 +9,16 @@
     <string name="app_item_not_applied">This item could not be applied. Your inventory and partner data were kept.</string>
     <string name="pc_connect">Connect local PC</string>
     <string name="pc_default_label">My PC</string>
-    <string name="pc_pairing_hint">Run the Tamers Lab save companion on your PC and paste its pairing link here. The phone and PC must be on the same local network. This connection reads persisted saves only.</string>
+    <string name="pc_pairing_hint">Run the Tamers Lab save companion on your PC and paste its pairing link here. The phone and PC must be on the same local network. After pairing, transfers write directly to the PC save; close the game before syncing.</string>
+    <string name="pc_sync_title">PC save sync</string>
+    <string name="pc_save_companion">Save PC companion (.zip)</string>
+    <string name="pc_companion_saved">PC companion saved. Extract it on the PC and run start-pc-companion.bat, then paste its pairing link.</string>
+    <string name="pc_companion_failed">Could not save the PC companion file.</string>
+    <string name="pc_sync_steps">1. Save the PC companion below.  2. On the PC, extract it and run start-pc-companion.bat.  3. Paste its pairing link here.</string>
+    <string name="pc_sync_read_only">The PC companion is read-only. Start it without --read-only to allow sync.</string>
+    <string name="pc_sync_conflict">The PC save changed since it was read. Refresh and try again.</string>
+    <string name="pc_sync_game_running">Close the game on the PC before syncing.</string>
+    <string name="pc_sync_failed">The PC save could not be written.</string>
     <string name="pc_pairing_link">Companion pairing link</string>
     <string name="pc_pair">Pair and discover saves</string>
     <string name="pc_repair">Reconnect PC</string>

@@ -169,7 +169,7 @@ class NativeMaterializationTest {
         val sendDirectory = File(context.cacheDir, "send-${UUID.randomUUID()}")
         val sends = ExperimentalWorldDsSendRepository(db, sources, object : SaveDocumentWrite {
             override fun canWrite(documentUri: String, grantUri: String) = false
-            override suspend fun write(documentUri: String, bytes: ByteArray) = Unit
+            override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) = Unit
         }, sendDirectory, speciesTables, { catalog })
         try {
             // After the return the projection matches the app state: the exact retained bytes are used.

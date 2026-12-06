@@ -15,7 +15,8 @@ import javax.net.ssl.SSLContext
 import javax.net.ssl.X509TrustManager
 
 data class RemoteSave(val id: String, val name: String, val bytes: Long)
-data class CompanionListing(val version: Int, val serverId: String, val saves: List<RemoteSave>, val truncated: Boolean = false)
+data class CompanionListing(val version: Int, val serverId: String, val saves: List<RemoteSave>,
+    val truncated: Boolean = false, val writeEnabled: Boolean = false)
 
 /** Secret-bearing pairing material intentionally has a redacted string representation. */
 class CompanionPairing(val serverId: String, val host: String, val port: Int, val pin: String, val token: String) {
@@ -41,6 +42,9 @@ class CompanionPairing(val serverId: String, val host: String, val port: Int, va
 object CompanionProtocol {
     const val VERSION = 1
     const val MAX_LISTING_BYTES = 256 * 1024
+    const val MAX_SAVE_BYTES = 64 * 1024 * 1024
+    const val WRITE_HASH_HEADER = "X-Expected-SHA256"
+    const val RESULT_HASH_HEADER = "X-Content-SHA256"
     val SOURCE_ID = Regex("[0-9a-f]{64}")
     fun sha256(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 255) }
     fun local(address: InetAddress): Boolean = address.isLoopbackAddress || address.isSiteLocalAddress || address.isLinkLocalAddress ||

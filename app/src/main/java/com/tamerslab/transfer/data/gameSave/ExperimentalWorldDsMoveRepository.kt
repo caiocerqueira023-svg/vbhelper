@@ -188,7 +188,7 @@ class ExperimentalWorldDsMoveRepository(
                     capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
                     operation = operation.copy(phase = "WRITING"); admissions.update(operation)
                     try {
-                        writer.write(source.documentUri, candidate)
+                        writer.write(source.documentUri, candidate, operation.sourceRevision)
                         capture().use { reread ->
                             check(reread.observation.contentRevision == operation.candidateRevision)
                             check(requireNotNull(reread.container).contentEquals(candidate))
@@ -250,7 +250,7 @@ class ExperimentalWorldDsMoveRepository(
                     capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
                     operation = operation.copy(phase = "WRITING"); journal.update(operation)
                     try {
-                        writer.write(source.documentUri, candidate)
+                        writer.write(source.documentUri, candidate, operation.sourceRevision)
                         capture().use { reread ->
                             check(reread.observation.contentRevision == operation.candidateRevision)
                             check(requireNotNull(reread.container).contentEquals(candidate))

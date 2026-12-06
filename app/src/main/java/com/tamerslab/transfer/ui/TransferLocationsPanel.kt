@@ -77,15 +77,31 @@ internal fun TransferLocationsPanel() {
 
 @Composable
 internal fun PcPairingDialog(onDismiss: () -> Unit) {
-    val app = LocalContext.current.applicationContext as TamersLabApplication
+    val context = LocalContext.current
+    val app = context.applicationContext as TamersLabApplication
     val defaultLabel = stringResource(R.string.pc_default_label)
     var label by remember { mutableStateOf(defaultLabel) }
     var link by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val saveCompanion = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { destination ->
+        if (destination != null) {
+            scope.launch {
+                try {
+                    PcCompanionBundle.save(context, destination)
+                    context.showAppFeedback(R.string.pc_companion_saved)
+                } catch (cancelled: CancellationException) { throw cancelled }
+                catch (_: Exception) { context.showAppFeedback(R.string.pc_companion_failed) }
+            }
+        }
+    }
     AlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.pc_connect)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.pc_sync_title), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.pc_sync_steps), style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(onClick = { saveCompanion.launch("tamers-lab-pc-companion.zip") },
+                modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pc_save_companion)) }
             Text(stringResource(R.string.pc_pairing_hint))
             OutlinedTextField(label, { label = it.take(160) }, label = { Text(stringResource(R.string.transfer_rename_title)) }, singleLine = true)
             OutlinedTextField(link, { link = it.take(2048) }, label = { Text(stringResource(R.string.pc_pairing_link)) },

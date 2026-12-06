@@ -47,7 +47,7 @@ class ExperimentalWorldDsMoveTest {
         })
         val writer = object : SaveDocumentWrite {
             override fun canWrite(documentUri: String, grantUri: String) = writable
-            override suspend fun write(documentUri: String, bytes: ByteArray) {
+            override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) {
                 writes++
                 attempted = bytes.copyOf()
                 this@ExperimentalWorldDsMoveTest.bytes = bytes.copyOf().also { if (corruptWrite) it[0x1F0] = 42 }

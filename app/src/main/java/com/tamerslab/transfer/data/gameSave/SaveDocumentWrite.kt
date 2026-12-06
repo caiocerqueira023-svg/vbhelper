@@ -8,7 +8,13 @@ import kotlinx.coroutines.withContext
 
 interface SaveDocumentWrite {
     fun canWrite(documentUri: String, grantUri: String): Boolean
-    suspend fun write(documentUri: String, bytes: ByteArray)
+
+    /**
+     * @param expectedRevision the exact source revision the candidate was built from. Local SAF
+     * writers keep the existing file-based preflight; the PC companion sends it as an If-Match hash
+     * so a PC save changed meanwhile is never overwritten.
+     */
+    suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String? = null)
 }
 
 /** Local SAF writer. The coordinator must durably back up and preflight before calling write. */
@@ -24,7 +30,7 @@ class AndroidSaveDocumentWrite(context: Context) : SaveDocumentWrite {
         }
     }
 
-    override suspend fun write(documentUri: String, bytes: ByteArray) = withContext(Dispatchers.IO) {
+    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) = withContext(Dispatchers.IO) {
         // Every registered native format writes its own exact candidate size: 64 KiB NDS images,
         // 843 KiB Cyber Sleuth PC/Switch files and ~3 MB Time Stranger containers. Never assume the
         // World DS size here; the journal already bound the exact candidate revision to these bytes.
@@ -46,4 +52,16 @@ class AndroidSaveDocumentWrite(context: Context) : SaveDocumentWrite {
         /** Same upper bound as the native container archive; bounded so a bad candidate cannot stream forever. */
         const val MAX_NATIVE_BYTES = 64 * 1024 * 1024
     }
+}
+
+/** Routes local SAF documents to the Android writer and PC companion documents to the pinned TLS peer. */
+class LinkedSaveDocumentWrite(private val local: AndroidSaveDocumentWrite,
+    private val companion: LocalCompanionClient) : SaveDocumentWrite {
+    override fun canWrite(documentUri: String, grantUri: String): Boolean =
+        if (documentUri.startsWith("companion://")) companion.canWrite(documentUri, grantUri)
+        else local.canWrite(documentUri, grantUri)
+
+    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) =
+        if (documentUri.startsWith("companion://")) companion.write(documentUri, bytes, expectedRevision)
+        else local.write(documentUri, bytes, expectedRevision)
 }

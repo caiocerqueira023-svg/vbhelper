@@ -48,7 +48,10 @@ class CompanionTokenCipher {
     }
 }
 
-class LocalCompanionClient(private val db: AppDatabase, private val tokens: CompanionTokenCipher = CompanionTokenCipher()) : SaveDocumentAccess {
+/** A PC companion rejected a write with an HTTP status the app can explain. */
+class CompanionSyncException(val status: Int, message: String) : IOException(message)
+
+class LocalCompanionClient(private val db: AppDatabase, private val tokens: CompanionTokenCipher = CompanionTokenCipher()) : SaveDocumentAccess, SaveDocumentWrite {
     private val dao get() = db.transferContinuityDao()
 
     suspend fun pair(link: String, label: String): CompanionConnection = withContext(Dispatchers.IO) {
@@ -89,6 +92,37 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
             result.close(); throw SecurityException("Companion pairing changed during read")
         }
         result
+    }
+
+    override fun canWrite(documentUri: String, grantUri: String): Boolean =
+        documentUri.startsWith("companion://")
+
+    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) = withContext(Dispatchers.IO) {
+        require(bytes.isNotEmpty() && bytes.size <= CompanionProtocol.MAX_SAVE_BYTES) { "Unsupported native save size" }
+        val expected = expectedRevision?.lowercase()
+        require(expected != null && expected.matches(Regex("[0-9a-f]{64}"))) { "The source hash is required for a PC write" }
+        val locator = Uri.parse(documentUri)
+        require(locator.scheme == "companion" && locator.pathSegments.size == 1 &&
+            CompanionProtocol.SOURCE_ID.matches(locator.pathSegments.single()))
+        val connection = dao.connection(requireNotNull(locator.host)) ?: throw SecurityException("Companion was forgotten")
+        val remote = CompanionProtocol.connection(pairing(connection), "/v1/saves/${locator.pathSegments.single()}").apply {
+            requestMethod = "PUT"
+            doOutput = true
+            setRequestProperty("Content-Type", "application/octet-stream")
+            setRequestProperty(CompanionProtocol.WRITE_HASH_HEADER, expected)
+            setFixedLengthStreamingMode(bytes.size)
+        }
+        try {
+            remote.outputStream.use { it.write(bytes) }
+            when (val status = remote.responseCode) {
+                200, 204 -> Unit
+                403 -> throw CompanionSyncException(status, "This PC companion is read-only")
+                409 -> throw CompanionSyncException(status, "The PC save changed since it was read; refresh and retry")
+                423 -> throw CompanionSyncException(status, "Close the game on the PC before syncing")
+                428 -> throw CompanionSyncException(status, "The PC companion requires a source hash")
+                else -> throw CompanionSyncException(status, "The PC companion rejected the save")
+            }
+        } finally { remote.disconnect() }
     }
 
     private suspend fun <T> request(pairing: CompanionPairing, path: String, consume: (HttpsURLConnection) -> T): T = withTimeout(30_000) {

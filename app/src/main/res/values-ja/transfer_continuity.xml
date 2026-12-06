@@ -9,7 +9,16 @@
     <string name="app_item_not_applied">このアイテムを適用できませんでした。所持品とパートナーのデータは保持されています。</string>
     <string name="pc_connect">ローカルPCに接続</string>
     <string name="pc_default_label">自分のPC</string>
-    <string name="pc_pairing_hint">PCでTamers Labのセーブコンパニオンを実行し、表示されたペアリングリンクを貼り付けてください。スマートフォンとPCは同じローカルネットワークに接続してください。保存済みファイルのみ読み取ります。</string>
+    <string name="pc_pairing_hint">PCでTamers Labのセーブコンパニオンを実行し、表示されたペアリングリンクを貼り付けてください。スマートフォンとPCは同じローカルネットワークに接続してください。ペアリング後は転送内容がPCのセーブへ直接書き込まれます。同期前にゲームを終了してください。</string>
+    <string name="pc_sync_title">PCセーブ同期</string>
+    <string name="pc_save_companion">PCコンパニオンを保存 (.zip)</string>
+    <string name="pc_companion_saved">PCコンパニオンを保存しました。PCで展開して start-pc-companion.bat を実行し、ペアリングリンクを貼り付けてください。</string>
+    <string name="pc_companion_failed">PCコンパニオンファイルを保存できませんでした。</string>
+    <string name="pc_sync_steps">1. 下のPCコンパニオンを保存します。  2. PCで展開し、start-pc-companion.bat を実行します。  3. 表示されたペアリングリンクをここに貼り付けます。</string>
+    <string name="pc_sync_read_only">PCコンパニオンは読み取り専用です。--read-only を付けずに起動してください。</string>
+    <string name="pc_sync_conflict">PCのセーブが読み取り後に変更されました。更新して再試行してください。</string>
+    <string name="pc_sync_game_running">同期する前にPCのゲームを終了してください。</string>
+    <string name="pc_sync_failed">PCのセーブを書き込めませんでした。</string>
     <string name="pc_pairing_link">コンパニオンのペアリングリンク</string>
     <string name="pc_pair">ペアリングしてセーブを検索</string>
     <string name="pc_repair">PCに再接続</string>
