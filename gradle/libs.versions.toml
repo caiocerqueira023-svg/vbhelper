@@ -44,6 +44,8 @@ koin = "4.1.1"
 jacoco = "0.8.16"
 protoc = "4.27.0"
 json = "20240303"
+zxing = "3.5.3"
+playServicesCodeScanner = "16.1.0"
 
 [libraries]
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesPlayServices" }
@@ -90,6 +92,8 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobufJavalite" }
 protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc" }
 json = { module = "org.json:json", version.ref = "json" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+play-services-code-scanner = { group = "com.google.android.gms", name = "play-services-code-scanner", version.ref = "playServicesCodeScanner" }
 play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutinesPlayServices" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workManager" }

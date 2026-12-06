@@ -14,13 +14,14 @@
     <string name="pc_save_companion">Salvar companheiro do PC (.zip)</string>
     <string name="pc_companion_saved">Companheiro do PC salvo. Extraia no PC, execute start-pc-companion.bat e cole o link de pareamento.</string>
     <string name="pc_companion_failed">Não foi possível salvar o companheiro do PC.</string>
-    <string name="pc_sync_steps">1. Salve o companheiro do PC abaixo.\n2. No PC, extraia, execute start-pc-companion.bat e escolha a pasta de saves quando solicitado.\n3. Cole o link de pareamento aqui.</string>
+    <string name="pc_sync_steps">1. Salve o companheiro do PC abaixo.\n2. No PC, extraia, execute start-pc-companion.bat e escolha a pasta de saves quando solicitado.\n3. Cole o link de pareamento ou escaneie o QR code mostrado no PC.</string>
     <string name="pc_sync_read_only">O companheiro do PC está em modo somente leitura. Inicie sem --read-only para permitir sincronização.</string>
     <string name="pc_sync_conflict">O save do PC mudou desde a leitura. Atualize e tente novamente.</string>
     <string name="pc_sync_game_running">Feche o jogo no PC antes de sincronizar.</string>
     <string name="pc_sync_failed">Não foi possível gravar o save do PC.</string>
     <string name="pc_sync_active">Sincronização com o PC ativa · transferências gravam direto no save do PC</string>
     <string name="pc_sync_connect_hint">Conecte seu PC para sincronizar este save automaticamente</string>
+    <string name="pc_scan_qr">Escanear QR code</string>
     <string name="pc_pairing_link">Link de pareamento do companheiro</string>
     <string name="pc_pair">Parear e descobrir saves</string>
     <string name="pc_repair">Reconectar PC</string>

@@ -23,6 +23,7 @@ import com.tamerslab.components.VitalButton
 import com.tamerslab.components.VitalSectionBar
 import com.tamerslab.components.showAppFeedback
 import com.tamerslab.di.TamersLabApplication
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.tamerslab.domain.transfer.LinkedSaveLocation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -83,6 +84,7 @@ internal fun PcPairingDialog(onDismiss: () -> Unit) {
     var label by remember { mutableStateOf(defaultLabel) }
     var link by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
+    var scanning by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val saveCompanion = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { destination ->
@@ -102,6 +104,17 @@ internal fun PcPairingDialog(onDismiss: () -> Unit) {
             Text(stringResource(R.string.pc_sync_steps), style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { saveCompanion.launch("tamers-lab-pc-companion.zip") },
                 modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pc_save_companion)) }
+            OutlinedButton(enabled = !busy && !scanning, onClick = {
+                scanning = true; failed = false
+                GmsBarcodeScanning.getClient(context).startScan()
+                    .addOnSuccessListener { barcode ->
+                        val value = barcode.rawValue?.trim()
+                        if (value.isNullOrEmpty()) failed = true else link = value
+                        scanning = false
+                    }
+                    .addOnFailureListener { failed = true; scanning = false }
+            }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pc_scan_qr)) }
+            if (scanning) LinearProgressIndicator(Modifier.fillMaxWidth())
             Text(stringResource(R.string.pc_pairing_hint))
             OutlinedTextField(label, { label = it.take(160) }, label = { Text(stringResource(R.string.transfer_rename_title)) }, singleLine = true)
             OutlinedTextField(link, { link = it.take(2048) }, label = { Text(stringResource(R.string.pc_pairing_link)) },

@@ -14,13 +14,14 @@
     <string name="pc_save_companion">PCコンパニオンを保存 (.zip)</string>
     <string name="pc_companion_saved">PCコンパニオンを保存しました。PCで展開して start-pc-companion.bat を実行し、ペアリングリンクを貼り付けてください。</string>
     <string name="pc_companion_failed">PCコンパニオンファイルを保存できませんでした。</string>
-    <string name="pc_sync_steps">1. 下のPCコンパニオンを保存します。\n2. PCで展開し、start-pc-companion.bat を実行して、表示されたらセーブフォルダを選択します。\n3. ペアリングリンクをここに貼り付けます。</string>
+    <string name="pc_sync_steps">1. 下のPCコンパニオンを保存します。\n2. PCで展開し、start-pc-companion.bat を実行して、表示されたらセーブフォルダを選択します。\n3. ペアリングリンクを貼り付けるか、PCに表示されたQRコードをスキャンします。</string>
     <string name="pc_sync_read_only">PCコンパニオンは読み取り専用です。--read-only を付けずに起動してください。</string>
     <string name="pc_sync_conflict">PCのセーブが読み取り後に変更されました。更新して再試行してください。</string>
     <string name="pc_sync_game_running">同期する前にPCのゲームを終了してください。</string>
     <string name="pc_sync_failed">PCのセーブを書き込めませんでした。</string>
     <string name="pc_sync_active">PCセーブ同期が有効 Â· 転送内容はPCのセーブへ直接書き込まれます</string>
     <string name="pc_sync_connect_hint">PCを接続してこのセーブを自動同期します</string>
+    <string name="pc_scan_qr">QRコードをスキャン</string>
     <string name="pc_pairing_link">コンパニオンのペアリングリンク</string>
     <string name="pc_pair">ペアリングしてセーブを検索</string>
     <string name="pc_repair">PCに再接続</string>

@@ -120,11 +120,19 @@ fun main(args: Array<String>) {
     } else {
         println("Tamers Lab local companion: read-only saved files; no game writes or live-memory access.")
     }
-    println("Paste one pairing link into Transfer on the phone. Pairing links grant read/write access; keep them private.")
     val addresses = NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
         .flatMap { it.inetAddresses.toList() }.filter { it.address.size == 4 && CompanionProtocol.local(it) }
-    for (address in addresses) println(CompanionPairing(identity.serverId, address.hostAddress, port, identity.pin, identity.token).link())
-    if (addresses.isEmpty()) println("No local-network IPv4 address is available. Connect this PC to the phone's local network.")
+    val links = addresses.map { address ->
+        CompanionPairing(identity.serverId, address.hostAddress, server.port, identity.pin, identity.token).link()
+    }
+    links.firstOrNull()?.let { link ->
+        println("Scan this QR code in the phone: Transfer > Connect local PC > Scan QR code.")
+        CompanionQr.render(link).forEach(::println)
+        println()
+    }
+    println("Pairing link (paste it if the QR scanner is unavailable):")
+    links.forEach(::println)
+    if (links.isEmpty()) println("No local-network IPv4 address is available. Connect this PC to the phone's local network.")
     CountDownLatch(1).await()
 }
 

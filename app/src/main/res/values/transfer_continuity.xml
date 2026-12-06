@@ -14,13 +14,14 @@
     <string name="pc_save_companion">Save PC companion (.zip)</string>
     <string name="pc_companion_saved">PC companion saved. Extract it on the PC and run start-pc-companion.bat, then paste its pairing link.</string>
     <string name="pc_companion_failed">Could not save the PC companion file.</string>
-    <string name="pc_sync_steps">1. Save the PC companion below.\n2. On the PC, extract it, run start-pc-companion.bat, and choose your save folder when prompted.\n3. Paste the pairing link here.</string>
+    <string name="pc_sync_steps">1. Save the PC companion below.\n2. On the PC, extract it, run start-pc-companion.bat, and choose your save folder when prompted.\n3. Paste the pairing link or scan the QR code shown on the PC.</string>
     <string name="pc_sync_read_only">The PC companion is read-only. Start it without --read-only to allow sync.</string>
     <string name="pc_sync_conflict">The PC save changed since it was read. Refresh and try again.</string>
     <string name="pc_sync_game_running">Close the game on the PC before syncing.</string>
     <string name="pc_sync_failed">The PC save could not be written.</string>
     <string name="pc_sync_active">PC save sync active · transfers write directly to the PC save</string>
     <string name="pc_sync_connect_hint">Connect your PC to sync this save automatically</string>
+    <string name="pc_scan_qr">Scan QR code</string>
     <string name="pc_pairing_link">Companion pairing link</string>
     <string name="pc_pair">Pair and discover saves</string>
     <string name="pc_repair">Reconnect PC</string>
