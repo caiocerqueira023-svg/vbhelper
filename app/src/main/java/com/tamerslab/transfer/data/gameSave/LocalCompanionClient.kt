@@ -76,7 +76,8 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
         val connection = dao.connection(id) ?: throw SecurityException("Companion was forgotten")
         val found = listing(pairing(connection))
         SaveFolderResult(found.saves.map { source -> SaveDocument("pc:${connection.serverId}:${source.id}",
-            "companion://$id/${source.id}", "companion://$id", source.name) }, found.truncated)
+            "companion://$id/${source.id}", "companion://$id", source.name,
+            size = source.bytes, modifiedAt = source.modifiedAt, origin = "PC") }, found.truncated)
     }
 
     override suspend fun read(uri: String, registry: SaveReaderRegistry): SaveObservation = withContext(Dispatchers.IO) {

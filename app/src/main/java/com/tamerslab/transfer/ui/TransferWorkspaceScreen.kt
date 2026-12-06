@@ -92,6 +92,8 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     }
     val gameSources = sources.orEmpty().filter { game == null ||
         TransferGameCatalog.identify(it.observation?.gameId, it.source.displayName) == game }
+        // A paired PC save is the live source for this game; keep it ahead of local copies.
+        .sortedByDescending { it.source.documentUri.startsWith("companion://") }
     val source = gameSources.firstOrNull { it.source.sourceId == selectedSourceId }
         ?: gameSources.firstOrNull { it.source.lastError == null && it.observation != null }
         ?: gameSources.firstOrNull()

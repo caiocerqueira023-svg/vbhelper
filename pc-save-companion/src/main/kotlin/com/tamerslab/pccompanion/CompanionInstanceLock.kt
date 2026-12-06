@@ -14,8 +14,13 @@ import java.nio.file.StandardOpenOption
 object CompanionInstanceLock {
     fun acquire(directory: Path): AutoCloseable? {
         Files.createDirectories(directory)
-        val channel = FileChannel.open(directory.resolve("companion.lock"),
-            StandardOpenOption.CREATE, StandardOpenOption.WRITE)
+        val channel = try {
+            FileChannel.open(directory.resolve("companion.lock"),
+                StandardOpenOption.CREATE, StandardOpenOption.WRITE)
+        } catch (_: Exception) {
+            // Windows denies opening a lock file that another companion still owns.
+            return null
+        }
         val lock: FileLock? = try {
             channel.tryLock()
         } catch (_: OverlappingFileLockException) {

@@ -62,12 +62,17 @@ class LinkedGameSaveRepository(
         val id = db.withTransaction {
             if (discovered && !allowDiscovered(document.key)) throw SaveDiscoverySuppressedException()
             dao.byDocument(document.key)?.sourceId ?: UUID.randomUUID().toString().let { candidateId ->
+                val label = if (document.origin == "PC") "PC · ${document.name}" else document.name
                 dao.insert(LinkedGameSave(candidateId, document.key, document.uri, document.grantUri,
-                    document.name, document.name, clock()))
+                    document.name, label, clock()))
                 requireNotNull(dao.byDocument(document.key)).sourceId
             }
         }
         relink(id, document)
+        if (document.origin == "PC") {
+            val label = "PC · ${document.name}"
+            if (dao.get(id)?.label != label) dao.rename(id, label)
+        }
         return id
     }
 

@@ -14,7 +14,8 @@ import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLContext
 import javax.net.ssl.X509TrustManager
 
-data class RemoteSave(val id: String, val name: String, val bytes: Long)
+data class RemoteSave(val id: String, val name: String, val bytes: Long,
+    val modifiedAt: Long = 0)
 data class CompanionListing(val version: Int, val serverId: String, val saves: List<RemoteSave>,
     val truncated: Boolean = false, val writeEnabled: Boolean = false)
 

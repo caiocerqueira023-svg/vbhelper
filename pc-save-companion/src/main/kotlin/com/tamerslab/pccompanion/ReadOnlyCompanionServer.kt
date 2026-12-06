@@ -50,7 +50,7 @@ class ReadOnlyCompanionServer(private val identity: CompanionIdentity, directori
     fun start() = server.start()
     override fun close() { server.stop(0); executor.shutdownNow() }
 
-    private data class Found(val id: String, val path: Path, val root: Path, val size: Long)
+    private data class Found(val id: String, val path: Path, val root: Path, val size: Long, val modifiedAt: Long)
     private fun discover(): Pair<List<Found>, Boolean> {
         val found = mutableListOf<Found>()
         var visited = 0
@@ -67,7 +67,7 @@ class ReadOnlyCompanionServer(private val identity: CompanionIdentity, directori
                         val real = file.toRealPath()
                         if (real.startsWith(root) && !Files.isSymbolicLink(file)) {
                             val id = CompanionProtocol.sha256("${identity.serverId}\u0000$root\u0000${root.relativize(real)}".toByteArray(Charsets.UTF_8))
-                            found += Found(id, real, root, attrs.size())
+                            found += Found(id, real, root, attrs.size(), attrs.lastModifiedTime().toMillis())
                         }
                     }
                     return FileVisitResult.CONTINUE
@@ -97,7 +97,7 @@ class ReadOnlyCompanionServer(private val identity: CompanionIdentity, directori
         val (sources, truncated) = discover()
         if (path == "/v1/sources") {
             val listing = CompanionListing(CompanionProtocol.VERSION, identity.serverId,
-                sources.map { RemoteSave(it.id, it.path.fileName.toString().take(160), it.size) },
+                sources.map { RemoteSave(it.id, it.path.fileName.toString().take(160), it.size, it.modifiedAt) },
                 truncated, writeEnabled = allowWrites)
             respond(exchange, 200, Gson().toJson(listing).toByteArray(Charsets.UTF_8), "application/json")
         } else if (path.matches(SAVE_PATH)) {

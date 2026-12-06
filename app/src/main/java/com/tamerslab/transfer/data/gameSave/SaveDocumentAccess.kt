@@ -26,7 +26,8 @@ import kotlinx.coroutines.withTimeout
 import java.io.IOException
 import java.util.ArrayDeque
 
-data class SaveDocument(val key: String, val uri: String, val grantUri: String, val name: String)
+data class SaveDocument(val key: String, val uri: String, val grantUri: String, val name: String,
+    val size: Long = 0, val modifiedAt: Long = 0, val origin: String? = null)
 data class SaveFolderResult(val documents: List<SaveDocument>, val truncated: Boolean)
 
 fun interface SaveDocumentAccess {
