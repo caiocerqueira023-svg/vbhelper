@@ -185,7 +185,9 @@ class ExperimentalWorldDsMoveRepository(
                     try { check(hash(backup) == operation.sourceRevision) } finally { backup.fill(0) }
                     operation = operation.copy(phase = "BACKED_UP"); admissions.update(operation)
                     // Fresh provider read immediately before truncation/write, while relinks and other app moves are locked.
-                    capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
+                    // Companion writes check the same revision atomically, so they can skip this extra read.
+                    if (!writer.verifiesRevisionOnWrite(source.documentUri))
+                        capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
                     operation = operation.copy(phase = "WRITING"); admissions.update(operation)
                     try {
                         writer.write(source.documentUri, candidate, operation.sourceRevision)
@@ -247,7 +249,9 @@ class ExperimentalWorldDsMoveRepository(
                     try { check(hash(backup) == operation.sourceRevision) } finally { backup.fill(0) }
                     operation = operation.copy(phase = "BACKED_UP"); journal.update(operation)
                     // Fresh provider read immediately before truncation/write, while relinks and other app moves are locked.
-                    capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
+                    // Companion writes check the same revision atomically, so they can skip this extra read.
+                    if (!writer.verifiesRevisionOnWrite(source.documentUri))
+                        capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
                     operation = operation.copy(phase = "WRITING"); journal.update(operation)
                     try {
                         writer.write(source.documentUri, candidate, operation.sourceRevision)

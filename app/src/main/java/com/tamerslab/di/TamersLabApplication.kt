@@ -102,7 +102,7 @@ class TamersLabApplication : Application() {
 
     private fun launchDeferredStartupWork() {
         applicationScope.launch {
-            try { container.linkedGameSaves.refreshAll() }
+            try { container.linkedGameSaves.refreshAll(freshAfterMs = 15 * 60_000L) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { Log.e("LinkedGameSave", "Could not refresh linked saves at startup", failure) }
         }

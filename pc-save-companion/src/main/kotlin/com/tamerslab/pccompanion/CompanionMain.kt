@@ -24,6 +24,7 @@ fun main(args: Array<String>) {
     var allowWrite = true
     var interactive = false
     var noPrompt = false
+    var rediscover = false
     val gameProcesses = mutableSetOf<String>()
     var capture: String? = null
     var session = "controlled"
@@ -41,6 +42,7 @@ fun main(args: Array<String>) {
             "--read-only" -> allowWrite = false
             "--interactive" -> interactive = true
             "--no-prompt" -> noPrompt = true
+            "--rediscover" -> rediscover = true
             "--game-process" -> gameProcesses.add(value().trim().lowercase(Locale.ROOT))
             "--capture" -> capture = value()
             "--session" -> session = value()
@@ -64,6 +66,14 @@ fun main(args: Array<String>) {
         return
     }
     if (roots.isEmpty()) {
+        val cached = if (!rediscover) CompanionFolderCache.load(state) else emptyList()
+        if (cached.isNotEmpty()) {
+            roots += cached
+            println("Using saved save folders (run with --rediscover to choose again):")
+            roots.forEach { println("  $it") }
+        }
+    }
+    if (roots.isEmpty()) {
         val detected = CompanionSaveLocator.detect()
         roots += if (interactive && !noPrompt) {
             chooseSaveFolders(detected) ?: run {
@@ -76,6 +86,7 @@ fun main(args: Array<String>) {
             println("Run start-pc-companion.bat again and paste the save folder when prompted, or pass --save-dir \"<folder>\".")
             return
         }
+        CompanionFolderCache.save(state, roots)
         println("Save folders:")
         roots.forEach { println("  $it") }
     }

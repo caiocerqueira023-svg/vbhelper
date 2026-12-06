@@ -10,6 +10,12 @@ interface SaveDocumentWrite {
     fun canWrite(documentUri: String, grantUri: String): Boolean
 
     /**
+     * True when [write] itself rejects a stale source (the PC companion's SHA-256 precondition), so
+     * the send/move path can skip a second full remote read immediately before the write.
+     */
+    fun verifiesRevisionOnWrite(documentUri: String): Boolean = false
+
+    /**
      * @param expectedRevision the exact source revision the candidate was built from. Local SAF
      * writers keep the existing file-based preflight; the PC companion sends it as an If-Match hash
      * so a PC save changed meanwhile is never overwritten.
@@ -60,6 +66,9 @@ class LinkedSaveDocumentWrite(private val local: AndroidSaveDocumentWrite,
     override fun canWrite(documentUri: String, grantUri: String): Boolean =
         if (documentUri.startsWith("companion://")) companion.canWrite(documentUri, grantUri)
         else local.canWrite(documentUri, grantUri)
+
+    override fun verifiesRevisionOnWrite(documentUri: String): Boolean =
+        documentUri.startsWith("companion://")
 
     override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) =
         if (documentUri.startsWith("companion://")) companion.write(documentUri, bytes, expectedRevision)

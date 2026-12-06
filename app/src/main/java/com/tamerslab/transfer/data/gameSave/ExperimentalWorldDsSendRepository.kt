@@ -879,7 +879,9 @@ class ExperimentalWorldDsSendRepository(
                     try { check(hash(backup) == operation.sourceRevision) } finally { backup.fill(0) }
                     operation = operation.copy(phase = "BACKED_UP"); journal.update(operation)
                     // Fresh provider read immediately before the write, while relinks and other app moves are locked.
-                    capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Destination changed before write" } }
+                    // The companion enforces this revision atomically in its PUT, so a second full remote read is unnecessary.
+                    if (!writer.verifiesRevisionOnWrite(source.documentUri))
+                        capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Destination changed before write" } }
                     operation = operation.copy(phase = "WRITING"); journal.update(operation)
                     try {
                         writer.write(source.documentUri, candidate, operation.sourceRevision)

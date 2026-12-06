@@ -84,7 +84,7 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(repository, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            try { repository.refreshAll() }
+            try { repository.refreshAll(freshAfterMs = 5 * 60_000L) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { context.showAppFeedback(R.string.transfer_action_failed) }
             awaitCancellation()

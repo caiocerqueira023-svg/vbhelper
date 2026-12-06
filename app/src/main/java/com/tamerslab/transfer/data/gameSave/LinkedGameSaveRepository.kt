@@ -46,7 +46,7 @@ class LinkedGameSaveRepository(
     private val dao get() = db.linkedGameSaveDao()
     private val gson = Gson()
     private val locks = ConcurrentHashMap<String, Mutex>()
-    private val readPermits = Semaphore(3)
+    private val readPermits = Semaphore(6)
     private val mutableRefreshing = MutableStateFlow<Set<String>>(emptySet())
     val refreshing = mutableRefreshing.asStateFlow()
     val sources = dao.observe().map { rows -> rows.map { row ->
@@ -71,12 +71,23 @@ class LinkedGameSaveRepository(
         return id
     }
 
-    suspend fun refreshAll() = coroutineScope {
+    /**
+     * Refreshes linked sources. [freshAfterMs] lets UI/startup reuse a recently cached observation
+     * instead of re-fetching every PC save; manual refresh passes 0 (the default).
+     */
+    suspend fun refreshAll(freshAfterMs: Long = 0) = coroutineScope {
         val discovery = launch { beforeRefresh() }
         val initial = dao.all().map { it.sourceId }.toSet()
-        initial.forEach { id -> launch { refresh(id) } }
+        val observedAt = if (freshAfterMs > 0) dao.observationTimes().associate { it.sourceId to it.observedAt } else emptyMap()
+        fun stale(id: String): Boolean {
+            if (freshAfterMs <= 0) return true
+            val at: Long = observedAt[id] ?: return true
+            return clock() - at > freshAfterMs
+        }
+        initial.filter(::stale).forEach { id -> launch { refresh(id) } }
         discovery.join()
-        dao.all().filter { it.sourceId !in initial }.forEach { source -> launch { refresh(source.sourceId) } }
+        dao.all().filter { it.sourceId !in initial && stale(it.sourceId) }
+            .forEach { source -> launch { refresh(source.sourceId) } }
     }
 
     /** Reselecting the same document repairs its grant; another save stays a distinct source. */

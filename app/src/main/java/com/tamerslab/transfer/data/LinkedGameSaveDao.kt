@@ -11,6 +11,8 @@ import com.tamerslab.domain.transfer.LinkedSaveObservation
 import com.tamerslab.domain.transfer.LinkedSaveRecord
 import kotlinx.coroutines.flow.Flow
 
+data class SourceObservationTime(val sourceId: String, val observedAt: Long?)
+
 @Dao
 interface LinkedGameSaveDao {
     @Transaction @Query("SELECT * FROM LinkedGameSave ORDER BY linkedAt, sourceId")
@@ -18,6 +20,10 @@ interface LinkedGameSaveDao {
 
     @Query("SELECT * FROM LinkedGameSave ORDER BY linkedAt, sourceId")
     suspend fun all(): List<LinkedGameSave>
+
+    @Query("SELECT s.sourceId AS sourceId, o.observedAt AS observedAt FROM LinkedGameSave s " +
+        "LEFT JOIN LinkedSaveObservation o ON o.sourceId = s.sourceId")
+    suspend fun observationTimes(): List<SourceObservationTime>
 
     @Query("SELECT * FROM LinkedGameSave WHERE sourceId = :id")
     suspend fun get(id: String): LinkedGameSave?

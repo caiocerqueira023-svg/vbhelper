@@ -128,7 +128,6 @@ internal fun PcPairingDialog(onDismiss: () -> Unit) {
             try {
                 val connection = app.container.localCompanion.pair(link, label)
                 app.container.saveLocations.linkPc(connection.connectionId, connection.label)
-                app.container.linkedGameSaves.refreshAll()
                 link = ""
                 onDismiss()
             } catch (cancelled: CancellationException) { throw cancelled }
