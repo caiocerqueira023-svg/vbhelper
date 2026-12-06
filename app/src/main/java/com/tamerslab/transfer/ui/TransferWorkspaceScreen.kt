@@ -62,6 +62,7 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     var pendingRom by rememberSaveable { mutableStateOf<TransferGame?>(null) }
     var archiveId by rememberSaveable { mutableStateOf<Long?>(null) }
     var appliedContext by rememberSaveable(initialCharacterId) { mutableStateOf(false) }
+    var showPcSync by remember { mutableStateOf(false) }
     val refreshing by repository.refreshing.collectAsStateWithLifecycle()
     val artworkVersion = rememberTransferArtworkVersion()
 
@@ -173,6 +174,18 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
+        if (!startInStorage && (game == TransferGame.CYBER_SLEUTH || game == TransferGame.TIME_STRANGER)) {
+            val pcSources = gameSources.filter { it.source.documentUri.startsWith("companion://") }
+            TransferWidePlate(
+                title = stringResource(R.string.pc_connect),
+                status = if (pcSources.isNotEmpty()) stringResource(R.string.pc_sync_active)
+                    else stringResource(R.string.pc_sync_connect_hint),
+                onClick = { showPcSync = true },
+                leading = { Text("PC", style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary) },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
         when {
             startInStorage -> when {
                 vaultFailed -> OriginMessage(R.string.transfer_list_failed, R.string.transfer_refresh, onAction = { attempt++ })
@@ -240,6 +253,7 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
         }
     }
 
+    if (showPcSync) PcPairingDialog { showPcSync = false }
     if (choosingSave) AlertDialog(onDismissRequest = { choosingSave = false },
         title = { Text(stringResource(R.string.transfer_workspace_choose_save)) }, text = {
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
