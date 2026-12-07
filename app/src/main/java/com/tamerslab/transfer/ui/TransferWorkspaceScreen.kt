@@ -27,6 +27,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.tamerslab.R
+import com.tamerslab.battle.ui.arena.preloadArenaFrames
 import com.tamerslab.components.showAppFeedback
 import com.tamerslab.di.TamersLabApplication
 import com.tamerslab.gamesave.*
@@ -35,14 +36,18 @@ import com.tamerslab.navigation.TransferGameCatalog
 import com.tamerslab.transfer.data.gameSave.*
 import com.tamerslab.species.CanonicalSpeciesDto
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Open an origin, then tap an individual for information and its direct transfer action. */
 @Composable
 internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolean, initialCharacterId: Long?,
-    onManageSaves: () -> Unit, onOpenGame: (TransferGame) -> Unit, onSendToGame: (String) -> Unit = {}) {
+    onManageSaves: () -> Unit, onOpenGame: (TransferGame) -> Unit, onSendToGame: (String) -> Unit = {},
+    initialSourceId: String? = null, initialRecordKey: String? = null,
+    initialNativeIdentity: String? = null, initialRecordName: String? = null) {
     val context = LocalContext.current
     val app = context.applicationContext as TamersLabApplication
     val repository = app.container.linkedGameSaves
@@ -56,7 +61,7 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     var failed by remember { mutableStateOf(false) }
     var vaultFailed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
-    var selectedSourceId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedSourceId by rememberSaveable(initialSourceId) { mutableStateOf(initialSourceId) }
     var choosingSave by remember { mutableStateOf(false) }
     var opening by remember { mutableStateOf(false) }
     var pendingRom by rememberSaveable { mutableStateOf<TransferGame?>(null) }
@@ -101,7 +106,8 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     val sourceId = source?.source?.sourceId
     var containerKey by rememberSaveable(sourceId) { mutableStateOf("ALL") }
     var storyKey by rememberSaveable(sourceId) { mutableStateOf<String?>(null) }
-    var detailKey by remember(sourceId, observation?.contentRevision) { mutableStateOf<String?>(null) }
+    // Only a save switch clears the open card; a background refresh must not close it.
+    var detailKey by remember(sourceId) { mutableStateOf<String?>(null) }
     var resolved by remember(sourceId, observation?.contentRevision) { mutableStateOf(emptyMap<String, CanonicalSpeciesDto>()) }
     var movingRecord by remember { mutableStateOf<ObservedDigimon?>(null) }
     var movingSpecies by remember { mutableStateOf<CanonicalSpeciesDto?>(null) }
@@ -144,6 +150,42 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
         catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { /* An unresolved species is explicit; never guess a nickname. */ }
     }
+    // An Away card links straight to its own record: open that card once the save has been read.
+    var openedInitialRecord by rememberSaveable(initialRecordKey, initialNativeIdentity, initialRecordName) {
+        mutableStateOf(false)
+    }
+    LaunchedEffect(observation, initialRecordKey, initialNativeIdentity, initialRecordName) {
+        if (openedInitialRecord) return@LaunchedEffect
+        val records = observation?.records ?: return@LaunchedEffect
+        val target = initialRecordKey?.let { key -> records.firstOrNull { it.recordKey == key } }
+            ?: initialNativeIdentity?.let { identity -> records.firstOrNull { it.nativeIdentity == identity } }
+            // Last resort when a presence identity predates the current layout spelling: a unique
+            // stored name still lands on the right card instead of doing nothing.
+            ?: initialRecordName?.let { name -> records.filter { it.storedName.equals(name, ignoreCase = true) }.singleOrNull() }
+            ?: return@LaunchedEffect
+        detailKey = target.recordKey
+        openedInitialRecord = true
+    }
+    LaunchedEffect(sourceId, observation?.gameId) {
+        val id = sourceId ?: return@LaunchedEffect
+        val gameId = observation?.gameId ?: return@LaunchedEffect
+        // The Away listing keeps the save this owner last opened for each game.
+        app.container.saveViewFocus.markViewed(gameId, id)
+    }
+    // Warm every record while the list is open: a cached card shows its sprite on first paint
+    // and scroll re-entry never falls back to the placeholder or re-reads the pack.
+    LaunchedEffect(records, resolved, artworkVersion) {
+        if (records.isEmpty() || resolved.isEmpty()) return@LaunchedEffect
+        val species = records.mapNotNull { resolved[it.recordKey] }.distinctBy { it.id }
+        withContext(Dispatchers.IO) {
+            species.forEach { entry ->
+                val assetId = runCatching {
+                    app.container.dotSpriteLibrary.catalogBlocking().bundledVbAssetIds(entry).firstOrNull()
+                }.getOrNull()
+                preloadArenaFrames(context, entry.name, assetId)
+            }
+        }
+    }
     LaunchedEffect(sourceId) {
         val id = sourceId ?: return@LaunchedEffect
         try { app.container.experimentalGameMoves.recover(id) }
@@ -177,18 +219,9 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
             )
         }
         if (!startInStorage && (game == TransferGame.CYBER_SLEUTH || game == TransferGame.TIME_STRANGER)) {
+            // One live PC control only: the badge already reports the pairing and opens setup.
             PcConnectionBadge(onManage = { showPcSync = true },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            val pcSources = gameSources.filter { it.source.documentUri.startsWith("companion://") }
-            TransferWidePlate(
-                title = stringResource(R.string.pc_connect),
-                status = if (pcSources.isNotEmpty()) stringResource(R.string.pc_sync_active)
-                    else stringResource(R.string.pc_sync_connect_hint),
-                onClick = { showPcSync = true },
-                leading = { Text("PC", style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary) },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            )
         }
         when {
             startInStorage -> when {

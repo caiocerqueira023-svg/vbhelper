@@ -60,6 +60,8 @@ private const val LOG_TAG = "VpetWrite"
 internal fun VpetWritePanel(
     coordinator: VpetReadCoordinator,
     modifier: Modifier = Modifier,
+    /** Inspector hand-off: open the panel with this partner already selected. */
+    initialCandidateId: String? = null,
 ) {
     val context = LocalContext.current
     val repository = remember(context) {
@@ -73,10 +75,13 @@ internal fun VpetWritePanel(
     // persisted and must be re-ticked for every partner: switching the selection clears it.
     var acknowledged by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(initialCandidateId) {
         loading = true
         try {
             candidates = withContext(Dispatchers.IO) { repository.writeCandidates() }
+            if (initialCandidateId != null) {
+                selectedId = candidates.firstOrNull { it.individualId == initialCandidateId }?.individualId
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (failure: Exception) {

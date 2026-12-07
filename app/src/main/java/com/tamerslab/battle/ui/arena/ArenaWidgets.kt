@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -37,6 +38,7 @@ import com.tamerslab.components.motionEnabled
 import com.tamerslab.di.TamersLabApplication
 import com.tamerslab.ui.SpritePreviewPolicy
 import com.tamerslab.species.SpeciesCustomizationRepository
+import com.tamerslab.species.SpritePreference
 import com.tamerslab.domain.characters.Sprite
 import com.tamerslab.utils.BitmapData
 import com.tamerslab.utils.createARGBIntArray
@@ -51,6 +53,81 @@ private val bundledArtwork = object : LruCache<String, List<ImageBitmap>>(Sprite
         value.sumOf { it.asAndroidBitmap().allocationByteCount }
 }
 
+/**
+ * Decoded idle frames, kept across list recycling and screen-level prefetch. The workspace asks
+ * for every record up front, so scroll re-entry never shows the placeholder or re-reads the pack.
+ */
+internal object ArenaFrameCache {
+    private val frames = object : LruCache<String, List<ImageBitmap>>(16 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: List<ImageBitmap>): Int =
+            value.sumOf { it.asAndroidBitmap().allocationByteCount }
+    }
+
+    fun key(name: String?, assetId: String?, cardCharacterId: Long?, preference: SpritePreference?): String =
+        "${name.orEmpty()}|${assetId.orEmpty()}|${cardCharacterId ?: ""}|${preference?.name.orEmpty()}"
+
+    fun get(key: String): List<ImageBitmap>? = frames.get(key)
+
+    fun put(key: String, value: List<ImageBitmap>) {
+        if (value.isNotEmpty()) frames.put(key, value)
+    }
+
+    fun remove(key: String) { frames.remove(key) }
+}
+
+/** Load one species' idle frames off the main thread (shared by cards and the screen prefetch). */
+private suspend fun loadArenaFrames(context: android.content.Context, selected: ArenaSpecies): List<ImageBitmap> =
+    withContext(Dispatchers.IO) {
+        try {
+            // Callers may hand an Activity context; artwork resolution and asset reads need the
+            // application one, or the container cast fails and VB fallback art is cached as Dot.
+            val application = context.applicationContext
+            val container = (application as? TamersLabApplication)?.container
+            // Cosmetic priority with mutual fallback; neither source limits gameplay.
+            val resolved = container?.let {
+                com.tamerslab.species.SpeciesAppearanceRepository(
+                    it.db, it.dotSpriteLibrary) { it.spritePreferenceRepository.current }
+                    .resolve(selected.name, selected.assetId)
+            }
+            val frames = when {
+                resolved?.sprite != null -> arenaIdleFrames(resolved.sprite)
+                resolved?.assetId != null -> loadBundledArenaArtwork(application, resolved.assetId)
+                selected.assetId != null -> loadBundledArenaArtwork(application, selected.assetId)
+                else -> selected.cardCharacterId?.let { id ->
+                    (application as TamersLabApplication).container.db.spriteDao().getForCharacter(id)?.let(::arenaIdleFrames)
+                }.orEmpty()
+            }
+            // Shipped frames can miss/corrupt; never leave a resolved species without its Dot art.
+            frames.ifEmpty {
+                val library = container?.dotSpriteLibrary
+                val dot = library?.catalogBlocking()?.resolve(selected.name)
+                    ?.takeIf { it.dotSprites.setIds.isNotEmpty() }?.dotSprites?.defaultSetId
+                if (library == null || dot == null) emptyList()
+                else runCatching { library.sprite(dot) }.getOrNull()?.let(::arenaIdleFrames).orEmpty()
+            }
+        } catch (failure: Exception) {
+            if (failure is CancellationException) throw failure
+            emptyList()
+        }
+    }
+
+/** Prefetch one species while the game list is on screen; a hit later renders without a placeholder. */
+internal suspend fun preloadArenaFrames(context: android.content.Context, name: String, assetId: String? = null,
+    cardCharacterId: Long? = null) {
+    // Never cache a degraded fallback: without the container there is no preference to honour.
+    if ((context.applicationContext as? TamersLabApplication)?.container == null) return
+    val preference = (context.applicationContext as? TamersLabApplication)
+        ?.container?.spritePreferenceRepository?.current
+    val key = ArenaFrameCache.key(name, assetId, cardCharacterId, preference)
+    if (ArenaFrameCache.get(key) != null) return
+    val frames = loadArenaFrames(context, ArenaSpecies(
+        name = name, stage = 0, assetId = assetId, cardCharacterId = cardCharacterId,
+        attribute = BattleAttribute.NONE, specialMoves = emptyList(), vitalStats = null,
+        isCatalogDefinition = true,
+    ))
+    ArenaFrameCache.put(key, frames)
+}
+
 @Composable
 internal fun ArenaSprite(species: ArenaSpecies?, size: Dp = 64.dp, modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
@@ -58,46 +135,28 @@ internal fun ArenaSprite(species: ArenaSpecies?, size: Dp = 64.dp, modifier: Mod
     val application = context as? TamersLabApplication
     val mode by remember(application) {
         application?.container?.spritePreferenceRepository?.preference ?: kotlinx.coroutines.flow.flowOf(null)
-    }.collectAsStateWithLifecycle(initialValue = null)
+    }.collectAsStateWithLifecycle(initialValue = application?.container?.spritePreferenceRepository?.current)
     val appearanceKey = com.tamerslab.species.SpeciesCustomizationRepository.key(species?.name.orEmpty())
     val preferredId by remember(application, appearanceKey) {
         application?.container?.db?.speciesCustomizationDao()?.observeSpriteId(appearanceKey)
             ?: kotlinx.coroutines.flow.flowOf(null)
     }.collectAsStateWithLifecycle(null)
-    val frames by key(species?.name, species?.assetId, species?.cardCharacterId, preferredId, mode) {
-        produceState<List<ImageBitmap>>(emptyList()) {
-            val selected = species ?: return@produceState
-            value = withContext(Dispatchers.IO) {
-                try {
-                    val container = (context as? TamersLabApplication)?.container
-                    // Cosmetic priority with mutual fallback; neither source limits gameplay.
-                    val resolved = container?.let {
-                        com.tamerslab.species.SpeciesAppearanceRepository(
-                            it.db, it.dotSpriteLibrary) { it.spritePreferenceRepository.current }
-                            .resolve(selected.name, selected.assetId)
-                    }
-                    val frames = when {
-                        resolved?.sprite != null -> arenaIdleFrames(resolved.sprite)
-                        resolved?.assetId != null -> loadBundledArenaArtwork(context, resolved.assetId)
-                        selected.assetId != null -> loadBundledArenaArtwork(context, selected.assetId)
-                        else -> selected.cardCharacterId?.let { id ->
-                            (context as TamersLabApplication).container.db.spriteDao().getForCharacter(id)?.let(::arenaIdleFrames)
-                        }.orEmpty()
-                    }
-                    // Shipped frames can miss/corrupt; never leave a resolved species without its Dot art.
-                    frames.ifEmpty {
-                        val library = container?.dotSpriteLibrary
-                        val dot = library?.catalogBlocking()?.resolve(selected.name)
-                            ?.takeIf { it.dotSprites.setIds.isNotEmpty() }?.dotSprites?.defaultSetId
-                        if (library == null || dot == null) emptyList()
-                        else runCatching { library.sprite(dot) }.getOrNull()?.let(::arenaIdleFrames).orEmpty()
-                    }
-                } catch (failure: Exception) {
-                    if (failure is CancellationException) throw failure
-                    emptyList()
-                }
-            }
-        }
+    val frameKey = remember(species?.name, species?.assetId, species?.cardCharacterId, mode) {
+        ArenaFrameCache.key(species?.name, species?.assetId, species?.cardCharacterId, mode)
+    }
+    var seenSpriteChoice by remember(frameKey) { mutableStateOf<Int?>(null) }
+    val frames by produceState(ArenaFrameCache.get(frameKey).orEmpty(), frameKey, preferredId) {
+        val selected = species ?: return@produceState
+        // A genuine sprite-choice change after the first resolution drops the stale artwork;
+        // the first null -> value transition is just the choice arriving, not a change.
+        val previous = seenSpriteChoice
+        if (previous != null && preferredId != null && preferredId != previous) ArenaFrameCache.remove(frameKey)
+        if (preferredId != null) seenSpriteChoice = preferredId
+        val cached = ArenaFrameCache.get(frameKey)
+        if (cached != null) { value = cached; return@produceState }
+        val loaded = loadArenaFrames(context, selected)
+        ArenaFrameCache.put(frameKey, loaded)
+        value = loaded
     }
     var frameIndex by remember(species?.name, species?.assetId, species?.cardCharacterId, preferredId, mode) { mutableIntStateOf(0) }
     val timing = remember(species?.name, species?.assetId, species?.cardCharacterId, preferredId, mode) {
@@ -118,7 +177,11 @@ internal fun ArenaSprite(species: ArenaSpecies?, size: Dp = 64.dp, modifier: Mod
     }
     val image = frames.getOrNull(if (allowMotion) frameIndex else 0)
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        if (image != null) Image(requireNotNull(image), species?.name, Modifier.fillMaxSize(), filterQuality = FilterQuality.None)
+        if (image != null) Image(requireNotNull(image), species?.name, Modifier.fillMaxSize(),
+            // Frames are cropped to their content and differ by a pixel or two; bottom-centering
+            // pins the feet, so the idle swap never bobs the sprite up and down.
+            alignment = Alignment.BottomCenter, contentScale = ContentScale.Fit,
+            filterQuality = FilterQuality.None)
         else Icon(Icons.Outlined.Pets, contentDescription = null, Modifier.size(size * 0.48f),
             tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }

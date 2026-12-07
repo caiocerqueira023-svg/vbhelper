@@ -47,7 +47,7 @@ The app is used on Android with Vital Bracelet-series devices. Core workflows in
   Storage forwards transfer actions here with partner context. Time Stranger transfer
   development is paused while actual DS moves are developed, starting with World DS.
 - NFC and location permissions support watch interaction and real-world encounter features.
-- Card content and device secrets are imported by the user. A credited, offline Dot sprite library is bundled for species appearance selection.
+- Card content and device secrets are imported by the user. A credited, offline Dot sprite library is bundled for species appearance selection, including the Omnipet Digimon Database Digital Monster Color sheets.
 - Database upgrades and representation changes must preserve collection and progress rather than requiring app-data resets. Verification boundaries are recorded in TESTING.md.
 
 ## Brand Commitments

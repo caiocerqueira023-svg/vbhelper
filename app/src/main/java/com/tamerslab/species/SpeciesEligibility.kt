@@ -5,6 +5,8 @@ enum class EligibilityReason {
     USABLE,
     UNKNOWN_SPECIES,
     NOT_A_DIGIMON,
+    /** The individual currently lives inside a linked game save; only transfer may move it. */
+    AWAY,
 }
 
 data class Eligibility(val usable: Boolean, val reason: EligibilityReason)

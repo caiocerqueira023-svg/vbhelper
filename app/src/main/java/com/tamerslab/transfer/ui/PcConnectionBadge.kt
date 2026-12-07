@@ -33,8 +33,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
 /**
- * Small live instrument row: one PC pairing is either reachable on the local network or not.
- * Tapping it opens the pairing/setup dialog instead of hiding management in a disconnected screen.
+ * Small live instrument row: the PC is either paired and reachable on the local network or not.
+ * It always renders, so an unpaired device still has one visible entry point; tapping it opens
+ * the pairing/setup dialog instead of hiding management in a disconnected screen.
  */
 @Composable
 internal fun PcConnectionBadge(onManage: () -> Unit, modifier: Modifier = Modifier) {
@@ -42,6 +43,8 @@ internal fun PcConnectionBadge(onManage: () -> Unit, modifier: Modifier = Modifi
     val app = context.applicationContext as TamersLabApplication
     val lifecycleOwner = LocalLifecycleOwner.current
     var connections by remember { mutableStateOf<List<CompanionConnection>>(emptyList()) }
+    var polled by remember { mutableStateOf(false) }
+    var probeFailed by remember { mutableStateOf(false) }
     var online by remember { mutableStateOf<Boolean?>(null) }
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -51,20 +54,31 @@ internal fun PcConnectionBadge(onManage: () -> Unit, modifier: Modifier = Modifi
                     connections = found
                     online = if (found.isEmpty()) null
                         else app.container.localCompanion.anyReachable(found.map { it.connectionId })
+                    probeFailed = false
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
+                    probeFailed = true
                     online = false
+                } finally {
+                    polled = true
                 }
                 delay(5_000)
             }
         }
     }
-    if (connections.isEmpty()) return
-    val color = when (online) {
-        true -> MaterialTheme.colorScheme.primary
-        false -> MaterialTheme.colorScheme.error
-        null -> MaterialTheme.colorScheme.onSurfaceVariant
+    val paired = connections.isNotEmpty()
+    val state = when {
+        !paired && probeFailed -> ConnectionState.OFFLINE
+        !paired -> if (polled) ConnectionState.UNPAIRED else ConnectionState.CHECKING
+        online == true -> ConnectionState.CONNECTED
+        online == false -> ConnectionState.OFFLINE
+        else -> ConnectionState.CHECKING
+    }
+    val color = when (state) {
+        ConnectionState.CONNECTED -> MaterialTheme.colorScheme.primary
+        ConnectionState.OFFLINE -> MaterialTheme.colorScheme.error
+        ConnectionState.UNPAIRED, ConnectionState.CHECKING -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     Surface(
         onClick = onManage,
@@ -79,21 +93,27 @@ internal fun PcConnectionBadge(onManage: () -> Unit, modifier: Modifier = Modifi
         ) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(color))
             Text(
-                stringResource(when (online) {
-                    true -> R.string.pc_status_connected
-                    false -> R.string.pc_status_offline
-                    null -> R.string.pc_status_checking
+                stringResource(when (state) {
+                    ConnectionState.CONNECTED -> R.string.pc_status_connected
+                    ConnectionState.OFFLINE -> R.string.pc_status_offline
+                    ConnectionState.UNPAIRED -> R.string.pc_status_unpaired
+                    ConnectionState.CHECKING -> R.string.pc_status_checking
                 }),
                 style = MaterialTheme.typography.labelLarge,
                 color = color,
             )
             Text(
-                stringResource(R.string.pc_status_manage),
+                stringResource(if (paired) R.string.pc_status_manage else R.string.pc_status_connect),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
         }
     }
 }
+
+/** The badge's live states; an unpaired device is a distinct, actionable state. */
+private enum class ConnectionState { CONNECTED, OFFLINE, UNPAIRED, CHECKING }

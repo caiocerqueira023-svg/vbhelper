@@ -61,6 +61,23 @@ class PartnerParticipationTest {
         assertThrows(PartnerUnavailableException::class.java) { state.requireOwned(999) }
     }
 
+    @Test fun awayIndividualsAreOnlyAvailableToTransfer() {
+        val state = PartnerParticipationSnapshot.build(catalog,
+            listOf(ParticipationCard(100, "Dukemon")),
+            mapOf(1L to ("knight" to 100L)),
+            mapOf("knight" to 100L), emptyMap(), away = setOf("knight"))
+        assertEquals(EligibilityReason.AWAY, state.owned(1).reason)
+        assertFalse(state.owned(1).usable)
+        assertEquals(EligibilityReason.AWAY, state.individual("knight").reason)
+        assertFalse(state.individual("knight").usable)
+        val owned = assertThrows(PartnerUnavailableException::class.java) { state.requireOwned(1) }
+        assertEquals(EligibilityReason.AWAY, owned.reason)
+        val individual = assertThrows(PartnerUnavailableException::class.java) { state.requireIndividual("knight") }
+        assertEquals(EligibilityReason.AWAY, individual.reason)
+        // An individual stays away across a watch round-trip that changes its local row id.
+        assertThrows(PartnerUnavailableException::class.java) { state.requireOwned(999, "knight", 100) }
+    }
+
     @Test fun cardlessBindingUsesCanonicalIdentityAndLoadedSpeciesAcrossOrigins() {
         val state = PartnerParticipationSnapshot.build(catalog,
             listOf(ParticipationCard(100, "Gallantmon")), emptyMap(), emptyMap(), mapOf("imported" to "digimon.dukemon"))

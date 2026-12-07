@@ -9,7 +9,8 @@ import com.tamerslab.domain.transfer.*
 import kotlinx.coroutines.flow.Flow
 
 /** A Storage row whose individual currently lives inside a linked game save. */
-data class AwayCharacterRow(val characterId: Long, val individualId: String, val sourceId: String)
+data class AwayCharacterRow(val characterId: Long, val individualId: String, val sourceId: String,
+    val gameId: String, val nativeIdentity: String)
 
 @Dao
 interface NativeMaterializationDao {
@@ -40,7 +41,7 @@ interface NativeMaterializationDao {
     suspend fun presence(id: String): GameEndpointPresence?
     @Query("SELECT * FROM GameEndpointPresence WHERE sourceId = :sourceId")
     suspend fun presenceForSource(sourceId: String): List<GameEndpointPresence>
-    @Query("SELECT u.id AS characterId, p.individualId AS individualId, p.sourceId AS sourceId FROM UserCharacter u JOIN GameEndpointPresence p ON p.individualId = u.individualId")
+    @Query("SELECT u.id AS characterId, p.individualId AS individualId, p.sourceId AS sourceId, p.gameId AS gameId, p.nativeIdentity AS nativeIdentity FROM UserCharacter u JOIN GameEndpointPresence p ON p.individualId = u.individualId")
     fun observeAwayCharacters(): Flow<List<AwayCharacterRow>>
     @Upsert suspend fun savePresence(presence: GameEndpointPresence)
     @Query("DELETE FROM GameEndpointPresence WHERE individualId = :id")

@@ -31,6 +31,10 @@ class NdsStorySpeciesTables(
     fun canonicalId(gameId: String, formatProfile: String, codecVersion: Int, speciesId: Long,
         catalog: CanonicalSpeciesCatalog): String? {
         val table = resolve(gameId, formatProfile, codecVersion) ?: return null
+        // Story tables use the 2006 Falcomon/Yatagaramon designs and Time Stranger's Bond forms;
+        // resolve those by the game's native id before the globally ambiguous display name.
+        StorySpeciesForms.overrideId(speciesId)?.let { return it }
+        StorySpeciesForms.overrideName(table.name(speciesId))?.let { return it }
         if (table is Ds2SpeciesTable) return table.canonicalId(speciesId, catalog)
         if (table is LeSpeciesTable) return table.canonicalId(speciesId, catalog)
         if (table is TimeStrangerSpeciesTable) return table.canonicalId(speciesId, catalog)

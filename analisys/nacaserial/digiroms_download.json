@@ -1,0 +1,3198 @@
+﻿[
+    {
+        "name": "Scan DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "PenC dummy DigiROM",
+                "type": "rom",
+                "contents": "C2-47444470001100000002000A00038BD4"
+            },
+            {
+                "name": "DMC dummy DigiROM",
+                "type": "rom",
+                "contents": "C2-47444C4300010000001100FA00019494"
+            },
+            {
+                "name": "DMOG dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-FC03"
+            },
+            {
+                "name": "PenOG dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-211F-000F-080F"
+            },
+            {
+                "name": "DM20 SINGLE dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-0101-0101-000E-008E-05AE-01EE-000E-000E-000E"
+            },
+            {
+                "name": "DM20 TAG dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-0101-0101-020E-008E-05AE-01EE-008E-05AE-01EE"
+            },
+            {
+                "name": "Pen20 SINGLE dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-800E-003E-000E-000E-000E-000E-000E-000E-000E"
+            },
+            {
+                "name": "Pen20 TAG dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-820E-003E-000E-000E-000E-003E-000E-000E-000E"
+            },
+            {
+                "name": "DM20/Pen20 Copymon dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-0101-0101-030E-008E-05AE-01EE-000E-000E-000E"
+            },
+            {
+                "name": "DMX/PenZ dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-007E-007E-041E-141E-004E"
+            },
+            {
+                "name": "PenX/Mini dummy DigiROM",
+                "type": "rom",
+                "contents": "X2-0009-0009-0009"
+            },
+            {
+                "name": "US/SEA dummy DigiROM",
+                "type": "rom",
+                "contents": "V1-0003-0200-FCC2-FFFF-FF00"
+            },
+            {
+                "name": "PenZ jogress dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-04^0E-478E"
+            },
+            {
+                "name": "PenX jogress dummy DigiROM",
+                "type": "rom",
+                "contents": "X2-0D29"
+            },
+            {
+                "name": "PenOG jogress dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-146F"
+            },
+            {
+                "name": "Pen20 jogress dummy DigiROM",
+                "type": "rom",
+                "contents": "V2-150E-034E"
+            }
+        ]
+    },
+    {
+        "name": "DM20 Copymon DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Jogress Cres Garurumon into Omegamon Alter-S (Connect A)",
+                "type": "rom",
+                "contents": "V1-0C02-1207-810E-03AE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Blitz Greymon into Omegamon Alter-S (Connect B)",
+                "type": "rom",
+                "contents": "V1-1203-0107-811E-07DE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Mugendramon into Rust Tyranomon (Connect C)",
+                "type": "rom",
+                "contents": "V1-0501-0907-812E-0F8E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Aegisdramon into Rust Tyranomon (Connect D)",
+                "type": "rom",
+                "contents": "V1-150D-0507-813E-13AE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Breakdramon into Examon (Connect E)",
+                "type": "rom",
+                "contents": "V1-0C13-1901-814E-17CE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Slayerdramon into Examon (Connect E)",
+                "type": "rom",
+                "contents": "V1-1202-0105-814E-18AE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Dianamon into Grace Novamon (Connect C)",
+                "type": "rom",
+                "contents": "V1-1001-0C0F-812E-1A0E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Apollomon into Grace Novamon (Connect D)",
+                "type": "rom",
+                "contents": "V1-0904-0E01-813E-1B1E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress Metal Garurumon into Omegamon (Connect A)",
+                "type": "rom",
+                "contents": "V1-0117-1207-810E-1C0E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Jogress War Greymon into Omegamon (Connect B)",
+                "type": "rom",
+                "contents": "V1-050D-0107-811E-1D1E-000E-000E-000E-000E-000E-@000E"
+            }
+        ]
+    },
+    {
+        "name": "Pen20 DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Vaccine Adult Copymon for Jogressing",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-078E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Data Adult Copymon for Jogressing",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-0DDE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Virus Adult Copymon for Jogressing",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-242E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Vaccine Perfect Copymon for Jogressing",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-1BCE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Data Perfect Copymon for Jogressing",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-155E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Virus Perfect Copymon for Jogressing",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-04AE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Metal Garurumon into Omegamon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-1C0E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing War Greymon into Omegamon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-1C5E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Belphemon into Ogudomon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-112E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Demon into Ogudomon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-22AE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Piemon into Voltobautamon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-0FEE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Vamdemon Piedmon into Voltobautamon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-116E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Bryweludramon into Ragnalordmon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-28CE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Durandamon into Ragnalordmon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-311E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Alphamon into Alphamon: Ouryuken",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-358E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Ouryumon into Alphamon: Ouryuken",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-388E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Lotusmon into Rafflesimon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-171E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Rosemon into Rafflesimon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-36DE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Lady Devimon into Mastemon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-04CE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Angewomon into Mastemon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-106E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Darkdramon into Chaosmon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-298E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Bancho Leomon into Chaosmon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-2CAE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Breakdramon into Examon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-2C0E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Slayerdramon into Examon",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-2C6E-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Imperialdramon into Imperialdramon: Paladin Mode",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-38CE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Copymon for Jogressing Omegamon into Imperialdramon: Paladin Mode",
+                "type": "rom",
+                "contents": "V1-0101-0101-816E-39FE-000E-000E-000E-000E-000E-@000E"
+            },
+            {
+                "name": "Evolve Jesmon into Jesmon X (Battle Pendulum Ver. 20)",
+                "type": "rom",
+                "contents": "V1-006E-388E-000E-000E-000E-000E-000E-000E-000E-@CF0E"
+            },
+            {
+                "name": "Unlock the Lala Digitama on Dukemon Color / Beelzebumon Color (Battle Pendulum Ver. 20)",
+                "type": "rom",
+                "contents": "V1-006E-2D4E-000E-000E-000E-000E-000E-000E-000E-@CF0E"
+            },
+            {
+                "name": "Unlock the Lala Digitama on Silver Black / Silver Blue (Battle Pendulum Ver. 20)",
+                "type": "rom",
+                "contents": "V1-008E-2A8E-000E-000E-000E-000E-000E-000E-000E-@CF0E"
+            }
+        ]
+    },
+    {
+        "name": "PenOG DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Punching bag",
+                "type": "rom",
+                "contents": "V1-503F-000F-080F-@BDFF"
+            },
+            {
+                "name": "Guaranteed loss",
+                "type": "rom",
+                "contents": "V1-503F-01FF-09FF-@BDFF"
+            },
+            {
+                "name": "Jogress with Vaccine Adult 1 (Ikkakumon)",
+                "type": "rom",
+                "contents": "V2-146F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Vaccine Adult 2 (Leomon)",
+                "type": "rom",
+                "contents": "V2-547F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Data Adult 1 (Tankmon)",
+                "type": "rom",
+                "contents": "V2-448F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Data Adult 2 (Wizardmon)",
+                "type": "rom",
+                "contents": "V2-249F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Virus Adult 1 (Kuwaagamon)",
+                "type": "rom",
+                "contents": "V2-04AF-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Virus Adult 2 (Vegimon)",
+                "type": "rom",
+                "contents": "V2-34BF-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Vaccine Perfect 1 (Ikkakumon)",
+                "type": "rom",
+                "contents": "V2-14CF-@D^0^0F"
+            },
+            {
+                "name": "Jogrress with Vaccine Perfect 2 (Garudamon)",
+                "type": "rom",
+                "contents": "V2-34DF-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Data Perfect 1 (Skull Meramon)",
+                "type": "rom",
+                "contents": "V2-24EF-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Data Perfect 2 (Big Mamemon)",
+                "type": "rom",
+                "contents": "V2-44FF-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Virus Perfect 1 (On Ver. ZERO)",
+                "type": "rom",
+                "contents": "V2-050F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Virus Perfect 1 (On Ver. 1-5)",
+                "type": "rom",
+                "contents": "V2-550F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Virus Perfect 2 (On Ver. ZERO)",
+                "type": "rom",
+                "contents": "V2-051F-@D^0^0F"
+            },
+            {
+                "name": "Jogress with Virus Perfect 2 (On Ver. 1-5)",
+                "type": "rom",
+                "contents": "V2-551F-@D^0^0F"
+            },
+            {
+                "name": "Jogress VBu War Greymon into Omegamon",
+                "type": "rom",
+                "contents": "V2-553F-@D^0^0F"
+            },
+            {
+                "name": "Jogress VBu Metal Garurumon into Omegamon",
+                "type": "rom",
+                "contents": "V2-552F-@D^0^0F"
+            }
+        ]
+    },
+    {
+        "name": "DMOG DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Punching bag",
+                "type": "rom",
+                "contents": "V1-FC03-FD02"
+            },
+            {
+                "name": "Guaranteed loss",
+                "type": "rom",
+                "contents": "V1-FC03-FE01"
+            }
+        ]
+    },
+    {
+        "name": "DMC DigiROMs / PenC Backgrounds",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Punching bag",
+                "type": "rom",
+                "contents": "C1-47444C4300000000001100FA00019493-47444C43000200100000000000009399"
+            },
+            {
+                "name": "Guaranteed loss",
+                "type": "rom",
+                "contents": "C1-47444C4300000000001100FA00019493-47444C4300020010000100000000939A"
+            },
+            {
+                "name": "Unlock Grasslands Background",
+                "type": "rom",
+                "contents": "C1-47444C4300000000000B007300019406-47444C4300020002000000000000938B"
+            },
+            {
+                "name": "Unlock Desert Background",
+                "type": "rom",
+                "contents": "C1-47444C4300000001000C007300019408-47444C4300020002000000000000938B"
+            },
+            {
+                "name": "Unlock Forest Background",
+                "type": "rom",
+                "contents": "C1-47444C4300000002000B007300019408-47444C4300020002000000000000938B"
+            },
+            {
+                "name": "Unlock Mountains Background",
+                "type": "rom",
+                "contents": "C1-47444C4300000003000B007300019409-47444C4300020002000000000000938B"
+            },
+            {
+                "name": "Unlock Beach Background",
+                "type": "rom",
+                "contents": "C1-47444C4300000004000B00730001940A-47444C4300020002000000000000938B"
+            },
+            {
+                "name": "Jogress Cres Garurumon into Omegamon Alter-S",
+                "type": "rom",
+                "contents": "C1-47444C4300000000000E00AA00019440-47444C430002003000000000000093B9"
+            },
+            {
+                "name": "Jogress Blitz Greymon into Omegamon Alter-S",
+                "type": "rom",
+                "contents": "C1-47444C4300000001000F00730001940B-47444C4300020002000000000000938B"
+            },
+            {
+                "name": "Jogress Mugendramon into Milleniummon",
+                "type": "rom",
+                "contents": "C1-47444C4300000002000E00730002940C-47444C4300020011000000000000939A"
+            },
+            {
+                "name": "Jogress Chimairamon into Milleniummon",
+                "type": "rom",
+                "contents": "C1-47444C4300000004000E00AA00019444-47444C430002001E00000000000093A7"
+            },
+            {
+                "name": "Jogress Bancho Leomon into Chaosmon",
+                "type": "rom",
+                "contents": "C1-47444C4300000003000E00AA00019443-47444C430002006900000000000093F2"
+            },
+            {
+                "name": "Jogress Darkdramon into Chaosmon",
+                "type": "rom",
+                "contents": "C1-47444C4300000002001100B400039451-47444C4300020006000000000000938F"
+            },
+            {
+                "name": "Jogress Darkdramon into Chaosdramon",
+                "type": "rom",
+                "contents": "C1-47444C4300000004000E00AA00019444-47444C430002001E00000000000093A7"
+            },
+            {
+                "name": "Jogress Mugendramon into Chaosdramon",
+                "type": "rom",
+                "contents": "C1-47444C4300000003000E00AA00019443-47444C430002006900000000000093F2"
+            }
+        ]
+    },
+    {
+        "name": "PenC Battle DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Unlock Lakeside Background",
+                "type": "rom",
+                "contents": "C1-47444470001000000002001400038BDD-47444470001200390000000000028C01"
+            },
+            {
+                "name": "Unlock Underwater Background",
+                "type": "rom",
+                "contents": "C1-47444470001000010002001400038BDE-47444470001200390000000000028C01"
+            },
+            {
+                "name": "Unlock Castle Background",
+                "type": "rom",
+                "contents": "C1-47444470001000020002001400038BDF-47444470001200390000000000028C01"
+            },
+            {
+                "name": "Unlock Flower Field Background",
+                "type": "rom",
+                "contents": "C1-47444470001000030002001400038BE0-47444470001200390000000000028C01"
+            },
+            {
+                "name": "Unlock Factories Background",
+                "type": "rom",
+                "contents": "C1-47444470001000040002001400038BE1-47444470001200390000000000028C01"
+            },
+            {
+                "name": "Unlock Sky Background",
+                "type": "rom",
+                "contents": "C1-47444470001000050002001400038BE2-47444470001200390000000000028C01"
+            }
+        ]
+    },
+    {
+        "name": "PenC Jogress DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Jogress with Vaccine Adult",
+                "type": "rom",
+                "contents": "C1-47444470001400020006000300038BD6"
+            },
+            {
+                "name": "Jogress with Data Adult",
+                "type": "rom",
+                "contents": "C1-47444470001400020008000200038BD7"
+            },
+            {
+                "name": "Jogress with Virus Adult",
+                "type": "rom",
+                "contents": "C1-47444470001400010009000100038BD6"
+            },
+            {
+                "name": "Jogress with Vaccine Perfect",
+                "type": "rom",
+                "contents": "C1-4744447000140001000D000300048BDD"
+            },
+            {
+                "name": "Jogress with Data Perfect",
+                "type": "rom",
+                "contents": "C1-4744447000140000000E000200048BDC"
+            },
+            {
+                "name": "Jogress with Virus Perfect",
+                "type": "rom",
+                "contents": "C1-47444470001400000011000100048BDE"
+            },
+            {
+                "name": "Jogress Lady Devimon into Mastemon",
+                "type": "rom",
+                "contents": "C1-47444470001400000012000300048BE1"
+            },
+            {
+                "name": "Jogress Angewomon into Mastemon",
+                "type": "rom",
+                "contents": "C1-47444470001400020012000100048BE1"
+            },
+            {
+                "name": "Jogress Eldoradimon into Tlalocmon",
+                "type": "rom",
+                "contents": "C1-47444470001400000014000200058BE3"
+            },
+            {
+                "name": "Jogress Saber Leomon into Tlalocmon",
+                "type": "rom",
+                "contents": "C1-47444470001400000018000200058BE7"
+            },
+            {
+                "name": "Jogress Metal Etemon into Tlalocmon",
+                "type": "rom",
+                "contents": "C1-47444470001400000018000200058BE7"
+            },
+            {
+                "name": "Jogress Houomon into Mitamamon",
+                "type": "rom",
+                "contents": "C1-47444470001400010013000300058BE4"
+            },
+            {
+                "name": "Jogress Marin Angemon into Mitamamon",
+                "type": "rom",
+                "contents": "C1-47444470001400030013000300058BE6"
+            },
+            {
+                "name": "Jogress Plesiomon into Aegisdramon",
+                "type": "rom",
+                "contents": "C1-47444470001400010014000200058BE4"
+            },
+            {
+                "name": "Jogress Metal Seadramon into Aegisdramon",
+                "type": "rom",
+                "contents": "C1-47444470001400010016000200058BE6"
+            },
+            {
+                "name": "Jogress Piemon into Voltobautamon",
+                "type": "rom",
+                "contents": "C1-47444470001400020010000100048BDF"
+            },
+            {
+                "name": "Jogress Vamdemon into Voltobautamon",
+                "type": "rom",
+                "contents": "C1-47444470001400020016000100058BE6"
+            },
+            {
+                "name": "Jogress Pinochimon into Cernumon",
+                "type": "rom",
+                "contents": "C1-47444470001400030014000200058BE6-47444470001600030014000200058BE8"
+            },
+            {
+                "name": "Jogress Hydramon into Cernumon",
+                "type": "rom",
+                "contents": "C1-47444470001400030014000200058BE6-47444470001600030014000200058BE8"
+            },
+            {
+                "name": "Jogress Griffomon into Cernumon",
+                "type": "rom",
+                "contents": "C1-47444470001400030019000100058BEA-47444470001600030019000100058BEC"
+            },
+            {
+                "name": "Jogress Mugendramon into Chaosdramon",
+                "type": "rom",
+                "contents": "C1-47444470001400040017000300058BEB-47444470001600040017000300058BED"
+            },
+            {
+                "name": "Jogress Hi Andromon into Chaosdramon",
+                "type": "rom",
+                "contents": "C1-47444470001400040015000100058BE7-47444470001600040015000100058BE9"
+            },
+            {
+                "name": "Jogress War Greymon into Omegamon",
+                "type": "rom",
+                "contents": "C1-47444470001400040014000200058BE7-47444470001600040014000200058BE9"
+            },
+            {
+                "name": "Jogress Metal Garurumon into Omegamon",
+                "type": "rom",
+                "contents": "C1-47444470001400050011000300058BE6-47444470001600050011000300058BE8"
+            },
+            {
+                "name": "Jogress Arcturusmon into Proximamon",
+                "type": "rom",
+                "contents": "C1-4744447000140005001E000300058BF3-4744447000160005001E000300058BF5"
+            },
+            {
+                "name": "Jogress Siriusmon into Proximamon",
+                "type": "rom",
+                "contents": "C1-4744447000140005001F000100058BF2-4744447000160005001F000100058BF4"
+            }
+        ]
+    },
+    {
+        "name": "PenC Jogress DigiROMs (Saiyu Warriors/Toho Braves)",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Credits to humulos for the DigiROMs",
+                "type": "rom",
+                "contents": "i personally dislike the taste of hummus, sorry"
+            },
+            {
+                "name": "(UNTESTED) Jogress Sagomon or Cho-Hakkaimon into Seiten Gokuwmon",
+                "type": "rom",
+                "contents": "C1-47444470001400060012000100048BE5-47444470001600060012000100048BE7"
+            },
+            {
+                "name": "(UNTESTED) Jogress Gokuwmon or Cho-Hakkaimon into Seiten Gokuwmon",
+                "type": "rom",
+                "contents": "C1-47444470001400060014000100048BE7-47444470001600060014000100048BE9"
+            },
+            {
+                "name": "(UNTESTED) Jogress Nezhamon or Takutoumon into Shakamon",
+                "type": "rom",
+                "contents": "C1-47444470001400060016000300058BEC-47444470001600060016000300058BEE"
+            },
+            {
+                "name": "(UNTESTED) Jogress Erlangmon or Takutoumon into Shakamon",
+                "type": "rom",
+                "contents": "C1-47444470001400060019000200058BEE-47444470001600060019000200058BF0"
+            },
+            {
+                "name": "Jogress Tengumon into Enmamon",
+                "type": "rom",
+                "contents": "C1-4744447000140006001A000100058BEE-4744447000160006001A000100058BF0"
+            },
+            {
+                "name": "(UNTESTED) Jogress Darumamon into Amaterasu",
+                "type": "rom",
+                "contents": "C1-4744447000140007000E000300048BE4-4744447000160007000E000300048BE6"
+            },
+            {
+                "name": "(UNTESTED) Jogress Shishimamon into Amaterasu",
+                "type": "rom",
+                "contents": "C1-47444470001400070014000300048BEA-47444470001600070014000300048BEC"
+            },
+            {
+                "name": "Jogress Amaterasumon or Ryugumon into Enmamon",
+                "type": "rom",
+                "contents": "C1-47444470001400070018000200058BEE-47444470001600070018000200058BF0"
+            },
+            {
+                "name": "Jogress Amaterasumon or Kaguyamon into Enmamon",
+                "type": "rom",
+                "contents": "C1-47444470001400070019000200058BEF-47444470001600070019000200058BF1"
+            },
+            {
+                "name": "(UNTESTED) Jogress Seiten Gokuwmon into Shakamon",
+                "type": "rom",
+                "contents": "C1-4744447000140007001B000100058BF0-4744447000160007001B000100058BF2"
+            }
+        ]
+    },
+    {
+        "name": "DMX DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Connection to DMXA",
+                "type": "rom",
+                "contents": "V1-800E-218E-483E-142E-010E-@800E"
+            },
+            {
+                "name": "Connection to DMXB",
+                "type": "rom",
+                "contents": "V1-801E-20DE-943E-143E-010E-@800E"
+            },
+            {
+                "name": "Connection to DMXC",
+                "type": "rom",
+                "contents": "V1-802E-20AE-003E-143E-016E-@800E"
+            },
+            {
+                "name": "Connection to DMXD",
+                "type": "rom",
+                "contents": "V1-803E-21EE-025E-14FE-016E-@800E"
+            },
+            {
+                "name": "Connection to DMXE",
+                "type": "rom",
+                "contents": "V1-804E-218E-952E-143E-014E-@800E"
+            },
+            {
+                "name": "Connection to DMXF",
+                "type": "rom",
+                "contents": "V1-805E-225E-592E-143E-014E-@800E"
+            },
+            {
+                "name": "Jogress Jesmon X into Jesmon GX",
+                "type": "rom",
+                "contents": "V1-804E-AF5E-122E-28AE-0D0E-@800E"
+            },
+            {
+                "name": "Jogress Gankoomon X into Jesmon GX",
+                "type": "rom",
+                "contents": "V1-804E-AF5E-122E-28AE-0D0E-@800E"
+            }
+        ]
+    },
+    {
+        "name": "PenZ Battle DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Connection to Nature Spirits Z",
+                "type": "rom",
+                "contents": "V1-836E-212E-288E-182E-018E-@800E"
+            },
+            {
+                "name": "Connection to Deep Savers Z",
+                "type": "rom",
+                "contents": "V1-837E-279E-BCEE-14BE-00EE-@800E"
+            },
+            {
+                "name": "Connection to Nightmare Soldiers Z",
+                "type": "rom",
+                "contents": "V1-838E-2D9E-45BE-156E-00EE-@800E"
+            },
+            {
+                "name": "Connection to Wind Guardians Z",
+                "type": "rom",
+                "contents": "V1-839E-2D9E-45BE-156E-00EE-@800E"
+            },
+            {
+                "name": "Connection to Metal Empire Z",
+                "type": "rom",
+                "contents": "V1-83AE-2D9E-45BE-156E-00EE-@800E"
+            },
+            {
+                "name": "Connection to Virus Busters Z",
+                "type": "rom",
+                "contents": "V1-83BE-2D9E-45BE-156E-00EE-@800E"
+            }
+        ]
+    },
+    {
+        "name": "PenZ Jogress DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Jogress with Vaccine Adult",
+                "type": "rom",
+                "contents": "V2-04^0E-478E-@E00E"
+            },
+            {
+                "name": "Jogress with Data Adult",
+                "type": "rom",
+                "contents": "V2-04^0E-4E9E-@E00E"
+            },
+            {
+                "name": "Jogress with Virus Adult",
+                "type": "rom",
+                "contents": "V2-04^0E-4EEE-@E00E"
+            },
+            {
+                "name": "Jogress with Free Adult",
+                "type": "rom",
+                "contents": "V2-04^0E-57BE-@E00E"
+            },
+            {
+                "name": "Jogress with Vaccine Perfect",
+                "type": "rom",
+                "contents": "V2-04^0E-6A0E-@E00E"
+            },
+            {
+                "name": "Jogress with Data Perfect",
+                "type": "rom",
+                "contents": "V2-04^0E-63DE-@E00E"
+            },
+            {
+                "name": "Jogress with Virus Perfect",
+                "type": "rom",
+                "contents": "V2-04^0E-63AE-@E00E"
+            },
+            {
+                "name": "Jogress with Free Perfect",
+                "type": "rom",
+                "contents": "V2-04^0E-77BE-@E00E"
+            },
+            {
+                "name": "Jogress Aquilamon into Silphymon / ????",
+                "type": "rom",
+                "contents": "V2-2C6E-430E-@E00E"
+            },
+            {
+                "name": "Jogress Tailmon into Silphymon / Angewomon",
+                "type": "rom",
+                "contents": "V2-2C9E-433E-@E00E"
+            },
+            {
+                "name": "Jogress Angemon into Shakkoumon / Holy Angemon",
+                "type": "rom",
+                "contents": "V2-2C7E-49FE-@E00E"
+            },
+            {
+                "name": "Jogress Ankylomon into Shakkoumon / Marin Chimairamon",
+                "type": "rom",
+                "contents": "V2-2CBE-4F8E-@E00E"
+            },
+            {
+                "name": "Jogress XV-mon into Paildramon / Dinobeemon",
+                "type": "rom",
+                "contents": "V2-2C8E-503E-@E00E"
+            },
+            {
+                "name": "Jogress Stingmon into Paildramon / Dinobeemon",
+                "type": "rom",
+                "contents": "V2-2CAE-494E-@E00E"
+            },
+            {
+                "name": "Jogress War Greymon into Omegamon",
+                "type": "rom",
+                "contents": "V2-049E-985E-@E00E"
+            },
+            {
+                "name": "Jogress Metal Garurumon into Omegamon",
+                "type": "rom",
+                "contents": "V2-047E-984E-@E00E"
+            },
+            {
+                "name": "Jogress Kaiser Greymon into Susanoomon",
+                "type": "rom",
+                "contents": "V2-049E-98BE-@E00E"
+            },
+            {
+                "name": "Jogress Magna Garurumon into Susanoomon",
+                "type": "rom",
+                "contents": "V2-047E-98BE-@E00E"
+            },
+            {
+                "name": "Jogress Imperialdramon: Fighter Mode into Imperialdramon: Paladin Mode",
+                "type": "rom",
+                "contents": "V2-04^0E-B44E-@E00E"
+            },
+            {
+                "name": "Jogress Omegamon into Imperialdramon: Paladin Mode",
+                "type": "rom",
+                "contents": "V2-048E-963E-@E00E"
+
+            }
+        ]
+    },
+    {
+        "name": "PenX/Digimon Mini Battle DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Punching bag",
+                "type": "rom",
+                "contents": "X1-0159-4379-0009-C009"
+            },
+            {
+                "name": "Guaranteed loss",
+                "type": "rom",
+                "contents": "X1-0159-4379-0009-C1F9"
+            },
+            {
+                "name": "Toy wins against Okuwamon X (For Accel)",
+                "type": "rom",
+                "contents": "X1-0249-E589-0009-F009"
+            },
+            {
+                "name": "Battle with Digimon Mini (Egg on Ultimate Accel and items in iC)",
+                "type": "rom",
+                "contents": "X1-0099-1869-7AF9-@4009"
+            }
+        ]
+    },
+    {
+        "name": "PenX Trade DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Get Meat-M",
+                "type": "rom",
+                "contents": "X2-0429-A009"
+            },
+            {
+                "name": "Get Meat-L",
+                "type": "rom",
+                "contents": "X2-0439-9009"
+            },
+            {
+                "name": "Get Protein+",
+                "type": "rom",
+                "contents": "X2-0449-8009"
+            },
+            {
+                "name": "Get Str-Max",
+                "type": "rom",
+                "contents": "X2-0459-7009"
+            },
+            {
+                "name": "Get Aqua Orb",
+                "type": "rom",
+                "contents": "X2-0469-6009"
+            },
+            {
+                "name": "Get Metal Rise",
+                "type": "rom",
+                "contents": "X2-0479-5009"
+            },
+            {
+                "name": "Get Sky Wing",
+                "type": "rom",
+                "contents": "X2-0489-4009"
+            },
+            {
+                "name": "Get Zombie Meat",
+                "type": "rom",
+                "contents": "X2-0499-3009"
+            },
+            {
+                "name": "Get Forest Leaf",
+                "type": "rom",
+                "contents": "X2-04A9-2009"
+            },
+            {
+                "name": "Get D-Poison",
+                "type": "rom",
+                "contents": "X2-04B9-1009"
+            },
+            {
+                "name": "Get Cho-Energy",
+                "type": "rom",
+                "contents": "X2-04C9-0009"
+            },
+            {
+                "name": "Get Master Tag",
+                "type": "rom",
+                "contents": "X2-04D9-F009"
+            },
+            {
+                "name": "Get Evo-5",
+                "type": "rom",
+                "contents": "X2-04E9-E009"
+            },
+            {
+                "name": "Get Level Reverse",
+                "type": "rom",
+                "contents": "X2-04F9-D009"
+            }
+        ]
+    },
+    {
+        "name": "PenX 1.x Jogress DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Dorugamon -> Doruguremon",
+                "type": "rom",
+                "contents": "X2-0D29-8189"
+            },
+            {
+                "name": "Greymon X -> Doruguremon",
+                "type": "rom",
+                "contents": "X2-0C99-2189"
+            },
+            {
+                "name": "DeathXDorugamon (1.5) Raptordramon -> MegaSeadramon X",
+                "type": "rom",
+                "contents": "X2-0CF9-3209"
+            },
+            {
+                "name": "Seadramon X -> MegaSeadramon X",
+                "type": "rom",
+                "contents": "X2-0CC9-6209"
+            },
+            {
+                "name": "Okuwamon X -> Dorugoramon",
+                "type": "rom",
+                "contents": "X2-0D89-2279"
+            },
+            {
+                "name": "Doruguremon -> Dorugoramon",
+                "type": "rom",
+                "contents": "X2-0E49-5279"
+            },
+            {
+                "name": "DeathXDoruguremon -> DeathXDorugoramon",
+                "type": "rom",
+                "contents": "X2-0DE9-92A9"
+            },
+            {
+                "name": "Grademon -> Alphamon",
+                "type": "rom",
+                "contents": "X2-0DE9-92A9"
+            },
+            {
+                "name": "Okuwamon X -> GrandisKuwagamon",
+                "type": "rom",
+                "contents": "X2-1E49-7339"
+            },
+            {
+                "name": " Alphamon/DeathXDorugoramon -> Omegamon X",
+                "type": "rom",
+                "contents": "X2-1EA9-D379"
+            }
+        ]
+    },
+    {
+        "name": "PenX 2.0 Jogress DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Growmon X -> Hisyaryumon",
+                "type": "rom",
+                "contents": "X2-1C99-F1A9"
+            },
+            {
+                "name": "Ginryumon -> Hisyaryumon",
+                "type": "rom",
+                "contents": "X2-1D29-51A9"
+            },
+            {
+                "name": "SkullBaluchimon -> DinoTigemon",
+                "type": "rom",
+                "contents": "X2-1DE9-62C9"
+            },
+            {
+                "name": "MameTyramon -> DinoTigemon",
+                "type": "rom",
+                "contents": "X2-1DB9-92C9"
+            },
+            {
+                "name": "Triceramon X -> UltimateBrachimon",
+                "type": "rom",
+                "contents": "X2-0E49-8339"
+            },
+            {
+                "name": "Hisyaryumon -> Ouryumon",
+                "type": "rom",
+                "contents": "X2-1E49-7339"
+            },
+            {
+                "name": "DinoTigemon -> Dukemon X",
+                "type": "rom",
+                "contents": "X2-0EA9-E379"
+            }
+        ]
+    },
+    {
+        "name": "PenX 3.0 Jogress DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Raptordramon -> Grademon",
+                "type": "rom",
+                "contents": "X2-2D29-41A9"
+            },
+            {
+                "name": "Waspmon -> Grademon",
+                "type": "rom",
+                "contents": "X2-2CC9-B1A9"
+            },
+            {
+                "name": "Ginryumon ->Hisyaryumon",
+                "type": "rom",
+                "contents": "X2-2D59-E1D9"
+            },
+            {
+                "name": "Omekamon -> Hisyaryumon",
+                "type": "rom",
+                "contents": "X2-2CF9-51D9"
+            },
+            {
+                "name": "Cannonbeemon -> TigerVespamon",
+                "type": "rom",
+                "contents": "X2-2DB9-82C9"
+            },
+            {
+                "name": "Hisyaryumon -> TigerVespamon",
+                "type": "rom",
+                "contents": "X2-2DE9-72A9"
+            },
+            {
+                "name": "Alphamon -> TigerVespamon",
+                "type": "rom",
+                "contents": "X2-1E49-7339"
+            },
+            {
+                "name": "Alphamon -> Alphamon: Ouryuken (need to feed 3+ Master tag and 1+ XX to Alphamon first)",
+                "type": "rom",
+                "contents": "X2-2E79-6309"
+            },
+            {
+                "name": "Ouryumon -> Alphamon: Ouryuken (need to feed 3+ Master tag and 1+ XX to Ouryumon first)",
+                "type": "rom",
+                "contents": "X2-2E49-9309"
+            }
+        ]
+    },
+    {
+        "name": "Pendulum Cycle Jogress",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Garurumon (Vaccine)",
+                "type": "rom",
+                "contents": "V2-6231-7070"
+            },
+            {
+                "name": "Meramon (Data)",
+                "type": "rom",
+                "contents": "V2-9261-9081"
+            },
+            {
+                "name": "Devimon (Virus)",
+                "type": "rom",
+                "contents": "V2-7241-C0A2"
+            }
+        ]
+    },
+    {
+        "name": "Pendulum Progress Battle",
+        "type": "folder",
+        "contents": [
+            {
+                "contents": "V1-9841-2201-8001-3A01-2001",
+                "type": "rom",
+                "name": "Real toy wins (against Terriermon)"
+            },
+            {
+                "contents": "V1-8921-AFB1-8001-3A01-4001",
+                "type": "rom",
+                "name": "Real toy wins (against WarGreymon): to evolve MetalGarurumon X -> Omegamon"
+            },
+            {
+                "contents": "V1-A971-6FF1-8001-3BF1-D001",
+                "type": "rom",
+                "name": "Real toy loses (against Omegamon)"
+            }
+        ]
+    },
+    {
+        "name": "Pendulum Progress Jogress",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "XV-Mon -> Megadramon (For Tyranomon -> Paildramon, Angemon -> Angewomon, Dobermon -> Mihiramon)",
+                "type": "rom",
+                "contents": "V2-81A1-EA51"
+            },
+            {
+                "name": "Tyranomon -> Paildramon (For XV-Mon -> Megadramon, Witchmon -> Andiramon, Aquilamon -> Cerberumon X)",
+                "type": "rom",
+                "contents": "V2-81B1-1A11"
+            },
+            {
+                "name": "MetalGreymon -> Megidramon (For MegaloGrowmon -> Imperialdramon, Bastemon -> Seraphimon, WereGarurumon -> Qinglongmon)",
+                "type": "rom",
+                "contents": "V2-8211-BBF1"
+            },
+            {
+                "name": "MegaloGrowmon -> Imperialdramon (For MetalGreymon -> Megidramon, HolyAngemon -> Cherubimon, GrappLeomon -> Baihumon)",
+                "type": "rom",
+                "contents": "V2-8251-EB81"
+            },
+            {
+                "name": "Stingmon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-01A1-AA1F"
+            },
+            {
+                "name": "Airdramon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-01B1-5A5F"
+            },
+            {
+                "name": "Angemon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-91A1-1A11"
+            },
+            {
+                "name": "Tailmon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-11B1-4A5F"
+            },
+            {
+                "name": "Paildramon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-0211-AB8F"
+            },
+            {
+                "name": "Megadramon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-0251-FBFF"
+            },
+            {
+                "name": "Andiramon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-1251-EBFF"
+            },
+            {
+                "name": "Angewomon (D-Scanner)",
+                "type": "rom",
+                "contents": "V2-1211-9B8F"
+            }
+        ]
+    },
+    {
+        "name": "Accel Jogress DigiROMs",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "BanchoLeomon -> Chaosdramon",
+                "type": "rom",
+                "contents": "X2-2D8A-A1EA"
+            },
+            {
+                "name": "Darkdramon -> Chaosdramon",
+                "type": "rom",
+                "contents": "X2-2D8A-A1EA"
+            },
+            {
+                "name": "Sleipmon -> Chaosdramon",
+                "type": "rom",
+                "contents": "X2-2D8A-A1EA"
+            },
+            {
+                "name": "Valdurmon -> Chaosdramon",
+                "type": "rom",
+                "contents": "X2-3D8A-A1DA"
+            }
+        ]
+    },
+    {
+        "name": "iC Battle DigiROMs (PCom/WiFiCom)",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Battle iC 10x",
+                "type": "rom",
+                "contents": "IC2-0067-4257-0197-0007-D087"
+            },
+            {
+                "name": "Battle iC 20x",
+                "type": "rom",
+                "contents": "IC2-1137-4B07-0B37-0007-E1F7"
+            },
+            {
+                "name": "Battle Burst",
+                "type": "rom",
+                "contents": "IC2-2067-6047-0247-0007-5037"
+            },
+            {
+                "name": "Battle DigiWindow",
+                "type": "rom",
+                "contents": "IC2-1577-4927-0B47-0007-0057"
+            },
+            {
+                "name": "Scan DigiWindow",
+                "type": "rom",
+                "contents": "IC2-1577-4927-0B47-0007-3117"
+            }
+        ]
+    },
+    {
+        "name": "Adventure Digivice (JP)",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Unlock Veedramon/Skip Adult (Champion) battle requirement. Note: Battle that code with each Child (Rookie) digimon who hasn't unlocked Adult (Champion)",
+                "type": "rom",
+                "contents": "V2-FC03-1DE2-EE11"
+            }
+        ]
+    },
+    {
+        "name": "Magical Witches (Items)",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Credits BrassBolt, Astra, BladeSabre",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "To use you will need a WifiCom or a PCom",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "Seed",
+                "type": "rom",
+                "contents": "MW1-4D10__6000^^-4F"
+            },
+            {
+                "name": "Fruit",
+                "type": "rom",
+                "contents": "MW1-4D11__6000^^-4F"
+            },
+            {
+                "name": "Medicinal Herb",
+                "type": "rom",
+                "contents": "MW1-4D12__6000^^-4F"
+            },
+            {
+                "name": "Poop",
+                "type": "rom",
+                "contents": "MW1-4D13__6000^^-4F"
+            },
+            {
+                "name": "Cap Mushroom (MP Up)",
+                "type": "rom",
+                "contents": "MW1-4D14__6000^^-4F"
+            },
+            {
+                "name": "Broom",
+                "type": "rom",
+                "contents": "MW1-4D15__6000^^-4F"
+            },
+            {
+                "name": "DX Seed",
+                "type": "rom",
+                "contents": "MW1-4D16__6000^^-4F"
+            },
+            {
+                "name": "DX Fruit",
+                "type": "rom",
+                "contents": "MW1-4D17__6000^^-4F"
+            },
+            {
+                "name": "White Mushroom",
+                "type": "rom",
+                "contents": "MW1-4D18__6000^^-4F"
+            },
+            {
+                "name": "Black Mushroom",
+                "type": "rom",
+                "contents": "MW1-4D19__6000^^-4F"
+            },
+            {
+                "name": "Balloon",
+                "type": "rom",
+                "contents": "MW1-4D1A__6000^^-4F"
+            },
+            {
+                "name": "Crow Feather Extract",
+                "type": "rom",
+                "contents": "MW1-4D1B__6000^^-4F"
+            },
+            {
+                "name": "Cookie/Jelly/Cotton Candy/Cake",
+                "type": "rom",
+                "contents": "MW1-4D1C__6000^^-4F"
+            },
+            {
+                "name": "Bottle Opener",
+                "type": "rom",
+                "contents": "MW1-4D1D__6000^^-4F"
+            },
+            {
+                "name": "Empty Bottle",
+                "type": "rom",
+                "contents": "MW1-4D1E__6000^^-4F"
+            },
+            {
+                "name": "Holy Water",
+                "type": "rom",
+                "contents": "MW1-4D1F__6000^^-4F"
+            }
+        ]
+    },
+    {
+        "name": "Magical Witches (Cures)",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Credits BrassBolt, Astra, BladeSabre",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "To use you will need a WifiCom or a PCom",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "Cross",
+                "type": "rom",
+                "contents": "MW1-4D20__0000^^-4F"
+            },
+            {
+                "name": "Flower Bouquet",
+                "type": "rom",
+                "contents": "MW1-4D21__0000^^-4F"
+            },
+            {
+                "name": "White Lizard",
+                "type": "rom",
+                "contents": "MW1-4D22__0000^^-4F"
+            },
+            {
+                "name": "Black Lizard",
+                "type": "rom",
+                "contents": "MW1-4D23__0000^^-4F"
+            },
+            {
+                "name": "Roots",
+                "type": "rom",
+                "contents": "MW1-4D24__0000^^-4F"
+            },
+            {
+                "name": "Crow Feather",
+                "type": "rom",
+                "contents": "MW1-4D25__0000^^-4F"
+            },
+            {
+                "name": "Candy",
+                "type": "rom",
+                "contents": "MW1-4D26__0000^^-4F"
+            },
+            {
+                "name": "Axe",
+                "type": "rom",
+                "contents": "MW1-4D27__0000^^-4F"
+            },
+            {
+                "name": "Candelabra",
+                "type": "rom",
+                "contents": "MW1-4D28__0000^^-4F"
+            },
+            {
+                "name": "Scales",
+                "type": "rom",
+                "contents": "MW1-4D29__0000^^-4F"
+            },
+            {
+                "name": "Clover Card",
+                "type": "rom",
+                "contents": "MW1-4D2A__0000^^-4F"
+            },
+            {
+                "name": "Heart Card",
+                "type": "rom",
+                "contents": "MW1-4D2B__0000^^-4F"
+            },
+            {
+                "name": "Rooster",
+                "type": "rom",
+                "contents": "MW1-4D2C__0000^^-4F"
+            },
+            {
+                "name": "Fountain",
+                "type": "rom",
+                "contents": "MW1-4D2D__0000^^-4F"
+            },
+            {
+                "name": "Claw Crane",
+                "type": "rom",
+                "contents": "MW1-4D2E__0000^^-4F"
+            },
+            {
+                "name": "Crystal Ball",
+                "type": "rom",
+                "contents": "MW1-4D2F__0000^^-4F"
+            }
+        ]
+    },
+    {
+        "name": "Magical Witches (Curses)",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Credits BrassBolt, Astra, BladeSabre",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "To use you will need a WifiCom or a PCom",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "Cross",
+                "type": "rom",
+                "contents": "MW1-4D20__0000^^-4F"
+            },
+            {
+                "name": "Flower Bouquet",
+                "type": "rom",
+                "contents": "MW1-4D21__0000^^-4F"
+            },
+            {
+                "name": "White Lizard",
+                "type": "rom",
+                "contents": "MW1-4D22__0000^^-4F"
+            },
+            {
+                "name": "Black Lizard",
+                "type": "rom",
+                "contents": "MW1-4D23__0000^^-4F"
+            },
+            {
+                "name": "Roots",
+                "type": "rom",
+                "contents": "MW1-4D24__0000^^-4F"
+            },
+            {
+                "name": "Crow Feather",
+                "type": "rom",
+                "contents": "MW1-4D25__0000^^-4F"
+            },
+            {
+                "name": "Candy",
+                "type": "rom",
+                "contents": "MW1-4D26__0000^^-4F"
+            },
+            {
+                "name": "Axe",
+                "type": "rom",
+                "contents": "MW1-4D27__0000^^-4F"
+            },
+            {
+                "name": "Candelabra",
+                "type": "rom",
+                "contents": "MW1-4D28__0000^^-4F"
+            },
+            {
+                "name": "Scales",
+                "type": "rom",
+                "contents": "MW1-4D29__0000^^-4F"
+            },
+            {
+                "name": "Clover Card",
+                "type": "rom",
+                "contents": "MW1-4D2A__0000^^-4F"
+            },
+            {
+                "name": "Heart Card",
+                "type": "rom",
+                "contents": "MW1-4D2B__0000^^-4F"
+            },
+            {
+                "name": "Rooster",
+                "type": "rom",
+                "contents": "MW1-4D2C__0000^^-4F"
+            },
+            {
+                "name": "Fountain",
+                "type": "rom",
+                "contents": "MW1-4D2D__0000^^-4F"
+            },
+            {
+                "name": "Claw Crane",
+                "type": "rom",
+                "contents": "MW1-4D2E__0000^^-4F"
+            },
+            {
+                "name": "Crystal Ball",
+                "type": "rom",
+                "contents": "MW1-4D2F__0000^^-4F"
+            }
+        ]
+    },
+    {
+        "name": "Magical Witches (Clans (Evo Reqs))",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "Credits BrassBolt, Astra, BladeSabre",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "To use you will need a WifiCom or a PCom",
+                "type": "rom",
+                "contents": ""
+            },
+            {
+                "name": "Water",
+                "type": "rom",
+                "contents": "MW1-4D10006000^^-4F"
+            },
+            {
+                "name": "Earth",
+                "type": "rom",
+                "contents": "MW1-4D10106000^^-4F"
+            },
+            {
+                "name": "Wind",
+                "type": "rom",
+                "contents": "MW1-4D10206000^^-4F"
+            },
+            {
+                "name": "Fire",
+                "type": "rom",
+                "contents": "MW1-4D10306000^^-4F"
+            },
+            {
+                "name": "Water/Wind",
+                "type": "rom",
+                "contents": "MW1-4D10406000^^-4F"
+            },
+            {
+                "name": "Earth/Fire",
+                "type": "rom",
+                "contents": "MW1-4D10506000^^-4F"
+            },
+            {
+                "name": "Water/Earth",
+                "type": "rom",
+                "contents": "MW1-4D10606000^^-4F"
+            },
+            {
+                "name": "Wind/Fire",
+                "type": "rom",
+                "contents": "MW1-4D10706000^^-4F"
+            }
+        ]
+    },
+    {
+        "name": "Barcodes",
+        "type": "folder",
+        "contents": [
+            {
+                "name": "V1 Rookie",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Gabumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000000111"
+                    },
+                    {
+                        "name": "V-mon",
+                        "type": "rom",
+                        "contents": "BC1-0000000010111"
+                    },
+                    {
+                        "name": "Terriermon",
+                        "type": "rom",
+                        "contents": "BC1-0000000020122"
+                    },
+                    {
+                        "name": "Monodramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000030111"
+                    },
+                    {
+                        "name": "Impmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000040111"
+                    },
+                    {
+                        "name": "Gotsumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000050112"
+                    },
+                    {
+                        "name": "Wormmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000060111"
+                    },
+                    {
+                        "name": "Chuumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000070111"
+                    },
+                    {
+                        "name": "Flamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000080111"
+                    },
+                    {
+                        "name": "Lucemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000090111"
+                    }
+                ]
+            },
+            {
+                "name": "V1 Hybrid",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Agnimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000100111"
+                    },
+                    {
+                        "name": "Vritramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000110111"
+                    },
+                    {
+                        "name": "Fairymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000120112"
+                    },
+                    {
+                        "name": "Shutumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000130111"
+                    },
+                    {
+                        "name": "Chakmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000140111"
+                    },
+                    {
+                        "name": "Blizzarmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000150121"
+                    },
+                    {
+                        "name": "Grottomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000160111"
+                    },
+                    {
+                        "name": "Gigasmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000170111"
+                    },
+                    {
+                        "name": "Arbormon",
+                        "type": "rom",
+                        "contents": "BC1-0000000180111"
+                    },
+                    {
+                        "name": "Petaldramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000190111"
+                    }
+                ]
+            },
+            {
+                "name": "V1 Champion",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Garurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000200111"
+                    },
+                    {
+                        "name": "XV-mon",
+                        "type": "rom",
+                        "contents": "BC1-0000000210111"
+                    },
+                    {
+                        "name": "Galgomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000220111"
+                    },
+                    {
+                        "name": "Strikedramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000230111"
+                    },
+                    {
+                        "name": "Devimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000240111"
+                    },
+                    {
+                        "name": "Kuwagamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000250111"
+                    },
+                    {
+                        "name": "Stingmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000260111"
+                    },
+                    {
+                        "name": "Airdramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000270111"
+                    },
+                    {
+                        "name": "Numemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000280121"
+                    },
+                    {
+                        "name": "Starmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000290112"
+                    },
+                    {
+                        "name": "Dobermon",
+                        "type": "rom",
+                        "contents": "BC1-0000000300117"
+                    },
+                    {
+                        "name": "V-Dramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000310121"
+                    }
+                ]
+            },
+            {
+                "name": "V1 Ultimate",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "WereGarurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000320111"
+                    },
+                    {
+                        "name": "Paildramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000330111"
+                    },
+                    {
+                        "name": "Rapidmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000340111"
+                    },
+                    {
+                        "name": "Cyberdramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000350111"
+                    },
+                    {
+                        "name": "Dagomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000360112"
+                    },
+                    {
+                        "name": "Megadramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000370111"
+                    },
+                    {
+                        "name": "LadyDevimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000380111"
+                    },
+                    {
+                        "name": "Ookuwamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000390111"
+                    },
+                    {
+                        "name": "SkullSatamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000400111"
+                    },
+                    {
+                        "name": "Lilymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000410111"
+                    },
+                    {
+                        "name": "Bastemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000420111"
+                    },
+                    {
+                        "name": "Mephismon",
+                        "type": "rom",
+                        "contents": "BC1-0000000430112"
+                    },
+                    {
+                        "name": "Mummymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000440121"
+                    },
+                    {
+                        "name": "Mihiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000450111"
+                    },
+                    {
+                        "name": "Indaramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000460111"
+                    },
+                    {
+                        "name": "Vajiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000470111"
+                    },
+                    {
+                        "name": "Majiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000480112"
+                    },
+                    {
+                        "name": "Shinduramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000490111"
+                    },
+                    {
+                        "name": "Kunbiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000500112"
+                    },
+                    {
+                        "name": "AeroV-Dramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000510111"
+                    },
+                    {
+                        "name": "Volcamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000520111"
+                    }
+                ]
+            },
+            {
+                "name": "V1 Mega",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Magnamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000530111"
+                    },
+                    {
+                        "name": "Pharaohmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000540111"
+                    },
+                    {
+                        "name": "MetalGarurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000550116"
+                    },
+                    {
+                        "name": "Imperialdramon Dragon Mode",
+                        "type": "rom",
+                        "contents": "BC1-0000000560111"
+                    },
+                    {
+                        "name": "SaintGalgomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000570122"
+                    },
+                    {
+                        "name": "KingEtemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000580111"
+                    },
+                    {
+                        "name": "Justimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000590111"
+                    },
+                    {
+                        "name": "GranKuwagamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000600121"
+                    },
+                    {
+                        "name": "Holydramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000610111"
+                    },
+                    {
+                        "name": "Goddramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000620111"
+                    },
+                    {
+                        "name": "Megidramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000630111"
+                    },
+                    {
+                        "name": "Galfmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000640111"
+                    },
+                    {
+                        "name": "Deathmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000650111"
+                    },
+                    {
+                        "name": "SaberLeomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000660111"
+                    },
+                    {
+                        "name": "Rosemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000670112"
+                    },
+                    {
+                        "name": "Diablomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000680111"
+                    },
+                    {
+                        "name": "Demon",
+                        "type": "rom",
+                        "contents": "BC1-0000000690111"
+                    },
+                    {
+                        "name": "Beelzebumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000700111"
+                    },
+                    {
+                        "name": "Imperialdramon Fighter Mode",
+                        "type": "rom",
+                        "contents": "BC1-0000000710111"
+                    },
+                    {
+                        "name": "Armagemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000720113"
+                    },
+                    {
+                        "name": "Qinglongmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000730121"
+                    },
+                    {
+                        "name": "Xuanwumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000740112"
+                    },
+                    {
+                        "name": "AncientGreymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000750111"
+                    },
+                    {
+                        "name": "AncientIrismon",
+                        "type": "rom",
+                        "contents": "BC1-0000000760111"
+                    },
+                    {
+                        "name": "AncientMegatheriumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000770111"
+                    },
+                    {
+                        "name": "AncientVolcamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000780111"
+                    },
+                    {
+                        "name": "AncientTroiamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000790111"
+                    }
+                ]
+            },
+            {
+                "name": "V2 Rookie",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Agumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000000211"
+                    },
+                    {
+                        "name": "Guilmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000010222"
+                    },
+                    {
+                        "name": "Renamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000020211"
+                    },
+                    {
+                        "name": "Patamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000030211"
+                    },
+                    {
+                        "name": "Penmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000040212"
+                    },
+                    {
+                        "name": "Tentomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000050211"
+                    },
+                    {
+                        "name": "Goblimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000060211"
+                    },
+                    {
+                        "name": "Mushmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000070211"
+                    },
+                    {
+                        "name": "Plotmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000080211"
+                    },
+                    {
+                        "name": "Arkadimon Rookie",
+                        "type": "rom",
+                        "contents": "BC1-0000000090211"
+                    }
+                ]
+            },
+            {
+                "name": "V2 Hybrid",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Wolfmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000100212"
+                    },
+                    {
+                        "name": "Blitzmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000120211"
+                    },
+                    {
+                        "name": "Duskmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000140221"
+                    },
+                    {
+                        "name": "Ranamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000160211"
+                    },
+                    {
+                        "name": "Mercuremon",
+                        "type": "rom",
+                        "contents": "BC1-0000000180211"
+                    },
+                    {
+                        "name": "Garmmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000110212"
+                    },
+                    {
+                        "name": "Bolgmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000130211"
+                    },
+                    {
+                        "name": "Velgmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000150211"
+                    },
+                    {
+                        "name": "Calmaramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000170211"
+                    },
+                    {
+                        "name": "Sefirotmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000190211"
+                    }
+                ]
+            },
+            {
+                "name": "V2 Champion",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Greymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000200211"
+                    },
+                    {
+                        "name": "Growmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000210211"
+                    },
+                    {
+                        "name": "Kyuubimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000220211"
+                    },
+                    {
+                        "name": "Angemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000230211"
+                    },
+                    {
+                        "name": "Tailmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000240211"
+                    },
+                    {
+                        "name": "Kabuterimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000250211"
+                    },
+                    {
+                        "name": "Lynxmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000260211"
+                    },
+                    {
+                        "name": "Goatmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000270221"
+                    },
+                    {
+                        "name": "Wizarmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000280211"
+                    },
+                    {
+                        "name": "Sukamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000290211"
+                    },
+                    {
+                        "name": "Shiisamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000300211"
+                    },
+                    {
+                        "name": "Arkadimon Champion",
+                        "type": "rom",
+                        "contents": "BC1-0000000310211"
+                    }
+                ]
+            },
+            {
+                "name": "V2 Ultimate",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "MetalGreymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000320211"
+                    },
+                    {
+                        "name": "MegaloGrowmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000330211"
+                    },
+                    {
+                        "name": "Taomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000340211"
+                    },
+                    {
+                        "name": "HolyAngemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000350212"
+                    },
+                    {
+                        "name": "Angewomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000360211"
+                    },
+                    {
+                        "name": "Vamdemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000370211"
+                    },
+                    {
+                        "name": "Cerberumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000380211"
+                    },
+                    {
+                        "name": "SkullGreymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000390211"
+                    },
+                    {
+                        "name": "AtlurKabuterimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000400211"
+                    },
+                    {
+                        "name": "Chimeramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000410211"
+                    },
+                    {
+                        "name": "Zudomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000420212"
+                    },
+                    {
+                        "name": "Garudamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000430221"
+                    },
+                    {
+                        "name": "Archnemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000440211"
+                    },
+                    {
+                        "name": "Makuramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000450211"
+                    },
+                    {
+                        "name": "Vikararamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000460211"
+                    },
+                    {
+                        "name": "Pajiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000470211"
+                    },
+                    {
+                        "name": "Santiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000480211"
+                    },
+                    {
+                        "name": "Chatsuramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000490211"
+                    },
+                    {
+                        "name": "Antiramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000500210"
+                    },
+                    {
+                        "name": "Arkadimon Ultimate",
+                        "type": "rom",
+                        "contents": "BC1-0000000510211"
+                    },
+                    {
+                        "name": "Betsumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000520211"
+                    }
+                ]
+            },
+            {
+                "name": "V2 Mega",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Milleniumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000530211"
+                    },
+                    {
+                        "name": "Anubimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000540211"
+                    },
+                    {
+                        "name": "VenomVamdemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000550211"
+                    },
+                    {
+                        "name": "Valkyrimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000560222"
+                    },
+                    {
+                        "name": "Sakuyamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000570211"
+                    },
+                    {
+                        "name": "Seraphimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000580211"
+                    },
+                    {
+                        "name": "Cherubimon Vaccine",
+                        "type": "rom",
+                        "contents": "BC1-0000000590212"
+                    },
+                    {
+                        "name": "HeracleKabuterimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000600211"
+                    },
+                    {
+                        "name": "Ophanimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000610211"
+                    },
+                    {
+                        "name": "Dynasmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000620211"
+                    },
+                    {
+                        "name": "PrinceMamemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000630211"
+                    },
+                    {
+                        "name": "Marsmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000640211"
+                    },
+                    {
+                        "name": "BelialVamdemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000650211"
+                    },
+                    {
+                        "name": "MetalSeadramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000660212"
+                    },
+                    {
+                        "name": "Mugendramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000670211"
+                    },
+                    {
+                        "name": "Pinocchimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000680211"
+                    },
+                    {
+                        "name": "Piemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000690221"
+                    },
+                    {
+                        "name": "Dukemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000700211"
+                    },
+                    {
+                        "name": "Arkadimon Mega",
+                        "type": "rom",
+                        "contents": "BC1-0000000710211"
+                    },
+                    {
+                        "name": "WarGreymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000720221"
+                    },
+                    {
+                        "name": "Baihumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000730211"
+                    },
+                    {
+                        "name": "Zhuqiaomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000740211"
+                    },
+                    {
+                        "name": "AncientGarurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000750211"
+                    },
+                    {
+                        "name": "AncientBeetmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000760211"
+                    },
+                    {
+                        "name": "AncientSphinxmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000770211"
+                    },
+                    {
+                        "name": "AncientMermaimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000780211"
+                    },
+                    {
+                        "name": "AncientWisemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000790211"
+                    }
+                ]
+            },
+            {
+                "name": "V3 Rookie",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Lucemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000730311"
+                    },
+                    {
+                        "name": "EbiBurgermon",
+                        "type": "rom",
+                        "contents": "BC1-0000000740311"
+                    },
+                    {
+                        "name": "Bearmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000750311"
+                    },
+                    {
+                        "name": "Kotemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000760311"
+                    },
+                    {
+                        "name": "Koemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000770311"
+                    },
+                    {
+                        "name": "Neemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000780311"
+                    },
+                    {
+                        "name": "Bokomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000790311"
+                    }
+                ]
+            },
+            {
+                "name": "V3 Hybrid",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Susanoomon + Zero Arms: Orochi",
+                        "type": "rom",
+                        "contents": "BC1-0000000010311"
+                    },
+                    {
+                        "name": "Susanoomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000020311"
+                    },
+                    {
+                        "name": "KaiserGreymon + Ryuugonken",
+                        "type": "rom",
+                        "contents": "BC1-0000000030311"
+                    },
+                    {
+                        "name": "MagnaGarurumon + Armor",
+                        "type": "rom",
+                        "contents": "BC1-0000000040311"
+                    },
+                    {
+                        "name": "KaiserGreymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000050312"
+                    },
+                    {
+                        "name": "MagnaGarurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000060311"
+                    },
+                    {
+                        "name": "Ardhamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000070311"
+                    },
+                    {
+                        "name": "Daipenmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000080311"
+                    },
+                    {
+                        "name": "JetSilphymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000090311"
+                    },
+                    {
+                        "name": "Beowulfmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000100312"
+                    },
+                    {
+                        "name": "RhinoKabuterimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000110312"
+                    },
+                    {
+                        "name": "Reichmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000120311"
+                    },
+                    {
+                        "name": "Vritramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000130312"
+                    },
+                    {
+                        "name": "Blizzarmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000140312"
+                    },
+                    {
+                        "name": "Shutumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000150311"
+                    },
+                    {
+                        "name": "Gigasmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000160311"
+                    },
+                    {
+                        "name": "Petaldramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000170311"
+                    },
+                    {
+                        "name": "Garmmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000180311"
+                    },
+                    {
+                        "name": "Bolgmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000190311"
+                    },
+                    {
+                        "name": "KaiserLeomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000200312"
+                    },
+                    {
+                        "name": "Calamarimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000210312"
+                    },
+                    {
+                        "name": "Sephirotmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000220311"
+                    },
+                    {
+                        "name": "Agnimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000230311"
+                    },
+                    {
+                        "name": "Chakmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000240311"
+                    },
+                    {
+                        "name": "Fairymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000250311"
+                    },
+                    {
+                        "name": "Grottomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000260311"
+                    },
+                    {
+                        "name": "Arbormon",
+                        "type": "rom",
+                        "contents": "BC1-0000000270312"
+                    },
+                    {
+                        "name": "Wolfmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000280311"
+                    },
+                    {
+                        "name": "Blitzmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000290311"
+                    },
+                    {
+                        "name": "LÃ¶wemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000300312"
+                    },
+                    {
+                        "name": "Ranamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000310322"
+                    },
+                    {
+                        "name": "Mercurimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000320321"
+                    }
+                ]
+            },
+            {
+                "name": "V3 Champion",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Greymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000610311"
+                    },
+                    {
+                        "name": "Garurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000620311"
+                    },
+                    {
+                        "name": "Kabuterimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000630311"
+                    },
+                    {
+                        "name": "D'Arcmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000640311"
+                    },
+                    {
+                        "name": "Grizzmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000650311"
+                    },
+                    {
+                        "name": "FlaWizarmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000660311"
+                    },
+                    {
+                        "name": "Blimpmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000680312"
+                    },
+                    {
+                        "name": "Salamandemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000690311"
+                    },
+                    {
+                        "name": "ThunderBirmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000700311"
+                    },
+                    {
+                        "name": "Fangmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000710311"
+                    },
+                    {
+                        "name": "Mikemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000720311"
+                    }
+                ]
+            },
+            {
+                "name": "V3 Ultimate",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Lucemon Falldown Mode",
+                        "type": "rom",
+                        "contents": "BC1-0000000520311"
+                    },
+                    {
+                        "name": "Zudomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000530311"
+                    },
+                    {
+                        "name": "Silphymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000540311"
+                    },
+                    {
+                        "name": "Volcamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000550311"
+                    },
+                    {
+                        "name": "Parrotmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000560312"
+                    },
+                    {
+                        "name": "Asuramon",
+                        "type": "rom",
+                        "contents": "BC1-0000000570311"
+                    },
+                    {
+                        "name": "HippoGryphomon",
+                        "type": "rom",
+                        "contents": "BC1-0000000580311"
+                    },
+                    {
+                        "name": "Phelesmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000590311"
+                    },
+                    {
+                        "name": "JewelBeemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000600322"
+                    }
+                ]
+            },
+            {
+                "name": "V3 Mega",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Huanglongmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000430311"
+                    },
+                    {
+                        "name": "Lucemon Satan Mode",
+                        "type": "rom",
+                        "contents": "BC1-0000000440311"
+                    },
+                    {
+                        "name": "Dynasmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000450311"
+                    },
+                    {
+                        "name": "LordKnightmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000460311"
+                    },
+                    {
+                        "name": "SlashAngemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000000311"
+                    },
+                    {
+                        "name": "Ornismon",
+                        "type": "rom",
+                        "contents": "BC1-0000000470311"
+                    },
+                    {
+                        "name": "Murmuxmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000480311"
+                    },
+                    {
+                        "name": "Pinocchimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000490311"
+                    },
+                    {
+                        "name": "Pharaohmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000500311"
+                    },
+                    {
+                        "name": "MarineAngemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000510311"
+                    },
+                    {
+                        "name": "AncientGreymon",
+                        "type": "rom",
+                        "contents": "BC1-0000000330311"
+                    },
+                    {
+                        "name": "AncientMegatheriumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000340311"
+                    },
+                    {
+                        "name": "AncientIrismon",
+                        "type": "rom",
+                        "contents": "BC1-0000000350311"
+                    },
+                    {
+                        "name": "AncientVolcamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000360311"
+                    },
+                    {
+                        "name": "AncientTroiamon",
+                        "type": "rom",
+                        "contents": "BC1-0000000370311"
+                    },
+                    {
+                        "name": "AncientGarurumon",
+                        "type": "rom",
+                        "contents": "BC1-0000000380311"
+                    },
+                    {
+                        "name": "AncientBeetmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000390311"
+                    },
+                    {
+                        "name": "AncientSphinxmon",
+                        "type": "rom",
+                        "contents": "BC1-0000000400311"
+                    },
+                    {
+                        "name": "AncientMermaimon",
+                        "type": "rom",
+                        "contents": "BC1-0000000410311"
+                    },
+                    {
+                        "name": "AncientWisemon",
+                        "type": "rom",
+                        "contents": "BC1-0000000420311"
+                    }
+                ]
+            },
+            {
+                "name": "Item",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Plugin V",
+                        "type": "rom",
+                        "contents": "BC1-0200000000001"
+                    },
+                    {
+                        "name": "Plugin K",
+                        "type": "rom",
+                        "contents": "BC1-0200000000010"
+                    },
+                    {
+                        "name": "Plugin F",
+                        "type": "rom",
+                        "contents": "BC1-0200000000111"
+                    },
+                    {
+                        "name": "Plugin G",
+                        "type": "rom",
+                        "contents": "BC1-0200000000211"
+                    },
+                    {
+                        "name": "Plugin H",
+                        "type": "rom",
+                        "contents": "BC1-0200000000311"
+                    },
+                    {
+                        "name": "Plugin T",
+                        "type": "rom",
+                        "contents": "BC1-0200000000412"
+                    },
+                    {
+                        "name": "Double EXE",
+                        "type": "rom",
+                        "contents": "BC1-0200000000511"
+                    },
+                    {
+                        "name": "Triple EXE",
+                        "type": "rom",
+                        "contents": "BC1-0200000000611"
+                    },
+                    {
+                        "name": "Hyper EXE",
+                        "type": "rom",
+                        "contents": "BC1-0200000000711"
+                    },
+                    {
+                        "name": "Power Booster",
+                        "type": "rom",
+                        "contents": "BC1-0200000000811"
+                    },
+                    {
+                        "name": "Hit Lock",
+                        "type": "rom",
+                        "contents": "BC1-0200000010001"
+                    },
+                    {
+                        "name": "Gambler",
+                        "type": "rom",
+                        "contents": "BC1-0200000001011"
+                    },
+                    {
+                        "name": "Va Modify",
+                        "type": "rom",
+                        "contents": "BC1-0200000001112"
+                    },
+                    {
+                        "name": "Da Modify",
+                        "type": "rom",
+                        "contents": "BC1-0200000001211"
+                    },
+                    {
+                        "name": "Vi Modify",
+                        "type": "rom",
+                        "contents": "BC1-0200000001311"
+                    },
+                    {
+                        "name": "Eraser",
+                        "type": "rom",
+                        "contents": "BC1-0200000001411"
+                    },
+                    {
+                        "name": "A Change",
+                        "type": "rom",
+                        "contents": "BC1-0200000001511"
+                    },
+                    {
+                        "name": "A HP Up",
+                        "type": "rom",
+                        "contents": "BC1-0200000001611"
+                    },
+                    {
+                        "name": "A AP Up",
+                        "type": "rom",
+                        "contents": "BC1-0200000001710"
+                    },
+                    {
+                        "name": "A SP Up",
+                        "type": "rom",
+                        "contents": "BC1-0200000001811"
+                    },
+                    {
+                        "name": "A Eraser",
+                        "type": "rom",
+                        "contents": "BC1-0200000011911"
+                    },
+                    {
+                        "name": "Protector",
+                        "type": "rom",
+                        "contents": "BC1-0200000002011"
+                    },
+                    {
+                        "name": "Eraser Lock",
+                        "type": "rom",
+                        "contents": "BC1-0200000002111"
+                    },
+                    {
+                        "name": "Low Worm",
+                        "type": "rom",
+                        "contents": "BC1-0200000002211"
+                    },
+                    {
+                        "name": "SDP Down",
+                        "type": "rom",
+                        "contents": "BC1-0200000002311"
+                    },
+                    {
+                        "name": "Power Charger",
+                        "type": "rom",
+                        "contents": "BC1-0200000002410"
+                    },
+                    {
+                        "name": "Super Charger",
+                        "type": "rom",
+                        "contents": "BC1-0200000002511"
+                    },
+                    {
+                        "name": "Summon Cube",
+                        "type": "rom",
+                        "contents": "BC1-0200000002611"
+                    },
+                    {
+                        "name": "Cure Box",
+                        "type": "rom",
+                        "contents": "BC1-0200000002711"
+                    }
+                ]
+            },
+            {
+                "name": "Battle",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "Chuumon / Goblimon / EbiBurgermon",
+                        "type": "rom",
+                        "contents": "BC1-0000092001011"
+                    },
+                    {
+                        "name": "Starmon / Wizardmon / Kotemon",
+                        "type": "rom",
+                        "contents": "BC1-0000092002011"
+                    },
+                    {
+                        "name": "Dobermon / Sukamon / Koemon",
+                        "type": "rom",
+                        "contents": "BC1-0000092003011"
+                    },
+                    {
+                        "name": "Veedramon / Shiisamon / D'arcmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092004011"
+                    },
+                    {
+                        "name": "Bastemon / Zudomon / FlaWizarmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092005011"
+                    },
+                    {
+                        "name": "Indaramon / Vikaralamon / FlaWizarmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092005061"
+                    },
+                    {
+                        "name": "Majiramon / Santiramon / Fangmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092006011"
+                    },
+                    {
+                        "name": "Kumbhiramon / Myotismon / Fangmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092006061"
+                    },
+                    {
+                        "name": "Justimon / PrinceMamemon / Mikemon",
+                        "type": "rom",
+                        "contents": "BC1-0000092007011"
+                    },
+                    {
+                        "name": "Goddramon / H-Kabuterimon / Mikemon",
+                        "type": "rom",
+                        "contents": "BC1-0000092007061"
+                    },
+                    {
+                        "name": "Holydramon / Dynasmon / Parrotmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092008011"
+                    },
+                    {
+                        "name": "Saberleomon / MaloMyotismon / Phelesmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092008061"
+                    },
+                    {
+                        "name": "Rosemon / Machinedramon / Dynasmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092009011"
+                    },
+                    {
+                        "name": "Armagemon / Wargreymon / LordKnightmon",
+                        "type": "rom",
+                        "contents": "BC1-0000092009061"
+                    }
+                ]
+            }
+        ]
+    }
+]

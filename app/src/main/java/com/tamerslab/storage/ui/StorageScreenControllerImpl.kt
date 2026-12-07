@@ -7,6 +7,7 @@ import com.tamerslab.components.showAppFeedback
 import com.tamerslab.farm.FarmWorldPreferences
 import com.tamerslab.farm.farmWorldStore
 import com.tamerslab.species.PartnerUnavailableException
+import com.tamerslab.species.EligibilityReason
 import com.tamerslab.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -28,9 +29,11 @@ class StorageScreenControllerImpl(
                     favouriteIds = storage.favouriteIds(),
                     add = characterId,
                 )
-            } catch (_: PartnerUnavailableException) {
+            } catch (unavailable: PartnerUnavailableException) {
                 componentActivity.runOnUiThread {
-                    componentActivity.showAppFeedback(R.string.participation_inactive_hint)
+                    componentActivity.showAppFeedback(
+                        if (unavailable.reason == EligibilityReason.AWAY) R.string.participation_away_hint
+                        else R.string.participation_inactive_hint)
                     onRejected()
                 }
                 return@launch

@@ -39,11 +39,16 @@ class PartnerParticipationGate(private val db: AppDatabase,
             FROM DigimonIndividual d LEFT JOIN WildRelationship w ON w.individualId = d.individualId""").use { rows ->
             buildMap { while (rows.moveToNext()) put(rows.getString(0), if (rows.isNull(1)) null else rows.getString(1)) }
         }
-        return PartnerParticipationSnapshot.build(catalogLoader(), cards, owned, individuals, references)
+        // Away = resident in a linked game save. Those individuals are visible for transfer only.
+        val away = sql.query("SELECT individualId FROM GameEndpointPresence").use { rows ->
+            buildSet { while (rows.moveToNext()) add(rows.getString(0)) }
+        }
+        return PartnerParticipationSnapshot.build(catalogLoader(), cards, owned, individuals, references, away)
     }
 
     fun observe(): Flow<PartnerParticipationSnapshot> = db.invalidationTracker.createFlow(
-        "Card", "CardCharacter", "SpeciesProfile", "SpeciesCatalogEntry", "UserCharacter", "WorldSpawn", "WildRelationship", "DigimonIndividual").map {
+        "Card", "CardCharacter", "SpeciesProfile", "SpeciesCatalogEntry", "UserCharacter", "WorldSpawn",
+        "WildRelationship", "DigimonIndividual", "GameEndpointPresence").map {
         db.withTransaction { snapshot() }
     }.flowOn(Dispatchers.IO)
 

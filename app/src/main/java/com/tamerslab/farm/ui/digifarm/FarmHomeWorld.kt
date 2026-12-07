@@ -67,6 +67,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
@@ -93,6 +94,10 @@ fun rememberFarmWorldController(): FarmWorldController {
     val scope = rememberCoroutineScope()
 
     val charactersState = storageRepository.getAllCharacters().collectAsStateWithLifecycle(emptyList())
+    // Away partners live inside a game save; the island shows only who is actually here.
+    val awayIds by app.container.storageAway.observeAwayCharacters()
+        .map { rows -> rows.map { it.characterId }.toSet() }
+        .collectAsStateWithLifecycle(initialValue = emptySet())
     val preferencesState = preferences.snapshot.collectAsStateWithLifecycle(FarmWorldPreferencesSnapshot())
     val prefs = preferencesState.value
     var settled by remember { mutableStateOf(false) }
@@ -101,8 +106,8 @@ fun rememberFarmWorldController(): FarmWorldController {
         settled = true
     }
     val bucket = remember { System.currentTimeMillis() / ROTATION_BUCKET_MILLIS }
-    val candidates = remember(charactersState.value, prefs.farmMemberIds) {
-        orderedFarmCandidates(charactersState.value, prefs.farmMemberIds)
+    val candidates = remember(charactersState.value, prefs.farmMemberIds, awayIds) {
+        orderedFarmCandidates(charactersState.value.filter { it.id !in awayIds }, prefs.farmMemberIds)
     }
     val candidateKey = remember(candidates) { candidates.joinToString(",") { it.id.toString() } }
 

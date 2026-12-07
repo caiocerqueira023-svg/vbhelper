@@ -259,7 +259,11 @@ Open **Settings → Species and sprites**, select a species to edit, choose
 **Choose sprite → Dot sprites**, select an appearance, then **Save** the species.
 The alternatives work offline and include artist/device credits. The selected sprite
 set is used within the chosen artwork priority, including portraits, Arena fighters
-and result forms.
+and result forms. The bundled library covers the credited DMC sets plus Digitama
+Hatchery/Wikimon device animations and is strengthened with the Omnipet Digimon
+Database Digital Monster Color sheets, so most catalog species offer a complete
+official animation set (idle, happy, angry, train, attack, eat, refuse, sleep, sick,
+lose) while keeping the older rips selectable.
 
 ### Digimon graphics and universal participation
 

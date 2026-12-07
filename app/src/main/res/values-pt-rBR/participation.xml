@@ -1,6 +1,7 @@
 <resources>
     <string name="participation_inactive">Parceiro indisponível</string>
     <string name="participation_inactive_hint">Este Digimon não está mais disponível na coleção. Seus registros e progresso são preservados.</string>
+    <string name="participation_away_hint">Este Digimon está ausente em um save de jogo. Traga-o de volta ao Armazenamento antes de usá-lo aqui.</string>
     <string name="participation_quest_inactive">Um Digimon necessário está indisponível. O progresso da missão é preservado.</string>
     <string name="participation_view_chat">Ver conversa</string>
     <string name="home_app_partner_summary">Estágio %1$d · Humor %2$d · Vitais %3$d · Batalhas %4$d vencidas / %5$d perdidas</string>

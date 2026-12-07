@@ -12,7 +12,9 @@ import com.tamerslab.species.CanonicalSpeciesDto
  */
 internal object WorldDsSpeciesCrosswalk {
     fun dsIdsByCanonical(table: WorldDsSpeciesTable, catalog: CanonicalSpeciesCatalog): Map<String, Long> =
-        idsByCanonical(0 until WorldDsSaveReader.SPECIES_COUNT, catalog) { table.name(it) }
+        idsByCanonical(0 until WorldDsSaveReader.SPECIES_COUNT) { id ->
+            StorySpeciesForms.canonicalId(catalog, table.name(id), id)
+        }
 
     /**
      * Dawn/Dusk share one species space; only ids the engine actually creates are mappable. The
@@ -22,7 +24,9 @@ internal object WorldDsSpeciesCrosswalk {
     fun ds2IdsByCanonical(table: Ds2SpeciesTable, catalog: CanonicalSpeciesCatalog): Map<String, Long> {
         val resolved = mutableMapOf<String, Long>()
         for (speciesId in 0x41..0x1F4) {
-            val canonical = table.canonicalId(speciesId.toLong(), catalog) ?: continue
+            val canonical = StorySpeciesForms.overrideId(speciesId.toLong())
+                ?: StorySpeciesForms.overrideName(table.name(speciesId.toLong()))
+                ?: table.canonicalId(speciesId.toLong(), catalog) ?: continue
             val existing = resolved[canonical]
             if (existing == null || speciesId.toLong() < existing) resolved[canonical] = speciesId.toLong()
         }
@@ -36,7 +40,9 @@ internal object WorldDsSpeciesCrosswalk {
     fun leIdsByCanonical(table: LeSpeciesTable, catalog: CanonicalSpeciesCatalog): Map<String, Long> {
         val resolved = mutableMapOf<String, Long>()
         for (speciesId in 0 until LostEvolution.SPECIES_COUNT) {
-            val canonical = table.canonicalId(speciesId.toLong(), catalog) ?: continue
+            val canonical = StorySpeciesForms.overrideId(speciesId.toLong())
+                ?: StorySpeciesForms.overrideName(table.name(speciesId.toLong()))
+                ?: table.canonicalId(speciesId.toLong(), catalog) ?: continue
             val existing = resolved[canonical]
             if (existing == null || speciesId.toLong() < existing) resolved[canonical] = speciesId.toLong()
         }
@@ -57,14 +63,12 @@ internal object WorldDsSpeciesCrosswalk {
         return if (refinedKey.startsWith(baseKey)) refined else base
     }
 
-    private fun idsByCanonical(range: IntRange, catalog: CanonicalSpeciesCatalog,
-        nameOf: (Long) -> String?): Map<String, Long> {
+    private fun idsByCanonical(range: IntRange, canonicalIdOf: (Long) -> String?): Map<String, Long> {
         val resolved = mutableMapOf<String, Long>()
         for (speciesId in range) {
-            val name = nameOf(speciesId.toLong()) ?: continue
-            val canonical = catalog.resolve(name) ?: continue
-            val existing = resolved[canonical.id]
-            if (existing == null || speciesId.toLong() < existing) resolved[canonical.id] = speciesId.toLong()
+            val canonical = canonicalIdOf(speciesId.toLong()) ?: continue
+            val existing = resolved[canonical]
+            if (existing == null || speciesId.toLong() < existing) resolved[canonical] = speciesId.toLong()
         }
         return resolved
     }

@@ -21,19 +21,27 @@
       "revision": "sha256:2e2d851bed131f2e69baaa0ad168970674059c9db2dcdd9c2fa809ac0f9517f7",
       "capturedAt": "2026-10-14T23:34:23.138406+00:00",
       "credits": "Bandai; Wikimon contributors. Uploader names are source credits, not artist claims."
+    },
+    {
+      "id": "omnipet",
+      "url": "https://digimon-db.omnipet.app.br/",
+      "revision": "sha256:f21861ef9b34d29fa953a196858339afd2a9ccab2024b40545e16e635f34e77d",
+      "capturedAt": "2026-12-06",
+      "credits": "Bandai; omnipet Digimon Database (digimon-db.omnipet.app.br)"
     }
   ],
   "documentedAliases": 465,
   "setsByProvider": {
-    "dmc-sprites": 2437,
     "digitama-hatchery": 741,
+    "dmc-sprites": 2437,
+    "omnipet": 574,
     "wikimon": 190
   },
   "catalogSpecies": 1662,
-  "readyDigimon": 1211,
-  "bundledSets": 3368,
-  "uniqueFrames": 27419,
-  "packBytes": 12995584,
+  "readyDigimon": 1245,
+  "bundledSets": 3942,
+  "uniqueFrames": 29078,
+  "packBytes": 13717810,
   "missingDot": [
     {
       "id": "digimon.aegiochusmonblue",
@@ -71,11 +79,6 @@
       "level": "Unknown"
     },
     {
-      "id": "digimon.agumonyukinokizuna",
-      "name": "Agumon -Yuki no Kizuna-",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.aircraftcarrierwhamon",
       "name": "Aircraft Carrier Whamon",
       "level": "Unknown"
@@ -94,11 +97,6 @@
       "id": "digimon.anheinuwashou",
       "name": "AnheiNüwashou",
       "level": "Unknown"
-    },
-    {
-      "id": "digimon.anomalocarimonxantibody",
-      "name": "Anomalocarimon (X-Antibody)",
-      "level": "Perfect"
     },
     {
       "id": "digimon.apollomondarknessmode",
@@ -256,11 +254,6 @@
       "level": "Adult"
     },
     {
-      "id": "digimon.blackwargreymongerosionmode",
-      "name": "Black War Greymon: \"G\" Erosion Mode",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.blikmon",
       "name": "Blikmon",
       "level": "Perfect"
@@ -351,11 +344,6 @@
       "level": "Adult"
     },
     {
-      "id": "digimon.chamelemon",
-      "name": "Chamelemon",
-      "level": "Adult"
-    },
-    {
       "id": "digimon.chaosgreymon",
       "name": "Chaos Greymon",
       "level": "Ultimate"
@@ -371,11 +359,6 @@
       "level": "Ultimate"
     },
     {
-      "id": "digimon.chaosmonvaldurarm",
-      "name": "Chaosmon(Valdur Arm)",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.chaospiemon",
       "name": "Chaos Piemon",
       "level": "Ultimate"
@@ -384,11 +367,6 @@
       "id": "digimon.cheergalmon",
       "name": "Cheer Galmon",
       "level": "Armor"
-    },
-    {
-      "id": "digimon.cherubimonvicexantibody",
-      "name": "Cherubimon (Vice) (X-Antibody)",
-      "level": "Ultimate"
     },
     {
       "id": "digimon.chibicksword",
@@ -434,11 +412,6 @@
       "id": "digimon.cyberdramon2010",
       "name": "Cyberdramon (2010 Anime Version)",
       "level": "Perfect"
-    },
-    {
-      "id": "digimon.dalphomon",
-      "name": "Dalphomon",
-      "level": "Ultimate"
     },
     {
       "id": "digimon.danmon",
@@ -631,16 +604,6 @@
       "level": "Child"
     },
     {
-      "id": "digimon.eosmonadult",
-      "name": "Eosmon (Adult)",
-      "level": "Adult"
-    },
-    {
-      "id": "digimon.eosmonperfect",
-      "name": "Eosmon (Perfect)",
-      "level": "Perfect"
-    },
-    {
       "id": "digimon.espimon",
       "name": "Espimon",
       "level": "Child"
@@ -714,11 +677,6 @@
       "id": "digimon.gaagamon",
       "name": "Gaagamon",
       "level": "Child"
-    },
-    {
-      "id": "digimon.gabumonyujonokizuna",
-      "name": "Gabumon -Yujo no Kizuna-",
-      "level": "Ultimate"
     },
     {
       "id": "digimon.gaiamon",
@@ -806,11 +764,6 @@
       "level": "Perfect"
     },
     {
-      "id": "digimon.goddramon",
-      "name": "Goddramon",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.goldnumemonultimate",
       "name": "Gold Numemon (Ultimate)",
       "level": "Ultimate"
@@ -866,11 +819,6 @@
       "level": "Adult"
     },
     {
-      "id": "digimon.greymongerosionmode",
-      "name": "Greymon: \"G\" Erosion Mode",
-      "level": "Adult"
-    },
-    {
       "id": "digimon.greymono",
       "name": "Greymon O",
       "level": "Unknown"
@@ -901,11 +849,6 @@
       "level": "Unknown"
     },
     {
-      "id": "digimon.gyukimon",
-      "name": "Gyukimon",
-      "level": "Perfect"
-    },
-    {
       "id": "digimon.hermmon",
       "name": "Hermmon",
       "level": "Ultimate"
@@ -934,11 +877,6 @@
       "id": "digimon.holydigitamamon",
       "name": "Holy Digitamamon",
       "level": "Ultimate"
-    },
-    {
-      "id": "digimon.hopmon",
-      "name": "Hopmon",
-      "level": "Baby II"
     },
     {
       "id": "digimon.hoverespimon",
@@ -1056,11 +994,6 @@
       "level": "Unknown"
     },
     {
-      "id": "digimon.komondomon",
-      "name": "Komondomon",
-      "level": "Adult"
-    },
-    {
       "id": "digimon.kudamon2006",
       "name": "Kudamon (2006 Anime Version)",
       "level": "Child"
@@ -1116,11 +1049,6 @@
       "level": "Perfect"
     },
     {
-      "id": "digimon.luxmon",
-      "name": "Luxmon",
-      "level": "Child"
-    },
-    {
       "id": "digimon.lykamon",
       "name": "Lykamon",
       "level": "Ultimate"
@@ -1129,11 +1057,6 @@
       "id": "digimon.machleomon",
       "name": "Mach Leomon",
       "level": "Unknown"
-    },
-    {
-      "id": "digimon.madleomonarmedmode",
-      "name": "Mad Leomon(Armed Mode)",
-      "level": "Adult"
     },
     {
       "id": "digimon.madleomonfinalmode",
@@ -1149,11 +1072,6 @@
       "id": "digimon.madomon",
       "name": "Madomon",
       "level": "Unknown"
-    },
-    {
-      "id": "digimon.magnamonxantibody",
-      "name": "Magnamon (X-Antibody)",
-      "level": "Adult"
     },
     {
       "id": "digimon.magneticdramon",
@@ -1256,11 +1174,6 @@
       "level": "Unknown"
     },
     {
-      "id": "digimon.metalgarurumongerosionmode",
-      "name": "Metal Garurumon: \"G\" Erosion Mode",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.metalgarurumonred",
       "name": "Metal Garurumon (Red)",
       "level": "Unknown"
@@ -1268,16 +1181,6 @@
     {
       "id": "digimon.metalgreymoncyberlauncher",
       "name": "Metal Greymon (Cyber Launcher)",
-      "level": "Perfect"
-    },
-    {
-      "id": "digimon.metalgreymongerosionmode",
-      "name": "Metal Greymon: \"G\" Erosion Mode",
-      "level": "Perfect"
-    },
-    {
-      "id": "digimon.metalgreymonvirusgerosionmode",
-      "name": "Metal Greymon (Virus): \"G\" Erosion Mode",
       "level": "Perfect"
     },
     {
@@ -1401,11 +1304,6 @@
       "level": "Unknown"
     },
     {
-      "id": "digimon.nyabootmon",
-      "name": "Nyabootmon",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.oblivimon",
       "name": "Oblivimon",
       "level": "Perfect"
@@ -1521,19 +1419,9 @@
       "level": "Child"
     },
     {
-      "id": "digimon.pucchiemongreen",
-      "name": "Pucchiemon (Green)",
-      "level": "Adult"
-    },
-    {
       "id": "digimon.punchnarabimon",
       "name": "Punch Narabimon",
       "level": "Unknown"
-    },
-    {
-      "id": "digimon.puwamon",
-      "name": "Puwamon",
-      "level": "Baby I"
     },
     {
       "id": "digimon.pyontomon",
@@ -1543,11 +1431,6 @@
     {
       "id": "digimon.pyramidimon",
       "name": "Pyramidimon",
-      "level": "Ultimate"
-    },
-    {
-      "id": "digimon.ragnalordmon",
-      "name": "Ragna Lordmon",
       "level": "Ultimate"
     },
     {
@@ -1569,11 +1452,6 @@
       "id": "digimon.rarestarsword",
       "name": "Rare Star Sword",
       "level": "Unknown"
-    },
-    {
-      "id": "digimon.redvdramon",
-      "name": "Red V-dramon",
-      "level": "Adult"
     },
     {
       "id": "digimon.regulumon",
@@ -1756,11 +1634,6 @@
       "level": "Child"
     },
     {
-      "id": "digimon.sistermoncielawakened",
-      "name": "Sistermon Ciel (Awakened)",
-      "level": "Adult"
-    },
-    {
       "id": "digimon.sistermonnoirawake",
       "name": "Sistermon Noir (Awake)",
       "level": "Adult"
@@ -1769,11 +1642,6 @@
       "id": "digimon.sistermonnoirawakened",
       "name": "Sistermon Noir (Awakened)",
       "level": "Adult"
-    },
-    {
-      "id": "digimon.skullgreymongerosionmode",
-      "name": "Skull Greymon: \"G\" Erosion Mode",
-      "level": "Perfect"
     },
     {
       "id": "digimon.skullknightmonarrowmode",
@@ -1846,11 +1714,6 @@
       "level": "Adult"
     },
     {
-      "id": "digimon.stingmon",
-      "name": "Stingmon",
-      "level": "Adult"
-    },
-    {
       "id": "digimon.stingmonblack",
       "name": "Stingmon (Black)",
       "level": "Adult"
@@ -1899,11 +1762,6 @@
       "id": "digimon.technodramon",
       "name": "Technodramon",
       "level": "Ultimate"
-    },
-    {
-      "id": "digimon.torikaraballmon",
-      "name": "Torikara Ballmon",
-      "level": "Baby I"
     },
     {
       "id": "digimon.trailmonangler",
@@ -1966,11 +1824,6 @@
       "level": "Child"
     },
     {
-      "id": "digimon.ultimatebrachimon",
-      "name": "Ultimate Brachimon",
-      "level": "Ultimate"
-    },
-    {
       "id": "digimon.umon",
       "name": "Umon",
       "level": "Unknown"
@@ -2021,19 +1874,9 @@
       "level": "Unknown"
     },
     {
-      "id": "digimon.vespamon",
-      "name": "Vespamon",
-      "level": "Perfect"
-    },
-    {
       "id": "digimon.vipmon",
       "name": "Vipmon",
       "level": "Adult"
-    },
-    {
-      "id": "digimon.volcamon",
-      "name": "Volcamon",
-      "level": "Perfect"
     },
     {
       "id": "digimon.voltobautamonfusion",
@@ -2043,11 +1886,6 @@
     {
       "id": "digimon.vortexdramon",
       "name": "Vortexdramon",
-      "level": "Ultimate"
-    },
-    {
-      "id": "digimon.wargreymongerosionmode",
-      "name": "War Greymon: \"G\" Erosion Mode",
       "level": "Ultimate"
     },
     {
@@ -2354,5 +2192,4307 @@
       "url": "https://humulos.com/digimon/images/dot/dmc/hiandro.gif",
       "reason": "The read operation timed out"
     }
-  ]
+  ],
+  "omnipet": {
+    "addedSets": 574,
+    "reviewedAliases": [
+      {
+        "species": "Agumon -Yuki no Kizuna-",
+        "alias": "Agumon (Bond of Bravery)"
+      },
+      {
+        "species": "Anomalocarimon (X-Antibody)",
+        "alias": "Scorpiomon (X Antibody)"
+      },
+      {
+        "species": "Arresterdramon: Superior Mode",
+        "alias": "Arresterdramon_ Superior Mode"
+      },
+      {
+        "species": "Black War Greymon: \"G\" Erosion Mode",
+        "alias": "Black War Greymon_ G-Erosion Mode"
+      },
+      {
+        "species": "Bryweludramon",
+        "alias": "BryweLudramon"
+      },
+      {
+        "species": "Cerberumon(Werewolf Mode)",
+        "alias": "Cerberusmon_ Werewolf Mode"
+      },
+      {
+        "species": "Chaosmon(Valdur Arm)",
+        "alias": "Chaosmon_ Valdur Arm"
+      },
+      {
+        "species": "Cherubimon (Vice)",
+        "alias": "Cherubimon (Black)"
+      },
+      {
+        "species": "Cherubimon (Vice) (X-Antibody)",
+        "alias": "Cherubimon (Black) (X Antibody)"
+      },
+      {
+        "species": "Daipenmon",
+        "alias": "DaiPenmon"
+      },
+      {
+        "species": "Dukemon(Crimson Mode)",
+        "alias": "Gallantmon_ Crimson Mode"
+      },
+      {
+        "species": "Erlangmon(Blast Mode)",
+        "alias": "Erlangmon_ Blast Mode"
+      },
+      {
+        "species": "Fenriloogamon: Takemikazuchi",
+        "alias": "Fenriloogamon_ Takemikazuchi"
+      },
+      {
+        "species": "Gabumon -Yujo no Kizuna-",
+        "alias": "Gabumon (Bond of Friendship)"
+      },
+      {
+        "species": "Gokuwmon",
+        "alias": "Gokuumon"
+      },
+      {
+        "species": "Greymon: \"G\" Erosion Mode",
+        "alias": "Greymon_ G-Erosion Mode"
+      },
+      {
+        "species": "Gyukimon",
+        "alias": "Gyuukimon"
+      },
+      {
+        "species": "Imperialdramon(Dragon Mode)",
+        "alias": "Imperialdramon_ Dragon Mode"
+      },
+      {
+        "species": "Imperialdramon(Fighter Mode)",
+        "alias": "Imperialdramon_ Fighter Mode"
+      },
+      {
+        "species": "Imperialdramon(Paladin Mode)",
+        "alias": "Imperialdramon_ Paladin Mode"
+      },
+      {
+        "species": "Justimon(Blitz Arm)",
+        "alias": "Justimon_ Blitz Arm"
+      },
+      {
+        "species": "Mad Leomon(Armed Mode)",
+        "alias": "MadLeomon_ Armed Mode"
+      },
+      {
+        "species": "Metal Garurumon: \"G\" Erosion Mode",
+        "alias": "Metal Garurumon_ G-Erosion Mode"
+      },
+      {
+        "species": "Metal Greymon: Alterous Mode",
+        "alias": "MetalGreymon_ Alterous Mode"
+      },
+      {
+        "species": "Metal Greymon: \"G\" Erosion Mode",
+        "alias": "Metal Greymon_ G-Erosion Mode"
+      },
+      {
+        "species": "Metal Greymon (Virus): \"G\" Erosion Mode",
+        "alias": "Metal Greymon (Virus)_ G-Erosion Mode"
+      },
+      {
+        "species": "Mirage Gaogamon: Burst Mode",
+        "alias": "MirageGaogamon_ Burst Mode"
+      },
+      {
+        "species": "Nezhamon(Crimson Mode)",
+        "alias": "Nezhamon_ Crimson Mode"
+      },
+      {
+        "species": "Ofanimon(Falldown Mode)",
+        "alias": "Ophanimon_ Falldown Mode"
+      },
+      {
+        "species": "Pucchiemon (Green)",
+        "alias": "Bucchiemon (Green)"
+      },
+      {
+        "species": "Queenbeemon",
+        "alias": "QueenBeemon"
+      },
+      {
+        "species": "Ragna Lordmon",
+        "alias": "RagnaLoardmon"
+      },
+      {
+        "species": "Ravmon: Burst Mode",
+        "alias": "Ravemon_ Burst Mode"
+      },
+      {
+        "species": "Rosemon: Burst Mode",
+        "alias": "Rosemon_ Burst Mode"
+      },
+      {
+        "species": "Seiten Gokuwmon",
+        "alias": "SeitenGokuumon"
+      },
+      {
+        "species": "Shoutmon (King Ver.)",
+        "alias": "Shoutmon (King Version)"
+      },
+      {
+        "species": "Shoutmon X7(Superior Mode)",
+        "alias": "Shoutmon X7_ Superior Mode"
+      },
+      {
+        "species": "Skull Greymon: \"G\" Erosion Mode",
+        "alias": "Skull Greymon_ G-Erosion Mode"
+      },
+      {
+        "species": "Takutoumon(Wrath Mode)",
+        "alias": "Takutoumon_ Wrath Mode"
+      },
+      {
+        "species": "Ultimate Brachimon",
+        "alias": "UltimateBrachiomon"
+      },
+      {
+        "species": "Volcamon",
+        "alias": "Volcanomon"
+      },
+      {
+        "species": "War Greymon: \"G\" Erosion Mode",
+        "alias": "War Greymon_ G-Erosion Mode"
+      },
+      {
+        "species": "Zubaeagermon",
+        "alias": "ZubaEagermon"
+      }
+    ],
+    "skippedComplete": [
+      {
+        "species": "Aegiochusmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Aegiochusmon"
+        ]
+      },
+      {
+        "species": "Agumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Agumon"
+        ]
+      },
+      {
+        "species": "Agumon (2006)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Agumon (2006 Anime Version)"
+        ]
+      },
+      {
+        "species": "Agumon (Black) (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Agumon (Black) (X Antibody)"
+        ]
+      },
+      {
+        "species": "Agumon Hakase",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Agumon Expert"
+        ]
+      },
+      {
+        "species": "Agumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Agumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Airdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Airdramon"
+        ]
+      },
+      {
+        "species": "Ajatarmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ajatarmon"
+        ]
+      },
+      {
+        "species": "Algomon (Adult)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Argomon (Adult)"
+        ]
+      },
+      {
+        "species": "Algomon (Child)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Argomon (Child)"
+        ]
+      },
+      {
+        "species": "Algomon (Ultimate)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Argomon (Ultimate)"
+        ]
+      },
+      {
+        "species": "Allomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Allomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Alphamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Alphamon"
+        ]
+      },
+      {
+        "species": "Alphamon: Ouryuken",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Alphamon_ Ouryuken"
+        ]
+      },
+      {
+        "species": "Alraumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Aruraumon"
+        ]
+      },
+      {
+        "species": "Ancient Megatheriumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "AncientMegatheriummon"
+        ]
+      },
+      {
+        "species": "Ancient Mermaimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "AncientMermaimon"
+        ]
+      },
+      {
+        "species": "Ancient Sphinxmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "AncientSphinxmon"
+        ]
+      },
+      {
+        "species": "Andiramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Antylamon"
+        ]
+      },
+      {
+        "species": "Andiramon (Deva)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Antylamon (Deva)"
+        ]
+      },
+      {
+        "species": "Andromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Andromon"
+        ]
+      },
+      {
+        "species": "Angemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Angemon"
+        ]
+      },
+      {
+        "species": "Ankylomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ankylomon"
+        ]
+      },
+      {
+        "species": "Apocalymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Apocalymon"
+        ]
+      },
+      {
+        "species": "Apollomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Apollomon"
+        ]
+      },
+      {
+        "species": "Archnemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Arukenimon"
+        ]
+      },
+      {
+        "species": "Arkadimon Adult",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Arkadimon Adult"
+        ]
+      },
+      {
+        "species": "Arkadimon Perfect",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Arukadhimon"
+        ]
+      },
+      {
+        "species": "Arkadimon Ultimate",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Arcadiamon"
+        ]
+      },
+      {
+        "species": "Armadimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Armadillomon"
+        ]
+      },
+      {
+        "species": "Armagemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Armageddemon"
+        ]
+      },
+      {
+        "species": "Arresterdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Arresterdramon"
+        ]
+      },
+      {
+        "species": "Astamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Astamon"
+        ]
+      },
+      {
+        "species": "Atlur Kabuterimon (Blue)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MegaKabuterimon (Blue)"
+        ]
+      },
+      {
+        "species": "Babamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Babamon"
+        ]
+      },
+      {
+        "species": "Baboongamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Baboongamon"
+        ]
+      },
+      {
+        "species": "Bacchusmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Bacchusmon"
+        ]
+      },
+      {
+        "species": "Bagramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Bagramon"
+        ]
+      },
+      {
+        "species": "Bakemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Bakemon"
+        ]
+      },
+      {
+        "species": "Bancho Golemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BanchoGolemon"
+        ]
+      },
+      {
+        "species": "Bancho Leomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BanchoLeomon"
+        ]
+      },
+      {
+        "species": "Bancho Leomon(Burst Mode)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BanchoLeomon Burst Mode"
+        ]
+      },
+      {
+        "species": "Bancho Lilimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BanchoLillymon"
+        ]
+      },
+      {
+        "species": "Bancho Mamemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BanchoMamemon"
+        ]
+      },
+      {
+        "species": "Barbamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Barbamon"
+        ]
+      },
+      {
+        "species": "Barbamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Barbamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Beel Starmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BeelStarmon"
+        ]
+      },
+      {
+        "species": "Beel Starmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BeelStarmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Beelzebumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Beelzemon"
+        ]
+      },
+      {
+        "species": "Beelzebumon(Blast Mode)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Beelzemon_ Blast Mode"
+        ]
+      },
+      {
+        "species": "Beelzebumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Beelzemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Belial Vamdemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MaloMyotismon"
+        ]
+      },
+      {
+        "species": "Belphemon: Rage Mode",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Belphemon_ Rage Mode"
+        ]
+      },
+      {
+        "species": "Belphemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Belphemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Beowolfmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Beowolfmon"
+        ]
+      },
+      {
+        "species": "Betamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Betamon"
+        ]
+      },
+      {
+        "species": "Betamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Betamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Betsumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Betsumon"
+        ]
+      },
+      {
+        "species": "Birdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Birdramon"
+        ]
+      },
+      {
+        "species": "Bitmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rabbitmon"
+        ]
+      },
+      {
+        "species": "Black Galgomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackGargomon"
+        ]
+      },
+      {
+        "species": "Black Gaogamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackGaogamon"
+        ]
+      },
+      {
+        "species": "Black Growmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackGrowlmon"
+        ]
+      },
+      {
+        "species": "Black Guilmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackGuilmon"
+        ]
+      },
+      {
+        "species": "Black King Numemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackKingNumemon"
+        ]
+      },
+      {
+        "species": "Black Mach Gaogamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackMachGaogamon"
+        ]
+      },
+      {
+        "species": "Black Megalo Growmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackWarGrowlmon"
+        ]
+      },
+      {
+        "species": "Black Rapidmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackRapidmon"
+        ]
+      },
+      {
+        "species": "Black Saint Galgomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackSaintGargomon"
+        ]
+      },
+      {
+        "species": "Black Seraphimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackSeraphimon"
+        ]
+      },
+      {
+        "species": "Black Tailmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackGatomon"
+        ]
+      },
+      {
+        "species": "Black War Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackWarGreymon"
+        ]
+      },
+      {
+        "species": "Black War Greymon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackWarGreymon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Blitz Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlitzGreymon"
+        ]
+      },
+      {
+        "species": "Blizzarmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Korikakumon"
+        ]
+      },
+      {
+        "species": "Bloom Lordmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Bloomlordmon"
+        ]
+      },
+      {
+        "species": "Blue Meramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlueMeramon"
+        ]
+      },
+      {
+        "species": "Bolgmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalKabuterimon"
+        ]
+      },
+      {
+        "species": "Boogiemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Boogiemon"
+        ]
+      },
+      {
+        "species": "Botamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Botamon"
+        ]
+      },
+      {
+        "species": "Boutmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Boutmon"
+        ]
+      },
+      {
+        "species": "Budmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Budmon"
+        ]
+      },
+      {
+        "species": "Bun",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Bun"
+        ]
+      },
+      {
+        "species": "Buraimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Buraimon"
+        ]
+      },
+      {
+        "species": "Bushi Agumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BushiAgumon"
+        ]
+      },
+      {
+        "species": "Butenmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Butenmon"
+        ]
+      },
+      {
+        "species": "Cannonbeemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "CannonBeemon"
+        ]
+      },
+      {
+        "species": "Captain Hookmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "CaptainHookmon"
+        ]
+      },
+      {
+        "species": "Catch Mamemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "CatchMamemon"
+        ]
+      },
+      {
+        "species": "Cendrillmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Cendrillmon"
+        ]
+      },
+      {
+        "species": "Centalmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Centarumon"
+        ]
+      },
+      {
+        "species": "Cerberumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Cerberusmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ceresmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ceresmon"
+        ]
+      },
+      {
+        "species": "Chackmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kumamon"
+        ]
+      },
+      {
+        "species": "Chamblemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chamblemon"
+        ]
+      },
+      {
+        "species": "Chaosdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chaosdramon"
+        ]
+      },
+      {
+        "species": "Chaosdramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chaosdramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Chaos Dukemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ChaosGallantmon"
+        ]
+      },
+      {
+        "species": "Chaos Dukemon Core",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ChaosGallantmon Core"
+        ]
+      },
+      {
+        "species": "Chaosmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chaosmon"
+        ]
+      },
+      {
+        "species": "Chaperomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chaperomon"
+        ]
+      },
+      {
+        "species": "Chikurimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chikurimon"
+        ]
+      },
+      {
+        "species": "Chimairamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kimeramon"
+        ]
+      },
+      {
+        "species": "Cho·Hakkaimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Cho-Hakkaimon"
+        ]
+      },
+      {
+        "species": "Chronomon Destroy Mode",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chronomon_ Destroy Mode"
+        ]
+      },
+      {
+        "species": "Chronomon Holy Mode",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chronomon_ Holy Mode"
+        ]
+      },
+      {
+        "species": "Chrysalimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kurisarimon"
+        ]
+      },
+      {
+        "species": "Clavis Angemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ClavisAngemon"
+        ]
+      },
+      {
+        "species": "Clear Agumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ClearAgumon"
+        ]
+      },
+      {
+        "species": "Climbmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Climbmon"
+        ]
+      },
+      {
+        "species": "Coatlmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Quetzalmon"
+        ]
+      },
+      {
+        "species": "Cockatrimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kokatorimon"
+        ]
+      },
+      {
+        "species": "Coelamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Coelamon"
+        ]
+      },
+      {
+        "species": "Craniummon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Craniamon"
+        ]
+      },
+      {
+        "species": "Craniummon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Craniamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Crescemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Crescemon"
+        ]
+      },
+      {
+        "species": "Cres Garurumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "CresGarurumon"
+        ]
+      },
+      {
+        "species": "Crys Paledramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "CrysPaledramon"
+        ]
+      },
+      {
+        "species": "Culumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Calumon"
+        ]
+      },
+      {
+        "species": "Cyberdramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Cyberdramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Cyclomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Cyclonemon"
+        ]
+      },
+      {
+        "species": "Damemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Damemon"
+        ]
+      },
+      {
+        "species": "Darkdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Darkdramon"
+        ]
+      },
+      {
+        "species": "Dark Knightmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DarkKnightmon"
+        ]
+      },
+      {
+        "species": "Dark Maildramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DarkMaildramon"
+        ]
+      },
+      {
+        "species": "Darkness Bagramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DarknessBagramon"
+        ]
+      },
+      {
+        "species": "Dark Superstarmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DarkSuperStarmon"
+        ]
+      },
+      {
+        "species": "Dark Tyranomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DarkTyrannomon"
+        ]
+      },
+      {
+        "species": "Dark Tyranomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DarkTyrannomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Deathmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ghoulmon"
+        ]
+      },
+      {
+        "species": "Deathmon (Black)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ghoulmon (Black)"
+        ]
+      },
+      {
+        "species": "Death-X-Dorugamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DexDorugamon"
+        ]
+      },
+      {
+        "species": "Death-X-Dorugoramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DexDorugoramon"
+        ]
+      },
+      {
+        "species": "Deltamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Deltamon"
+        ]
+      },
+      {
+        "species": "Demon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Creepymon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Devidramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Devidramon"
+        ]
+      },
+      {
+        "species": "Devimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Devimon"
+        ]
+      },
+      {
+        "species": "Diablomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Diaboromon"
+        ]
+      },
+      {
+        "species": "Diablomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Diaboromon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Dianamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dianamon"
+        ]
+      },
+      {
+        "species": "Digitamamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Digitamamon"
+        ]
+      },
+      {
+        "species": "Digmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Digmon"
+        ]
+      },
+      {
+        "species": "Dimetromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dimetromon"
+        ]
+      },
+      {
+        "species": "Dinohumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dinohyumon"
+        ]
+      },
+      {
+        "species": "Dinorexmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dinorexmon"
+        ]
+      },
+      {
+        "species": "Dinotigermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dinotigermon"
+        ]
+      },
+      {
+        "species": "Dobermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dobermon"
+        ]
+      },
+      {
+        "species": "Dogmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Doggymon"
+        ]
+      },
+      {
+        "species": "Dokunemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DoKunemon"
+        ]
+      },
+      {
+        "species": "DORUgamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dorugamon"
+        ]
+      },
+      {
+        "species": "DORUguremon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "DoruGreymon"
+        ]
+      },
+      {
+        "species": "DORUmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dorumon"
+        ]
+      },
+      {
+        "species": "Dracomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dracomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Dracumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dracmon"
+        ]
+      },
+      {
+        "species": "Drimogemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Drimogemon"
+        ]
+      },
+      {
+        "species": "Duftmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Leopardmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Dukemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gallantmon"
+        ]
+      },
+      {
+        "species": "Dukemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gallantmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Durandamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Durandamon"
+        ]
+      },
+      {
+        "species": "Duskmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Duskmon"
+        ]
+      },
+      {
+        "species": "Dynasmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dynasmon"
+        ]
+      },
+      {
+        "species": "Dynasmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Dynasmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "EBEmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ebemon"
+        ]
+      },
+      {
+        "species": "EBEmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ebemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ekakimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ekakimon"
+        ]
+      },
+      {
+        "species": "Elecmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Elecmon"
+        ]
+      },
+      {
+        "species": "Elecmon (Violet)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Elecmon (Violet)"
+        ]
+      },
+      {
+        "species": "Elizamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Elizamon"
+        ]
+      },
+      {
+        "species": "Entmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Entmon"
+        ]
+      },
+      {
+        "species": "Etemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Etemon"
+        ]
+      },
+      {
+        "species": "Examon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Examon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Exermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Exermon"
+        ]
+      },
+      {
+        "species": "Ex-Tyranomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ExTyrannomon"
+        ]
+      },
+      {
+        "species": "Eyesmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Eyesmon"
+        ]
+      },
+      {
+        "species": "Fangmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Fangmon"
+        ]
+      },
+      {
+        "species": "Filmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Filmon"
+        ]
+      },
+      {
+        "species": "Firamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Firamon"
+        ]
+      },
+      {
+        "species": "Fluffymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Fluffymon"
+        ]
+      },
+      {
+        "species": "Flymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Flymon"
+        ]
+      },
+      {
+        "species": "Frozomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Frozomon"
+        ]
+      },
+      {
+        "species": "Fujinmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Fujinmon"
+        ]
+      },
+      {
+        "species": "Funbeemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "FunBeemon"
+        ]
+      },
+      {
+        "species": "Gabumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gabumon"
+        ]
+      },
+      {
+        "species": "Gabumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gabumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gaioumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gaiomon"
+        ]
+      },
+      {
+        "species": "Gaioumon(Itto Mode)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gaiomon_ Itto Mode"
+        ]
+      },
+      {
+        "species": "Ganemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ganemon"
+        ]
+      },
+      {
+        "species": "Gankoomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gankoomon"
+        ]
+      },
+      {
+        "species": "Gankoomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gankoomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gaogamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gaogamon"
+        ]
+      },
+      {
+        "species": "Gaomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gaomon"
+        ]
+      },
+      {
+        "species": "Garudamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Garudamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Garurumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Garurumon"
+        ]
+      },
+      {
+        "species": "Garurumon (Black)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Garurumon (Black)"
+        ]
+      },
+      {
+        "species": "Garurumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Garurumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gazimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gazimon"
+        ]
+      },
+      {
+        "species": "Gazimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gazimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Geo Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GeoGreymon"
+        ]
+      },
+      {
+        "species": "Geremon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Geremon"
+        ]
+      },
+      {
+        "species": "Ghostmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ghostmon"
+        ]
+      },
+      {
+        "species": "Giga Seadramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GigaSeadramon"
+        ]
+      },
+      {
+        "species": "Ginryumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ginryumon"
+        ]
+      },
+      {
+        "species": "Giromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Giromon"
+        ]
+      },
+      {
+        "species": "Gizamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gizamon"
+        ]
+      },
+      {
+        "species": "Gladimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gladimon"
+        ]
+      },
+      {
+        "species": "Goddramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Goldramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gogmamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gogmamon"
+        ]
+      },
+      {
+        "species": "Gokimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Roachmon"
+        ]
+      },
+      {
+        "species": "Gokumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Reapermon"
+        ]
+      },
+      {
+        "species": "Gold Numemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GoldNumemon"
+        ]
+      },
+      {
+        "species": "Gold V-dramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GoldVeedramon"
+        ]
+      },
+      {
+        "species": "Gomamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gomamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gorimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gorillamon"
+        ]
+      },
+      {
+        "species": "Gottsumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gotsumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Grace Novamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GraceNovamon"
+        ]
+      },
+      {
+        "species": "Grademon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Grademon"
+        ]
+      },
+      {
+        "species": "Grand Dracumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GranDracmon"
+        ]
+      },
+      {
+        "species": "Grandis Kuwagamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GrandisKuwagamon"
+        ]
+      },
+      {
+        "species": "Grand Locomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GroundLocomon"
+        ]
+      },
+      {
+        "species": "Grappu Leomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "GrapLeomon"
+        ]
+      },
+      {
+        "species": "Great King Scumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KingSukamon"
+        ]
+      },
+      {
+        "species": "Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Greymon"
+        ]
+      },
+      {
+        "species": "Greymon (2010 Anime Version)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Greymon (2010 Anime Version)"
+        ]
+      },
+      {
+        "species": "Growmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Growlmon"
+        ]
+      },
+      {
+        "species": "Growmon (Orange)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Growlmon (Orange)"
+        ]
+      },
+      {
+        "species": "Growmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Growlmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gryzmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Grizzlymon"
+        ]
+      },
+      {
+        "species": "Guardromon (Gold)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Guardromon (Gold)"
+        ]
+      },
+      {
+        "species": "Guilmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Guilmon"
+        ]
+      },
+      {
+        "species": "Guilmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Guilmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Gulfmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gulfmon"
+        ]
+      },
+      {
+        "species": "Gundramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gundramon"
+        ]
+      },
+      {
+        "species": "Gururumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gururumon"
+        ]
+      },
+      {
+        "species": "Gusokumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gusokumon"
+        ]
+      },
+      {
+        "species": "Hackmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Huckmon"
+        ]
+      },
+      {
+        "species": "Hagurumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hagurumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Heavy Metaldramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "HeavyMetaldramon"
+        ]
+      },
+      {
+        "species": "Herakle Kabuterimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "HerculesKabuterimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Herissmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Herissmon"
+        ]
+      },
+      {
+        "species": "Hexeblaumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hexeblaumon"
+        ]
+      },
+      {
+        "species": "Hi Andromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "HiAndromon"
+        ]
+      },
+      {
+        "species": "Hisyaryumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hisyaryumon"
+        ]
+      },
+      {
+        "species": "Holydramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Magnadramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Honeybeemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Honeybeemon"
+        ]
+      },
+      {
+        "species": "Hookmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hookmon"
+        ]
+      },
+      {
+        "species": "Hououmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Phoenixmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Huankunmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Huankunmon"
+        ]
+      },
+      {
+        "species": "Hudiemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hudiemon"
+        ]
+      },
+      {
+        "species": "Hyokomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hyokomon"
+        ]
+      },
+      {
+        "species": "Hyougamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Hyogamon"
+        ]
+      },
+      {
+        "species": "Ice Devimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "IceDevimon"
+        ]
+      },
+      {
+        "species": "Icemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Icemon"
+        ]
+      },
+      {
+        "species": "Imperialdramon(Dragon Mode (Black))",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Imperialdramon_ Dragon Mode (Black)"
+        ]
+      },
+      {
+        "species": "Imperialdramon(Fighter Mode (Black))",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Imperialdramon_ Fighter Mode (Black)"
+        ]
+      },
+      {
+        "species": "Impmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Impmon"
+        ]
+      },
+      {
+        "species": "Impmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Impmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Infermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Infermon"
+        ]
+      },
+      {
+        "species": "Insekimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Meteormon"
+        ]
+      },
+      {
+        "species": "Invisimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Invisimon"
+        ]
+      },
+      {
+        "species": "Jazamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jazamon"
+        ]
+      },
+      {
+        "species": "Jazardmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jazardmon"
+        ]
+      },
+      {
+        "species": "Jazarichmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jazarichmon"
+        ]
+      },
+      {
+        "species": "Jesmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jesmon"
+        ]
+      },
+      {
+        "species": "JESmon GX",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jesmon GX"
+        ]
+      },
+      {
+        "species": "JESmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jesmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Jet Mervamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "JetMervamon"
+        ]
+      },
+      {
+        "species": "Jewelbeemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "JewelBeemon"
+        ]
+      },
+      {
+        "species": "Jijimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jijimon"
+        ]
+      },
+      {
+        "species": "Junkmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Junkmon"
+        ]
+      },
+      {
+        "species": "Junomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Junomon"
+        ]
+      },
+      {
+        "species": "Jupitermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Jupitermon"
+        ]
+      },
+      {
+        "species": "Justimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Justimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Kabuterimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kabuterimon"
+        ]
+      },
+      {
+        "species": "Kaiser Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "EmperorGreymon"
+        ]
+      },
+      {
+        "species": "Kaiser Leomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "JagerLoweemon"
+        ]
+      },
+      {
+        "species": "Kazuchimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kazuchimon"
+        ]
+      },
+      {
+        "species": "Kenkimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kenkimon"
+        ]
+      },
+      {
+        "species": "Keramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Keramon"
+        ]
+      },
+      {
+        "species": "Keramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Keramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "King Chessmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KingChessmon"
+        ]
+      },
+      {
+        "species": "King Etemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KingEtemon"
+        ]
+      },
+      {
+        "species": "Knight Chessmon (Black)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KnightChessmon (Black)"
+        ]
+      },
+      {
+        "species": "Knight Chessmon (White)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KnightChessmon (White)"
+        ]
+      },
+      {
+        "species": "Kodokugumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KoDokugumon"
+        ]
+      },
+      {
+        "species": "Koemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Monmon"
+        ]
+      },
+      {
+        "species": "Kokabuterimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "KoKabuterimon"
+        ]
+      },
+      {
+        "species": "Kokuwamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kokuwamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Koromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Koromon"
+        ]
+      },
+      {
+        "species": "Kotemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kotemon"
+        ]
+      },
+      {
+        "species": "Kougamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kogamon"
+        ]
+      },
+      {
+        "species": "Kudamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kudamon"
+        ]
+      },
+      {
+        "species": "Kunemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kunemon"
+        ]
+      },
+      {
+        "species": "Kuwagamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kuwagamon"
+        ]
+      },
+      {
+        "species": "Kuwagamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kuwagamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Kyaromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kyaromon"
+        ]
+      },
+      {
+        "species": "Kyubimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kyubimon"
+        ]
+      },
+      {
+        "species": "Kyukimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kyukimon"
+        ]
+      },
+      {
+        "species": "Labramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Labramon"
+        ]
+      },
+      {
+        "species": "Lady Devimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "LadyDevimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Lalamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lalamon"
+        ]
+      },
+      {
+        "species": "Lamiamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lamiamon"
+        ]
+      },
+      {
+        "species": "Lampmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lampmon"
+        ]
+      },
+      {
+        "species": "Lekismon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lekismon"
+        ]
+      },
+      {
+        "species": "Leomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Leomon"
+        ]
+      },
+      {
+        "species": "Leomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Leomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Duftmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Leopardmon"
+        ]
+      },
+      {
+        "species": "Leviamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Leviamon"
+        ]
+      },
+      {
+        "species": "Leviamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Leviamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Lilamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lilamon"
+        ]
+      },
+      {
+        "species": "Lilimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lillymon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Lilithmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lilithmon"
+        ]
+      },
+      {
+        "species": "Lilithmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lilithmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Loader Leomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "LoaderLeomon"
+        ]
+      },
+      {
+        "species": "Lopmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lopmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Lord Knightmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "LordKnightmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Lotusmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lotosmon"
+        ]
+      },
+      {
+        "species": "Loudmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Loudmon"
+        ]
+      },
+      {
+        "species": "Lovely Angemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "LovelyAngemon"
+        ]
+      },
+      {
+        "species": "Lucemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lucemon"
+        ]
+      },
+      {
+        "species": "Lucemon: Falldown Mode",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lucemon_ Chaos Mode"
+        ]
+      },
+      {
+        "species": "Lucemon(Larva)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lucemon_ Larva"
+        ]
+      },
+      {
+        "species": "Lucemon(Satan Mode)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lucemon_ Satan Mode"
+        ]
+      },
+      {
+        "species": "Lucemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lucemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ludomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ludomon"
+        ]
+      },
+      {
+        "species": "Luminamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Luminamon"
+        ]
+      },
+      {
+        "species": "Lunamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lunamon"
+        ]
+      },
+      {
+        "species": "Lynxmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Lynxmon"
+        ]
+      },
+      {
+        "species": "Machmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Machmon"
+        ]
+      },
+      {
+        "species": "Mad Leomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MadLeomon"
+        ]
+      },
+      {
+        "species": "Magna Garurumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MagnaGarurumon"
+        ]
+      },
+      {
+        "species": "Maildramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Maildramon"
+        ]
+      },
+      {
+        "species": "Mamemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mamemon"
+        ]
+      },
+      {
+        "species": "Mamemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mamemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Mametyramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mametyramon"
+        ]
+      },
+      {
+        "species": "Mammon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mammothmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Manbomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Manbomon"
+        ]
+      },
+      {
+        "species": "Mantaraymon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mantaraymon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Manticoremon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Manticoremon"
+        ]
+      },
+      {
+        "species": "Medieval Dukemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MedievalGallantmon"
+        ]
+      },
+      {
+        "species": "Medusamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Medusamon"
+        ]
+      },
+      {
+        "species": "Megadramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Megadramon"
+        ]
+      },
+      {
+        "species": "Megalo Growmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WarGrowlmon"
+        ]
+      },
+      {
+        "species": "Megalo Growmon (Orange)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WarGrowlmon (Orange)"
+        ]
+      },
+      {
+        "species": "Megalo Growmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WarGrowlmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Mega Seadramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MegaSeadramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Megidramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Megidramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Meicoomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Meicoomon"
+        ]
+      },
+      {
+        "species": "Mephismon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mephistomon"
+        ]
+      },
+      {
+        "species": "Mephismon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mephistomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Meramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Meramon"
+        ]
+      },
+      {
+        "species": "Meramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Meramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Mermaimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mermaimon"
+        ]
+      },
+      {
+        "species": "Mervamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mervamon"
+        ]
+      },
+      {
+        "species": "Metal Fantomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalPhantomon"
+        ]
+      },
+      {
+        "species": "Metal Garurumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalGarurumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Metal Greymon (Virus)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalGreymon (Virus)"
+        ]
+      },
+      {
+        "species": "Metal Greymon (Virus) (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalGreymon (Virus) (X Antibody)"
+        ]
+      },
+      {
+        "species": "Metal Greymon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalGreymon (Vaccine) (X Antibody)"
+        ]
+      },
+      {
+        "species": "Metal Mamemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalMamemon"
+        ]
+      },
+      {
+        "species": "Metal Mamemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalMamemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Metal Piranimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalPiranimon"
+        ]
+      },
+      {
+        "species": "Metal Tyranomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalTyrannomon"
+        ]
+      },
+      {
+        "species": "Metal Tyranomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MetalTyrannomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Mikemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mikemon"
+        ]
+      },
+      {
+        "species": "Millenniumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Millenniummon"
+        ]
+      },
+      {
+        "species": "Mimicmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mimicmon"
+        ]
+      },
+      {
+        "species": "Minervamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Minervamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Mistymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mistymon"
+        ]
+      },
+      {
+        "species": "Mojyamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Mojyamon"
+        ]
+      },
+      {
+        "species": "Monochromon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Monochromon"
+        ]
+      },
+      {
+        "species": "Monochromon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Monochromon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Monzaemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Monzaemon"
+        ]
+      },
+      {
+        "species": "Monzaemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Monzaemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Moonmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Moonmon"
+        ]
+      },
+      {
+        "species": "Mori Shellmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MoriShellmon"
+        ]
+      },
+      {
+        "species": "Morphomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Morphomon"
+        ]
+      },
+      {
+        "species": "Muchomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Muchomon"
+        ]
+      },
+      {
+        "species": "Mugendramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Machinedramon"
+        ]
+      },
+      {
+        "species": "Nanimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Nanimon"
+        ]
+      },
+      {
+        "species": "Nanomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Datamon"
+        ]
+      },
+      {
+        "species": "Neamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Neemon"
+        ]
+      },
+      {
+        "species": "Nefertimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Nefertimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Neo Devimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "NeoDevimon"
+        ]
+      },
+      {
+        "species": "Nise Drimogemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "NiseDrimogemon"
+        ]
+      },
+      {
+        "species": "Numemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Numemon"
+        ]
+      },
+      {
+        "species": "Numemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Numemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ofanimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ophanimon"
+        ]
+      },
+      {
+        "species": "Ofanimon Core",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ophanimon Core"
+        ]
+      },
+      {
+        "species": "Ofanimon(Falldown Mode (X-Antibody))",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ophanimon_ Falldown Mode (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ofanimon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ophanimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ogudomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ogudomon"
+        ]
+      },
+      {
+        "species": "Ogudomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ogudomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Okuwamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Okuwamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Oleamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Oleamon"
+        ]
+      },
+      {
+        "species": "Omegamon Alter-S",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Omnimon Alter-S"
+        ]
+      },
+      {
+        "species": "Omegamon(Merciful Mode)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Omnimon_ Merciful Mode"
+        ]
+      },
+      {
+        "species": "Omegamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Omnimon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Omegamon Zwart",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Omnimon Zwart"
+        ]
+      },
+      {
+        "species": "Omegamon Zwart Defeat",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Omnimon Zwart Defeat"
+        ]
+      },
+      {
+        "species": "Omega Shoutmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "OmniShoutmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Omekamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Omekamon"
+        ]
+      },
+      {
+        "species": "Orcamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Orcamon"
+        ]
+      },
+      {
+        "species": "Orgemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ogremon"
+        ]
+      },
+      {
+        "species": "Orgemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ogremon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Orochimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Orochimon"
+        ]
+      },
+      {
+        "species": "Otamamon (Red)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Otamamon (Red)"
+        ]
+      },
+      {
+        "species": "Otamamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Otamamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Ouryumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ouryumon"
+        ]
+      },
+      {
+        "species": "Owlmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Aurumon"
+        ]
+      },
+      {
+        "species": "Pagumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pagumon"
+        ]
+      },
+      {
+        "species": "Paledramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Paledramon"
+        ]
+      },
+      {
+        "species": "Palmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Palmon"
+        ]
+      },
+      {
+        "species": "Palmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Palmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Panjyamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "IceLeomon"
+        ]
+      },
+      {
+        "species": "Panjyamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "IceLeomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Parasaurmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Parasaurmon"
+        ]
+      },
+      {
+        "species": "Patamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Patamon"
+        ]
+      },
+      {
+        "species": "Pegasmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pegasusmon"
+        ]
+      },
+      {
+        "species": "Pegasmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pegasusmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Penmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Penmon"
+        ]
+      },
+      {
+        "species": "Petermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Petermon"
+        ]
+      },
+      {
+        "species": "Petit Mamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "PetitMamon"
+        ]
+      },
+      {
+        "species": "Phascomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Phascomon"
+        ]
+      },
+      {
+        "species": "Piccolomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Piximon"
+        ]
+      },
+      {
+        "species": "Pidmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Piddomon"
+        ]
+      },
+      {
+        "species": "Pile Volcamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "PileVolcanomon"
+        ]
+      },
+      {
+        "species": "Pillomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pillomon"
+        ]
+      },
+      {
+        "species": "Piranimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Piranimon"
+        ]
+      },
+      {
+        "species": "Pistmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pistmon"
+        ]
+      },
+      {
+        "species": "Piyomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Biyomon"
+        ]
+      },
+      {
+        "species": "Platinum Numemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "PlatinumNumemon"
+        ]
+      },
+      {
+        "species": "Platinum Sukamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "PlatinumSukamon"
+        ]
+      },
+      {
+        "species": "Plesiomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Plesiomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Plotmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Salamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Pomumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pomumon"
+        ]
+      },
+      {
+        "species": "Ponchomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ponchomon"
+        ]
+      },
+      {
+        "species": "Porcupamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Porcupamon"
+        ]
+      },
+      {
+        "species": "Poyomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Poyomon"
+        ]
+      },
+      {
+        "species": "Prince Mamemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "PrinceMamemon"
+        ]
+      },
+      {
+        "species": "Prince Mamemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "PrinceMamemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Pteranomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pteramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Publimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Publimon"
+        ]
+      },
+      {
+        "species": "Pulsemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Pulsemon"
+        ]
+      },
+      {
+        "species": "Punimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Punimon"
+        ]
+      },
+      {
+        "species": "Queen Chessmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "QueenChessmon"
+        ]
+      },
+      {
+        "species": "Raguelmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Raguelmon"
+        ]
+      },
+      {
+        "species": "Raidenmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Raidenmon"
+        ]
+      },
+      {
+        "species": "Raihimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rhihimon"
+        ]
+      },
+      {
+        "species": "Raiji Ludomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "RaijiLudomon"
+        ]
+      },
+      {
+        "species": "Rapidmon Armor",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rapidmon Armor"
+        ]
+      },
+      {
+        "species": "Rapidmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rapidmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Raremon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Raremon"
+        ]
+      },
+      {
+        "species": "Rasenmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rasenmon"
+        ]
+      },
+      {
+        "species": "Rasenmon: Fury Mode",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rasenmon_ Fury Mode"
+        ]
+      },
+      {
+        "species": "Rasielmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rasielmon"
+        ]
+      },
+      {
+        "species": "Rebellimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rebellimon"
+        ]
+      },
+      {
+        "species": "Regalecusmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Regalecusmon"
+        ]
+      },
+      {
+        "species": "Renamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Renamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Reppamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Reppamon"
+        ]
+      },
+      {
+        "species": "Rhinomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rhinomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Rize Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "RizeGreymon"
+        ]
+      },
+      {
+        "species": "Rize Greymon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "RizeGreymon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Rosemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Rosemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Rust Tyranomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "RustTyrannomon"
+        ]
+      },
+      {
+        "species": "Ryudamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Ryudamon"
+        ]
+      },
+      {
+        "species": "Saberdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Saberdramon"
+        ]
+      },
+      {
+        "species": "Saint Galgomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MegaGargomon"
+        ]
+      },
+      {
+        "species": "Sakuyamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sakuyamon"
+        ]
+      },
+      {
+        "species": "Sakuyamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sakuyamon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Salamandamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Salamandermon"
+        ]
+      },
+      {
+        "species": "Sand Yanmamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SandYanmamon"
+        ]
+      },
+      {
+        "species": "Sangloupmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sangloupmon"
+        ]
+      },
+      {
+        "species": "Sangomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sangomon"
+        ]
+      },
+      {
+        "species": "Savior Hackmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SaviorHuckmon"
+        ]
+      },
+      {
+        "species": "Seadramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Seadramon"
+        ]
+      },
+      {
+        "species": "Seadramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Seadramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Searchmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Searchmon"
+        ]
+      },
+      {
+        "species": "Seraphimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Seraphimon"
+        ]
+      },
+      {
+        "species": "Shadramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shadramon"
+        ]
+      },
+      {
+        "species": "Shakkoumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shakkoumon"
+        ]
+      },
+      {
+        "species": "Shakomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Syakomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Shawujinmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shaujinmon"
+        ]
+      },
+      {
+        "species": "Sheepmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sheepmon"
+        ]
+      },
+      {
+        "species": "Shellmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shellmon"
+        ]
+      },
+      {
+        "species": "Shima Unimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ShimaUnimon"
+        ]
+      },
+      {
+        "species": "Shine Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ShineGreymon"
+        ]
+      },
+      {
+        "species": "Shine Greymon: Burst Mode",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ShineGreymon_ Burst Mode"
+        ]
+      },
+      {
+        "species": "Shine Greymon(Ruin Mode)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ShineGreymon_ Ruin Mode"
+        ]
+      },
+      {
+        "species": "Shin Monzaemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ShinMonzaemon"
+        ]
+      },
+      {
+        "species": "Shivamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shivamon"
+        ]
+      },
+      {
+        "species": "Shoemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shoemon"
+        ]
+      },
+      {
+        "species": "Shoeshoemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ShoeShoemon"
+        ]
+      },
+      {
+        "species": "Shootmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Shootmon"
+        ]
+      },
+      {
+        "species": "Siesamon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Seasarmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Sistermon Blanc",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sistermon Blanc"
+        ]
+      },
+      {
+        "species": "Sistermon Ciel",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sistermon Ciel"
+        ]
+      },
+      {
+        "species": "Sistermon Noir",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sistermon Noir"
+        ]
+      },
+      {
+        "species": "Skadimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Skadimon"
+        ]
+      },
+      {
+        "species": "Skull Baluchimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SkullBaluchimon"
+        ]
+      },
+      {
+        "species": "Skull Greymon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SkullGreymon"
+        ]
+      },
+      {
+        "species": "Skull Mammon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SkullMammothmon"
+        ]
+      },
+      {
+        "species": "Skull Mammon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SkullMammothmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Slash Angemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SlashAngemon"
+        ]
+      },
+      {
+        "species": "Slayerdramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Slayerdramon"
+        ]
+      },
+      {
+        "species": "Sleipmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Kentaurosmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Snimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Snimon"
+        ]
+      },
+      {
+        "species": "Snow Goburimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SnowGoblimon"
+        ]
+      },
+      {
+        "species": "Solarmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Solarmon"
+        ]
+      },
+      {
+        "species": "Sorcerimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sorcermon"
+        ]
+      },
+      {
+        "species": "Stiffilmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Stefilmon"
+        ]
+      },
+      {
+        "species": "Submarimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Submarimon"
+        ]
+      },
+      {
+        "species": "Suijinmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Suijinmon"
+        ]
+      },
+      {
+        "species": "Sukamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sukamon"
+        ]
+      },
+      {
+        "species": "Sunarizamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sunarizamon"
+        ]
+      },
+      {
+        "species": "Sunflowmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Sunflowmon"
+        ]
+      },
+      {
+        "species": "Superstarmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SuperStarmon"
+        ]
+      },
+      {
+        "species": "Surfimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Surfimon"
+        ]
+      },
+      {
+        "species": "Swimmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Swimmon"
+        ]
+      },
+      {
+        "species": "Tailmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Gatomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Tanemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tanemon"
+        ]
+      },
+      {
+        "species": "Targetmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Targetmon"
+        ]
+      },
+      {
+        "species": "Tempomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tempomon"
+        ]
+      },
+      {
+        "species": "Terriermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Terriermon"
+        ]
+      },
+      {
+        "species": "Terriermon Assistant",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Terriermon Assistant"
+        ]
+      },
+      {
+        "species": "Terriermon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Terriermon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Thunderballmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Thundermon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Thunderbirdmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Thunderbirdmon"
+        ]
+      },
+      {
+        "species": "Tia Ludomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "TiaLudomon"
+        ]
+      },
+      {
+        "species": "Tiger Vespamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "TigerVespamon"
+        ]
+      },
+      {
+        "species": "Tinkermon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tinkermon"
+        ]
+      },
+      {
+        "species": "Titamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Titamon"
+        ]
+      },
+      {
+        "species": "Tobiumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tobiumon"
+        ]
+      },
+      {
+        "species": "Tobucatmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "TobuCatmon"
+        ]
+      },
+      {
+        "species": "Togemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Togemon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Tokomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tokomon"
+        ]
+      },
+      {
+        "species": "Toropiamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Toropiamon"
+        ]
+      },
+      {
+        "species": "Toy Agumon (Black)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ToyAgumon (Black)"
+        ]
+      },
+      {
+        "species": "Trailmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Trailmon"
+        ]
+      },
+      {
+        "species": "Trailmon Ball",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Trailmon Ball"
+        ]
+      },
+      {
+        "species": "Triceramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Triceramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Troopmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Troopmon"
+        ]
+      },
+      {
+        "species": "Tuchidarumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "MudFrigimon"
+        ]
+      },
+      {
+        "species": "Tunomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tsunomon"
+        ]
+      },
+      {
+        "species": "Tuskmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tuskmon"
+        ]
+      },
+      {
+        "species": "Tyilinmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Chirinmon"
+        ]
+      },
+      {
+        "species": "Tylomon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tylomon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Tyranomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Tyrannomon"
+        ]
+      },
+      {
+        "species": "Ulforce V-dramon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "UlforceVeedramon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Unimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Unimon"
+        ]
+      },
+      {
+        "species": "Vademon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Vademon"
+        ]
+      },
+      {
+        "species": "Valdurmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Varodurumon"
+        ]
+      },
+      {
+        "species": "Vamdemon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Myotismon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Vegimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Vegiemon"
+        ]
+      },
+      {
+        "species": "Velgrmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Velgrmon"
+        ]
+      },
+      {
+        "species": "Venusmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Venusmon"
+        ]
+      },
+      {
+        "species": "Vermillimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Vermilimon"
+        ]
+      },
+      {
+        "species": "Vulcanusmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Vulcanusmon"
+        ]
+      },
+      {
+        "species": "Vulturemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Vulturemon"
+        ]
+      },
+      {
+        "species": "War Greymon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WarGreymon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Waru Seadramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WaruSeadramon"
+        ]
+      },
+      {
+        "species": "Waspmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Waspmon"
+        ]
+      },
+      {
+        "species": "Wendimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Wendigomon"
+        ]
+      },
+      {
+        "species": "Were Garurumon (Black)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WereGarurumon (Black)"
+        ]
+      },
+      {
+        "species": "Were Garurumon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "WereGarurumon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Whamon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Whamon",
+          "Whamon (Champion)"
+        ]
+      },
+      {
+        "species": "Wisemon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Wisemon"
+        ]
+      },
+      {
+        "species": "Witchmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Witchmon"
+        ]
+      },
+      {
+        "species": "Wizarmon (X-Antibody)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Wizardmon (X Antibody)"
+        ]
+      },
+      {
+        "species": "Xiangpengmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Xiangpengmon"
+        ]
+      },
+      {
+        "species": "XV-mon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ExVeemon"
+        ]
+      },
+      {
+        "species": "XV-mon (Black)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "BlackExVeemon"
+        ]
+      },
+      {
+        "species": "Yatagaramon (2006)",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Crowmon",
+          "Crowmon (2006 Anime Version)"
+        ]
+      },
+      {
+        "species": "Yolkmon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Yolkmon"
+        ]
+      },
+      {
+        "species": "Youkomon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Youkomon"
+        ]
+      },
+      {
+        "species": "Yuki Agumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "SnowAgumon"
+        ]
+      },
+      {
+        "species": "Yukidarumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Frigimon"
+        ]
+      },
+      {
+        "species": "Yuramon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Yuramon"
+        ]
+      },
+      {
+        "species": "Zassoumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Weedmon"
+        ]
+      },
+      {
+        "species": "Z'd Garurumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ZeedGarurumon"
+        ]
+      },
+      {
+        "species": "Zeed Millenniumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "ZeedMillenniummon"
+        ]
+      },
+      {
+        "species": "Zenimon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Zenimon"
+        ]
+      },
+      {
+        "species": "Zurumon",
+        "reason": "complete equivalent artwork already shipped",
+        "sheets": [
+          "Zurumon"
+        ]
+      }
+    ],
+    "rejectedSheets": [
+      {
+        "sheet": "Angewomon (X Antibody)",
+        "reason": "Angewomon (X Antibody): unexpected frame 9.png: PNG (48, 720)"
+      },
+      {
+        "sheet": "Apollomon：Whispered",
+        "reason": "Apollomon：Whispered: no frames"
+      },
+      {
+        "sheet": "Armamon",
+        "reason": "Armamon: no frames"
+      },
+      {
+        "sheet": "Dorbickmon",
+        "reason": "Dorbickmon: no frames"
+      },
+      {
+        "sheet": "Gaossmon",
+        "reason": "Gaossmon: no frames"
+      },
+      {
+        "sheet": "Yanmamon",
+        "reason": "Yanmamon: unexpected frame 5.png: PNG (48, 720)"
+      }
+    ],
+    "unmatchedSheets": [
+      "BishopChessmon",
+      "Boltboutamon",
+      "Bulucomon",
+      "Cyberdramon (Xros Wars)",
+      "Fanglongmon_ Ruin Mode",
+      "Kokomon",
+      "MarineBullmon",
+      "MarineChimairamon",
+      "Maycrackmon_ Vicious Mode",
+      "Maycrackmon",
+      "Neo",
+      "Pichimon",
+      "Rapidmon",
+      "RookChessmon",
+      "Sakuyamon_ Maid Mode",
+      "Sandmon",
+      "Tumblemon",
+      "Viximon",
+      "Yaamon"
+    ]
+  }
 }

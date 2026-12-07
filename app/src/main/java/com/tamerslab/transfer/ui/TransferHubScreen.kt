@@ -74,19 +74,22 @@ import kotlinx.coroutines.withContext
 @Composable
 fun TransferHubScreen(navController: NavController, scanController: ScanScreenController,
     initialSection: TransferSection = TransferSection.SAVES, initialCharacterId: Long? = null,
-    initialIndividualId: String? = null) {
+    initialIndividualId: String? = null, initialGame: TransferGame? = null,
+    initialSourceId: String? = null, initialRecordKey: String? = null,
+    initialNativeIdentity: String? = null, initialRecordName: String? = null) {
     val application = LocalContext.current.applicationContext as TamersLabApplication
-    var page by rememberSaveable(initialSection) {
-        mutableStateOf(when (initialSection) {
-            TransferSection.DEVICES -> "devices"
-            TransferSection.STORAGE -> "storage"
-            TransferSection.VPET -> "vpet"
-            TransferSection.SEND -> "send"
+    var page by rememberSaveable(initialSection, initialGame) {
+        mutableStateOf(when {
+            initialGame != null -> "game"
+            initialSection == TransferSection.DEVICES -> "devices"
+            initialSection == TransferSection.STORAGE -> "storage"
+            initialSection == TransferSection.VPET -> "vpet"
+            initialSection == TransferSection.SEND -> "send"
             else -> "library"
         })
     }
     var sendIndividualId by rememberSaveable { mutableStateOf(initialIndividualId) }
-    var gameKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var gameKey by rememberSaveable(initialGame) { mutableStateOf(initialGame?.name) }
     val game = TransferGame.entries.firstOrNull { it.name == gameKey }
     var operationBusy by remember { mutableStateOf(false) }
     var pageHistory by rememberSaveable { mutableStateOf(emptyList<String>()) }
@@ -152,6 +155,10 @@ fun TransferHubScreen(navController: NavController, scanController: ScanScreenCo
                 "game" -> key("game", gameKey) {
                     TransferWorkspaceScreen(game = game, startInStorage = false,
                         initialCharacterId = initialCharacterId,
+                        initialSourceId = initialSourceId,
+                        initialRecordKey = initialRecordKey,
+                        initialNativeIdentity = initialNativeIdentity,
+                        initialRecordName = initialRecordName,
                         onManageSaves = { openPage("manage") }, onOpenGame = openGame,
                         onSendToGame = { individualId -> sendIndividualId = individualId; openPage("send") })
                 }
@@ -172,17 +179,7 @@ fun TransferHubScreen(navController: NavController, scanController: ScanScreenCo
                     }
                 }
                 "devices" -> TransferDevicesPane(navController, scanController, initialCharacterId) { operationBusy = it }
-                "vpet" -> Column(Modifier.fillMaxSize()) {
-                    TransferOriginIdentityBar(
-                        title = stringResource(R.string.vpet_title),
-                        subtitle = stringResource(R.string.transfer_menu_vpet_desc),
-                        leading = { Icon(Icons.Default.Build, null, Modifier.size(24.dp)) },
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    )
-                    Box(Modifier.weight(1f)) {
-                        VpetSectionScreen(initialCharacterId = initialCharacterId)
-                    }
-                }
+                "vpet" -> VpetSectionScreen(initialCharacterId = initialCharacterId)
                 "send" -> TransferSendScreen(initialCharacterId, sendIndividualId) { openPage("devices") }
                 "icons" -> TransferLauncherIconsScreen()
                 "backups" -> GameMoveBackupsScreen()

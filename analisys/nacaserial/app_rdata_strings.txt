@@ -1,0 +1,158 @@
+23413:1740184	T$0D
+23414:1740222	L$`D9
+23415:1740246	L$pE9
+23416:1740295	T$ E
+23417:1740327	\$8H
+23418:1740546	L$`D
+23419:1740551	\$8D9
+23420:1740571	\$8H
+23421:1740663	L$`D9
+23422:1740680	\$8H
+23423:1740971	\$pA
+23424:1740977	gnoM
+23437:1742096	AWAVAUATUWVSH
+23438:1742247	oH f
+23439:1742269	oH0f
+23440:1742291	oH@f
+23441:1742313	oHPf
+23442:1742335	oH`f
+23443:1742357	oHpf
+23444:1742605	T$0M
+23445:1742870	T$0)
+23446:1742935	L$<I
+23447:1742947	T$4N
+23448:1742974	L$<D9L$8D
+23449:1742984	T$4s0H
+250330:17399424	SerialWorker
+250331:17399437	lineReceived
+250332:17399451	line
+250418:17410040	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/boost/format/parsing.hpp
+250419:17410128	static_cast<unsigned int>(cur_item) < items_.size() || cur_item==0
+250420:17410195	cur_item == num_items
+250421:17410224	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/boost/format/format_implementation.hpp
+250422:17410320	item.pad_scheme_ & format_item_t::tabulation
+250423:17410365	basic_string::_M_create
+250424:17410389	basic_string::replace
+250425:17410411	__n < this->size()
+250426:17410432	std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = boost::io::detail::format_item<char, std::char_traits<char>, std::allocator<char> >; _Alloc = std::allocator<boost::io::detail::format_item<char, std::char_traits<char>, std::allocator<char> > >; reference = boost::io::detail::format_item<char, std::char_traits<char>, std::allocator<char> >&; size_type = long long unsigned int]
+250427:17410864	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/stl_vector.h
+250428:17410958	__pos <= size()
+250429:17410976	std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_reference = const char&; size_type = long long unsigned int]
+250430:17411280	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/basic_string.h
+250431:17411376	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/boost/format/internals.hpp
+250432:17411464	!(fmtstate_.flags_ &(std::ios_base::adjustfield ^std::ios_base::left))
+250433:17411536	std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = boost::io::detail::format_item<char, std::char_traits<char>, std::allocator<char> >; _Alloc = std::allocator<boost::io::detail::format_item<char, std::char_traits<char>, std::allocator<char> > >; const_reference = const boost::io::detail::format_item<char, std::char_traits<char>, std::allocator<char> >&; size_type = long long unsigned int]
+250434:17411986	basic_string::_M_replace
+250435:17412016	%s: __pos (which is %zu) > this->size() (which is %zu)
+250436:17412072	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/boost/optional/detail/union_optional.hpp
+250437:17412170	!("this->is_initialized()")
+250438:17412198	vector::_M_fill_append
+250439:17412224	bound_.size()==0 || num_args_ == static_cast<int>(bound_.size())
+250440:17412296	std::vector<bool, _Alloc>::reference std::vector<bool, _Alloc>::operator[](size_type) [with _Alloc = std::allocator<bool>; reference = std::vector<bool>::reference; size_type = long long unsigned int]
+250441:17412504	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/stl_bvector.h
+250442:17412599	basic_string::_M_replace_aux
+250443:17412632	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/boost/format/feed_args.hpp
+250444:17412720	i+(tmp_size-i)+(std::max)(d,(std::streamsize)0) == static_cast<size_type>(w)
+250445:17412800	res.size() == static_cast<size_type>(w)
+250446:17412840	basic_string::append
+250447:17412861	vector<bool>::_M_fill_insert
+250448:17412896	std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; reference = char&; size_type = long long unsigned int]
+250449:17413176	cannot create std::vector larger than max_size()
+250450:17413232	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/boost/format/alt_sstream_impl.hpp
+250451:17413325	!storage.init_
+250452:17413340	this->is_initialized()
+250453:17413896	****
+250454:17414182	UUkk//
+250455:17414278	HH==
+250456:17414294	//OOOO
+250457:17414310	//OOOO
+250458:17414390	iiiiii
+250459:17414406	iiiiii
+250460:17414440	""""
+250461:17414664	\\\\
+250462:17415190	{{hh
+250463:17415654	AAii
+250464:17415752	RR--
+250465:17415798	jjZZ
+250466:17415944	ccGG
+250467:17416064	No hay dispositivos disponibles para conectar. (ERR:0)
+250468:17416119	Sin puerto serie
+250469:17416136	No se ha inicializado el objeto de comunicaci
+250470:17416183	n serie. (ERR:1)
+250471:17416200	Error de inicializaci
+250472:17416232	No se ha podido abrir %1. (ERR:2)
+250473:17416266	Error de conexi
+250474:17416288	Conectado a %1 a 9600 baudios.
+250475:17416319	Conexi
+250476:17416327	n establecida
+250477:17416344	basic_string: construction from null is not valid
+250478:17416394	__b != memory_order_release
+250479:17416424	std::__atomic_base<_IntTp>::__int_type std::__atomic_base<_IntTp>::load(std::memory_order) const [with _ITp = int; __int_type = int]
+250480:17416560	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/atomic_base.h
+250481:17416655	__b != memory_order_acq_rel
+250482:17416683	basic_string::_M_create
+250483:17416728	basic_string::append
+250484:17416749	basic_string::substr
+250485:17416770	!empty()
+250486:17416784	std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::back() [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; reference = char&]
+250487:17417016	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/basic_string.h
+250488:17417112	void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::pop_back() [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]
+250489:17417267	basic_string::erase
+250490:17417287	__b != memory_order_release
+250491:17417320	std::__atomic_base<_IntTp>::__int_type std::__atomic_base<_IntTp>::load(std::memory_order) const [with _ITp = int; __int_type = int]
+250492:17417456	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/atomic_base.h
+250493:17417551	__b != memory_order_acq_rel
+250494:17417584	%s: __pos (which is %zu) > this->size() (which is %zu)
+250495:17417639	basic_string::basic_string
+250496:17417666	__pos <= size()
+250497:17417688	std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; reference = char&; size_type = long long unsigned int]
+250498:17417967	basic_string::_M_create
+250499:17418520	****
+250500:17418806	UUkk//
+250501:17418902	HH==
+250502:17418918	//OOOO
+250503:17418934	//OOOO
+250504:17419014	iiiiii
+250505:17419030	iiiiii
+250506:17419064	""""
+250507:17419288	\\\\
+250508:17419814	{{hh
+250675:17430480	[json.exception.
+250676:17430508	name
+250677:17430513	contents
+250678:17430522	type
+250679:17430527	folder
+250680:17430538	Root
+250681:17430544	basic_string: construction from null is not valid
+250682:17430594	cannot use at() with 
+250683:17430616	' not found
+250684:17430628	key '
+250685:17430640	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/nlohmann/detail/iterators/iter_impl.hpp
+250686:17430737	m_object != nullptr
+250687:17430760	m_it.object_iterator != m_object->m_data.m_value.object->end()
+250688:17430824	m_it.array_iterator != m_object->m_data.m_value.array->end()
+250689:17430885	cannot get value
+250690:17430902	null
+250691:17430907	object
+250692:17430914	array
+250693:17430920	string
+250694:17430927	boolean
+250695:17430935	binary
+250696:17430942	discarded
+250697:17430952	number
+250698:17430959	type_error
+250699:17430970	out_of_range
+250700:17430984	cannot compare iterators of different containers
+250701:17431033	invalid_iterator
+250702:17431050	vector::_M_realloc_append
+250703:17431076	basic_string::_M_create
+250704:17431100	basic_string::replace
+250705:17431122	basic_string::append
+250706:17431153	!this->empty()
+250707:17431168	std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::back() [with _Tp = DigiRomFolder; _Alloc = std::allocator<DigiRomFolder>; reference = DigiRomFolder&]
+250708:17431336	/home/nacabaro/mxe/usr/lib/gcc/x86_64-w64-mingw32.static/15.3.0/include/c++/bits/stl_vector.h
+250709:17431430	basic_string::_M_replace
+250710:17431456	%s: __pos (which is %zu) > this->size() (which is %zu)
+250711:17431512	/home/nacabaro/mxe/usr/x86_64-w64-mingw32.static/include/nlohmann/detail/string_escape.hpp
+250712:17431603	!f.empty()
+250713:17431615	type must be string, but is 

@@ -25,6 +25,8 @@
     <string name="pc_status_connected">PC connected</string>
     <string name="pc_status_offline">PC offline</string>
     <string name="pc_status_checking">Checking PC…</string>
+    <string name="pc_status_unpaired">No PC connected</string>
+    <string name="pc_status_connect">Connect</string>
     <string name="pc_status_manage">Manage</string>
     <string name="pc_pairing_link">Companion pairing link</string>
     <string name="pc_pair">Pair and discover saves</string>

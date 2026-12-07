@@ -36,6 +36,12 @@ sealed interface AppRoute {
         val section: String = TransferSection.SAVES.key,
         val characterId: Long? = null,
         val individualId: String? = null,
+        /** Open one game's workspace directly (the Away cards link to their own save). */
+        val game: String? = null,
+        val sourceId: String? = null,
+        val recordKey: String? = null,
+        val nativeIdentity: String? = null,
+        val recordName: String? = null,
     ) : AppRoute
 
     @Serializable @SerialName("TechniqueLoadout")

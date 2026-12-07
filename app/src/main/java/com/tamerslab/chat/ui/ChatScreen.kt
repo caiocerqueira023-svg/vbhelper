@@ -40,7 +40,8 @@ fun ChatScreen(
 ) {
     val debugSettings = com.tamerslab.components.rememberDebugSettings()
     val participation = com.tamerslab.components.rememberPartnerParticipation()
-    val usable = participation?.owned(characterId)?.usable != false
+    val eligibility = participation?.owned(characterId)
+    val usable = eligibility?.usable != false
     var speciesContext by remember { mutableStateOf<SpeciesContext?>(null) }
     var showManualDialog by rememberSaveable(characterId) { mutableStateOf(false) }
     var speciesGateResolved by rememberSaveable(characterId) { mutableStateOf(false) }
@@ -199,7 +200,9 @@ fun ChatScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            if (!usable) Text(stringResource(R.string.participation_inactive_hint),
+            if (!usable) Text(stringResource(
+                if (eligibility?.reason == com.tamerslab.species.EligibilityReason.AWAY)
+                    R.string.participation_away_hint else R.string.participation_inactive_hint),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             // The exact bond/mood reading is a Debug instrument; normal DigiLine chat stays authored.
             if (debugSettings.enabled && !WindowInsets.isImeVisible) ChatStatusPanel(

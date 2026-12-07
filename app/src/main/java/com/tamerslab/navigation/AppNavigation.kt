@@ -489,7 +489,12 @@ fun AppNavigation(
                     applicationNavigationHandlers.scanScreenController,
                     TransferNavigation.section(route.section),
                     route.characterId,
-                    route.individualId)
+                    route.individualId,
+                    initialGame = TransferNavigation.game(route.game),
+                    initialSourceId = route.sourceId,
+                    initialRecordKey = route.recordKey,
+                    initialNativeIdentity = route.nativeIdentity,
+                    initialRecordName = route.recordName)
             }
             composable<AppRoute.TechniqueLoadout> { entry ->
                 TechniqueLoadoutScreen(

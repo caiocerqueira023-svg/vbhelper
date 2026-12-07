@@ -20,10 +20,11 @@ import com.tamerslab.transfer.data.gameSave.NativeSpeciesPresentationRepository
 import com.tamerslab.transfer.data.gameSave.AwayNativeRecord
 import com.tamerslab.transfer.data.gameSave.NdsStorySpeciesTables
 import com.tamerslab.species.CanonicalSpeciesDto
-import com.tamerslab.species.SpeciesAppearanceRepository
 import com.tamerslab.ui.theme.SurfaceStroke
 import com.tamerslab.utils.BitmapData
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 private fun archiveSpecies(archive: NativeArchiveView): CanonicalSpeciesDto? {
@@ -44,23 +45,55 @@ internal fun NativeArchiveStorageTile(archive: NativeArchiveView, onClick: () ->
         null, archiveSpecies(archive), rememberTransferArtworkVersion(), onClick)
 }
 
+/** Decoded Dot frames for native away/story tiles; prefetched once per screen so scrolling never waits. */
+internal object AwaySpriteFrames {
+    private val frames = object : android.util.LruCache<String, List<BitmapData>>(8 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: List<BitmapData>) =
+            value.sumOf { it.bitmap.size }.coerceAtLeast(1)
+    }
+
+    fun get(setId: String): List<BitmapData>? = frames.get(setId)
+
+    fun put(setId: String, value: List<BitmapData>) {
+        if (value.isNotEmpty()) frames.put(setId, value)
+    }
+}
+
+private fun dotSetId(app: TamersLabApplication, speciesId: String): String? =
+    app.container.dotSpriteLibrary.catalogBlocking().speciesById[speciesId]?.dotSprites?.defaultSetId
+
+/** Loads one away portrait into [AwaySpriteFrames]; the Storage screen calls this for the whole list. */
+internal suspend fun preloadAwaySpriteFrames(app: TamersLabApplication, speciesId: String) {
+    val setId = withContext(Dispatchers.IO) { dotSetId(app, speciesId) } ?: return
+    if (AwaySpriteFrames.get(setId) != null) return
+    withContext(Dispatchers.IO) {
+        val sprite = runCatching { app.container.dotSpriteLibrary.sprite(setId) }.getOrNull() ?: return@withContext
+        AwaySpriteFrames.put(setId, listOf(
+            BitmapData(sprite.spriteIdle1, sprite.width, sprite.height),
+            BitmapData(sprite.spriteIdle2, sprite.width, sprite.height),
+        ))
+    }
+}
+
 @Composable
 internal fun AwayNativeRecordTile(record: AwayNativeRecord, onClick: () -> Unit) {
     val app = LocalContext.current.applicationContext as TamersLabApplication
-    val appearance = remember(app) { SpeciesAppearanceRepository(app.container.db, app.container.dotSpriteLibrary,
-        { app.container.spritePreferenceRepository.current }) }
-    val portrait by produceState<android.graphics.Bitmap?>(null, record.species?.id) {
-        value = null
-        val id = record.species?.id ?: return@produceState
-        try { value = appearance.portrait(id) }
-        catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { value = null }
+    // Two idle frames keep the same living portrait the Storage grid uses; native records have no
+    // app vitals, so the ring reads the story level instead.
+    val setId = remember(record.species?.id) { record.species?.id?.let { dotSetId(app, it) } }
+    val cached = remember(setId) { setId?.let(AwaySpriteFrames::get) }
+    val frames by produceState(cached.orEmpty(), setId) {
+        if (value.isNotEmpty()) return@produceState
+        val speciesId = record.species?.id ?: return@produceState
+        preloadAwaySpriteFrames(app, speciesId)
+        value = setId?.let(AwaySpriteFrames::get).orEmpty()
     }
-    val bitmap = portrait
-    if (bitmap != null) {
+    if (frames.isNotEmpty()) {
         CharacterEntry(
-            icon = bitmap.toSpriteData(),
+            icon = frames.first(),
+            idleFrame2 = frames.getOrNull(1),
             animationKey = record.recordKey,
+            vitalPoints = record.level?.let { (it * 100).coerceIn(0, 9_999) },
             iconDescription = record.name,
             shape = androidx.compose.ui.graphics.RectangleShape,
             fitSpriteToBounds = true,
@@ -80,17 +113,37 @@ internal fun AwayNativeRecordTile(record: AwayNativeRecord, onClick: () -> Unit)
 }
 
 @Composable
-internal fun AwayNativeRecordInformation(record: AwayNativeRecord, onDismiss: () -> Unit) {
+internal fun AwayNativeRecordInformation(record: AwayNativeRecord, onViewInTransfer: () -> Unit, onDismiss: () -> Unit) {
+    AwayDigimonInformation(
+        name = record.name,
+        species = record.species,
+        detail = stringResource(R.string.storage_away_native_info, record.sourceLabel),
+        onViewInTransfer = onViewInTransfer,
+        onDismiss = onDismiss,
+    )
+}
+
+/** One card for every away Digimon; the primary action lands on the record in its own save. */
+@Composable
+internal fun AwayDigimonInformation(
+    name: String,
+    species: CanonicalSpeciesDto?,
+    detail: String,
+    onViewInTransfer: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     val version = rememberTransferArtworkVersion()
     AlertDialog(onDismissRequest = onDismiss,
-        title = { Text(record.name) },
+        title = { Text(name) },
         text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            TransferSpeciesPortrait(record.species, version, Modifier.fillMaxWidth().height(120.dp))
-            record.species?.let { Text(it.name, style = MaterialTheme.typography.titleMedium) }
-            Text(stringResource(R.string.storage_away_native_info, record.sourceLabel),
-                style = MaterialTheme.typography.bodyMedium)
+            TransferSpeciesPortrait(species, version, Modifier.fillMaxWidth().height(120.dp))
+            species?.let { Text(it.name, style = MaterialTheme.typography.titleMedium) }
+            Text(detail, style = MaterialTheme.typography.bodyMedium)
         } },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.transfer_close)) } })
+        confirmButton = { VitalButton(onClick = onViewInTransfer, style = VitalButtonStyle.PRIMARY) {
+            Text(stringResource(R.string.storage_away_view_in_transfer))
+        } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.transfer_close)) } })
 }
 
 @Composable

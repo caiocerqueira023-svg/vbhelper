@@ -1,24 +1,30 @@
 package com.tamerslab.transfer.ui.vpet
 
 import android.util.Log
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -28,23 +34,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.tamerslab.BuildConfig
 import com.tamerslab.R
-import com.tamerslab.components.CyberPanel
 import com.tamerslab.components.TopBanner
-import com.tamerslab.components.VitalButton
-import com.tamerslab.components.VitalButtonStyle
-import com.tamerslab.components.VitalSectionHeader
 import com.tamerslab.components.rememberDebugSettings
 import com.tamerslab.components.showAppFeedback
 import com.tamerslab.di.TamersLabApplication
 import com.tamerslab.domain.vpet.VpetImportOutcome
 import com.tamerslab.domain.vpet.VpetPendingRead
-import com.tamerslab.hardware.vpet.VpetModel
+import com.tamerslab.domain.vpet.VpetWriteCandidate
+import com.tamerslab.species.CanonicalSpeciesDto
+import com.tamerslab.transfer.ui.rememberTransferArtworkVersion
 import com.tamerslab.ui.theme.SurfaceStroke
 import com.tamerslab.ui.theme.TextPrimaryOnDark
 import com.tamerslab.ui.theme.TextSecondaryOnDark
@@ -55,18 +58,27 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val LOG_TAG = "VpetSection"
-private const val VISIBLE_LOG_LINES = 80
+
+/** One imported partner plus the canonical species resolved for its artwork. */
+internal data class VpetCollectionEntry(
+    val candidate: VpetWriteCandidate,
+    val species: CanonicalSpeciesDto?,
+)
+
+/** Workspace tabs of the V-Pet origin, mirroring the game transfer workspaces. */
+internal enum class VpetTab(val shortLabel: Int) {
+    COLLECTION(R.string.vpet_tab_collection_short),
+    PENDING(R.string.vpet_tab_pending_short),
+    DEVICE(R.string.vpet_tab_device_short),
+}
 
 /**
- * VPet reader section (PLAN D2 / D6 / D8): pick the device model, connect the A-Com USB adapter
- * (Bluetooth stays available), read the device, then import the decoded partner into Storage.
+ * V-Pet origin workspace (NacaStorage-shaped): a collection of uploaded partners, the reads that
+ * still need a species, and the device tab where the adapter and the read live.
  *
- * Reads whose species cannot be resolved stay in the repository's pending list at the bottom of
- * the screen, where they can be mapped to a catalog species or discarded. Debug builds add a
- * scripted read so the whole flow can be exercised without hardware.
- *
- * [initialCharacterId] is part of the transfer destination contract (deep links may carry a
- * partner). The reader does not need it, so it is deliberately not consumed here.
+ * The library keeps the same grammar as the game origins — identity bar, scope tabs, a grid of
+ * cards, and an inspector sheet per individual — so switching between a game save and a V-Pet
+ * no longer feels like switching applications.
  */
 @Composable
 fun VpetSectionScreen(
@@ -91,6 +103,42 @@ fun VpetSectionScreen(
     var mappingPending by remember { mutableStateOf<VpetPendingRead?>(null) }
     var discardingPending by remember { mutableStateOf<VpetPendingRead?>(null) }
     var logExpanded by rememberSaveable { mutableStateOf(false) }
+    var tab by rememberSaveable { mutableStateOf(VpetTab.COLLECTION) }
+    var collection by remember { mutableStateOf<List<VpetCollectionEntry>?>(null) }
+    var collectionToken by remember { mutableIntStateOf(0) }
+    var deviceFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    var inspecting by remember { mutableStateOf<VpetCollectionEntry?>(null) }
+    var writeCandidateId by rememberSaveable { mutableStateOf<String?>(null) }
+    val artworkVersion = rememberTransferArtworkVersion()
+    val debugEnabled = rememberDebugSettings().enabled
+
+    LaunchedEffect(collectionToken, pendingReads) {
+        collection = withContext(Dispatchers.IO) {
+            try {
+                val catalog = application.container.speciesRepository.getCanonicalCatalog()
+                repository.writeCandidates().map { candidate ->
+                    val decoded = candidate.profile.decodedName
+                        ?.trim()
+                        ?.takeIf { it.isNotEmpty() }
+                    // Prefer the individual's permanent species reference: a manually mapped
+                    // pending read keeps its original (unknown) decoded name in the profile.
+                    val bound = application.container.db.digimonIndividualDao()
+                        .getIndividual(candidate.individualId)
+                        ?.speciesName
+                        ?.takeIf { it.isNotBlank() }
+                    VpetCollectionEntry(
+                        candidate = candidate,
+                        species = (bound ?: decoded)?.let { name -> catalog?.resolve(name) },
+                    )
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                Log.w(LOG_TAG, "V-Pet collection could not be loaded", failure)
+                emptyList()
+            }
+        }
+    }
 
     val importCurrentRead: () -> Unit = {
         val result = coordinator.result
@@ -103,6 +151,8 @@ fun VpetSectionScreen(
                     when (val outcome = withContext(Dispatchers.IO) { repository.import(snapshot) }) {
                         is VpetImportOutcome.Imported -> {
                             coordinator.clearResult()
+                            collectionToken++
+                            tab = VpetTab.COLLECTION
                             context.showAppFeedback(
                                 R.string.vpet_import_success,
                                 outcome.speciesName ?: snapshot.name ?: snapshot.modelLabel,
@@ -136,6 +186,7 @@ fun VpetSectionScreen(
                     pendingFromResult = null
                     coordinator.clearResult()
                 }
+                collectionToken++
                 context.showAppFeedback(
                     R.string.vpet_map_success,
                     outcome.speciesName ?: pending.snapshot.name ?: pending.snapshot.modelLabel,
@@ -158,28 +209,70 @@ fun VpetSectionScreen(
         if (showHeader) {
             TopBanner(text = stringResource(R.string.vpet_title))
         }
-        VpetSectionBody(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            coordinator = coordinator,
-            pendingReads = pendingReads,
-            importing = importing,
-            pendingFromResult = pendingFromResult,
-            logExpanded = logExpanded,
-            onToggleLog = { logExpanded = !logExpanded },
-            onImport = importCurrentRead,
-            onMapResultPending = { mappingPending = it },
-            onDiscardResultPending = { discardingPending = it },
-            onMapPending = { mappingPending = it },
-            onDiscardPending = { discardingPending = it },
-            onDismissResult = {
-                pendingFromResult = null
-                coordinator.clearResult()
-            },
+        VpetSourceBar(
+            connected = coordinator.isConnected,
+            transportLabel = coordinator.connectedTransport?.let { vpetTransportLabel(it) },
+            modelLabel = coordinator.selectedModel.displayName,
+            storedCount = collection?.size,
+            onAction = { tab = VpetTab.DEVICE },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
+        VpetTabRow(
+            selected = tab,
+            collectionCount = collection?.size,
+            pendingCount = pendingReads.size,
+            onSelect = { tab = it },
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            when (tab) {
+                VpetTab.COLLECTION -> VpetCollectionTab(
+                    entries = collection,
+                    deviceFilter = deviceFilter,
+                    onDeviceFilter = { deviceFilter = it },
+                    onRead = { tab = VpetTab.DEVICE },
+                    connected = coordinator.isConnected,
+                    onInspect = { inspecting = it },
+                    artworkVersion = artworkVersion,
+                )
+                VpetTab.PENDING -> VpetPendingTab(
+                    pendingReads = pendingReads,
+                    onMap = { mappingPending = it },
+                    onDiscard = { discardingPending = it },
+                )
+                VpetTab.DEVICE -> VpetDeviceTab(
+                    coordinator = coordinator,
+                    importing = importing,
+                    pendingFromResult = pendingFromResult,
+                    logExpanded = logExpanded,
+                    onToggleLog = { logExpanded = !logExpanded },
+                    onImport = importCurrentRead,
+                    onMapResultPending = { pendingFromResult?.let { mappingPending = it } },
+                    onDiscardResultPending = { pendingFromResult?.let { discardingPending = it } },
+                    onDismissResult = {
+                        pendingFromResult = null
+                        coordinator.clearResult()
+                    },
+                    writeCandidateId = writeCandidateId,
+                )
+            }
+        }
     }
 
+    inspecting?.let { entry ->
+        VpetInspectorSheet(
+            entry = entry,
+            artworkVersion = artworkVersion,
+            connected = coordinator.isConnected,
+            canWrite = debugEnabled,
+            onSendToVpet = {
+                writeCandidateId = entry.candidate.individualId
+                inspecting = null
+                tab = VpetTab.DEVICE
+            },
+            onDismiss = { inspecting = null },
+        )
+    }
     mappingPending?.let { pending ->
         VpetSpeciesMappingDialog(
             pending = pending,
@@ -206,62 +299,139 @@ fun VpetSectionScreen(
     }
 }
 
+/** Source identity bar: the device that is physically attached, plus the collection size. */
 @Composable
-private fun VpetSectionBody(
-    modifier: Modifier,
-    coordinator: VpetReadCoordinator,
-    pendingReads: List<VpetPendingRead>,
-    importing: Boolean,
-    pendingFromResult: VpetPendingRead?,
-    logExpanded: Boolean,
-    onToggleLog: () -> Unit,
-    onImport: () -> Unit,
-    onMapResultPending: (VpetPendingRead) -> Unit,
-    onDiscardResultPending: (VpetPendingRead) -> Unit,
-    onMapPending: (VpetPendingRead) -> Unit,
-    onDiscardPending: (VpetPendingRead) -> Unit,
-    onDismissResult: () -> Unit,
+private fun VpetSourceBar(
+    connected: Boolean,
+    transportLabel: String?,
+    modelLabel: String,
+    storedCount: Int?,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    // Sending a Digimon back to the V-Pet is still an unvalidated, experimental transfer: the
-    // panel only exists under the master Debug switch.
-    val debugEnabled = rememberDebugSettings().enabled
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = BorderStroke(1.dp, SurfaceStroke),
+        modifier = modifier.fillMaxWidth(),
     ) {
-        item(key = "vpet-intro") { VpetIntroPanel() }
-        item(key = "vpet-model") { VpetModelSelector(coordinator) }
-        item(key = "vpet-connection") { VpetConnectionPanel(coordinator) }
-        item(key = "vpet-read") { VpetReadPanel(coordinator) }
-        item(key = "vpet-log") {
-            VpetProtocolLogPanel(coordinator, expanded = logExpanded, onToggle = onToggleLog)
-        }
-        coordinator.result?.let { result ->
-            item(key = "vpet-result") {
-                VpetResultCard(
-                    result = result,
-                    simulated = coordinator.simulatedRead,
-                    importing = importing,
-                    pending = pendingFromResult,
-                    onImport = onImport,
-                    onMapSpecies = { pendingFromResult?.let(onMapResultPending) },
-                    onDiscardPending = { pendingFromResult?.let(onDiscardResultPending) },
-                    onDismiss = onDismissResult,
+        Row(
+            Modifier.padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Build, null, Modifier.size(24.dp))
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.vpet_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = TextPrimaryOnDark,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = if (connected && transportLabel != null) {
+                        stringResource(R.string.vpet_source_connected, transportLabel, modelLabel)
+                    } else {
+                        stringResource(R.string.vpet_source_idle)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (connected) VitalCyan else TextSecondaryOnDark,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                storedCount?.let { count ->
+                    Text(
+                        text = stringResource(R.string.vpet_source_stored, count),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextSecondaryOnDark,
+                        maxLines = 1,
+                    )
+                }
+            }
+            TextButton(onClick = onAction) {
+                Text(
+                    stringResource(
+                        if (connected) R.string.vpet_source_read else R.string.vpet_source_connect
+                    )
                 )
             }
         }
-        coordinator.failure?.let { failure ->
-            item(key = "vpet-failure") { VpetFailurePanel(failure) }
+    }
+}
+
+/** Workspace scope tabs: Collection, Pending and the hardware Device tab. */
+@Composable
+private fun VpetTabRow(
+    selected: VpetTab,
+    collectionCount: Int?,
+    pendingCount: Int,
+    onSelect: (VpetTab) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        VpetTab.entries.forEach { option ->
+            val active = option == selected
+            val count = when (option) {
+                VpetTab.COLLECTION -> collectionCount
+                VpetTab.PENDING -> pendingCount
+                VpetTab.DEVICE -> null
+            }
+            Surface(
+                onClick = { onSelect(option) },
+                shape = MaterialTheme.shapes.small,
+                color = if (active) VitalCyan.copy(alpha = 0.16f)
+                else MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(
+                    1.dp,
+                    if (active) VitalCyan else SurfaceStroke,
+                ),
+                modifier = Modifier.weight(1f),
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(1.dp),
+                ) {
+                    Text(
+                        text = stringResource(option.shortLabel),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (active) VitalCyan else MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = count?.toString().orEmpty(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (active) VitalCyan.copy(alpha = 0.85f)
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
+            }
         }
-        if (BuildConfig.DEBUG) {
-            item(key = "vpet-debug") { VpetDebugPanel(coordinator) }
-        }
-        // Sending a Digimon back to the V-Pet is still an unvalidated, experimental transfer:
-        // the panel only exists under the master Debug switch.
-        if (debugEnabled) {
-            item(key = "vpet-write") { VpetWritePanel(coordinator) }
-        }
+    }
+}
+
+/** Pending reads: decoded data waiting for a species match, kept out of the collection. */
+@Composable
+private fun VpetPendingTab(
+    pendingReads: List<VpetPendingRead>,
+    onMap: (VpetPendingRead) -> Unit,
+    onDiscard: (VpetPendingRead) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         item(key = "vpet-pending-header") {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 VpetPendingReadsHeader(pendingReads.size)
@@ -274,191 +444,10 @@ private fun VpetSectionBody(
             items(pendingReads, key = { it.id }) { pending ->
                 VpetPendingReadRow(
                     pending = pending,
-                    onMap = { onMapPending(pending) },
-                    onDiscard = { onDiscardPending(pending) },
+                    onMap = { onMap(pending) },
+                    onDiscard = { onDiscard(pending) },
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun VpetIntroPanel() {
-    CyberPanel(Modifier.fillMaxWidth()) {
-        Text(
-            text = stringResource(R.string.vpet_intro_title),
-            style = MaterialTheme.typography.titleMedium,
-            color = TextPrimaryOnDark,
-        )
-        Text(
-            text = stringResource(R.string.vpet_intro_body),
-            style = MaterialTheme.typography.bodySmall,
-            color = TextSecondaryOnDark,
-        )
-        Text(
-            text = stringResource(R.string.vpet_intro_battle),
-            style = MaterialTheme.typography.bodySmall,
-            color = VitalCyan,
-        )
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun VpetModelSelector(coordinator: VpetReadCoordinator) {
-    CyberPanel(Modifier.fillMaxWidth()) {
-        VitalSectionHeader(
-            title = stringResource(R.string.vpet_model_title),
-            detail = coordinator.learnedVersion(coordinator.selectedModel)?.let { version ->
-                stringResource(R.string.vpet_model_learned_version, version)
-            },
-        )
-        Text(
-            text = stringResource(R.string.vpet_model_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = TextSecondaryOnDark,
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            VpetModel.entries.forEach { model ->
-                FilterChip(
-                    selected = model == coordinator.selectedModel,
-                    onClick = { coordinator.selectModel(model) },
-                    enabled = !coordinator.isReading,
-                    label = { Text(model.displayName) },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun VpetReadPanel(coordinator: VpetReadCoordinator) {
-    CyberPanel(Modifier.fillMaxWidth(), active = coordinator.canRead) {
-        VitalSectionHeader(
-            title = stringResource(R.string.vpet_read_title),
-            detail = if (coordinator.isReading) {
-                stringResource(R.string.vpet_reading, coordinator.progress)
-            } else null,
-        )
-        coordinator.lastStatusLine?.takeIf { it.isNotBlank() }?.let { line ->
-            Text(
-                text = line,
-                style = MaterialTheme.typography.bodySmall,
-                color = TextSecondaryOnDark,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        if (coordinator.isReading) {
-            LinearProgressIndicator(
-                progress = { coordinator.progress / 100f },
-                modifier = Modifier.fillMaxWidth(),
-                color = VitalCyan,
-                trackColor = SurfaceStroke,
-            )
-            VitalButton(
-                onClick = coordinator::stopRead,
-                style = VitalButtonStyle.DESTRUCTIVE,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.vpet_stop))
-            }
-        } else {
-            VitalButton(
-                onClick = { coordinator.startRead() },
-                enabled = coordinator.canRead,
-                style = VitalButtonStyle.PRIMARY,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    stringResource(
-                        if (coordinator.result != null) R.string.vpet_read_again
-                        else R.string.vpet_read
-                    )
-                )
-            }
-            Text(
-                text = stringResource(
-                    if (coordinator.isConnected) R.string.vpet_read_hint
-                    else R.string.vpet_read_connect_first
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextSecondaryOnDark,
-            )
-        }
-    }
-}
-
-@Composable
-private fun VpetProtocolLogPanel(
-    coordinator: VpetReadCoordinator,
-    expanded: Boolean,
-    onToggle: () -> Unit,
-) {
-    CyberPanel(Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            VitalSectionHeader(
-                title = stringResource(R.string.vpet_log_title),
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onClick = onToggle) {
-                Text(
-                    stringResource(
-                        if (expanded) R.string.vpet_log_hide else R.string.vpet_log_show
-                    )
-                )
-            }
-        }
-        if (expanded) {
-            if (coordinator.protocolLog.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.vpet_log_empty),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondaryOnDark,
-                )
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    coordinator.protocolLog.takeLast(VISIBLE_LOG_LINES).forEach { line ->
-                        Text(
-                            text = line,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontFamily = FontFamily.Monospace,
-                            color = TextSecondaryOnDark,
-                        )
-                    }
-                }
-            }
-        } else {
-            Text(
-                text = stringResource(R.string.vpet_log_lines, coordinator.protocolLog.size),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextSecondaryOnDark,
-            )
-        }
-    }
-}
-
-@Composable
-private fun VpetDebugPanel(coordinator: VpetReadCoordinator) {
-    CyberPanel(Modifier.fillMaxWidth()) {
-        VitalSectionHeader(title = stringResource(R.string.vpet_debug_title))
-        Text(
-            text = stringResource(R.string.vpet_debug_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = TextSecondaryOnDark,
-        )
-        VitalButton(
-            onClick = { coordinator.simulateRead() },
-            enabled = !coordinator.isReading,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.vpet_simulate_read))
         }
     }
 }

@@ -40,6 +40,7 @@ import com.tamerslab.items.ui.ObtainedItemDialog
 import com.tamerslab.navigation.AppRoute
 import com.tamerslab.storage.data.StorageRepository
 import com.tamerslab.utils.BitmapData
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import java.time.Instant
 
@@ -54,7 +55,13 @@ fun AdventureScreen(
     val storageRepository = remember { application.container.storageRepository }
     val partnersLoad = rememberCollectionLoad("adventure-partners", storageRepository::getAllCharacters)
     val activeLoad = rememberCollectionLoad("adventure-active", storageRepository::getAdventureCharacters)
-    val partners = partnersLoad.data.orEmpty()
+    // Away partners live inside a game save; they take no part in adventures until they come back.
+    val awayCharacters by application.container.storageAway.observeAwayCharacters()
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val awayIds = remember(awayCharacters) { awayCharacters.map { it.characterId }.toSet() }
+    val partners = remember(partnersLoad.data, awayIds) {
+        partnersLoad.data.orEmpty().filter { it.id !in awayIds }
+    }
     val activeAdventures = activeLoad.data.orEmpty()
     val finishesById = remember(activeAdventures) {
         activeAdventures.associate { it.id to it.finishesAdventure }

@@ -142,6 +142,7 @@ fun StorageScreen(
     var selectedCharacter by rememberSaveable { mutableStateOf<Long?>(null) }
     var selectedNativeSnapshot by rememberSaveable { mutableStateOf<Long?>(null) }
     var selectedAwayRecord by remember { mutableStateOf<AwayNativeRecord?>(null) }
+    var selectedAwayOwnedId by remember { mutableStateOf<Long?>(null) }
     val participation = com.tamerslab.components.rememberPartnerParticipation()
     val scope = rememberCoroutineScope()
     val debugSettings = com.tamerslab.components.rememberDebugSettings()
@@ -170,6 +171,15 @@ fun StorageScreen(
     val awayNative by produceState<List<AwayNativeRecord>>(emptyList(), filter) {
         if (filter != StorageFilter.AWAY) return@produceState
         awayRepository.nativeRecords.collect { value = it }
+    }
+    // Warm the whole Away roster while the filter is open, so scrolling never waits on a portrait.
+    LaunchedEffect(awayNative, filter) {
+        if (filter != StorageFilter.AWAY) return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            awayNative.mapNotNull { it.species?.id }.distinct().forEach {
+                com.tamerslab.transfer.ui.preloadAwaySpriteFrames(application, it)
+            }
+        }
     }
     val visibleNativeArchives = nativeArchives.filter { archive ->
         archive.characterId == null && filter == StorageFilter.ALL &&
@@ -472,6 +482,7 @@ fun StorageScreen(
                             key = { it.id },
                             contentType = { "storage-character" }
                         ) { character ->
+                            val away = character.id in awayCharacterIds
                             val usable = participation?.owned(character.id)?.usable != false
                             val openCharacter = {
                                 val pendingSwap = FarmSwapRequest.target
@@ -479,11 +490,7 @@ fun StorageScreen(
                                     // The farm asked for this place: activation is the swap, and the
                                     // visitor goes straight back to see it.
                                     when {
-                                        character.id in awayCharacterIds -> Toast.makeText(
-                                            application,
-                                            application.getString(R.string.transfer_send_away),
-                                            Toast.LENGTH_SHORT
-                                        ).show()
+                                        character.id in awayCharacterIds -> selectedAwayOwnedId = character.id
                                         character.isInAdventure -> Toast.makeText(
                                             application,
                                             application.getString(R.string.storage_in_adventure_toast),
@@ -524,11 +531,8 @@ fun StorageScreen(
                                         }
                                     }
                                 } else if (character.id in awayCharacterIds) {
-                                    Toast.makeText(
-                                        application,
-                                        application.getString(R.string.transfer_send_away),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                    // Every away card opens the same card with the same action.
+                                    selectedAwayOwnedId = character.id
                                 } else if (!character.isInAdventure) {
                                     selectedCharacter = character.id
                                 } else {
@@ -547,6 +551,8 @@ fun StorageScreen(
                                     .padding(horizontal = 4.dp, vertical = 4.dp)
                             ) {
                                 Box(modifier = Modifier.fillMaxWidth()) {
+                                    // Away partners keep the living portrait and the vitals ring: the
+                                    // artwork is an aesthetic, not a claim that they are usable here.
                                     CharacterEntry(
                                         icon = BitmapData(
                                             bitmap = if (character.active) character.spriteRun1 else character.spriteIdle,
@@ -561,11 +567,11 @@ fun StorageScreen(
                                         animationKey = character.id,
                                         vitalPoints = character.vitalPoints,
                                         iconDescription = character.displayName(fallbackName),
-                                        selected = character.active,
-                                        unavailable = !usable,
+                                        selected = character.active && !away,
+                                        unavailable = !away && !usable,
                                         shape = RectangleShape,
                                         onClick = openCharacter,
-                                        cardColors = if (character.active && usable) {
+                                        cardColors = if (character.active && usable && !away) {
                                             CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
                                         } else {
                                             CardDefaults.cardColors(
@@ -633,7 +639,46 @@ fun StorageScreen(
 
         selectedAwayRecord?.let { record ->
             com.tamerslab.transfer.ui.AwayNativeRecordInformation(
-                record, onDismiss = { selectedAwayRecord = null })
+                record,
+                onViewInTransfer = {
+                    selectedAwayRecord = null
+                    val game = com.tamerslab.navigation.TransferGameCatalog
+                        .identify(record.gameId, record.sourceLabel)
+                        ?: com.tamerslab.navigation.TransferGameCatalog.defaultTitleFor(record.gameId)
+                    if (game != null) navController.navigate(
+                        com.tamerslab.navigation.TransferNavigation.route(
+                            game = game, sourceId = record.sourceId, recordKey = record.recordKey))
+                },
+                onDismiss = { selectedAwayRecord = null })
+        }
+        characterList.firstOrNull { it.id == selectedAwayOwnedId }?.let { character ->
+            val entry = awayCharacters.firstOrNull { it.characterId == character.id }
+            val sourceLabel = entry?.sourceId?.let(sourceLabels::get)
+            val species by produceState<com.tamerslab.species.CanonicalSpeciesDto?>(null, character.id) {
+                val name = character.speciesName ?: character.displayName(fallbackName)
+                value = runCatching {
+                    application.container.dotSpriteLibrary.catalogBlocking().resolve(name)
+                }.getOrNull()
+            }
+            com.tamerslab.transfer.ui.AwayDigimonInformation(
+                name = character.displayName(fallbackName),
+                species = species,
+                detail = if (sourceLabel != null) stringResource(R.string.storage_away_in_source, sourceLabel)
+                else stringResource(R.string.storage_away_unknown_source),
+                onViewInTransfer = {
+                    selectedAwayOwnedId = null
+                    if (entry != null) {
+                        val game = com.tamerslab.navigation.TransferGameCatalog
+                            .identify(entry.gameId, sourceLabels[entry.sourceId].orEmpty())
+                            ?: com.tamerslab.navigation.TransferGameCatalog.defaultTitleFor(entry.gameId)
+                        if (game != null) navController.navigate(
+                            com.tamerslab.navigation.TransferNavigation.route(
+                                game = game, sourceId = entry.sourceId,
+                                nativeIdentity = entry.nativeIdentity,
+                                recordName = character.speciesName ?: character.displayName(fallbackName)))
+                    }
+                },
+                onDismiss = { selectedAwayOwnedId = null })
         }
 
         selectedCharacter?.let { characterId ->

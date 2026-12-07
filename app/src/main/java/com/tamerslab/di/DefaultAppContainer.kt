@@ -182,8 +182,10 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
         com.tamerslab.transfer.data.gameSave.NativeSpeciesPresentationRepository(db, dotSpriteLibrary,
             com.tamerslab.transfer.data.gameSave.NdsStorySpeciesTables.load(context))
     }
+    val saveViewFocus by lazy { com.tamerslab.transfer.data.gameSave.SaveViewFocus(context) }
     val storageAway by lazy {
-        com.tamerslab.transfer.data.gameSave.StorageAwayRepository(db, linkedGameSaves, nativeSpeciesPresentation)
+        com.tamerslab.transfer.data.gameSave.StorageAwayRepository(db, linkedGameSaves, nativeSpeciesPresentation,
+            saveViewFocus::lastViewed)
     }
     val experimentalGameMoves by lazy {
         com.tamerslab.transfer.data.gameSave.ExperimentalWorldDsMoveRepository(db, linkedGameSaves,

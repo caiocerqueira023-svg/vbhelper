@@ -25,6 +25,8 @@
     <string name="pc_status_connected">PC接続中</string>
     <string name="pc_status_offline">PCオフライン</string>
     <string name="pc_status_checking">PCを確認中…</string>
+    <string name="pc_status_unpaired">PC未接続</string>
+    <string name="pc_status_connect">接続</string>
     <string name="pc_status_manage">管理</string>
     <string name="pc_pairing_link">コンパニオンのペアリングリンク</string>
     <string name="pc_pair">ペアリングしてセーブを検索</string>

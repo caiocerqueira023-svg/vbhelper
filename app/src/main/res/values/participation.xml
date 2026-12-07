@@ -1,6 +1,7 @@
 <resources>
     <string name="participation_inactive">Partner unavailable</string>
     <string name="participation_inactive_hint">This Digimon is no longer available in the collection. Its records and progress are preserved.</string>
+    <string name="participation_away_hint">This Digimon is away in a game save. Move it back to Storage before using it here.</string>
     <string name="participation_quest_inactive">A required Digimon is unavailable. Recorded quest progress is preserved.</string>
     <string name="participation_view_chat">View conversation</string>
     <string name="home_app_partner_summary">Stage %1$d · Mood %2$d · Vitals %3$d · Battles %4$d won / %5$d lost</string>

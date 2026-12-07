@@ -8,6 +8,18 @@ milestones rather than strict SemVer.
 
 ### Added
 
+- **Dot sprite library strengthened with the Omnipet Digimon Database color sheets.** The bundled
+  catalog now ships 574 additional credited Digital Monster Color sets (full official 15-frame
+  animations) added by `tools/augment_dot_sprites.py`: 34 species that had no Dot artwork gain
+  selectable art, 46 species whose only default was an idle-only Digitama Hatchery/Wikimon device rip
+  gain a complete default, and the remaining 494 additions complete the attack/train/sleep roles of
+  partial defaults. Canonical identities, card slots and previous sets are untouched; the augmentation
+  is idempotent and its source archive is checksum-pinned in `tools/omnipet_dot_sources.json`.
+- **Falcomon (2006) now uses the official Digital Monster Color sheet.** The Omnipet color sheet
+  named "Falcomon" is the 2006 anime design, so `tools/augment_dot_sprites.py` binds it to
+  `digimon.falcomon2006` exclusively and the classic Falcomon keeps its community sets. Reviewed
+  sheet ownership lives in `SHEET_SPECIES`, is idempotent (`--apply-ownership`), and never rewrites
+  frames or provenance.
 - **EXP counters now written by Dawn/Dusk and Lost Evolution stories.** Dawn/Dusk record generation
   accepts the normalized EXP channels and writes all nine counters; Lost Evolution writes its single
   EXP word from the tracked story total. Round-trip tests now assert the EXP total survives all three
@@ -94,6 +106,23 @@ milestones rather than strict SemVer.
 
 ### Fixed
 
+- **Away Digimon no longer take part in normal activities, and the Away tab lists one save per game.**
+  The participation gate now marks individuals resident in a linked game save unavailable
+  (`EligibilityReason.AWAY`): they leave the Digifarm, the active partner, favorites, battles, chat,
+  items and adventures, while every transfer flow still works. Away tiles keep the living portrait:
+  the idle animation and vitals ring stay (native story records derive the ring from their level),
+  and the whole Away roster is prefetched when the filter opens so scrolling never shows a loading
+  portrait. Native away records come from one save per game (the save last opened in Transfer,
+  otherwise the most recently read one), so duplicated individuals no longer appear. `SaveViewFocus`
+  remembers that last save. Every away card — imported or native-only — now opens the same card
+  sheet with **View in Transfer**, which goes straight to that save in its game's Transfer workspace
+  and opens the individual's own record there.
+- **Away cards consistently open their own card in Transfer, and Away partners stay out of Adventures and the island.**
+  "View in Transfer" now lands on the exact save and record: a background refresh no longer clears the
+  opened card, an imported partner falls back to its stored name when the recorded native identity
+  predates the current layout, and native records match by record key. The Adventure list, its team
+  selection and the Digifarm island roster now exclude away partners (the island pauses them in the
+  simulation too), and the Adventure screen says "Partner" instead of "Character".
 - **Partners that exist only in Dawn/Dusk/Lost Evolution still showed as blocked everywhere.** The
   landing projection (`outbound()` with no target) assumed World DS whenever the partner had no source
   game. For a species absent from World DS this returned null, so the send screen treated the partner
@@ -186,6 +215,14 @@ milestones rather than strict SemVer.
   the legacy-record paths.
 
 ### Changed
+
+- **V-Pet behaves like a transfer origin instead of a settings form.** The section now opens on a
+  NacaStorage-shaped workspace: an identity bar with the attached adapter and stored count,
+  Collection / Pending / Device scope tabs, a three-column grid of uploaded partners with per-device
+  filters, and an inspector sheet carrying the decoded provenance (model, firmware, index, stage,
+  attribute, power, payload) plus the experimental send-back action. Reading, mapping pending reads
+  and the protocol log moved unchanged into the Device tab, and the library plate now reports how
+  many partners the origin has stored.
 
 - **The one-time story conversion is only spent by a successful transfer.** Previews, destination
   blockers and the send screen's landing projection now compute the would-be story block without

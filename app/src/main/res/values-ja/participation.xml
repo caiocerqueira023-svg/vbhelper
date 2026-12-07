@@ -1,6 +1,7 @@
 <resources>
     <string name="participation_inactive">パートナーを利用できません</string>
     <string name="participation_inactive_hint">このデジモンは現在コレクションで利用できません。記録と成長データは保持されます。</string>
+    <string name="participation_away_hint">このデジモンはゲームのセーブデータ内にいます。ここで使う前にストレージへ戻してください。</string>
     <string name="participation_quest_inactive">必要なデジモンを利用できません。クエストの進行状況は保持されます。</string>
     <string name="participation_view_chat">会話を見る</string>
     <string name="home_app_partner_summary">ステージ %1$d · 機嫌 %2$d · バイタル %3$d · バトル %4$d 勝 / %5$d 敗</string>

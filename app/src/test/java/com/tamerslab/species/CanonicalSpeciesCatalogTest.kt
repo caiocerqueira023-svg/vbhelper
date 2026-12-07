@@ -132,8 +132,20 @@ class CanonicalSpeciesCatalogTest {
         assertNotEquals(catalog.resolve("Red Vegimon")!!.id, catalog.resolve("Vegimon")!!.id)
         assertTrue(catalog.searchSets("Koemon", "Monmon", true).isNotEmpty())
         assertTrue(catalog.searchSets("Red Vegimon", "Red Vegiemon", true).isNotEmpty())
-        assertEquals(setOf("dmc-sprites", "digitama-hatchery", "wikimon"), data.spriteSources.map { it.id }.toSet())
+        assertEquals(setOf("dmc-sprites", "digitama-hatchery", "wikimon", "omnipet"), data.spriteSources.map { it.id }.toSet())
         assertTrue(data.spriteSets.any { it.provider == "wikimon" })
+        assertTrue(data.spriteSets.any { it.provider == "omnipet" })
+        // The Omnipet augmentation ships complete official sheets and must stay the default where added.
+        val omnipetSets = data.spriteSets.filter { it.provider == "omnipet" }
+        assertTrue(omnipetSets.size >= 500)
+        omnipetSets.forEach { set ->
+            assertEquals(48, set.width)
+            assertEquals(48, set.height)
+            assertTrue("Omnipet sheet for ${set.name} is incomplete", set.frames.size >= 12)
+            assertTrue("Omnipet sheet for ${set.name} lacks its idle pose", set.frames.containsKey("idle_1"))
+            val species = catalog.data.species.first { it.dotSprites.setIds.contains(set.id) }
+            assertEquals("Omnipet artwork must be the default for ${species.name}", set.id, species.dotSprites.defaultSetId)
+        }
         assertTrue(catalog.isExpandedReady(catalog.resolve("Azhdarmon")!!.id))
         val pack = File(assets, "dot_sprites.zip")
         assertEquals(data.packBytes, pack.length())

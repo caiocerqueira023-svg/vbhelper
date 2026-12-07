@@ -47,11 +47,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamerslab.R
+import com.tamerslab.components.RouteArrival
+import com.tamerslab.components.motionEnabled
 import com.tamerslab.transfer.data.gameSave.CyberSleuthStory
 import com.tamerslab.battle.ui.arena.ArenaSprite
 import com.tamerslab.battle.offline.tamers.ArenaSpecies
 import com.tamerslab.battle.domain.BattleAttribute
 import androidx.compose.ui.unit.Dp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
@@ -308,8 +313,8 @@ internal fun TransferSaveIdentityBar(
         border = idleLine(),
         modifier = modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { leading() }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(saveLabel, style = MaterialTheme.typography.titleSmall, maxLines = 2,
@@ -318,20 +323,22 @@ internal fun TransferSaveIdentityBar(
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
                         overflow = TextOverflow.Ellipsis)
                 }
+                // One compact inline action instead of a second row on every game workspace.
+                onSwitchSaves?.let {
+                    TextButton(
+                        onClick = it,
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                        modifier = Modifier.heightIn(min = 32.dp),
+                    ) {
+                        Text(stringResource(R.string.transfer_workspace_choose_save),
+                            style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                    }
+                }
                 IconButton(onClick = onRefresh, enabled = !refreshing) {
                     if (refreshing) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                     else Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.transfer_refresh))
-                }
-            }
-            if (onSwitchSaves != null) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val quiet = ButtonDefaults.textButtonColors(
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-                    onSwitchSaves?.let {
-                        TextButton(onClick = it, colors = quiet) {
-                            Text(stringResource(R.string.transfer_workspace_choose_save))
-                        }
-                    }
                 }
             }
         }
@@ -418,7 +425,7 @@ internal fun TransferStoryTabs(
     onSelect: (CyberSleuthStory) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             stringResource(R.string.transfer_story_scope),
             style = MaterialTheme.typography.labelSmall,
@@ -439,8 +446,8 @@ internal fun TransferStoryTabs(
                     modifier = Modifier.weight(1f).semantics { this.selected = active },
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
@@ -449,7 +456,7 @@ internal fun TransferStoryTabs(
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
-                            maxLines = 2,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             color = if (active) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurface,
@@ -492,13 +499,27 @@ internal fun TransferDigimonCard(
     onClick: () -> Unit,
     selected: Boolean = false,
 ) {
+    // Same arrival gesture as the Storage grid: one fade-and-lift, skipped when a route
+    // transition is already carrying the arrival so a long list never stacks one animation per cell.
+    val motionOn = motionEnabled()
+    var hasEntered by remember(species?.id, nickname, position) { mutableStateOf(RouteArrival.inFlight) }
+    LaunchedEffect(species?.id, nickname, position, motionOn) { hasEntered = true }
+    val entranceAlpha by animateFloatAsState(
+        targetValue = if (!motionOn || hasEntered) 1f else 0f,
+        animationSpec = tween(if (motionOn) 260 else 0),
+        label = "transferCardIn",
+    )
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.medium,
         color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
         else MaterialTheme.colorScheme.surfaceContainer,
         border = if (selected) activeLine() else idleLine(),
-        modifier = Modifier.fillMaxWidth().height(158.dp),
+        modifier = Modifier.fillMaxWidth().height(158.dp).graphicsLayer(
+            alpha = entranceAlpha,
+            scaleX = 0.96f + entranceAlpha * 0.04f,
+            scaleY = 0.96f + entranceAlpha * 0.04f,
+        ),
     ) {
         Column(Modifier.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(

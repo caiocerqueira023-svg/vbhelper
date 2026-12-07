@@ -7,6 +7,7 @@ import com.tamerslab.chat.PromptLocalization
 import com.tamerslab.components.showAppFeedback
 import com.tamerslab.dtos.ItemDtos
 import com.tamerslab.species.PartnerUnavailableException
+import com.tamerslab.species.EligibilityReason
 import com.tamerslab.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,9 +30,11 @@ class AdventureScreenControllerImpl(
                         )
                     )
                 }.onFailure { /* The adventure must not fail because the LLM is unavailable. */ }
-            } catch (_: PartnerUnavailableException) {
+            } catch (unavailable: PartnerUnavailableException) {
                 componentActivity.runOnUiThread {
-                    componentActivity.showAppFeedback(R.string.participation_inactive_hint)
+                    componentActivity.showAppFeedback(
+                        if (unavailable.reason == EligibilityReason.AWAY) R.string.participation_away_hint
+                        else R.string.participation_inactive_hint)
                 }
             }
         }

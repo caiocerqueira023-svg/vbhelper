@@ -78,7 +78,14 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
     var opening by remember { mutableStateOf(false) }
     var pendingRom by rememberSaveable { mutableStateOf<TransferGame?>(null) }
     var iconRevision by remember { mutableIntStateOf(0) }
-    var showPcPairing by remember { mutableStateOf(false) }
+    // V-Pet is an origin like the games: the library plate reports how many partners its reads
+    // have already uploaded, so the entry is not a blind door.
+    var vpetStored by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(app) {
+        vpetStored = runCatching {
+            withContext(Dispatchers.IO) { app.container.vpetRepository.writeCandidates().size }
+        }.getOrNull()
+    }
     LaunchedEffect(repository, attempt) {
         try { repository.sources.collect { sources = it; failed = false } }
         catch (cancelled: CancellationException) { throw cancelled }
@@ -150,7 +157,6 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
                                 },
                                 enabled = !opening,
                             )
-                            PcConnectionBadge(onManage = { showPcPairing = true })
                         }
                     }
                     items(games, key = { it.name }) { game ->
@@ -190,7 +196,9 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
                     item(key = "vpet", span = { GridItemSpan(2) }) {
                         TransferWidePlate(
                             stringResource(R.string.vpet_title),
-                            stringResource(R.string.transfer_origin_vpet),
+                            (vpetStored ?: 0).takeIf { it > 0 }?.let {
+                                stringResource(R.string.vpet_stored_count, it)
+                            } ?: stringResource(R.string.transfer_origin_vpet),
                             onClick = onVpet,
                             leading = { Icon(Icons.Default.Build, null, Modifier.size(26.dp)) },
                         )
@@ -200,7 +208,6 @@ internal fun TransferGameLibraryScreen(onOpenGame: (TransferGame) -> Unit, onSto
             }
         }
     }
-    if (showPcPairing) PcPairingDialog { showPcPairing = false }
 }
 
 /** Destination selection for a stored individual; only exact retained World DS records can return. */

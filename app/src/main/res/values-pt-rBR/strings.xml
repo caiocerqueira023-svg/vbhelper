@@ -260,6 +260,7 @@
     <string name="storage_away_in_source">Ausente em %1$s</string>
     <string name="storage_away_unknown_source">Ausente em um jogo</string>
     <string name="storage_away_native_info">Este Digimon está no save %1$s e não foi importado para o Armazenamento do Tamers Lab.</string>
+    <string name="storage_away_view_in_transfer">Ver no Transfer</string>
     <string name="storage_sort_recent">Mais recentes</string>
     <string name="storage_sort_name">Nome</string>
     <string name="storage_sort_vitals">Mais vitais</string>
@@ -1160,6 +1161,29 @@
     <string name="freechat_clear_body">As mensagens do papo livre com este parceiro serão removidas. Eventos autorais, vínculo e registros continuam como estão.</string>
     <!-- VPet reader (Digital Monster / Pendulum). -->
     <string name="vpet_title">V-Pet</string>
+    <string name="vpet_tab_collection">Coleção</string>
+    <string name="vpet_tab_collection_short">Coleção</string>
+    <string name="vpet_tab_pending">Pendentes</string>
+    <string name="vpet_tab_pending_short">Pendentes</string>
+    <string name="vpet_tab_device">Aparelho</string>
+    <string name="vpet_tab_device_short">Aparelho</string>
+    <string name="vpet_source_connected">%1$s · %2$s</string>
+    <string name="vpet_source_idle">Nenhum adaptador conectado</string>
+    <string name="vpet_source_stored">%1$d armazenado(s)</string>
+    <string name="vpet_source_read">Ler</string>
+    <string name="vpet_source_connect">Conectar</string>
+    <string name="vpet_collection_summary">%1$d Digimon · %2$d espécies · %3$d aparelhos</string>
+    <string name="vpet_collection_filter_all">Todos · %1$d</string>
+    <string name="vpet_collection_empty_title">Sua coleção de V-Pet está vazia</string>
+    <string name="vpet_collection_empty_body">Conecte o adaptador A-Com e leia seu aparelho. Todo Digimon enviado fica no Storage e aparece aqui.</string>
+    <string name="vpet_collection_no_match">Nenhum Digimon deste aparelho ainda.</string>
+    <string name="vpet_collection_read_action">Ler do V-Pet</string>
+    <string name="vpet_collection_read_hint">Coloque o aparelho em modo BATTLE e leia para a sua coleção.</string>
+    <string name="vpet_collection_read_connect_first">Conecte o adaptador A-Com primeiro e depois leia o aparelho.</string>
+    <string name="vpet_inspector_unresolved">Espécie não resolvida</string>
+    <string name="vpet_inspector_read_at">Lido em</string>
+    <string name="vpet_stored_count">%1$d armazenado(s)</string>
+
     <string name="vpet_intro_title">Ler um V-Pet</string>
     <string name="vpet_intro_body">Leia um Digimon de um aparelho Digital Monster ou Pendulum para o Storage do Tamers Lab. O leitor apenas lê o aparelho; nada é gravado nele.</string>
     <string name="vpet_intro_battle">Coloque o aparelho em modo BATTLE antes de conectar.</string>

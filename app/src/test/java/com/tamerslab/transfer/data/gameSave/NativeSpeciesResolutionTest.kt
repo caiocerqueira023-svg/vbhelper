@@ -35,6 +35,12 @@ class NativeSpeciesResolutionTest {
         assertEquals(catalog.resolve("Koromon")!!.id, tableIdentity(0, catalog))
     }
 
+    @Test fun storySpecificFormsWinOverAmbiguousGlobalNames() {
+        val catalog = catalog()
+        assertEquals("digimon.falcomon2006", tableIdentity(38, catalog))
+        assertEquals("digimon.yatagaramon2006", tableIdentity(207, catalog))
+    }
+
     @Test fun otherGamesProfilesVersionsUnusedSlotsAndUnnamedSpeciesStayUnidentified() {
         val catalog = catalog()
         assertNull(NativeSpeciesResolution.tableIdentity("digimon_world_ds_3ds", "world-ds-usa-drastic-raw-v1",

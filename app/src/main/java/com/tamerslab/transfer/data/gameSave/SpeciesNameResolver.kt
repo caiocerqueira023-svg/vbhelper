@@ -56,6 +56,10 @@ object SpeciesNameResolver {
         put("agumontaichi", "digimon.agumon")
         put("agumonshibuya", "digimon.agumon")
         put("agumonunknown", "digimon.agumon")
+        put("agumonbondofcourage", "digimon.agumonyukinokizuna")
+        put("agumonbondofbravery", "digimon.agumonyukinokizuna")
+        put("agumonbondofcourage2006", "digimon.agumonyukinokizuna")
+        put("gabumonbondoffriendship", "digimon.gabumonyujonokizuna")
         put("arcadiamonintr", "digimon.arkadimonbaby")
         put("arcadiamonrookie", "digimon.arkadimonchild")
         put("arcadiamonchampion", "digimon.arkadimonadult")
@@ -91,6 +95,9 @@ object SpeciesNameResolver {
         Regex("\\(DLC\\)") to "",
         Regex("\\(Giant\\)") to "",
         Regex("\\(Detached\\)") to "",
+        // Cyber Sleuth ships five "NX" variants (Alphamon, Crusadermon, Gallantmon, Leopardmon,
+        // Omnimon) that are the same Digimon as their base form; show the counterpart's artwork.
+        Regex("\\bNX\\b") to "",
     )
 
     private val parenthetical: Regex = Regex("\\s*\\([^)]*\\)\\s*$")

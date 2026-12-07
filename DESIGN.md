@@ -297,6 +297,19 @@ with a byte-sized cache; selecting a set installs only that artwork and applies
 the species-wide preference on Save. Source scope has been reviewed; native
 captures of this new tab remain pending a connected device.
 
+The bundled Dot library is assembled offline by `tools/build_dot_sprites.py`
+(credited DMC sets, Digitama Hatchery and Wikimon device animations) and then
+strengthened by `tools/augment_dot_sprites.py`, which appends the Omnipet
+Digimon Database color sheets (the official Digital Monster Color frames with
+their full idle/happy/angry/train/attack/eat/refuse/sleep/sick/lose roles). The
+augmentation only appends: it fills species that had no Dot artwork and gives
+species whose previous default was an idle-only device rip (or a partial role
+format) the complete official sheet as default, while keeping every previous
+set selectable. Canonical identities, card slots and existing sets are never
+rewritten, reviewed English-name aliases are recorded for future rebuilds, and
+the tool is idempotent; its source archive is pinned by checksum in
+`tools/omnipet_dot_sources.json`.
+
 There are no source gameplay modes. Settings offers **VB first** and **Dot first**
 as artwork priority only. VB first uses loaded/saved VB appearance, then the VB sprite
 frames bundled with the app, then Dot fallback;

@@ -18,6 +18,15 @@ class SpeciesNameResolverTest {
         species("digimon.imperialdramonfightermode", "Imperialdramon(Fighter Mode)"),
         species("digimon.agumonburstmode", "Agumon(Burst Mode)"),
         species("digimon.agumon", "Agumon"),
+        species("digimon.agumonyukinokizuna", "Agumon -Yuki no Kizuna-",
+            listOf("Agumon (Bond of Bravery)")),
+        species("digimon.gabumonyujonokizuna", "Gabumon -Yujo no Kizuna-",
+            listOf("Gabumon (Bond of Friendship)")),
+        species("digimon.alphamon", "Alphamon"),
+        species("digimon.omegamon", "Omegamon", listOf("Omnimon")),
+        species("digimon.dukemon", "Dukemon", listOf("Gallantmon")),
+        species("digimon.lordknightmon", "Lord Knightmon", listOf("Crusadermon", "LordKnightmon")),
+        species("digimon.duftmon", "Duftmon", listOf("Leopardmon")),
     )))
 
     @Test fun resolvesExactNamesFirst() {
@@ -38,6 +47,21 @@ class SpeciesNameResolverTest {
 
     @Test fun expandsUnknownShortFormConservatively() {
         assertEquals("digimon.agumonburstmode", SpeciesNameResolver.resolve(catalog, "Agumon BM")?.id)
+    }
+
+    @Test fun resolvesBondFormsWithoutFallingBackToTheirBaseSpecies() {
+        assertEquals("digimon.agumonyukinokizuna",
+            SpeciesNameResolver.resolve(catalog, "Agumon (Bond of Courage)")?.id)
+        assertEquals("digimon.gabumonyujonokizuna",
+            SpeciesNameResolver.resolve(catalog, "Gabumon (Bond of Friendship)")?.id)
+    }
+
+    @Test fun resolvesCyberSleuthNxVariantsToTheirCounterparts() {
+        assertEquals("digimon.alphamon", SpeciesNameResolver.resolve(catalog, "Alphamon NX")?.id)
+        assertEquals("digimon.omegamon", SpeciesNameResolver.resolve(catalog, "Omnimon NX")?.id)
+        assertEquals("digimon.dukemon", SpeciesNameResolver.resolve(catalog, "Gallantmon NX")?.id)
+        assertEquals("digimon.lordknightmon", SpeciesNameResolver.resolve(catalog, "Crusadermon NX")?.id)
+        assertEquals("digimon.duftmon", SpeciesNameResolver.resolve(catalog, "Leopardmon NX")?.id)
     }
 
     @Test fun ambiguousOrUnknownNamesStayUnresolved() {

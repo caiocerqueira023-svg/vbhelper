@@ -1002,6 +1002,7 @@
     <string name="storage_away_in_source">%1$s 内にいます</string>
     <string name="storage_away_unknown_source">ゲーム内にいます</string>
     <string name="storage_away_native_info">このデジモンはゲームセーブ %1$s 内にあり、Tamers Lab のストレージには取り込まれていません。</string>
+    <string name="storage_away_view_in_transfer">転送で表示</string>
     <string name="storage_debug_add_button">デバッグ: デジモンをストレージに追加</string>
     <string name="storage_debug_add_hint_vb">読み込まれた DIM/BEM デジモンのみ（VBモード）。</string>
     <string name="storage_debug_add_hint_expanded">すべてのカタログデジモン（拡張モード）。</string>
@@ -1091,6 +1092,29 @@
     <string name="freechat_clear_title">Clear this conversation?</string>
     <string name="freechat_clear_body">The free talk messages with this partner will be removed. Authored events, bond and records stay as they are.</string>
 <string name="vpet_title">Virtual pet</string>
+    <string name="vpet_tab_collection">Collection</string>
+    <string name="vpet_tab_collection_short">Collection</string>
+    <string name="vpet_tab_pending">Pending</string>
+    <string name="vpet_tab_pending_short">Pending</string>
+    <string name="vpet_tab_device">Device</string>
+    <string name="vpet_tab_device_short">Device</string>
+    <string name="vpet_source_connected">%1$s · %2$s</string>
+    <string name="vpet_source_idle">No adapter connected</string>
+    <string name="vpet_source_stored">%1$d stored</string>
+    <string name="vpet_source_read">Read</string>
+    <string name="vpet_source_connect">Connect</string>
+    <string name="vpet_collection_summary">%1$d Digimon · %2$d species · %3$d devices</string>
+    <string name="vpet_collection_filter_all">All · %1$d</string>
+    <string name="vpet_collection_empty_title">Your V-Pet collection is empty</string>
+    <string name="vpet_collection_empty_body">Connect the A-Com adapter and read your device. Every Digimon you upload stays in Storage and appears here.</string>
+    <string name="vpet_collection_no_match">No Digimon from this device yet.</string>
+    <string name="vpet_collection_read_action">Read from V-Pet</string>
+    <string name="vpet_collection_read_hint">Put the device in BATTLE mode, then read it into your collection.</string>
+    <string name="vpet_collection_read_connect_first">Connect the A-Com adapter first, then read the device.</string>
+    <string name="vpet_inspector_unresolved">Species not resolved</string>
+    <string name="vpet_inspector_read_at">Read on</string>
+    <string name="vpet_stored_count">%1$d stored</string>
+
     <string name="vpet_intro_title">Read a virtual pet</string>
     <string name="vpet_intro_body">Read a Digimon from a Digital Monster or Pendulum device into Tamers Lab Storage. The reader only reads the device; nothing is written back to it.</string>
     <string name="vpet_intro_battle">Put the device in BATTLE mode before connecting.</string>
@@ -1227,7 +1251,7 @@
 <string name="settings_debug_free_chat_title">DigiLine free talk</string>
 <string name="settings_debug_free_chat_description">On by default. Turn this off to kill the authored free-talk composer (Debug kill switch). Authored card events and the partner save data stay untouched.</string>
 <!-- Adventure: VB Arena-derived composition rendered with the Tamers Lab instrument language. -->
-<string name="adventure_character_list">キャラクターリスト</string>
+<string name="adventure_character_list">パートナー一覧</string>
 <string name="adventure_selected_count">%1$d 体選択中</string>
 <string name="adventure_selected_order">出発順 %1$d 番目</string>
 <string name="adventure_depart">出発</string>
