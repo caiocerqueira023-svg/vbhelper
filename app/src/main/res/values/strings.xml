@@ -1390,5 +1390,14 @@
     <string name="transfer_choose_partner_hint">Choose a partner to send</string>
     <string name="transfer_no_partner_selected">No partner selected</string>
     <string name="transfer_no_partner_short">No partner</string>
+    <!-- TEMPORARY debug-only DigiFarm island placeholder (games research, 2026-12-05).
+         Remove with assets/digifarm/cs_islands/ and DebugFarmIsland; see analysis/cs-isle/REMOVAL.md. -->
+    <string name="settings_debug_farm_island_title">Debug: farm island</string>
+    <string name="settings_debug_farm_island_description">Temporary test content. Renders one of the five Digimon Story: Cyber Sleuth DigiFarm island backdrops instead of the shipped island. Debug only; turning Debug off restores the shipped island.</string>
+    <string name="settings_debug_farm_island_shipped">Shipped island (Digimon Links)</string>
+    <string name="settings_debug_farm_island_cs">Cyber Sleuth island %1$d</string>
+    <string name="settings_debug_farm_island_close">Close</string>
+    <string name="settings_debug_farm_island_open_title">Farm island (debug)</string>
+    <string name="settings_debug_farm_island_open_desc">Placeholder: preview the five Cyber Sleuth DigiFarm islands in the farm home. Debug tooling only.</string>
 </resources>
 

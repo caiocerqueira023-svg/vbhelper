@@ -1311,5 +1311,13 @@
     <string name="transfer_choose_partner_hint">送信パートナーを選択</string>
     <string name="transfer_no_partner_selected">パートナー未選択</string>
     <string name="transfer_no_partner_short">パートナーなし</string>
+    <!-- TEMPORARY debug-only DigiFarm island placeholder (games research, 2026-12-05). -->
+    <string name="settings_debug_farm_island_title">デバッグ: ファーム島</string>
+    <string name="settings_debug_farm_island_description">一時的なテスト用コンテンツです。出荷時の島の代わりに、『デジモンストーリー サイバースルゥース』の5つのデジファーム島の背景の1つを表示します。デバッグ専用です。デバッグをオフにすると出荷時の島に戻ります。</string>
+    <string name="settings_debug_farm_island_shipped">出荷時の島（デジモンリンクス）</string>
+    <string name="settings_debug_farm_island_cs">サイバースルゥースの島 %1$d</string>
+    <string name="settings_debug_farm_island_close">閉じる</string>
+    <string name="settings_debug_farm_island_open_title">ファーム島（デバッグ）</string>
+    <string name="settings_debug_farm_island_open_desc">プレースホルダー: ファームでサイバースルゥースの5つのデジファーム島をプレビューします。デバッグ用ツールのみ。</string>
 </resources>
 

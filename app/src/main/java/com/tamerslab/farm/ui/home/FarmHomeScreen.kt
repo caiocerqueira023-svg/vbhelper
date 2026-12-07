@@ -76,6 +76,8 @@ fun FarmHomeScreen(
 
     var showRoster by rememberSaveable { mutableStateOf(false) }
     var showMenu by rememberSaveable { mutableStateOf(false) }
+    // TEMPORARY games-research placeholder picker (2026-12-05); gated by Debug inside the dialog.
+    var showFarmIslandPicker by rememberSaveable { mutableStateOf(false) }
     val onSheetProgress = remember(shell) { { progress: Float -> shell.sheetProgress = progress } }
 
     // Back ladder: Expanded -> Half -> Peek -> system back (leaves the app). The detent lives in the
@@ -283,7 +285,18 @@ fun FarmHomeScreen(
     }
 
     if (showMenu) {
-        HomeMenuSheet(navController = navController, onDismiss = { showMenu = false })
+        HomeMenuSheet(
+            navController = navController,
+            onDismiss = { showMenu = false },
+            onOpenFarmIslandPicker = { showFarmIslandPicker = true },
+        )
+    }
+
+    // TEMPORARY games-research placeholder picker (see analysis/cs-isle/REMOVAL.md).
+    if (showFarmIslandPicker) {
+        com.tamerslab.settings.ui.dialogs.DebugFarmIslandDialog(
+            onDismiss = { showFarmIslandPicker = false },
+        )
     }
 }
 

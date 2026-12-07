@@ -123,3 +123,13 @@ analysis/cs-sleuth/tools/mvgltools/
 .plan/
 analysis/dsle/*run*.log
 analysis/dsle/*.log
+# CS-isle placeholder analysis: scratch/build intermediates and local copies of
+# owner-supplied game data (regenerable; not needed for the feature or its docs).
+analysis/cs-isle/cs_farm_build/
+analysis/cs-isle/mbe_tmp/
+analysis/cs-isle/source/
+analysis/cs-isle/reference/
+analysis/cs-isle/preview/_scratch/
+analysis/cs-isle/preview/_farm_scratch/
+analysis/cs-isle/geom/texture_band_1024x576/
+.rea-nacaconverter/

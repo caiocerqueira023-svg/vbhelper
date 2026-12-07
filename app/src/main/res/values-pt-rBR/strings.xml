@@ -1380,5 +1380,13 @@
     <string name="transfer_choose_partner_hint">Escolha um parceiro de envio</string>
     <string name="transfer_no_partner_selected">Nenhum parceiro selecionado</string>
     <string name="transfer_no_partner_short">Sem parceiro</string>
+    <!-- TEMPORARY debug-only DigiFarm island placeholder (games research, 2026-12-05). -->
+    <string name="settings_debug_farm_island_title">Depuração: ilha da fazenda</string>
+    <string name="settings_debug_farm_island_description">Conteúdo temporário de teste. Renderiza um dos cinco cenários de ilha DigiFarm de Digimon Story: Cyber Sleuth no lugar da ilha original. Apenas depuração; desativar a Depuração restaura a ilha original.</string>
+    <string name="settings_debug_farm_island_shipped">Ilha original (Digimon Links)</string>
+    <string name="settings_debug_farm_island_cs">Ilha Cyber Sleuth %1$d</string>
+    <string name="settings_debug_farm_island_close">Fechar</string>
+    <string name="settings_debug_farm_island_open_title">Ilha da fazenda (depuração)</string>
+    <string name="settings_debug_farm_island_open_desc">Placeholder: pré-visualiza as cinco ilhas DigiFarm de Cyber Sleuth na fazenda. Apenas ferramentas de depuração.</string>
 </resources>
 

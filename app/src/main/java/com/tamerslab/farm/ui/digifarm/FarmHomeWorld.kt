@@ -39,7 +39,9 @@ import com.tamerslab.components.VitalButton
 import com.tamerslab.components.VitalButtonStyle
 import com.tamerslab.components.cyberFrame
 import com.tamerslab.components.motionEnabled
+import com.tamerslab.components.rememberDebugSettings
 import com.tamerslab.di.TamersLabApplication
+import com.tamerslab.settings.data.DebugFarmIsland
 import com.tamerslab.farm.FarmWorldPreferences
 import com.tamerslab.farm.FarmWorldPreferencesSnapshot
 import com.tamerslab.farm.diorama.FarmDioramaFrame
@@ -249,6 +251,12 @@ fun FarmHomeWorld(
 ) {
     val summary by controller.summary
     val reduceMotion = !motionEnabled()
+    // TEMPORARY debug-only farm-island placeholder (games research): the selected Cyber Sleuth
+    // island GLB replaces the shipped Digimon Links island only while the master Debug switch is
+    // on; with Debug off this is exactly `Digifarm3dMap.runtimeAsset` as before.
+    val application = LocalContext.current.applicationContext as TamersLabApplication
+    val debugSettings = rememberDebugSettings()
+    val sceneAsset = debugSettings.farmIslandAsset ?: Digifarm3dMap.runtimeAsset
     val roster = summary.residents
     val rosterKey = remember(roster) {
         roster.joinToString(",") { it.renderId + ":" + it.artwork.contentKey }
@@ -326,7 +334,7 @@ fun FarmHomeWorld(
     Box(modifier) {
         Digifarm3dViewport(
             modifier = Modifier.fillMaxSize(),
-            assetName = Digifarm3dMap.runtimeAsset,
+            assetName = sceneAsset,
             framing = FarmFraming.Home,
             worldActive = isActive,
             reduceMotion = reduceMotion,
@@ -334,7 +342,16 @@ fun FarmHomeWorld(
                 sceneView = view
                 sceneIssue = null
             },
-            onAssetError = { sceneIssue = it },
+            onAssetError = { message ->
+                sceneIssue = message
+                // The placeholder GLBs are research-only content: if one is missing or fails to
+                // load, fall back to the shipped island instead of leaving the farm without a
+                // ground. `switchAsset` then hot-swaps the default back in.
+                if (debugSettings.farmIsland.isPlaceholder) {
+                    application.container.debugSettingsRepository
+                        .setFarmIsland(DebugFarmIsland.DEFAULT)
+                }
+            },
             onResidentTap = onResidentTap,
             onSceneSettled = { controller.notifySceneSettled() },
         )

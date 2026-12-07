@@ -536,11 +536,15 @@ private fun ArtFilterChip(
 fun HomeMenuSheet(
     navController: NavController,
     onDismiss: () -> Unit,
+    /** TEMPORARY games-research placeholder picker hook (see analysis/cs-isle/REMOVAL.md). */
+    onOpenFarmIslandPicker: () -> Unit = {},
 ) {
     // Research notes and the raw sprite Viewer are developer tooling: they stay out of the
     // ordinary menu until the master Debug switch is on.
     val debugEnabled = rememberDebugSettings().enabled
-    val entries = remember(navController, debugEnabled) { menuEntries(navController, debugEnabled) }
+    val entries = remember(navController, debugEnabled, onOpenFarmIslandPicker) {
+        menuEntries(navController, debugEnabled, onOpenFarmIslandPicker)
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, shape = HomeSheetShape) {
         Column(
             modifier = Modifier
@@ -576,7 +580,11 @@ private data class MenuEntry(
     val onClick: () -> Unit,
 )
 
-private fun menuEntries(navController: NavController, debugEnabled: Boolean): List<MenuEntry> {
+private fun menuEntries(
+    navController: NavController,
+    debugEnabled: Boolean,
+    onOpenFarmIslandPicker: () -> Unit,
+): List<MenuEntry> {
     fun primary(item: NavigationItems): MenuEntry =
         MenuEntry(item.label, item.icon) { navController.navigatePrimary(item) }
     return buildList {
@@ -598,6 +606,12 @@ private fun menuEntries(navController: NavController, debugEnabled: Boolean): Li
         if (debugEnabled) {
             add(primary(NavigationItems.Lorebook))
             add(primary(NavigationItems.Viewer))
+            // TEMPORARY games-research placeholder: preview the five Cyber Sleuth DigiFarm
+            // islands in this farm home. Remove with assets/digifarm/cs_islands/.
+            add(MenuEntry(
+                R.string.settings_debug_farm_island_open_title,
+                R.drawable.baseline_image_24,
+            ) { onOpenFarmIslandPicker() })
         }
         add(primary(NavigationItems.Credits))
     }

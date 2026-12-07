@@ -1,0 +1,4711 @@
+{
+ "format": "DSCS .geom/.skel/.name decoded by parse_dscs_model.py",
+ "generator": "analysis/cs-isle/geom/parse_dscs_model.py",
+ "reference": "Pherakki/Blender-Tools-for-DSCS (MIT) reader logic, ported to stdlib Python",
+ "coordinate_system": {
+  "platform_variant": "PC/Steam (geom filetype=100, skel magic '20SE')",
+  "handedness": "right-handed OpenGL-style: +X right, +Y up, +Z towards the viewer (inferred from camera up vector and plate front-face winding)",
+  "units": "engine units; 1 unit = ? (unresolved)",
+  "note": "vertices are model-space; the .skel node transforms in these files are identity for the island models, so model-space == the model's local frame"
+ },
+ "farm_home_framing": {
+  "source": "app/src/main/java/com/tamerslab/farm/ui/digifarm/Digifarm3dViewport.kt (FarmFraming.Home, DIGIFARM_FOCAL_MM=50f)",
+  "target_xyz": [
+   0.0,
+   -0.084,
+   0.0
+  ],
+  "yaw_rad": 0.0,
+  "pitch_rad": 0.42,
+  "distance": 2.94,
+  "eye_xyz": [
+   0.0,
+   1.11482,
+   2.68448
+  ],
+  "forward_xyz": [
+   0.0,
+   -0.40776,
+   -0.91309
+  ],
+  "focal_mm": 50.0,
+  "sensor": "Filament Camera.setLensProjection: FCamera::SENSOR_SIZE = 0.024 m (24 mm, applied to the frame HEIGHT), verified in google/filament main filament/src/details/Camera.h + Camera.cpp",
+  "vertical_fov_deg": 26.9915,
+  "horizontal_fov_deg_16_9": 46.2127,
+  "equivalent_focal_mm_36mm_width_convention": 42.188,
+  "view_size_at_distance_d_from_eye": {
+   "height": "2*d*tan(vfov/2) = 0.48000*d",
+   "width_16_9": "height*1.7778 = 0.85333*d",
+   "note": "vertical FOV is fixed by the lens; width grows with the device aspect"
+  }
+ },
+ "islands": [
+  {
+   "id": "digifarm_top01",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\digifarm_top01.geom",
+    "skel": "analysis\\cs-isle\\source\\digifarm_top01.skel",
+    "name": "analysis\\cs-isle\\source\\digifarm_top01.name",
+    "anim": "analysis\\cs-isle\\source\\digifarm_top01.anim",
+    "dds": "analysis\\cs-isle\\source\\digifarm_top01.dds",
+    "png": "analysis\\cs-isle\\source\\digifarm_top01.png"
+   },
+   "hashes_sha256": {
+    "geom": "8ac8851542755ebc3d205a2bacba0eb8d2c45ba315893f98526f8aaf3f1922e0",
+    "skel": "aeca8d5105cdb3ddb914a3e85cb7ec2105af724d186c7cdd63ceef84638ed1f5",
+    "name": "73be3ebc2a5aa1d8ec1adbdd70a5d1377692dc309f663d9324cb3779c6d876ad",
+    "anim": "0fe81c1763ab7350a0c717825ec44c8f2c1b44859ce051120b9556ae77788608",
+    "dds": "972e233543abc82033d4560b65797ac67facb99d826c689444b9f4710bc65c3e",
+    "png": "22417dce5fa20e2a4b9a96e8c97dc35e68415064e001fa322c224b3a8b8448ae"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 1,
+    "bone_names": [
+     "digifarm_top01",
+     "digifarm01"
+    ],
+    "material_names": [
+     "digifarm_top01m"
+    ]
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "digifarm_top01",
+     "parent": null,
+     "name_hash": "0x9e53647f",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "digifarm01",
+     "parent": 0,
+     "name_hash": "0x85e710ff",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "skel": {
+    "filetype": "20SE",
+    "total_bytes": 224,
+    "remaining_bytes_after_parent_bones_chunk": 16,
+    "num_bones": 2,
+    "num_uv_channels": 0,
+    "num_bone_hierarchy_data_lines": 2,
+    "rel_ptrs": [
+     72,
+     164,
+     176,
+     180,
+     176,
+     152
+    ],
+    "section_abs_offsets": {
+     "bone_hierarchy_data": 64,
+     "bone_defs": 96,
+     "parent_bones": 192,
+     "bone_name_hashes": 208,
+     "unknown_data_3": 216
+    },
+    "bone_hierarchy_data_int16": [
+     [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "parent_bones_int16": [
+     -1,
+     0
+    ],
+    "unknown_data_3_uint32": []
+   },
+   "geom": {
+    "header": {
+     "filetype": 100,
+     "num_meshes": 1,
+     "num_materials": 1,
+     "num_light_sources": 0,
+     "num_cameras": 0,
+     "num_bones": 2,
+     "num_bytes_in_texture_names_section": 32,
+     "geom_centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "geom_bounding_box_lengths": [
+      4.799999713897705,
+      2.7200000286102295,
+      0.0
+     ],
+     "padding_0x2C": 0,
+     "meshes_start_ptr": 112,
+     "materials_start_ptr": 312,
+     "light_sources_ptr": 0,
+     "cameras_ptr": 0,
+     "bone_matrices_start_ptr": 416,
+     "padding_0x58": 0,
+     "texture_names_start_ptr": 384,
+     "footer_data_start_offset": 0
+    },
+    "meshes": [
+     {
+      "vertex_data_start_ptr": 216,
+      "polygon_data_start_ptr": 284,
+      "weighted_bone_data_start_ptr": 280,
+      "padding_0x18": 0,
+      "vertex_components_start_ptr": 296,
+      "num_weighted_bone_idxs": 1,
+      "num_vertex_components": 2,
+      "bytes_per_vertex": 16,
+      "always_5123": 5123,
+      "max_vertex_groups_per_vertex": 0,
+      "meshflags": 5,
+      "polygon_numeric_data_type": 5,
+      "name_hash": "0x85e710ff",
+      "material_id": 0,
+      "num_vertices": 4,
+      "num_polygon_idxs": 5,
+      "padding_0x44": 0,
+      "padding_0x48": 0,
+      "bounding_sphere_radius": 5.5171003341674805,
+      "mesh_centre": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "bounding_box_lengths": [
+       4.799999713897705,
+       2.7200000286102295,
+       0.0
+      ],
+      "vertex_components": [
+       {
+        "vertex_type": "Position",
+        "vertex_type_id": 1,
+        "flag": 0,
+        "num_elements": 3,
+        "dtype_id": 6,
+        "dtype": "f32",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 0
+       },
+       {
+        "vertex_type": "UV",
+        "vertex_type_id": 5,
+        "flag": 0,
+        "num_elements": 2,
+        "dtype_id": 11,
+        "dtype": "f16",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 12
+       }
+      ],
+      "vertices": [
+       {
+        "position": [
+         4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.439941
+        ]
+       },
+       {
+        "position": [
+         4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.439941
+        ]
+       }
+      ],
+      "weighted_bone_idxs": [
+       1
+      ],
+      "indices": [
+       1,
+       1,
+       0,
+       2,
+       3
+      ],
+      "polygon_type": "TriangleStrips",
+      "triangles": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        3
+       ]
+      ],
+      "vertex_bounds": {
+       "min": [
+        -4.8,
+        -2.72,
+        0.0
+       ],
+       "max": [
+        4.8,
+        2.72,
+        0.0
+       ]
+      },
+      "uv_bounds": {
+       "u_min": 0.001999,
+       "u_max": 0.997559,
+       "v_min": 0.439941,
+       "v_max": 0.997559
+      },
+      "node_name": "digifarm01",
+      "material_name": "digifarm_top01m"
+     }
+    ],
+    "materials": [
+     {
+      "offset": 312,
+      "name_hash": "0xf327222c",
+      "shader_hex": "08810000_00000111_00000000_00000000",
+      "enable_shadows": 1,
+      "num_shader_uniforms": 2,
+      "num_unknown_data": 0,
+      "shader_uniforms": {
+       "ColorSampler": {
+        "id": "0x32",
+        "num_floats": 0,
+        "value": [
+         0,
+         1417,
+         0
+        ]
+       },
+       "DiffuseColor": {
+        "id": "0x33",
+        "num_floats": 4,
+        "value": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "unknown_data": []
+     }
+    ],
+    "texture_names": [
+     "digifarm_top01"
+    ],
+    "cameras": [],
+    "inverse_bind_matrices": [
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "size": 512
+   },
+   "mesh_bounds_model_space": {
+    "min": [
+     -4.8,
+     -2.72,
+     0.0
+    ],
+    "max": [
+     4.8,
+     2.72,
+     0.0
+    ],
+    "size": [
+     9.6,
+     5.44,
+     0.0
+    ]
+   },
+   "geom_header_bounds": {
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lengths_half_extents_observed": [
+     4.799999713897705,
+     2.7200000286102295,
+     0.0
+    ]
+   },
+   "texture": {
+    "dds": {
+     "width": 1024,
+     "height": 1024,
+     "mipmaps": 11,
+     "pixel_format": "A8R8G8B8 uncompressed (DDS 32bpp, masks R=0x00ff0000 G=0x0000ff00 B=0x000000ff A=0xff000000)",
+     "data_offset": 128
+    },
+    "sampled_step_px": 4,
+    "white_padding_rows": [
+     0,
+     447
+    ],
+    "content_rows": [
+     448,
+     1023
+    ],
+    "content_height_px": 576,
+    "painted_island_bbox_px": [
+     264,
+     520,
+     748,
+     848
+    ],
+    "painted_island_width_px": 485,
+    "painted_island_height_px": 329,
+    "walkable_plateau_top_row_px": 628,
+    "content_aspect_wh": 1.777778,
+    "suggested_crop_px": {
+     "box": [
+      0,
+      448,
+      1024,
+      1024
+     ],
+     "height": 576,
+     "width": 1024,
+     "note": "bottom 576 rows of the 1024x1024 texture hold the 16:9 backdrop art; the game quad samples this band (see uv_rect)"
+    },
+    "alpha_sampled_values": [
+     255
+    ]
+   },
+   "texture_band_crop_png": "analysis\\cs-isle\\geom\\texture_band_1024x576\\digifarm_top01_band.png",
+   "plate": {
+    "quad_vertex_order": [
+     "v0 (+X,+Y)",
+     "v1 (-X,+Y)",
+     "v2 (-X,-Y)",
+     "v3 (+X,-Y)"
+    ],
+    "model_space_corners_xyz": [
+     [
+      4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      -2.72,
+      0.0
+     ],
+     [
+      4.8,
+      -2.72,
+      0.0
+     ]
+    ],
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ]
+    ],
+    "index_buffer_observed": [
+     1,
+     1,
+     0,
+     2,
+     3
+    ],
+    "polygon_type": "TriangleStrips",
+    "front_face": "CCW when seen from +Z -> normal +Z (towards the CS farm camera)",
+    "width": 9.6,
+    "height": 5.44,
+    "z": 0.0,
+    "uv_game_observed": [
+     [
+      0.997559,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.439941
+     ],
+     [
+      0.997559,
+      0.439941
+     ]
+    ],
+    "uv_gltf_band_crop_top_left_origin": [
+     [
+      0.997559,
+      0.0
+     ],
+     [
+      0.001999,
+      0.0
+     ],
+     [
+      0.001999,
+      1.0
+     ],
+     [
+      0.997559,
+      1.0
+     ]
+    ],
+    "uv_rect_game": {
+     "u_min": 0.001999,
+     "u_max": 0.997559,
+     "v_min": 0.439941,
+     "v_max": 0.997559
+    },
+    "world_scale_recipe": {
+     "goal": "painted island ~1.9 world units wide, walkable (green plateau) top at world y=0",
+     "target_painted_island_width_world": 1.9,
+     "uniform_node_scale": 0.4179,
+     "plate_world_width_at_that_scale": 4.0118,
+     "plate_world_height_16_9": 2.2567,
+     "note": "scale ties the painted island width to the shipped island width (digi_farm_3d.glb: node Island scale ~0.00715 on a ~270-unit raw mesh)",
+     "plateau_top_local_y": 0.4263,
+     "suggested_node_translation_xyz": [
+      0.0,
+      -0.4263,
+      -0.9
+     ],
+     "translation_note": "y puts the painted walkable top at world y=0; z=-0.9 puts the card behind the walkable radius (~0.95) so residents render in front of it."
+    }
+   },
+   "material_note": "material is opaque: only ColorSampler + DiffuseColor shader uniforms, no alpha blend/test -> render the plate with an opaque unlit/emissive material"
+  },
+  {
+   "id": "digifarm_top02",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\digifarm_top02.geom",
+    "skel": "analysis\\cs-isle\\source\\digifarm_top02.skel",
+    "name": "analysis\\cs-isle\\source\\digifarm_top02.name",
+    "anim": "analysis\\cs-isle\\source\\digifarm_top02.anim",
+    "dds": "analysis\\cs-isle\\source\\digifarm_top02.dds",
+    "png": "analysis\\cs-isle\\source\\digifarm_top02.png"
+   },
+   "hashes_sha256": {
+    "geom": "79c02cbad515491684a5a27d3be75effdc1729eb08e83af96ae069f66ece261e",
+    "skel": "f0380fcf890f65f8953055395500da0eeb4d8e56cc27ad82fded4cff5c22afde",
+    "name": "e8911e05f18f6bc21a333d4207385d762c5411a33a96b4a29f65c7b680423d6a",
+    "anim": "0fe81c1763ab7350a0c717825ec44c8f2c1b44859ce051120b9556ae77788608",
+    "dds": "912ba408087792d4a5fd4c849cd766de7a64574b42ba816942f6430134193872",
+    "png": "c588af77d953562ff55092986ddfa90a09ed29109addbe4503beb4839965de60"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 1,
+    "bone_names": [
+     "digifarm_top02",
+     "digifarm02"
+    ],
+    "material_names": [
+     "digifarm_top02m"
+    ]
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "digifarm_top02",
+     "parent": null,
+     "name_hash": "0x075a35c5",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "digifarm02",
+     "parent": 0,
+     "name_hash": "0x1cee4145",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "skel": {
+    "filetype": "20SE",
+    "total_bytes": 224,
+    "remaining_bytes_after_parent_bones_chunk": 16,
+    "num_bones": 2,
+    "num_uv_channels": 0,
+    "num_bone_hierarchy_data_lines": 2,
+    "rel_ptrs": [
+     72,
+     164,
+     176,
+     180,
+     176,
+     152
+    ],
+    "section_abs_offsets": {
+     "bone_hierarchy_data": 64,
+     "bone_defs": 96,
+     "parent_bones": 192,
+     "bone_name_hashes": 208,
+     "unknown_data_3": 216
+    },
+    "bone_hierarchy_data_int16": [
+     [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "parent_bones_int16": [
+     -1,
+     0
+    ],
+    "unknown_data_3_uint32": []
+   },
+   "geom": {
+    "header": {
+     "filetype": 100,
+     "num_meshes": 1,
+     "num_materials": 1,
+     "num_light_sources": 0,
+     "num_cameras": 0,
+     "num_bones": 2,
+     "num_bytes_in_texture_names_section": 32,
+     "geom_centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "geom_bounding_box_lengths": [
+      4.799999713897705,
+      2.7200000286102295,
+      0.0
+     ],
+     "padding_0x2C": 0,
+     "meshes_start_ptr": 112,
+     "materials_start_ptr": 312,
+     "light_sources_ptr": 0,
+     "cameras_ptr": 0,
+     "bone_matrices_start_ptr": 416,
+     "padding_0x58": 0,
+     "texture_names_start_ptr": 384,
+     "footer_data_start_offset": 0
+    },
+    "meshes": [
+     {
+      "vertex_data_start_ptr": 216,
+      "polygon_data_start_ptr": 284,
+      "weighted_bone_data_start_ptr": 280,
+      "padding_0x18": 0,
+      "vertex_components_start_ptr": 296,
+      "num_weighted_bone_idxs": 1,
+      "num_vertex_components": 2,
+      "bytes_per_vertex": 16,
+      "always_5123": 5123,
+      "max_vertex_groups_per_vertex": 0,
+      "meshflags": 5,
+      "polygon_numeric_data_type": 5,
+      "name_hash": "0x1cee4145",
+      "material_id": 0,
+      "num_vertices": 4,
+      "num_polygon_idxs": 5,
+      "padding_0x44": 0,
+      "padding_0x48": 0,
+      "bounding_sphere_radius": 5.5171003341674805,
+      "mesh_centre": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "bounding_box_lengths": [
+       4.799999713897705,
+       2.7200000286102295,
+       0.0
+      ],
+      "vertex_components": [
+       {
+        "vertex_type": "Position",
+        "vertex_type_id": 1,
+        "flag": 0,
+        "num_elements": 3,
+        "dtype_id": 6,
+        "dtype": "f32",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 0
+       },
+       {
+        "vertex_type": "UV",
+        "vertex_type_id": 5,
+        "flag": 0,
+        "num_elements": 2,
+        "dtype_id": 11,
+        "dtype": "f16",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 12
+       }
+      ],
+      "vertices": [
+       {
+        "position": [
+         4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.439941
+        ]
+       },
+       {
+        "position": [
+         4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.439941
+        ]
+       }
+      ],
+      "weighted_bone_idxs": [
+       1
+      ],
+      "indices": [
+       1,
+       1,
+       0,
+       2,
+       3
+      ],
+      "polygon_type": "TriangleStrips",
+      "triangles": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        3
+       ]
+      ],
+      "vertex_bounds": {
+       "min": [
+        -4.8,
+        -2.72,
+        0.0
+       ],
+       "max": [
+        4.8,
+        2.72,
+        0.0
+       ]
+      },
+      "uv_bounds": {
+       "u_min": 0.001999,
+       "u_max": 0.997559,
+       "v_min": 0.439941,
+       "v_max": 0.997559
+      },
+      "node_name": "digifarm02",
+      "material_name": "digifarm_top02m"
+     }
+    ],
+    "materials": [
+     {
+      "offset": 312,
+      "name_hash": "0xd80a71ef",
+      "shader_hex": "08810000_00000111_00000000_00000000",
+      "enable_shadows": 1,
+      "num_shader_uniforms": 2,
+      "num_unknown_data": 0,
+      "shader_uniforms": {
+       "ColorSampler": {
+        "id": "0x32",
+        "num_floats": 0,
+        "value": [
+         0,
+         1417,
+         0
+        ]
+       },
+       "DiffuseColor": {
+        "id": "0x33",
+        "num_floats": 4,
+        "value": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "unknown_data": []
+     }
+    ],
+    "texture_names": [
+     "digifarm_top02"
+    ],
+    "cameras": [],
+    "inverse_bind_matrices": [
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "size": 512
+   },
+   "mesh_bounds_model_space": {
+    "min": [
+     -4.8,
+     -2.72,
+     0.0
+    ],
+    "max": [
+     4.8,
+     2.72,
+     0.0
+    ],
+    "size": [
+     9.6,
+     5.44,
+     0.0
+    ]
+   },
+   "geom_header_bounds": {
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lengths_half_extents_observed": [
+     4.799999713897705,
+     2.7200000286102295,
+     0.0
+    ]
+   },
+   "texture": {
+    "dds": {
+     "width": 1024,
+     "height": 1024,
+     "mipmaps": 11,
+     "pixel_format": "A8R8G8B8 uncompressed (DDS 32bpp, masks R=0x00ff0000 G=0x0000ff00 B=0x000000ff A=0xff000000)",
+     "data_offset": 128
+    },
+    "sampled_step_px": 4,
+    "white_padding_rows": [
+     0,
+     447
+    ],
+    "content_rows": [
+     448,
+     1023
+    ],
+    "content_height_px": 576,
+    "painted_island_bbox_px": [
+     240,
+     508,
+     732,
+     856
+    ],
+    "painted_island_width_px": 493,
+    "painted_island_height_px": 349,
+    "walkable_plateau_top_row_px": 624,
+    "content_aspect_wh": 1.777778,
+    "suggested_crop_px": {
+     "box": [
+      0,
+      448,
+      1024,
+      1024
+     ],
+     "height": 576,
+     "width": 1024,
+     "note": "bottom 576 rows of the 1024x1024 texture hold the 16:9 backdrop art; the game quad samples this band (see uv_rect)"
+    },
+    "alpha_sampled_values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     12,
+     27,
+     28,
+     35,
+     44,
+     45,
+     46,
+     55,
+     57,
+     59,
+     60,
+     61,
+     68,
+     72,
+     74,
+     78,
+     84,
+     94,
+     104,
+     106,
+     108,
+     145,
+     148,
+     188,
+     251,
+     252,
+     254
+    ]
+   },
+   "texture_band_crop_png": "analysis\\cs-isle\\geom\\texture_band_1024x576\\digifarm_top02_band.png",
+   "plate": {
+    "quad_vertex_order": [
+     "v0 (+X,+Y)",
+     "v1 (-X,+Y)",
+     "v2 (-X,-Y)",
+     "v3 (+X,-Y)"
+    ],
+    "model_space_corners_xyz": [
+     [
+      4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      -2.72,
+      0.0
+     ],
+     [
+      4.8,
+      -2.72,
+      0.0
+     ]
+    ],
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ]
+    ],
+    "index_buffer_observed": [
+     1,
+     1,
+     0,
+     2,
+     3
+    ],
+    "polygon_type": "TriangleStrips",
+    "front_face": "CCW when seen from +Z -> normal +Z (towards the CS farm camera)",
+    "width": 9.6,
+    "height": 5.44,
+    "z": 0.0,
+    "uv_game_observed": [
+     [
+      0.997559,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.439941
+     ],
+     [
+      0.997559,
+      0.439941
+     ]
+    ],
+    "uv_gltf_band_crop_top_left_origin": [
+     [
+      0.997559,
+      0.0
+     ],
+     [
+      0.001999,
+      0.0
+     ],
+     [
+      0.001999,
+      1.0
+     ],
+     [
+      0.997559,
+      1.0
+     ]
+    ],
+    "uv_rect_game": {
+     "u_min": 0.001999,
+     "u_max": 0.997559,
+     "v_min": 0.439941,
+     "v_max": 0.997559
+    },
+    "world_scale_recipe": {
+     "goal": "painted island ~1.9 world units wide, walkable (green plateau) top at world y=0",
+     "target_painted_island_width_world": 1.9,
+     "uniform_node_scale": 0.4111,
+     "plate_world_width_at_that_scale": 3.9466,
+     "plate_world_height_16_9": 2.2199,
+     "note": "scale ties the painted island width to the shipped island width (digi_farm_3d.glb: node Island scale ~0.00715 on a ~270-unit raw mesh)",
+     "plateau_top_local_y": 0.4349,
+     "suggested_node_translation_xyz": [
+      0.0,
+      -0.4349,
+      -0.9
+     ],
+     "translation_note": "y puts the painted walkable top at world y=0; z=-0.9 puts the card behind the walkable radius (~0.95) so residents render in front of it."
+    }
+   },
+   "material_note": "material is opaque: only ColorSampler + DiffuseColor shader uniforms, no alpha blend/test -> render the plate with an opaque unlit/emissive material"
+  },
+  {
+   "id": "digifarm_top03",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\digifarm_top03.geom",
+    "skel": "analysis\\cs-isle\\source\\digifarm_top03.skel",
+    "name": "analysis\\cs-isle\\source\\digifarm_top03.name",
+    "anim": "analysis\\cs-isle\\source\\digifarm_top03.anim",
+    "dds": "analysis\\cs-isle\\source\\digifarm_top03.dds",
+    "png": "analysis\\cs-isle\\source\\digifarm_top03.png"
+   },
+   "hashes_sha256": {
+    "geom": "253c8930b5f26f7f298dd3178039976fe3db4b02291cb436ae68fadefe0c83af",
+    "skel": "2303e37321b5c65c5777b1096e37af0b95eab450915afdb3dedf06f00667a8c1",
+    "name": "70152fa3b20154a8f76c24dc3b6eabe9dffd50780198cf8036edbbb88a9ebfdb",
+    "anim": "0fe81c1763ab7350a0c717825ec44c8f2c1b44859ce051120b9556ae77788608",
+    "dds": "79725ab018b27b0519e178d05b712b6a7e4d5037c79febd03806611aa5913c88",
+    "png": "0303a2d50823015f08ed1849f182486b7ecf86370bbe4e8da4aa84e78164b360"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 1,
+    "bone_names": [
+     "digifarm_top03",
+     "digifarm03"
+    ],
+    "material_names": [
+     "digifarm_top03m"
+    ]
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "digifarm_top03",
+     "parent": null,
+     "name_hash": "0x705d0553",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "digifarm03",
+     "parent": 0,
+     "name_hash": "0x6be971d3",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "skel": {
+    "filetype": "20SE",
+    "total_bytes": 224,
+    "remaining_bytes_after_parent_bones_chunk": 16,
+    "num_bones": 2,
+    "num_uv_channels": 0,
+    "num_bone_hierarchy_data_lines": 2,
+    "rel_ptrs": [
+     72,
+     164,
+     176,
+     180,
+     176,
+     152
+    ],
+    "section_abs_offsets": {
+     "bone_hierarchy_data": 64,
+     "bone_defs": 96,
+     "parent_bones": 192,
+     "bone_name_hashes": 208,
+     "unknown_data_3": 216
+    },
+    "bone_hierarchy_data_int16": [
+     [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "parent_bones_int16": [
+     -1,
+     0
+    ],
+    "unknown_data_3_uint32": []
+   },
+   "geom": {
+    "header": {
+     "filetype": 100,
+     "num_meshes": 1,
+     "num_materials": 1,
+     "num_light_sources": 0,
+     "num_cameras": 0,
+     "num_bones": 2,
+     "num_bytes_in_texture_names_section": 32,
+     "geom_centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "geom_bounding_box_lengths": [
+      4.799999713897705,
+      2.7200000286102295,
+      0.0
+     ],
+     "padding_0x2C": 0,
+     "meshes_start_ptr": 112,
+     "materials_start_ptr": 312,
+     "light_sources_ptr": 0,
+     "cameras_ptr": 0,
+     "bone_matrices_start_ptr": 416,
+     "padding_0x58": 0,
+     "texture_names_start_ptr": 384,
+     "footer_data_start_offset": 0
+    },
+    "meshes": [
+     {
+      "vertex_data_start_ptr": 216,
+      "polygon_data_start_ptr": 284,
+      "weighted_bone_data_start_ptr": 280,
+      "padding_0x18": 0,
+      "vertex_components_start_ptr": 296,
+      "num_weighted_bone_idxs": 1,
+      "num_vertex_components": 2,
+      "bytes_per_vertex": 16,
+      "always_5123": 5123,
+      "max_vertex_groups_per_vertex": 0,
+      "meshflags": 5,
+      "polygon_numeric_data_type": 5,
+      "name_hash": "0x6be971d3",
+      "material_id": 0,
+      "num_vertices": 4,
+      "num_polygon_idxs": 5,
+      "padding_0x44": 0,
+      "padding_0x48": 0,
+      "bounding_sphere_radius": 5.5171003341674805,
+      "mesh_centre": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "bounding_box_lengths": [
+       4.799999713897705,
+       2.7200000286102295,
+       0.0
+      ],
+      "vertex_components": [
+       {
+        "vertex_type": "Position",
+        "vertex_type_id": 1,
+        "flag": 0,
+        "num_elements": 3,
+        "dtype_id": 6,
+        "dtype": "f32",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 0
+       },
+       {
+        "vertex_type": "UV",
+        "vertex_type_id": 5,
+        "flag": 0,
+        "num_elements": 2,
+        "dtype_id": 11,
+        "dtype": "f16",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 12
+       }
+      ],
+      "vertices": [
+       {
+        "position": [
+         4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.439941
+        ]
+       },
+       {
+        "position": [
+         4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.439941
+        ]
+       }
+      ],
+      "weighted_bone_idxs": [
+       1
+      ],
+      "indices": [
+       1,
+       1,
+       0,
+       2,
+       3
+      ],
+      "polygon_type": "TriangleStrips",
+      "triangles": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        3
+       ]
+      ],
+      "vertex_bounds": {
+       "min": [
+        -4.8,
+        -2.72,
+        0.0
+       ],
+       "max": [
+        4.8,
+        2.72,
+        0.0
+       ]
+      },
+      "uv_bounds": {
+       "u_min": 0.001999,
+       "u_max": 0.997559,
+       "v_min": 0.439941,
+       "v_max": 0.997559
+      },
+      "node_name": "digifarm03",
+      "material_name": "digifarm_top03m"
+     }
+    ],
+    "materials": [
+     {
+      "offset": 312,
+      "name_hash": "0xc11140ae",
+      "shader_hex": "08810000_00000111_00000000_00000000",
+      "enable_shadows": 1,
+      "num_shader_uniforms": 2,
+      "num_unknown_data": 0,
+      "shader_uniforms": {
+       "ColorSampler": {
+        "id": "0x32",
+        "num_floats": 0,
+        "value": [
+         0,
+         1417,
+         0
+        ]
+       },
+       "DiffuseColor": {
+        "id": "0x33",
+        "num_floats": 4,
+        "value": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "unknown_data": []
+     }
+    ],
+    "texture_names": [
+     "digifarm_top03"
+    ],
+    "cameras": [],
+    "inverse_bind_matrices": [
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "size": 512
+   },
+   "mesh_bounds_model_space": {
+    "min": [
+     -4.8,
+     -2.72,
+     0.0
+    ],
+    "max": [
+     4.8,
+     2.72,
+     0.0
+    ],
+    "size": [
+     9.6,
+     5.44,
+     0.0
+    ]
+   },
+   "geom_header_bounds": {
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lengths_half_extents_observed": [
+     4.799999713897705,
+     2.7200000286102295,
+     0.0
+    ]
+   },
+   "texture": {
+    "dds": {
+     "width": 1024,
+     "height": 1024,
+     "mipmaps": 11,
+     "pixel_format": "A8R8G8B8 uncompressed (DDS 32bpp, masks R=0x00ff0000 G=0x0000ff00 B=0x000000ff A=0xff000000)",
+     "data_offset": 128
+    },
+    "sampled_step_px": 4,
+    "white_padding_rows": [
+     0,
+     447
+    ],
+    "content_rows": [
+     448,
+     1023
+    ],
+    "content_height_px": 576,
+    "painted_island_bbox_px": [
+     156,
+     500,
+     868,
+     852
+    ],
+    "painted_island_width_px": 713,
+    "painted_island_height_px": 353,
+    "walkable_plateau_top_row_px": 616,
+    "content_aspect_wh": 1.777778,
+    "suggested_crop_px": {
+     "box": [
+      0,
+      448,
+      1024,
+      1024
+     ],
+     "height": 576,
+     "width": 1024,
+     "note": "bottom 576 rows of the 1024x1024 texture hold the 16:9 backdrop art; the game quad samples this band (see uv_rect)"
+    },
+    "alpha_sampled_values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     12,
+     27,
+     28,
+     35,
+     44,
+     45,
+     46,
+     55,
+     57,
+     59,
+     60,
+     61,
+     68,
+     72,
+     74,
+     78,
+     84,
+     94,
+     104,
+     106,
+     108,
+     145,
+     148,
+     188,
+     251,
+     252,
+     254
+    ]
+   },
+   "texture_band_crop_png": "analysis\\cs-isle\\geom\\texture_band_1024x576\\digifarm_top03_band.png",
+   "plate": {
+    "quad_vertex_order": [
+     "v0 (+X,+Y)",
+     "v1 (-X,+Y)",
+     "v2 (-X,-Y)",
+     "v3 (+X,-Y)"
+    ],
+    "model_space_corners_xyz": [
+     [
+      4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      -2.72,
+      0.0
+     ],
+     [
+      4.8,
+      -2.72,
+      0.0
+     ]
+    ],
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ]
+    ],
+    "index_buffer_observed": [
+     1,
+     1,
+     0,
+     2,
+     3
+    ],
+    "polygon_type": "TriangleStrips",
+    "front_face": "CCW when seen from +Z -> normal +Z (towards the CS farm camera)",
+    "width": 9.6,
+    "height": 5.44,
+    "z": 0.0,
+    "uv_game_observed": [
+     [
+      0.997559,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.439941
+     ],
+     [
+      0.997559,
+      0.439941
+     ]
+    ],
+    "uv_gltf_band_crop_top_left_origin": [
+     [
+      0.997559,
+      0.0
+     ],
+     [
+      0.001999,
+      0.0
+     ],
+     [
+      0.001999,
+      1.0
+     ],
+     [
+      0.997559,
+      1.0
+     ]
+    ],
+    "uv_rect_game": {
+     "u_min": 0.001999,
+     "u_max": 0.997559,
+     "v_min": 0.439941,
+     "v_max": 0.997559
+    },
+    "world_scale_recipe": {
+     "goal": "painted island ~1.9 world units wide, walkable (green plateau) top at world y=0",
+     "target_painted_island_width_world": 1.9,
+     "uniform_node_scale": 0.2842,
+     "plate_world_width_at_that_scale": 2.7283,
+     "plate_world_height_16_9": 1.5347,
+     "note": "scale ties the painted island width to the shipped island width (digi_farm_3d.glb: node Island scale ~0.00715 on a ~270-unit raw mesh)",
+     "plateau_top_local_y": 0.3221,
+     "suggested_node_translation_xyz": [
+      0.0,
+      -0.3221,
+      -0.9
+     ],
+     "translation_note": "y puts the painted walkable top at world y=0; z=-0.9 puts the card behind the walkable radius (~0.95) so residents render in front of it."
+    }
+   },
+   "material_note": "material is opaque: only ColorSampler + DiffuseColor shader uniforms, no alpha blend/test -> render the plate with an opaque unlit/emissive material"
+  },
+  {
+   "id": "digifarm_top04",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\digifarm_top04.geom",
+    "skel": "analysis\\cs-isle\\source\\digifarm_top04.skel",
+    "name": "analysis\\cs-isle\\source\\digifarm_top04.name",
+    "anim": "analysis\\cs-isle\\source\\digifarm_top04.anim",
+    "dds": "analysis\\cs-isle\\source\\digifarm_top04.dds",
+    "png": "analysis\\cs-isle\\source\\digifarm_top04.png"
+   },
+   "hashes_sha256": {
+    "geom": "2aec02f1f48146d4332b9b0721e014afa7bb8d7e7857b5d1e1ab270572e7a7d8",
+    "skel": "bd6509e6cb6bdb3629b84cca7c5b2466c74b6ca563183f3124b20549234573eb",
+    "name": "a66448af8ff09b508c3786fa0131923cbb31b54ccb4eab891895e530b5adc4c9",
+    "anim": "0fe81c1763ab7350a0c717825ec44c8f2c1b44859ce051120b9556ae77788608",
+    "dds": "1bfeb83f33aacd7b3b74ad0664cdf447900da8a8ac5ace37344aad79ea4831fb",
+    "png": "e54e8cdd212db851961503165315ce245d78d675fc8250a5abc0ce3c309a156b"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 1,
+    "bone_names": [
+     "digifarm_top04",
+     "digifarm04"
+    ],
+    "material_names": [
+     "digifarm_top04m"
+    ]
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "digifarm_top04",
+     "parent": null,
+     "name_hash": "0xee3990f0",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "digifarm04",
+     "parent": 0,
+     "name_hash": "0xf58de470",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "skel": {
+    "filetype": "20SE",
+    "total_bytes": 224,
+    "remaining_bytes_after_parent_bones_chunk": 16,
+    "num_bones": 2,
+    "num_uv_channels": 0,
+    "num_bone_hierarchy_data_lines": 2,
+    "rel_ptrs": [
+     72,
+     164,
+     176,
+     180,
+     176,
+     152
+    ],
+    "section_abs_offsets": {
+     "bone_hierarchy_data": 64,
+     "bone_defs": 96,
+     "parent_bones": 192,
+     "bone_name_hashes": 208,
+     "unknown_data_3": 216
+    },
+    "bone_hierarchy_data_int16": [
+     [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "parent_bones_int16": [
+     -1,
+     0
+    ],
+    "unknown_data_3_uint32": []
+   },
+   "geom": {
+    "header": {
+     "filetype": 100,
+     "num_meshes": 1,
+     "num_materials": 1,
+     "num_light_sources": 0,
+     "num_cameras": 0,
+     "num_bones": 2,
+     "num_bytes_in_texture_names_section": 32,
+     "geom_centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "geom_bounding_box_lengths": [
+      4.799999713897705,
+      2.7200000286102295,
+      0.0
+     ],
+     "padding_0x2C": 0,
+     "meshes_start_ptr": 112,
+     "materials_start_ptr": 312,
+     "light_sources_ptr": 0,
+     "cameras_ptr": 0,
+     "bone_matrices_start_ptr": 416,
+     "padding_0x58": 0,
+     "texture_names_start_ptr": 384,
+     "footer_data_start_offset": 0
+    },
+    "meshes": [
+     {
+      "vertex_data_start_ptr": 216,
+      "polygon_data_start_ptr": 284,
+      "weighted_bone_data_start_ptr": 280,
+      "padding_0x18": 0,
+      "vertex_components_start_ptr": 296,
+      "num_weighted_bone_idxs": 1,
+      "num_vertex_components": 2,
+      "bytes_per_vertex": 16,
+      "always_5123": 5123,
+      "max_vertex_groups_per_vertex": 0,
+      "meshflags": 5,
+      "polygon_numeric_data_type": 5,
+      "name_hash": "0xf58de470",
+      "material_id": 0,
+      "num_vertices": 4,
+      "num_polygon_idxs": 5,
+      "padding_0x44": 0,
+      "padding_0x48": 0,
+      "bounding_sphere_radius": 5.5171003341674805,
+      "mesh_centre": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "bounding_box_lengths": [
+       4.799999713897705,
+       2.7200000286102295,
+       0.0
+      ],
+      "vertex_components": [
+       {
+        "vertex_type": "Position",
+        "vertex_type_id": 1,
+        "flag": 0,
+        "num_elements": 3,
+        "dtype_id": 6,
+        "dtype": "f32",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 0
+       },
+       {
+        "vertex_type": "UV",
+        "vertex_type_id": 5,
+        "flag": 0,
+        "num_elements": 2,
+        "dtype_id": 11,
+        "dtype": "f16",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 12
+       }
+      ],
+      "vertices": [
+       {
+        "position": [
+         4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.439941
+        ]
+       },
+       {
+        "position": [
+         4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.439941
+        ]
+       }
+      ],
+      "weighted_bone_idxs": [
+       1
+      ],
+      "indices": [
+       1,
+       1,
+       0,
+       2,
+       3
+      ],
+      "polygon_type": "TriangleStrips",
+      "triangles": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        3
+       ]
+      ],
+      "vertex_bounds": {
+       "min": [
+        -4.8,
+        -2.72,
+        0.0
+       ],
+       "max": [
+        4.8,
+        2.72,
+        0.0
+       ]
+      },
+      "uv_bounds": {
+       "u_min": 0.001999,
+       "u_max": 0.997559,
+       "v_min": 0.439941,
+       "v_max": 0.997559
+      },
+      "node_name": "digifarm04",
+      "material_name": "digifarm_top04m"
+     }
+    ],
+    "materials": [
+     {
+      "offset": 312,
+      "name_hash": "0x8e50d669",
+      "shader_hex": "08810000_00000111_00000000_00000000",
+      "enable_shadows": 1,
+      "num_shader_uniforms": 2,
+      "num_unknown_data": 0,
+      "shader_uniforms": {
+       "ColorSampler": {
+        "id": "0x32",
+        "num_floats": 0,
+        "value": [
+         0,
+         1417,
+         0
+        ]
+       },
+       "DiffuseColor": {
+        "id": "0x33",
+        "num_floats": 4,
+        "value": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "unknown_data": []
+     }
+    ],
+    "texture_names": [
+     "digifarm_top04"
+    ],
+    "cameras": [],
+    "inverse_bind_matrices": [
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "size": 512
+   },
+   "mesh_bounds_model_space": {
+    "min": [
+     -4.8,
+     -2.72,
+     0.0
+    ],
+    "max": [
+     4.8,
+     2.72,
+     0.0
+    ],
+    "size": [
+     9.6,
+     5.44,
+     0.0
+    ]
+   },
+   "geom_header_bounds": {
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lengths_half_extents_observed": [
+     4.799999713897705,
+     2.7200000286102295,
+     0.0
+    ]
+   },
+   "texture": {
+    "dds": {
+     "width": 1024,
+     "height": 1024,
+     "mipmaps": 11,
+     "pixel_format": "A8R8G8B8 uncompressed (DDS 32bpp, masks R=0x00ff0000 G=0x0000ff00 B=0x000000ff A=0xff000000)",
+     "data_offset": 128
+    },
+    "sampled_step_px": 4,
+    "white_padding_rows": [
+     0,
+     447
+    ],
+    "content_rows": [
+     448,
+     1023
+    ],
+    "content_height_px": 576,
+    "painted_island_bbox_px": [
+     172,
+     464,
+     856,
+     856
+    ],
+    "painted_island_width_px": 685,
+    "painted_island_height_px": 393,
+    "walkable_plateau_top_row_px": 596,
+    "content_aspect_wh": 1.777778,
+    "suggested_crop_px": {
+     "box": [
+      0,
+      448,
+      1024,
+      1024
+     ],
+     "height": 576,
+     "width": 1024,
+     "note": "bottom 576 rows of the 1024x1024 texture hold the 16:9 backdrop art; the game quad samples this band (see uv_rect)"
+    },
+    "alpha_sampled_values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     12,
+     27,
+     28,
+     35,
+     44,
+     45,
+     46,
+     55,
+     57,
+     59,
+     60,
+     61,
+     68,
+     72,
+     74,
+     78,
+     84,
+     94,
+     104,
+     106,
+     108,
+     145,
+     148,
+     188,
+     251,
+     252,
+     254
+    ]
+   },
+   "texture_band_crop_png": "analysis\\cs-isle\\geom\\texture_band_1024x576\\digifarm_top04_band.png",
+   "plate": {
+    "quad_vertex_order": [
+     "v0 (+X,+Y)",
+     "v1 (-X,+Y)",
+     "v2 (-X,-Y)",
+     "v3 (+X,-Y)"
+    ],
+    "model_space_corners_xyz": [
+     [
+      4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      -2.72,
+      0.0
+     ],
+     [
+      4.8,
+      -2.72,
+      0.0
+     ]
+    ],
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ]
+    ],
+    "index_buffer_observed": [
+     1,
+     1,
+     0,
+     2,
+     3
+    ],
+    "polygon_type": "TriangleStrips",
+    "front_face": "CCW when seen from +Z -> normal +Z (towards the CS farm camera)",
+    "width": 9.6,
+    "height": 5.44,
+    "z": 0.0,
+    "uv_game_observed": [
+     [
+      0.997559,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.439941
+     ],
+     [
+      0.997559,
+      0.439941
+     ]
+    ],
+    "uv_gltf_band_crop_top_left_origin": [
+     [
+      0.997559,
+      0.0
+     ],
+     [
+      0.001999,
+      0.0
+     ],
+     [
+      0.001999,
+      1.0
+     ],
+     [
+      0.997559,
+      1.0
+     ]
+    ],
+    "uv_rect_game": {
+     "u_min": 0.001999,
+     "u_max": 0.997559,
+     "v_min": 0.439941,
+     "v_max": 0.997559
+    },
+    "world_scale_recipe": {
+     "goal": "painted island ~1.9 world units wide, walkable (green plateau) top at world y=0",
+     "target_painted_island_width_world": 1.9,
+     "uniform_node_scale": 0.2959,
+     "plate_world_width_at_that_scale": 2.8406,
+     "plate_world_height_16_9": 1.5979,
+     "note": "scale ties the painted island width to the shipped island width (digi_farm_3d.glb: node Island scale ~0.00715 on a ~270-unit raw mesh)",
+     "plateau_top_local_y": 0.3912,
+     "suggested_node_translation_xyz": [
+      0.0,
+      -0.3912,
+      -0.9
+     ],
+     "translation_note": "y puts the painted walkable top at world y=0; z=-0.9 puts the card behind the walkable radius (~0.95) so residents render in front of it."
+    }
+   },
+   "material_note": "material is opaque: only ColorSampler + DiffuseColor shader uniforms, no alpha blend/test -> render the plate with an opaque unlit/emissive material"
+  },
+  {
+   "id": "digifarm_top05",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\digifarm_top05.geom",
+    "skel": "analysis\\cs-isle\\source\\digifarm_top05.skel",
+    "name": "analysis\\cs-isle\\source\\digifarm_top05.name",
+    "anim": "analysis\\cs-isle\\source\\digifarm_top05.anim",
+    "dds": "analysis\\cs-isle\\source\\digifarm_top05.dds",
+    "png": "analysis\\cs-isle\\source\\digifarm_top05.png"
+   },
+   "hashes_sha256": {
+    "geom": "18560721600222a95f76a57987ad23731150c5ec1d7e24de288db0bb2d441257",
+    "skel": "b20c248f9f735b0c36d79095c9ffad0bb51b2c5d5b0ecd5c479062a0e1676777",
+    "name": "6786848889abd4635c5e06b6a92001ab5779023c2db26a87dcb8aa4cce5c0352",
+    "anim": "0fe81c1763ab7350a0c717825ec44c8f2c1b44859ce051120b9556ae77788608",
+    "dds": "1a8d0919c1e7aba57031c2a9da60e7153fa3045ab7974440f3ab0167d07284e3",
+    "png": "2f49460c33bab1da9a93ebd4b0cb6e544c0094c56ae13e302aff5ad033a7e20f"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 1,
+    "bone_names": [
+     "digifarm_top05",
+     "digifarm05"
+    ],
+    "material_names": [
+     "digifarm_top05m"
+    ]
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "digifarm_top05",
+     "parent": null,
+     "name_hash": "0x993ea066",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "digifarm05",
+     "parent": 0,
+     "name_hash": "0x828ad4e6",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "skel": {
+    "filetype": "20SE",
+    "total_bytes": 224,
+    "remaining_bytes_after_parent_bones_chunk": 16,
+    "num_bones": 2,
+    "num_uv_channels": 0,
+    "num_bone_hierarchy_data_lines": 2,
+    "rel_ptrs": [
+     72,
+     164,
+     176,
+     180,
+     176,
+     152
+    ],
+    "section_abs_offsets": {
+     "bone_hierarchy_data": 64,
+     "bone_defs": 96,
+     "parent_bones": 192,
+     "bone_name_hashes": 208,
+     "unknown_data_3": 216
+    },
+    "bone_hierarchy_data_int16": [
+     [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "parent_bones_int16": [
+     -1,
+     0
+    ],
+    "unknown_data_3_uint32": []
+   },
+   "geom": {
+    "header": {
+     "filetype": 100,
+     "num_meshes": 1,
+     "num_materials": 1,
+     "num_light_sources": 0,
+     "num_cameras": 0,
+     "num_bones": 2,
+     "num_bytes_in_texture_names_section": 32,
+     "geom_centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "geom_bounding_box_lengths": [
+      4.799999713897705,
+      2.7200000286102295,
+      0.0
+     ],
+     "padding_0x2C": 0,
+     "meshes_start_ptr": 112,
+     "materials_start_ptr": 312,
+     "light_sources_ptr": 0,
+     "cameras_ptr": 0,
+     "bone_matrices_start_ptr": 416,
+     "padding_0x58": 0,
+     "texture_names_start_ptr": 384,
+     "footer_data_start_offset": 0
+    },
+    "meshes": [
+     {
+      "vertex_data_start_ptr": 216,
+      "polygon_data_start_ptr": 284,
+      "weighted_bone_data_start_ptr": 280,
+      "padding_0x18": 0,
+      "vertex_components_start_ptr": 296,
+      "num_weighted_bone_idxs": 1,
+      "num_vertex_components": 2,
+      "bytes_per_vertex": 16,
+      "always_5123": 5123,
+      "max_vertex_groups_per_vertex": 0,
+      "meshflags": 5,
+      "polygon_numeric_data_type": 5,
+      "name_hash": "0x828ad4e6",
+      "material_id": 0,
+      "num_vertices": 4,
+      "num_polygon_idxs": 5,
+      "padding_0x44": 0,
+      "padding_0x48": 0,
+      "bounding_sphere_radius": 5.5171003341674805,
+      "mesh_centre": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "bounding_box_lengths": [
+       4.799999713897705,
+       2.7200000286102295,
+       0.0
+      ],
+      "vertex_components": [
+       {
+        "vertex_type": "Position",
+        "vertex_type_id": 1,
+        "flag": 0,
+        "num_elements": 3,
+        "dtype_id": 6,
+        "dtype": "f32",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 0
+       },
+       {
+        "vertex_type": "UV",
+        "vertex_type_id": 5,
+        "flag": 0,
+        "num_elements": 2,
+        "dtype_id": 11,
+        "dtype": "f16",
+        "vertex_attr_value": 20,
+        "data_start_ptr": 12
+       }
+      ],
+      "vertices": [
+       {
+        "position": [
+         4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.997559
+        ]
+       },
+       {
+        "position": [
+         -4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.001999,
+         0.439941
+        ]
+       },
+       {
+        "position": [
+         4.8,
+         -2.72,
+         0.0
+        ],
+        "UV": [
+         0.997559,
+         0.439941
+        ]
+       }
+      ],
+      "weighted_bone_idxs": [
+       1
+      ],
+      "indices": [
+       1,
+       1,
+       0,
+       2,
+       3
+      ],
+      "polygon_type": "TriangleStrips",
+      "triangles": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        3
+       ]
+      ],
+      "vertex_bounds": {
+       "min": [
+        -4.8,
+        -2.72,
+        0.0
+       ],
+       "max": [
+        4.8,
+        2.72,
+        0.0
+       ]
+      },
+      "uv_bounds": {
+       "u_min": 0.001999,
+       "u_max": 0.997559,
+       "v_min": 0.439941,
+       "v_max": 0.997559
+      },
+      "node_name": "digifarm05",
+      "material_name": "digifarm_top05m"
+     }
+    ],
+    "materials": [
+     {
+      "offset": 312,
+      "name_hash": "0x974be728",
+      "shader_hex": "08810000_00000111_00000000_00000000",
+      "enable_shadows": 1,
+      "num_shader_uniforms": 2,
+      "num_unknown_data": 0,
+      "shader_uniforms": {
+       "ColorSampler": {
+        "id": "0x32",
+        "num_floats": 0,
+        "value": [
+         0,
+         1417,
+         0
+        ]
+       },
+       "DiffuseColor": {
+        "id": "0x33",
+        "num_floats": 4,
+        "value": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      "unknown_data": []
+     }
+    ],
+    "texture_names": [
+     "digifarm_top05"
+    ],
+    "cameras": [],
+    "inverse_bind_matrices": [
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "floats_12": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "size": 512
+   },
+   "mesh_bounds_model_space": {
+    "min": [
+     -4.8,
+     -2.72,
+     0.0
+    ],
+    "max": [
+     4.8,
+     2.72,
+     0.0
+    ],
+    "size": [
+     9.6,
+     5.44,
+     0.0
+    ]
+   },
+   "geom_header_bounds": {
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lengths_half_extents_observed": [
+     4.799999713897705,
+     2.7200000286102295,
+     0.0
+    ]
+   },
+   "texture": {
+    "dds": {
+     "width": 1024,
+     "height": 1024,
+     "mipmaps": 11,
+     "pixel_format": "A8R8G8B8 uncompressed (DDS 32bpp, masks R=0x00ff0000 G=0x0000ff00 B=0x000000ff A=0xff000000)",
+     "data_offset": 128
+    },
+    "sampled_step_px": 4,
+    "white_padding_rows": [
+     0,
+     447
+    ],
+    "content_rows": [
+     448,
+     1023
+    ],
+    "content_height_px": 576,
+    "painted_island_bbox_px": [
+     0,
+     448,
+     1020,
+     856
+    ],
+    "painted_island_width_px": 1021,
+    "painted_island_height_px": 409,
+    "walkable_plateau_top_row_px": 556,
+    "content_aspect_wh": 1.777778,
+    "suggested_crop_px": {
+     "box": [
+      0,
+      448,
+      1024,
+      1024
+     ],
+     "height": 576,
+     "width": 1024,
+     "note": "bottom 576 rows of the 1024x1024 texture hold the 16:9 backdrop art; the game quad samples this band (see uv_rect)"
+    },
+    "alpha_sampled_values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     12,
+     27,
+     28,
+     35,
+     44,
+     45,
+     46,
+     55,
+     57,
+     59,
+     60,
+     61,
+     68,
+     72,
+     74,
+     78,
+     84,
+     94,
+     104,
+     106,
+     108,
+     145,
+     148,
+     188,
+     251,
+     252,
+     254
+    ]
+   },
+   "texture_band_crop_png": "analysis\\cs-isle\\geom\\texture_band_1024x576\\digifarm_top05_band.png",
+   "plate": {
+    "quad_vertex_order": [
+     "v0 (+X,+Y)",
+     "v1 (-X,+Y)",
+     "v2 (-X,-Y)",
+     "v3 (+X,-Y)"
+    ],
+    "model_space_corners_xyz": [
+     [
+      4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      2.72,
+      0.0
+     ],
+     [
+      -4.8,
+      -2.72,
+      0.0
+     ],
+     [
+      4.8,
+      -2.72,
+      0.0
+     ]
+    ],
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ]
+    ],
+    "index_buffer_observed": [
+     1,
+     1,
+     0,
+     2,
+     3
+    ],
+    "polygon_type": "TriangleStrips",
+    "front_face": "CCW when seen from +Z -> normal +Z (towards the CS farm camera)",
+    "width": 9.6,
+    "height": 5.44,
+    "z": 0.0,
+    "uv_game_observed": [
+     [
+      0.997559,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.997559
+     ],
+     [
+      0.001999,
+      0.439941
+     ],
+     [
+      0.997559,
+      0.439941
+     ]
+    ],
+    "uv_gltf_band_crop_top_left_origin": [
+     [
+      0.997559,
+      0.0
+     ],
+     [
+      0.001999,
+      0.0
+     ],
+     [
+      0.001999,
+      1.0
+     ],
+     [
+      0.997559,
+      1.0
+     ]
+    ],
+    "uv_rect_game": {
+     "u_min": 0.001999,
+     "u_max": 0.997559,
+     "v_min": 0.439941,
+     "v_max": 0.997559
+    },
+    "world_scale_recipe": {
+     "goal": "painted island ~1.9 world units wide, walkable (green plateau) top at world y=0",
+     "target_painted_island_width_world": 1.9,
+     "uniform_node_scale": 0.1985,
+     "plate_world_width_at_that_scale": 1.9056,
+     "plate_world_height_16_9": 1.0719,
+     "note": "scale ties the painted island width to the shipped island width (digi_farm_3d.glb: node Island scale ~0.00715 on a ~270-unit raw mesh)",
+     "plateau_top_local_y": 0.3375,
+     "suggested_node_translation_xyz": [
+      0.0,
+      -0.3375,
+      -0.9
+     ],
+     "translation_note": "y puts the painted walkable top at world y=0; z=-0.9 puts the card behind the walkable radius (~0.95) so residents render in front of it."
+    }
+   },
+   "material_note": "material is opaque: only ColorSampler + DiffuseColor shader uniforms, no alpha blend/test -> render the plate with an opaque unlit/emissive material"
+  }
+ ],
+ "cameras": [
+  {
+   "id": "cam_farm_top01",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\cam_farm_top01.geom",
+    "skel": "analysis\\cs-isle\\source\\cam_farm_top01.skel",
+    "name": "analysis\\cs-isle\\source\\cam_farm_top01.name"
+   },
+   "hashes_sha256": {
+    "geom": "ba6b1a74c7ac4dbd8c87bbb7103524d8ee5b5967692f07862e37cde2b68faf9b",
+    "skel": "f0ce9d87f5bc1d3e5b63f0fb5b6b45321d3b7e4ecfa3b6beeff152f0194a8917",
+    "name": "9b9f8c1ef765db61866aa238de7ab6bcda36e825f34f519612db263f1f9ebb2b"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 0,
+    "bone_names": [
+     "Cam_farm_top01",
+     "Cam_farm_top01_parentConstraint1"
+    ],
+    "material_names": []
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "Cam_farm_top01",
+     "parent": null,
+     "name_hash": "0x46110c34",
+     "local": {
+      "translation": [
+       0.09999999403953552,
+       29.12689971923828,
+       101.30099487304688
+      ],
+      "rotation_quat_xyzw": [
+       -0.16351018846035004,
+       0.0005229744128882885,
+       8.66781992954202e-05,
+       0.9865415096282959
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        0.9999994379693138,
+        -0.00034204656835738425,
+        0.0010035263831600879,
+        0.09999999403953552
+       ],
+       [
+        -6.453077601355911e-12,
+        0.9465288222063744,
+        0.32261926280464664,
+        29.12689971923828
+       ],
+       [
+        -0.001060217457233859,
+        -0.3226190814827275,
+        0.9465282902281287,
+        101.30099487304688
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.9999994379693138,
+       -0.00034204656835738425,
+       0.0010035263831600879,
+       0.09999999403953552
+      ],
+      [
+       -6.453077601355911e-12,
+       0.9465288222063744,
+       0.32261926280464664,
+       29.12689971923828
+      ],
+      [
+       -0.001060217457233859,
+       -0.3226190814827275,
+       0.9465282902281287,
+       101.30099487304688
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Cam_farm_top01_parentConstraint1",
+     "parent": 0,
+     "name_hash": "0x9467efa4",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.9999994379693138,
+       -0.00034204656835738425,
+       0.0010035263831600879,
+       0.09999999403953552
+      ],
+      [
+       -6.453077601355911e-12,
+       0.9465288222063744,
+       0.32261926280464664,
+       29.12689971923828
+      ],
+      [
+       -0.001060217457233859,
+       -0.3226190814827275,
+       0.9465282902281287,
+       101.30099487304688
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "geom_cameras": [
+    {
+     "offset": 176,
+     "bone_name_hash": "0x46110c34",
+     "fov": 29.598400115966797,
+     "maybe_aspect_ratio": 1.7649999856948853,
+     "z_near": 0.9999999403953552,
+     "z_far": 1999.9998779296875,
+     "orthographic_scale": 5.999999523162842,
+     "projection": 0,
+     "padding_0x1C": 0
+    }
+   ],
+   "geom_meshes": [],
+   "matched_camera_node": "Cam_farm_top01",
+   "animation_note": "cam_farm_topNN.anim files exist in the DSDB archive (528-4592 bytes) but were not copied/decoded; the .skel transform reported here is only the rest pose and is probably overridden by that animation. Treat the camera pose as rest-pose evidence only.",
+   "camera": {
+    "node_name": "Cam_farm_top01",
+    "bone_name_hash": "0x46110c34",
+    "rest_eye_xyz": [
+     0.1,
+     29.1269,
+     101.300995
+    ],
+    "rest_forward_xyz": [
+     -0.001004,
+     -0.322619,
+     -0.946528
+    ],
+    "rest_up_xyz": [
+     -0.000342,
+     0.946529,
+     -0.322619
+    ],
+    "rest_right_xyz": [
+     0.999999,
+     -0.0,
+     -0.00106
+    ],
+    "rest_ray_distance_to_plate_plane_z0": 107.0237,
+    "rest_ray_hit_plate_plane_xyz": [
+     -0.0074,
+     -5.401,
+     0.0
+    ],
+    "fov_field_raw": 29.598400115966797,
+    "fov_interpretation": "raw float; if degrees -> 29.60 deg (PLAUSIBLE but unproven)",
+    "maybe_aspect_ratio": 1.7649999856948853,
+    "z_near": 0.9999999403953552,
+    "z_far": 1999.9998779296875,
+    "orthographic_scale": 5.999999523162842,
+    "projection": 0,
+    "projection_name": "perspective"
+   }
+  },
+  {
+   "id": "cam_farm_top02",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\cam_farm_top02.geom",
+    "skel": "analysis\\cs-isle\\source\\cam_farm_top02.skel",
+    "name": "analysis\\cs-isle\\source\\cam_farm_top02.name"
+   },
+   "hashes_sha256": {
+    "geom": "d8ef40ec0bccb8c0bfe8ba047b8a06ede9aac92c2f2aa1e9fa7220ef9b1b403b",
+    "skel": "01d74802cc3cc95a7dc69348735be06d7faf9c06b7284355f48b6a0fe612147f",
+    "name": "d447ae8118ce636ccf2594569f340a3a5c7db854b254d4969d0e9d3b8cf5669c"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 0,
+    "bone_names": [
+     "Cam_farm_top02",
+     "Cam_farm_top02_parentConstraint1"
+    ],
+    "material_names": []
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "Cam_farm_top02",
+     "parent": null,
+     "name_hash": "0xdf185d8e",
+     "local": {
+      "translation": [
+       13.50309944152832,
+       15.962698936462402,
+       41.77669906616211
+      ],
+      "rotation_quat_xyzw": [
+       -0.18232648074626923,
+       0.11747369170188904,
+       0.021946413442492485,
+       0.9759484529495239
+      ],
+      "scale": [
+       0.9999999403953552,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        0.9714365166788713,
+        -0.08567426249783966,
+        0.2212937014733542,
+        13.50309944152832
+       ],
+       [
+        6.917426378786869e-09,
+        0.9325508215240776,
+        0.361038730989859,
+        15.962698936462402
+       ],
+       [
+        -0.2372993359736491,
+        -0.350726226593078,
+        0.9059139762766961,
+        41.77669906616211
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.9714365166788713,
+       -0.08567426249783966,
+       0.2212937014733542,
+       13.50309944152832
+      ],
+      [
+       6.917426378786869e-09,
+       0.9325508215240776,
+       0.361038730989859,
+       15.962698936462402
+      ],
+      [
+       -0.2372993359736491,
+       -0.350726226593078,
+       0.9059139762766961,
+       41.77669906616211
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Cam_farm_top02_parentConstraint1",
+     "parent": 0,
+     "name_hash": "0x3731690d",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.9714365166788713,
+       -0.08567426249783966,
+       0.2212937014733542,
+       13.50309944152832
+      ],
+      [
+       6.917426378786869e-09,
+       0.9325508215240776,
+       0.361038730989859,
+       15.962698936462402
+      ],
+      [
+       -0.2372993359736491,
+       -0.350726226593078,
+       0.9059139762766961,
+       41.77669906616211
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "geom_cameras": [
+    {
+     "offset": 176,
+     "bone_name_hash": "0xdf185d8e",
+     "fov": 36.226898193359375,
+     "maybe_aspect_ratio": 1.7649999856948853,
+     "z_near": 0.09999999403953552,
+     "z_far": 1999.9998779296875,
+     "orthographic_scale": 5.999999523162842,
+     "projection": 0,
+     "padding_0x1C": 0
+    }
+   ],
+   "geom_meshes": [],
+   "matched_camera_node": "Cam_farm_top02",
+   "animation_note": "cam_farm_topNN.anim files exist in the DSDB archive (528-4592 bytes) but were not copied/decoded; the .skel transform reported here is only the rest pose and is probably overridden by that animation. Treat the camera pose as rest-pose evidence only.",
+   "camera": {
+    "node_name": "Cam_farm_top02",
+    "bone_name_hash": "0xdf185d8e",
+    "rest_eye_xyz": [
+     13.503099,
+     15.962699,
+     41.776699
+    ],
+    "rest_forward_xyz": [
+     -0.221294,
+     -0.361039,
+     -0.905914
+    ],
+    "rest_up_xyz": [
+     -0.085674,
+     0.932551,
+     -0.350726
+    ],
+    "rest_right_xyz": [
+     0.971437,
+     0.0,
+     -0.237299
+    ],
+    "rest_ray_distance_to_plate_plane_z0": 46.1155,
+    "rest_ray_hit_plate_plane_xyz": [
+     3.298,
+     -0.6868,
+     0.0
+    ],
+    "fov_field_raw": 36.226898193359375,
+    "fov_interpretation": "raw float; if degrees -> 36.23 deg (PLAUSIBLE but unproven)",
+    "maybe_aspect_ratio": 1.7649999856948853,
+    "z_near": 0.09999999403953552,
+    "z_far": 1999.9998779296875,
+    "orthographic_scale": 5.999999523162842,
+    "projection": 0,
+    "projection_name": "perspective"
+   }
+  },
+  {
+   "id": "cam_farm_top03",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\cam_farm_top03.geom",
+    "skel": "analysis\\cs-isle\\source\\cam_farm_top03.skel",
+    "name": "analysis\\cs-isle\\source\\cam_farm_top03.name"
+   },
+   "hashes_sha256": {
+    "geom": "f9ea94e57049354af35b48f253316187e4f7f31c6a0c9b1871259e6f52f2db73",
+    "skel": "ae4550c27cd74a995f77566ac152b58f357087c56be4b5c96a0a3da3a270a691",
+    "name": "60fedaf2572a8ab6414935dad7ad583e1c2daff63593db6d822e3461dd7c8db7"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 0,
+    "bone_names": [
+     "Cam_farm_top03",
+     "Cam_farm_top03_parentConstraint1"
+    ],
+    "material_names": []
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "Cam_farm_top03",
+     "parent": null,
+     "name_hash": "0xa81f6d18",
+     "local": {
+      "translation": [
+       -17.185697555541992,
+       13.544599533081055,
+       47.03669738769531
+      ],
+      "rotation_quat_xyzw": [
+       -0.15662239491939545,
+       -0.17203742265701294,
+       -0.02771640010178089,
+       0.9721647500991821
+      ],
+      "scale": [
+       0.9999999403953552,
+       1.0,
+       0.9999999403953552
+      ],
+      "matrix_4x4_row_major": [
+       [
+        0.939269793693468,
+        0.1077796460987667,
+        -0.3258154151008784,
+        -17.185697555541992
+       ],
+       [
+        1.1947409619770579e-08,
+        0.9494024505978165,
+        0.3140620560345586,
+        13.544599533081055
+       ],
+       [
+        0.3431794507917746,
+        -0.2949890416366095,
+        0.8917450426173964,
+        47.03669738769531
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.939269793693468,
+       0.1077796460987667,
+       -0.3258154151008784,
+       -17.185697555541992
+      ],
+      [
+       1.1947409619770579e-08,
+       0.9494024505978165,
+       0.3140620560345586,
+       13.544599533081055
+      ],
+      [
+       0.3431794507917746,
+       -0.2949890416366095,
+       0.8917450426173964,
+       47.03669738769531
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Cam_farm_top03_parentConstraint1",
+     "parent": 0,
+     "name_hash": "0xe0d3e955",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.939269793693468,
+       0.1077796460987667,
+       -0.3258154151008784,
+       -17.185697555541992
+      ],
+      [
+       1.1947409619770579e-08,
+       0.9494024505978165,
+       0.3140620560345586,
+       13.544599533081055
+      ],
+      [
+       0.3431794507917746,
+       -0.2949890416366095,
+       0.8917450426173964,
+       47.03669738769531
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "geom_cameras": [
+    {
+     "offset": 176,
+     "bone_name_hash": "0xa81f6d18",
+     "fov": 36.226898193359375,
+     "maybe_aspect_ratio": 1.7649999856948853,
+     "z_near": 0.09999999403953552,
+     "z_far": 1999.9998779296875,
+     "orthographic_scale": 5.999999523162842,
+     "projection": 0,
+     "padding_0x1C": 0
+    }
+   ],
+   "geom_meshes": [],
+   "matched_camera_node": "Cam_farm_top03",
+   "animation_note": "cam_farm_topNN.anim files exist in the DSDB archive (528-4592 bytes) but were not copied/decoded; the .skel transform reported here is only the rest pose and is probably overridden by that animation. Treat the camera pose as rest-pose evidence only.",
+   "camera": {
+    "node_name": "Cam_farm_top03",
+    "bone_name_hash": "0xa81f6d18",
+    "rest_eye_xyz": [
+     -17.185698,
+     13.5446,
+     47.036697
+    ],
+    "rest_forward_xyz": [
+     0.325815,
+     -0.314062,
+     -0.891745
+    ],
+    "rest_up_xyz": [
+     0.10778,
+     0.949402,
+     -0.294989
+    ],
+    "rest_right_xyz": [
+     0.93927,
+     0.0,
+     0.343179
+    ],
+    "rest_ray_distance_to_plate_plane_z0": 52.7468,
+    "rest_ray_hit_plate_plane_xyz": [
+     0.0,
+     -3.0212,
+     0.0
+    ],
+    "fov_field_raw": 36.226898193359375,
+    "fov_interpretation": "raw float; if degrees -> 36.23 deg (PLAUSIBLE but unproven)",
+    "maybe_aspect_ratio": 1.7649999856948853,
+    "z_near": 0.09999999403953552,
+    "z_far": 1999.9998779296875,
+    "orthographic_scale": 5.999999523162842,
+    "projection": 0,
+    "projection_name": "perspective"
+   }
+  },
+  {
+   "id": "cam_farm_top04",
+   "files": {
+    "geom": "analysis\\cs-isle\\source\\cam_farm_top04.geom",
+    "skel": "analysis\\cs-isle\\source\\cam_farm_top04.skel",
+    "name": "analysis\\cs-isle\\source\\cam_farm_top04.name"
+   },
+   "hashes_sha256": {
+    "geom": "895b79389fc5ed5d8a8afe066dc61016e5fd4dddca3f26dc01c2923acb9271db",
+    "skel": "74c00b72bcce639ce52298278d40e4da45b2426ed2546daf67559635512c4ad0",
+    "name": "ec49cd86255e358016ed8dc9e16ffcdf59113ecb5baff4ac806645d820bdcd22"
+   },
+   "name_file": {
+    "num_bone_names": 2,
+    "num_material_names": 0,
+    "bone_names": [
+     "Cam_farm_top04",
+     "Cam_farm_top04_parentConstraint1"
+    ],
+    "material_names": []
+   },
+   "nodes": [
+    {
+     "index": 0,
+     "name": "Cam_farm_top04",
+     "parent": null,
+     "name_hash": "0x367bf8bb",
+     "local": {
+      "translation": [
+       -10.5364990234375,
+       5.24537992477417,
+       -0.27303898334503174
+      ],
+      "rotation_quat_xyzw": [
+       -0.15145547688007355,
+       -0.3870623707771301,
+       -0.06461716443300247,
+       0.9072312116622925
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       0.9999999403953552
+      ],
+      "matrix_4x4_row_major": [
+       [
+        0.6920146524079378,
+        0.23449087452606626,
+        -0.6827369149604605,
+        -10.5364990234375
+       ],
+       [
+        1.513129700703164e-08,
+        0.9457717151860738,
+        0.3248320337890356,
+        5.24537992477417
+       ],
+       [
+        0.7218834537878818,
+        -0.22478855068261974,
+        0.6544878421830813,
+        -0.27303898334503174
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.6920146524079378,
+       0.23449087452606626,
+       -0.6827369149604605,
+       -10.5364990234375
+      ],
+      [
+       1.513129700703164e-08,
+       0.9457717151860738,
+       0.3248320337890356,
+       5.24537992477417
+      ],
+      [
+       0.7218834537878818,
+       -0.22478855068261974,
+       0.6544878421830813,
+       -0.27303898334503174
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Cam_farm_top04_parentConstraint1",
+     "parent": 0,
+     "name_hash": "0xaaed621e",
+     "local": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rotation_quat_xyzw": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "matrix_4x4_row_major": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     },
+     "world_matrix_4x4_row_major": [
+      [
+       0.6920146524079378,
+       0.23449087452606626,
+       -0.6827369149604605,
+       -10.5364990234375
+      ],
+      [
+       1.513129700703164e-08,
+       0.9457717151860738,
+       0.3248320337890356,
+       5.24537992477417
+      ],
+      [
+       0.7218834537878818,
+       -0.22478855068261974,
+       0.6544878421830813,
+       -0.27303898334503174
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "geom_cameras": [
+    {
+     "offset": 176,
+     "bone_name_hash": "0x367bf8bb",
+     "fov": 36.226898193359375,
+     "maybe_aspect_ratio": 1.7649999856948853,
+     "z_near": 0.09999999403953552,
+     "z_far": 1999.9998779296875,
+     "orthographic_scale": 5.999999523162842,
+     "projection": 0,
+     "padding_0x1C": 0
+    }
+   ],
+   "geom_meshes": [],
+   "matched_camera_node": "Cam_farm_top04",
+   "animation_note": "cam_farm_topNN.anim files exist in the DSDB archive (528-4592 bytes) but were not copied/decoded; the .skel transform reported here is only the rest pose and is probably overridden by that animation. Treat the camera pose as rest-pose evidence only.",
+   "camera": {
+    "node_name": "Cam_farm_top04",
+    "bone_name_hash": "0x367bf8bb",
+    "rest_eye_xyz": [
+     -10.536499,
+     5.24538,
+     -0.273039
+    ],
+    "rest_forward_xyz": [
+     0.682737,
+     -0.324832,
+     -0.654488
+    ],
+    "rest_up_xyz": [
+     0.234491,
+     0.945772,
+     -0.224789
+    ],
+    "rest_right_xyz": [
+     0.692015,
+     0.0,
+     0.721883
+    ],
+    "rest_ray_distance_to_plate_plane_z0": 0.4172,
+    "rest_ray_hit_plate_plane_xyz": [
+     -10.2517,
+     5.1099,
+     -0.5461
+    ],
+    "fov_field_raw": 36.226898193359375,
+    "fov_interpretation": "raw float; if degrees -> 36.23 deg (PLAUSIBLE but unproven)",
+    "maybe_aspect_ratio": 1.7649999856948853,
+    "z_near": 0.09999999403953552,
+    "z_far": 1999.9998779296875,
+    "orthographic_scale": 5.999999523162842,
+    "projection": 0,
+    "projection_name": "perspective"
+   }
+  }
+ ],
+ "unknowns": [
+  "in-game scene placement/scale of digifarm_topNN (the ~x10 scale needed to fill cam_farm_top01) is not stored in .geom/.skel/.name; it is game-code instantiation (resolved: M100..M104.mvgl are DSCS-encrypted fonts, not scene data -- Lead/rea-exe).",
+  "cam_farm_topNN rest poses are likely overridden by cam_farm_topNN.anim (not decoded).",
+  "the .anim files of the islands (128 B) were not decoded; effect unknown (idle animation?).",
+  "fov field unit (degrees vs radians) is inferred from plausibility, not confirmed.",
+  "engine texture V axis convention is inferred from the painted-island-upright check; the GLB UVs in plate.uv_gltf_band_crop_top_left_origin are the empirically-upright mapping."
+ ],
+ "cs_composition_inference": {
+  "camera": "Cam_farm_top01",
+  "assumption": "fov field is degrees (vertical); plate is parented/scaled by the farm scene",
+  "plate_raw_size": [
+   9.6,
+   5.44
+  ],
+  "scene_scale_needed_to_fill_frame": 10.3953,
+  "plate_size_at_that_scale": [
+   99.8,
+   56.55
+  ],
+  "view_height_at_rest_distance": 56.551,
+  "view_width_using_aspect": 99.812,
+  "plate_scale_10_check": {
+   "scaled_plate_size": [
+    96.0,
+    54.400000000000006
+   ],
+   "fill_fraction_vertical": 0.962,
+   "fill_fraction_horizontal": 0.9618,
+   "note": "a uniform x10 scene scale makes the plate fill the frame almost exactly (98-102%), which is the most likely in-game composition; the scene that applies that scale is not in these files"
+  },
+  "camera_axis_offset_at_plate_plane": 5.401,
+  "camera_axis_note": "camera aims slightly below the plate centre (down-tilt)"
+ }
+}

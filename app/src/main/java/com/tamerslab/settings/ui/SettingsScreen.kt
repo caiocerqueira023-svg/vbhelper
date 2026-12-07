@@ -55,6 +55,7 @@ import com.tamerslab.components.VitalSectionBar
 import com.tamerslab.components.cyberFrame
 import com.tamerslab.navigation.AppRoute
 import com.tamerslab.settings.data.DEFAULT_ROLEPLAY_TEMPERATURE
+import com.tamerslab.settings.ui.dialogs.DebugFarmIslandDialog
 import com.tamerslab.settings.ui.dialogs.LanguageDialog
 import com.tamerslab.settings.ui.dialogs.LlmSettingsDialog
 import com.tamerslab.settings.ui.dialogs.PromptTemplateDialog
@@ -124,6 +125,8 @@ fun SettingsScreen(
     var showTamerNameDialog by remember { mutableStateOf(false) }
     var showRestoreConfirmation by remember { mutableStateOf(false) }
     var showSpeciesLibrary by rememberSaveable { mutableStateOf(false) }
+    // TEMPORARY games-research placeholder picker (2026-12-05); rendered only while Debug is on.
+    var showFarmIslandDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -306,6 +309,13 @@ fun SettingsScreen(
                     checked = debugSettings.instantScan,
                     onCheckedChange = settingsScreenController::setDebugInstantScan
                 )
+                // TEMPORARY games-research placeholder: five Cyber Sleuth DigiFarm island GLBs.
+                SettingsEntry(
+                    title = stringResource(R.string.settings_debug_farm_island_open_title),
+                    description = stringResource(R.string.settings_debug_farm_island_open_desc),
+                ) {
+                    showFarmIslandDialog = true
+                }
                 SettingsEntry(
                     title = stringResource(R.string.settings_debug_simulate_receive_title),
                     description = stringResource(R.string.settings_debug_simulate_receive_desc),
@@ -416,6 +426,11 @@ fun SettingsScreen(
             title = stringResource(R.string.ui_wild_digimon_prompt),
             defaultTemplate = DigimonPersonaBuilder.DEFAULT_WILD_SYSTEM_PROMPT_TEMPLATE.trimIndent()
         )
+    }
+
+    // TEMPORARY games-research placeholder picker (remove with assets/digifarm/cs_islands/).
+    if (showFarmIslandDialog && debugSettings.enabled) {
+        DebugFarmIslandDialog(onDismiss = { showFarmIslandDialog = false })
     }
 
     if (showLanguageDialog) {

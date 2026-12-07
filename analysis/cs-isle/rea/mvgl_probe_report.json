@@ -1,0 +1,554 @@
+{
+  "game_root": "C:\\Users\\julye\\Downloads\\Caio\\Hydra\\Games\\Digimon.Story.Cyber.Sleuth.Complete.Edition-SKIDROW\\Digimon Story Cyber Sleuth Complete Edition",
+  "scratch": "C:\\Users\\julye\\AppData\\Local\\Temp\\cs-isle-mvgl-probe",
+  "keystream": {
+    "key1_len": 997,
+    "key2_len": 991,
+    "source": "C:\\Users\\julye\\IdeaProjects\\vbhelper\\analysis\\cs-sleuth\\dscstools\\MVGLTools\\include\\MDB1.h"
+  },
+  "files": {
+    "M100.mvgl": {
+      "sha256_full": "a812d626d996e31d93ef42e078c98be2807fd252a4fba3fd486d9cb092b141e8",
+      "size_full": 6194448,
+      "scratch_copy": "C:\\Users\\julye\\AppData\\Local\\Temp\\cs-isle-mvgl-probe\\M100.mvgl",
+      "cipher_prefix32": "0e829b1ebcf36c1ccd0343a75a48e653ba049d6b1889756a7f0b119e2d516b69",
+      "decrypted_prefix32": "4f54544f000f00800003007042415345858f8cac000000fc000000d843464620",
+      "decrypted_ascii": "OTTO.......pBASE",
+      "otf_magic": true,
+      "font_magic": {
+        "OTTO": true,
+        "ttf": false,
+        "ttcf": false
+      },
+      "sfnt": {
+        "version": "4f54544f",
+        "numTables": 15,
+        "tables": {
+          "BASE": {
+            "offset": 252,
+            "length": 216,
+            "checksum": 2240777388
+          },
+          "CFF ": {
+            "offset": 468,
+            "length": 5934207,
+            "checksum": 2577114550
+          },
+          "GPOS": {
+            "offset": 5934676,
+            "length": 4700,
+            "checksum": 1848987215
+          },
+          "GSUB": {
+            "offset": 5939376,
+            "length": 43172,
+            "checksum": 2860220918
+          },
+          "OS/2": {
+            "offset": 5982548,
+            "length": 96,
+            "checksum": 1668564818
+          },
+          "VORG": {
+            "offset": 5982644,
+            "length": 436,
+            "checksum": 1008813919
+          },
+          "cmap": {
+            "offset": 5983080,
+            "length": 136918,
+            "checksum": 1170937386
+          },
+          "head": {
+            "offset": 6120000,
+            "length": 54,
+            "checksum": 6081476
+          },
+          "hhea": {
+            "offset": 6120056,
+            "length": 36,
+            "checksum": 187245767
+          },
+          "hmtx": {
+            "offset": 6120092,
+            "length": 36150,
+            "checksum": 825294467
+          },
+          "maxp": {
+            "offset": 6156244,
+            "length": 6,
+            "checksum": 613044224
+          },
+          "name": {
+            "offset": 6156252,
+            "length": 1516,
+            "checksum": 3864485125
+          },
+          "post": {
+            "offset": 6157768,
+            "length": 32,
+            "checksum": 4290248754
+          },
+          "vhea": {
+            "offset": 6157800,
+            "length": 36,
+            "checksum": 159921201
+          },
+          "vmtx": {
+            "offset": 6157836,
+            "length": 36610,
+            "checksum": 1901987312
+          }
+        }
+      },
+      "font_names": {
+        "1": "FOT-\u30b9\u30ad\u30c3\u30d7 Std B",
+        "2": "Regular",
+        "4": "SkipStd-B",
+        "6": "SkipStd-B"
+      },
+      "save_cipher_candidate_prefix16": {
+        "game/@Lilimon": "c4acb459bfb297d56f901b64ce70dcfd",
+        "slot/@Tokomon": "13e7a8b8ddaff581a5077b38d47db954",
+        "system/@Dagomon": "e05174a552f5e5211c3f946a39490deb"
+      },
+      "zlib_try": "not zlib"
+    },
+    "M101.mvgl": {
+      "sha256_full": "194acf2aa6238f17a77aa661b1cab5a17a51db5439ba23d12727ced9a85d3cfe",
+      "size_full": 394692,
+      "scratch_copy": "C:\\Users\\julye\\AppData\\Local\\Temp\\cs-isle-mvgl-probe\\M101.mvgl",
+      "cipher_prefix32": "41d7cf51bced6d9ccd0443c75e4fe15b44d9f769188c1e127f0b115a2144027b",
+      "decrypted_prefix32": "0001000000110100000400104646544d7b52e6ae00056b840000001c4f532f32",
+      "decrypted_ascii": "............FFTM",
+      "otf_magic": false,
+      "font_magic": {
+        "OTTO": false,
+        "ttf": true,
+        "ttcf": false
+      },
+      "sfnt": {
+        "version": "00010000",
+        "numTables": 17,
+        "tables": {
+          "FFTM": {
+            "offset": 355204,
+            "length": 28,
+            "checksum": 2069030574
+          },
+          "OS/2": {
+            "offset": 408,
+            "length": 96,
+            "checksum": 946752594
+          },
+          "cmap": {
+            "offset": 36708,
+            "length": 86942,
+            "checksum": 3702636221
+          },
+          "feat": {
+            "offset": 355080,
+            "length": 124,
+            "checksum": 5116610
+          },
+          "gasp": {
+            "offset": 287136,
+            "length": 8,
+            "checksum": 4294901763
+          },
+          "glyf": {
+            "offset": 142388,
+            "length": 42612,
+            "checksum": 3994648375
+          },
+          "head": {
+            "offset": 284,
+            "length": 54,
+            "checksum": 148489513
+          },
+          "hhea": {
+            "offset": 340,
+            "length": 36,
+            "checksum": 187639207
+          },
+          "hmtx": {
+            "offset": 504,
+            "length": 36202,
+            "checksum": 1598137971
+          },
+          "loca": {
+            "offset": 123652,
+            "length": 18736,
+            "checksum": 3994423840
+          },
+          "maxp": {
+            "offset": 376,
+            "length": 32,
+            "checksum": 614727790
+          },
+          "morx": {
+            "offset": 287144,
+            "length": 67936,
+            "checksum": 3547295437
+          },
+          "name": {
+            "offset": 185000,
+            "length": 2536,
+            "checksum": 3133106338
+          },
+          "post": {
+            "offset": 187536,
+            "length": 99597,
+            "checksum": 2935864277
+          },
+          "prop": {
+            "offset": 355232,
+            "length": 3218,
+            "checksum": 3896633911
+          },
+          "vhea": {
+            "offset": 358452,
+            "length": 36,
+            "checksum": 151729218
+          },
+          "vmtx": {
+            "offset": 358488,
+            "length": 36202,
+            "checksum": 2193424495
+          }
+        }
+      },
+      "font_names": {
+        "1": "\u30c7\u30b8\u8a9e\u30d5\u30a9\u30f3\u30c8",
+        "2": "Bold",
+        "4": "\u30c7\u30b8\u8a9e\u30d5\u30a9\u30f3\u30c8",
+        "6": "digifont"
+      },
+      "save_cipher_candidate_prefix16": {
+        "game/@Lilimon": "5af9395b968ef9085fbee9c2c26ec437",
+        "slot/@Tokomon": "b4fe89b834da8e15dac2b3d7265bbed5",
+        "system/@Dagomon": "33ec93e5a553abc5a42ffb2db2353f8a"
+      },
+      "zlib_try": "not zlib"
+    },
+    "M102.mvgl": {
+      "sha256_full": "e56ade9364446000c43cb8d976effdbb7ba5147b6c6f0e75e001a69fe7d63bea",
+      "size_full": 7095668,
+      "scratch_copy": "C:\\Users\\julye\\AppData\\Local\\Temp\\cs-isle-mvgl-probe\\M102.mvgl",
+      "cipher_prefix32": "41d7cf51bced6d9ccd0443c75f5ae05444cb7eb51889748a7f0b10262144027b",
+      "decrypted_prefix32": "000100000011010000040010475355427b406f720000011c000001604f532f32",
+      "decrypted_ascii": "............GSUB",
+      "otf_magic": false,
+      "font_magic": {
+        "OTTO": false,
+        "ttf": true,
+        "ttcf": false
+      },
+      "sfnt": {
+        "version": "00010000",
+        "numTables": 17,
+        "tables": {
+          "GSUB": {
+            "offset": 284,
+            "length": 352,
+            "checksum": 2067820402
+          },
+          "OS/2": {
+            "offset": 636,
+            "length": 86,
+            "checksum": 4228265653
+          },
+          "cmap": {
+            "offset": 724,
+            "length": 28156,
+            "checksum": 222927715
+          },
+          "cvt ": {
+            "offset": 28880,
+            "length": 8,
+            "checksum": 0
+          },
+          "fpgm": {
+            "offset": 28888,
+            "length": 17,
+            "checksum": 4094549779
+          },
+          "glyf": {
+            "offset": 28908,
+            "length": 6651042,
+            "checksum": 3233367436
+          },
+          "head": {
+            "offset": 6679952,
+            "length": 54,
+            "checksum": 3785168520
+          },
+          "hhea": {
+            "offset": 6680008,
+            "length": 36,
+            "checksum": 121014815
+          },
+          "hmtx": {
+            "offset": 6680044,
+            "length": 138152,
+            "checksum": 3477567869
+          },
+          "loca": {
+            "offset": 6818196,
+            "length": 138156,
+            "checksum": 2413838086
+          },
+          "maxp": {
+            "offset": 6956352,
+            "length": 32,
+            "checksum": 2404516246
+          },
+          "mort": {
+            "offset": 6956384,
+            "length": 284,
+            "checksum": 4229938830
+          },
+          "name": {
+            "offset": 6956668,
+            "length": 758,
+            "checksum": 1792049919
+          },
+          "post": {
+            "offset": 6957428,
+            "length": 32,
+            "checksum": 4289954994
+          },
+          "prep": {
+            "offset": 6957460,
+            "length": 19,
+            "checksum": 1653009930
+          },
+          "vhea": {
+            "offset": 6957480,
+            "length": 36,
+            "checksum": 100894954
+          },
+          "vmtx": {
+            "offset": 6957516,
+            "length": 138152,
+            "checksum": 2697793292
+          }
+        }
+      },
+      "font_names": {
+        "1": "DFPHeiBold-B5",
+        "2": "Regular",
+        "4": "DFPHeiBold-B5",
+        "6": "DFHei-Bd-HKP-BF"
+      },
+      "save_cipher_candidate_prefix16": {
+        "game/@Lilimon": "5af9395b968ef9085fbee9c2fc4aec82",
+        "slot/@Tokomon": "b4fe89b834da8e15dac2b3d7a684145b",
+        "system/@Dagomon": "33ec93e5a553abc5a42ffb2d7249cb6c"
+      },
+      "zlib_try": "not zlib"
+    },
+    "M103.mvgl": {
+      "sha256_full": "68610cb2a81f0e95c08d2f671846dca253a34f1e102aafb9b05f42dd35f07271",
+      "size_full": 1749448,
+      "scratch_copy": "C:\\Users\\julye\\AppData\\Local\\Temp\\cs-isle-mvgl-probe\\M103.mvgl",
+      "cipher_prefix32": "0e829b1ebcf76c1ccd0343e75b4ff336027586011889752a7f136bb92144027b",
+      "decrypted_prefix32": "4f54544f000b008000030030434646203dfe97c6000000bc00187aff4f532f32",
+      "decrypted_ascii": "OTTO.......0CFF ",
+      "otf_magic": true,
+      "font_magic": {
+        "OTTO": true,
+        "ttf": false,
+        "ttcf": false
+      },
+      "sfnt": {
+        "version": "4f54544f",
+        "numTables": 11,
+        "tables": {
+          "CFF ": {
+            "offset": 188,
+            "length": 1604351,
+            "checksum": 1040095174
+          },
+          "OS/2": {
+            "offset": 1604540,
+            "length": 96,
+            "checksum": 3695252925
+          },
+          "cmap": {
+            "offset": 1604636,
+            "length": 100772,
+            "checksum": 1181605030
+          },
+          "head": {
+            "offset": 1705408,
+            "length": 54,
+            "checksum": 4157639077
+          },
+          "hhea": {
+            "offset": 1705464,
+            "length": 36,
+            "checksum": 120727334
+          },
+          "hmtx": {
+            "offset": 1705500,
+            "length": 37360,
+            "checksum": 1766982677
+          },
+          "maxp": {
+            "offset": 1742860,
+            "length": 32,
+            "checksum": 612368386
+          },
+          "name": {
+            "offset": 1742892,
+            "length": 3442,
+            "checksum": 4166912587
+          },
+          "post": {
+            "offset": 1746336,
+            "length": 32,
+            "checksum": 4282056729
+          },
+          "prep": {
+            "offset": 1746368,
+            "length": 10,
+            "checksum": 4150394758
+          },
+          "kern": {
+            "offset": 1746380,
+            "length": 3068,
+            "checksum": 1701799803
+          }
+        }
+      },
+      "font_names": {
+        "1": "FOTK-YDGothic 140",
+        "2": "Regular",
+        "4": "FOTK-YDGothic 140",
+        "6": "FOTKYDGothic140"
+      },
+      "save_cipher_candidate_prefix16": {
+        "game/@Lilimon": "c4acb459bfbaaff52f901be44864a8e1",
+        "slot/@Tokomon": "13e7a8b8ddd11786dd47fb96f7fdfbc8",
+        "system/@Dagomon": "e05174a552f6e627042fb45ac98ab2b8"
+      },
+      "zlib_try": "not zlib"
+    },
+    "M104.mvgl": {
+      "sha256_full": "5cf34b619d8ae63e742ddf3472a4580b8c3bf3d071f9f5199054515fe1fc8a7d",
+      "size_full": 2003824,
+      "scratch_copy": "C:\\Users\\julye\\AppData\\Local\\Temp\\cs-isle-mvgl-probe\\M104.mvgl",
+      "cipher_prefix32": "0e829b1ebcf36c1ccd0343a75a48e653ba049d6b1889756a7f0b119e2d516b69",
+      "decrypted_prefix32": "4f54544f000f00800003007042415345858f8cac000000fc000000d843464620",
+      "decrypted_ascii": "OTTO.......pBASE",
+      "otf_magic": true,
+      "font_magic": {
+        "OTTO": true,
+        "ttf": false,
+        "ttcf": false
+      },
+      "sfnt": {
+        "version": "4f54544f",
+        "numTables": 15,
+        "tables": {
+          "BASE": {
+            "offset": 252,
+            "length": 216,
+            "checksum": 2240777388
+          },
+          "CFF ": {
+            "offset": 468,
+            "length": 1747980,
+            "checksum": 2612089912
+          },
+          "GPOS": {
+            "offset": 1748448,
+            "length": 486,
+            "checksum": 3404965853
+          },
+          "GSUB": {
+            "offset": 1748936,
+            "length": 43172,
+            "checksum": 2860220918
+          },
+          "OS/2": {
+            "offset": 1792108,
+            "length": 96,
+            "checksum": 1643136339
+          },
+          "VORG": {
+            "offset": 1792204,
+            "length": 548,
+            "checksum": 3849758550
+          },
+          "cmap": {
+            "offset": 1792752,
+            "length": 136918,
+            "checksum": 1170937386
+          },
+          "head": {
+            "offset": 1929672,
+            "length": 54,
+            "checksum": 4293951239
+          },
+          "hhea": {
+            "offset": 1929728,
+            "length": 36,
+            "checksum": 188949884
+          },
+          "hmtx": {
+            "offset": 1929764,
+            "length": 36150,
+            "checksum": 3604671666
+          },
+          "maxp": {
+            "offset": 1965916,
+            "length": 6,
+            "checksum": 613044224
+          },
+          "name": {
+            "offset": 1965924,
+            "length": 1678,
+            "checksum": 3324706830
+          },
+          "post": {
+            "offset": 1967604,
+            "length": 32,
+            "checksum": 4290248754
+          },
+          "vhea": {
+            "offset": 1967636,
+            "length": 36,
+            "checksum": 163984390
+          },
+          "vmtx": {
+            "offset": 1967672,
+            "length": 36150,
+            "checksum": 1287490224
+          }
+        }
+      },
+      "font_names": {
+        "1": "FOT-\u30c9\u30c3\u30c8\u30b4\u30b7\u30c3\u30af16 Std M",
+        "2": "Regular",
+        "4": "DotGothic16Std-M",
+        "6": "DotGothic16Std-M"
+      },
+      "save_cipher_candidate_prefix16": {
+        "game/@Lilimon": "c4acb459bfb297d56f901b64ce70dcfd",
+        "slot/@Tokomon": "13e7a8b8ddaff581a5077b38d47db954",
+        "system/@Dagomon": "e05174a552f5e5211c3f946a39490deb"
+      },
+      "zlib_try": "not zlib"
+    }
+  },
+  "control": {
+    "file": "DSDB.steam.mvgl",
+    "cipher_prefix16": "0c928d606922b94219de43d7f414fc16",
+    "decrypted_prefix16": "4d444231d5ded5ded4de0000ec1d4900",
+    "decrypted_magic": "MDB1",
+    "expected_magic": "MDB1",
+    "ok": true
+  }
+}

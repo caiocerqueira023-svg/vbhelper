@@ -1,0 +1,1853 @@
+{
+  "schema": 1,
+  "warning": "TEMPORARY DEBUG PLACEHOLDER - not permanent product content. Remove together with the debug-only CS island option.",
+  "debugPlaceholder": true,
+  "purpose": "The five actual Cyber Sleuth DigiFarm 3D island field models (t3002f..t3006f) as the farm-home island for the debug option, replacing the Digimon Links island in parallel.",
+  "runtimeContract": {
+    "format": "self-contained binary glTF 2.0 (.glb, embedded PNG)",
+    "upAxis": "Y-up, right-handed, same world as digifarm/3d/digi_farm_3d.glb",
+    "islandNode": "Island (root, identity TRS; the viewport binds the island bob)",
+    "materials": "emissive-baked / unlit (emissiveTexture, doubleSided, no lights). Base: cs_island_NN_tex1_opaque/_tex1_mask/_obj1_opaque. Fade overlays: cs_island_NN_tex1_fade/_obj1_fade",
+    "targetFootprintWorld": 2.4,
+    "groundHeightWorld": 0.0,
+    "residentHeightWorld": 0.091,
+    "textureConvention": "decoded DDS->PNG textures used as-is; raw engine diffuse UV channel passed through (no pre-flip; sign text upright)."
+  },
+  "decisions": {
+    "scale": "Per-island uniform s = 2.4 / max(island size_x, size_z) CS units.",
+    "centering": "Centered on the COLLISION walkable floor: t300Nc.geom mesh0 bounds centre gives x/z; y is shifted by -median(collision mesh y) * scale so the floor surface sits at world y ~= 0.",
+    "bottomFade": "Bottom fade is an OVERLAY, not a face split: the base primitives keep ALL island faces opaque (no see-through holes). Overlay primitives duplicate only the BOTTOM-BAND underside INDICES (triangle centroid y < yBandTop, where yBandTop = yMin + 0.35*(0-yMin), i.e. the lowest ~35% of the island height - keeps the blend draw small) and share the base POSITION accessors (no vertex duplication); they add TEXCOORD_1 with v=clamp((yTop-y)/(yTop-yBottom)). Overlay materials use the shared 4x256 gradient PNG (white RGB, alpha 0 at v=0 -> 1 at v=1, fade starting late at v>0.55) as both emissiveTexture and baseColorTexture with texCoord 1: emissiveFactor ships as the app background colour (runtime theme overrides it) and the blending alpha is the gradient alpha, so the island bottom fades into the app background like the Links rim while the geometry underneath stays opaque.",
+    "indexSafety": "Vertices are deduplicated per primitive. Primitives with more than 65,535 vertices are written with UNSIGNED_INT (5125) indices - never silently truncated to 16-bit (that caused island 05 giant spikes). The builder asserts max(index) < POSITION count, the index component type, and that no triangle edge exceeds 0.3 world units; per-island validation numbers are in islands[].validation.",
+    "lightmap": "NOT baked (documented diffuse-only fallback): the game multiplies the diffuse atlas by t300N_lgt1 sampled with UV2; glTF has no second multiply texture and the earlier texture-space merge was the broken pipeline.",
+    "alpha": "Per-primitive alpha from interior-triangle texture-alpha sampling: solid terrain/props OPAQUE, additive OverlayColorSampler effect meshes MASK/BLEND. doubleSided everywhere."
+  },
+  "provenance": {
+    "builder": "tools/digifarm/cs_farm/build_cs_farm.py",
+    "command": "python tools/digifarm/cs_farm/build_cs_farm.py",
+    "parsedBy": "analysis/cs-isle/geom/parse_dscs_model.py",
+    "referenceScreenshot": "analysis/cs-isle/reference/in_game_digifarm_farm1.png",
+    "buildIntermediates": "analysis/cs-isle/cs_farm_build/ (NOT under app assets)"
+  },
+  "comparison": "analysis/cs-isle/preview/cs_farm_compare.md",
+  "previews": [
+    "analysis/cs-isle/preview/cs_island_01.png",
+    "analysis/cs-isle/preview/cs_island_02.png",
+    "analysis/cs-isle/preview/cs_island_03.png",
+    "analysis/cs-isle/preview/cs_island_04.png",
+    "analysis/cs-isle/preview/cs_island_05.png",
+    "analysis/cs-isle/preview/cs_island_01_proxies.png",
+    "analysis/cs-isle/preview/cs_island_02_proxies.png",
+    "analysis/cs-isle/preview/cs_island_03_proxies.png",
+    "analysis/cs-isle/preview/cs_island_04_proxies.png",
+    "analysis/cs-isle/preview/cs_island_05_proxies.png",
+    "analysis/cs-isle/preview/digi_farm_3d_shipped_proxies.png",
+    "analysis/cs-isle/preview/cs_island_01_side.png",
+    "analysis/cs-isle/preview/cs_island_01_below.png",
+    "analysis/cs-isle/preview/cs_island_05_side.png",
+    "analysis/cs-isle/preview/cs_island_05_below.png",
+    "analysis/cs-isle/preview/cs_island_01_theme_vb_helper.png",
+    "analysis/cs-isle/preview/cs_island_01_theme_vb_lab.png",
+    "analysis/cs-isle/preview/cs_island_01_theme_vb_arena.png",
+    "analysis/cs-isle/preview/cs_island_01_theme_digimon_net.png"
+  ],
+  "themePreviews": {
+    "note": "Offline only, no per-theme GLBs shipped. v3 recipe (matches runtime CsIslandThemeRecolor): per image L=0.2126r+0.7152g+0.0722b; lo/hi=percentile(L,2)/percentile(L,98) (linear, flat guard -> L'=0); L'=clip((L-lo)/(hi-lo),0,1); t=smoothstep(0,1,L'); t2=t^2.2; out=mix(base,primary,t2); if t2>0.85 mix toward accent by (t2-0.85)/0.15; out*=(0.9+0.2*L') clamped; alpha byte-exact. Env mapping base=structureDark, primary=energy, accent=secondaryEnergy; emissiveFactor 1.0 dark palettes / 0.94 light palettes."
+  },
+  "apkImpact": {
+    "glbBytesTotal": 9002400,
+    "glbMiBTotal": 8.585,
+    "note": "Debug-only placeholder; remove with the debug option."
+  },
+  "islands": [
+    {
+      "index": 1,
+      "id": "t3002f",
+      "debugId": "CS_ISLAND_1",
+      "asset": "digifarm/cs_islands/cs_island_01.glb",
+      "fieldModel": "DSDB/t3002f.geom",
+      "fieldGeomSha256": "027111529704d5d903a70df7d10d2e62b5b3b2820b49c41162961c4375ec0411",
+      "fieldSkelSha256": "72db713c063e12936a039d07dc33821a219449d62c634c5a12e5ae6b2f09a366",
+      "fieldNameSha256": "dd0502ae9c2c23552873b98dd0f7de773304ba093edae44752d5d8a29b22e89a",
+      "collisionFloor": {
+        "source": "DSDB/t3002c.geom mesh0",
+        "sha256": "f50707bbf4bf1c923216622524e2c26c3f65bcc87f7f73f5b59b250e80b0f61d",
+        "centreCs": [
+          -0.5,
+          1.5133
+        ],
+        "floor_y_cs": 0.084001,
+        "floor_y_max_cs": 0.270712,
+        "boundsCs": {
+          "min": [
+            -21.453798,
+            -2e-06,
+            -15.547199
+          ],
+          "max": [
+            20.453798,
+            0.270712,
+            18.573799
+          ]
+        },
+        "vertexCount": 443
+      },
+      "geometry": {
+        "includedMeshes": 15,
+        "excludedBackgroundMeshes": 10,
+        "boundsCs": {
+          "min": [
+            -31.999998,
+            -27.494999,
+            -26.999998
+          ],
+          "max": [
+            30.999998,
+            8.356959,
+            29.999998
+          ],
+          "size": [
+            62.999996,
+            35.851957999999996,
+            56.999996
+          ]
+        },
+        "scale": 0.03809524,
+        "footprintWorld": 2.4,
+        "centreCs": [
+          -0.5,
+          0.084,
+          1.5133
+        ],
+        "offsetY": -0.0032,
+        "minYWorld": -1.05063
+      },
+      "textures": {
+        "t3002_tex1": {
+          "source": "DSDB/images/t3002_tex1.img",
+          "sourceSha256": "a6603d4d9f4c9354a646a2c533acbc80c5e675d788369ce3f4d3b7e66e6fb2d4",
+          "embeddedPng": "cs_island_01_t3002_tex1.png",
+          "embeddedSize": [
+            1024,
+            1024
+          ],
+          "embeddedSha256": "f0e1b067a5c2bd1e7f7d483ed8dc8866f9711d3774833cd0cef8fa17b7330b0a",
+          "role": "diffuse atlas (raw engine UV)"
+        },
+        "t3002_obj1": {
+          "source": "DSDB/images/t3002_obj1.img",
+          "sourceSha256": "ab6b0f84546fd197f7417c5a99a3dc27b5840334dabda0af9906723c29fc293e",
+          "embeddedPng": "cs_island_01_t3002_obj1.png",
+          "embeddedSize": [
+            512,
+            512
+          ],
+          "embeddedSha256": "856938bcf309d79b02c355f2cb8901bea755644ecee7e58c900b37b0cf9b5f6a",
+          "role": "diffuse atlas (raw engine UV)"
+        }
+      },
+      "textureSet": {
+        "t3002_nil": {
+          "source": "DSDB/images/t3002_nil.img",
+          "sha256": "4f5647077dc3f314d6404f2713ecd55dd8dafda3041c6ed55f2206d125ef0cf7",
+          "usedByThisIsland": false
+        },
+        "t3002_clo1": {
+          "source": "DSDB/images/t3002_clo1.img",
+          "sha256": "f0ffadda934be298314276d8c55954ddef6538e9d45264b768bf181e271d6f3f",
+          "usedByThisIsland": false
+        },
+        "t3002_env": {
+          "source": "DSDB/images/t3002_env.img",
+          "sha256": "0896e1ea4dcf2f07bbbeb8d785e3fb2e2376cb904d1fbaae566a6e1e283fec47",
+          "usedByThisIsland": false
+        },
+        "t3002_lgt1": {
+          "source": "DSDB/images/t3002_lgt1.img",
+          "sha256": "fbc3e317f9dc40ccdfc74ec7e5d9b531c94c04a9128e6b4419f592af6666381b",
+          "usedByThisIsland": false
+        },
+        "t3002_tex1": {
+          "source": "DSDB/images/t3002_tex1.img",
+          "sha256": "a6603d4d9f4c9354a646a2c533acbc80c5e675d788369ce3f4d3b7e66e6fb2d4",
+          "usedByThisIsland": true
+        },
+        "t3002_obj1": {
+          "source": "DSDB/images/t3002_obj1.img",
+          "sha256": "ab6b0f84546fd197f7417c5a99a3dc27b5840334dabda0af9906723c29fc293e",
+          "usedByThisIsland": true
+        }
+      },
+      "materials": [
+        {
+          "name": "cs_island_01_obj1_opaque",
+          "texture": "t3002_obj1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_01_tex1_mask",
+          "texture": "t3002_tex1",
+          "alphaMode": "MASK",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_01_tex1_opaque",
+          "texture": "t3002_tex1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_01_tex1_fade",
+          "role": "fade-overlay",
+          "alphaMode": "BLEND",
+          "doubleSided": true
+        }
+      ],
+      "baseMaterials": [
+        "cs_island_01_obj1_opaque",
+        "cs_island_01_tex1_mask",
+        "cs_island_01_tex1_opaque"
+      ],
+      "fadeMaterials": [
+        "cs_island_01_tex1_fade"
+      ],
+      "fade": {
+        "semantics": "fade is an OVERLAY on top of the fully opaque base primitives (no faces removed; the island body stays opaque and cannot show holes). Overlay primitives share the base POSITION accessors and duplicate only the underside INDICES (triangle centroid y < 0).",
+        "bandFraction": 0.35,
+        "bandTopY": -0.68291,
+        "minYWorld": -1.05063,
+        "topY": 0.0,
+        "attributes": "POSITION (shared with base) + TEXCOORD_1 (u=0.5, v=clamp((yTop-y)/(yTop-yBottom),0,1))",
+        "gradientTexture": "shared embedded 4x256 RGBA PNG: white RGB, alpha 0 at v=0 -> 1 at v=1; the fade starts late (alpha 0 for v<0.55, smooth ramp over the last 45%)",
+        "materials": "emissiveTexture = gradient PNG sampled with the overlay TEXCOORD_0 (which carries the same gradient UVs; white RGB x emissiveFactor = exactly the app/theme background colour, runtime theme overrides emissiveFactor); baseColorTexture = same gradient PNG sampled with TEXCOORD_1 so blending alpha = gradient alpha; baseColorFactor [0,0,0,1]; alphaMode BLEND; doubleSided. Fade materials are emitted only for roles with bottom-band faces (no unused materials)."
+      },
+      "validation": {
+        "worstEdgeWorld": 0.15264,
+        "primitives": [
+          {
+            "primitive": 0,
+            "material": "cs_island_01_obj1_opaque",
+            "vertices": 15478,
+            "triangles": 15824,
+            "indexComponentType": 5123,
+            "maxIndex": 15477,
+            "worstEdgeWorld": 0.1238
+          },
+          {
+            "primitive": 1,
+            "material": "cs_island_01_tex1_mask",
+            "vertices": 907,
+            "triangles": 519,
+            "indexComponentType": 5123,
+            "maxIndex": 906,
+            "worstEdgeWorld": 0.10775
+          },
+          {
+            "primitive": 2,
+            "material": "cs_island_01_tex1_opaque",
+            "vertices": 18499,
+            "triangles": 10580,
+            "indexComponentType": 5123,
+            "maxIndex": 18498,
+            "worstEdgeWorld": 0.15264
+          },
+          {
+            "primitive": 3,
+            "material": "cs_island_01_tex1_fade",
+            "vertices": 18499,
+            "triangles": 3840,
+            "indexComponentType": 5123,
+            "maxIndex": 11613,
+            "worstEdgeWorld": 0.15264
+          }
+        ],
+        "baseTriangles": 26923,
+        "overlayTriangles": 3840,
+        "overlayIndexRatio": 0.1426
+      },
+      "meshAlphaDecisions": [
+        {
+          "mesh": 9,
+          "material": 4,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1246,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 10,
+          "material": 4,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.112,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 11,
+          "material": 5,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "MASK",
+          "transparentFraction": 0.0299,
+          "softAlphaFraction": 0.0106
+        },
+        {
+          "mesh": 12,
+          "material": 4,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.3206,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 13,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 14,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 15,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 16,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 17,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 18,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 19,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 20,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 21,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 22,
+          "material": 6,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": "t3002_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 23,
+          "material": 7,
+          "diffuseTexture": "t3002_obj1",
+          "lightmapTexture": null,
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        }
+      ],
+      "nodes": [
+        "Island"
+      ],
+      "glbBytes": 1624588,
+      "glbSha256": "8e44728bbf751d39dc19b1a0ff4b54fb8285fd2841e8cc55b3a7f3dde2c1db19"
+    },
+    {
+      "index": 2,
+      "id": "t3003f",
+      "debugId": "CS_ISLAND_2",
+      "asset": "digifarm/cs_islands/cs_island_02.glb",
+      "fieldModel": "DSDB/t3003f.geom",
+      "fieldGeomSha256": "28251a38a20d608dda3c7a5e931fc43273f0109d4c5ecf3f3c62a0297eba0f80",
+      "fieldSkelSha256": "b2f65e9a6527a59fa9c20538ad5ff9b8fc51af85128d110766b251a2fab5cfdc",
+      "fieldNameSha256": "bbac711856a91660c638dc0e957391e901404d3eb08b11988dd0a2f2de8bed24",
+      "collisionFloor": {
+        "source": "DSDB/t3003c.geom mesh0",
+        "sha256": "149d8a6e915389f74955131b7f89f3b3b13a5b5a5abc073ebd650c1516e38765",
+        "centreCs": [
+          3.1345005000000015,
+          0.3859995000000005
+        ],
+        "floor_y_cs": 0.114438,
+        "floor_y_max_cs": 0.250558,
+        "boundsCs": {
+          "min": [
+            -18.330498,
+            0.0,
+            -19.4669
+          ],
+          "max": [
+            24.599499,
+            0.250558,
+            20.238899
+          ]
+        },
+        "vertexCount": 429
+      },
+      "geometry": {
+        "includedMeshes": 12,
+        "excludedBackgroundMeshes": 10,
+        "boundsCs": {
+          "min": [
+            -38.493099,
+            -27.299999,
+            -29.915598
+          ],
+          "max": [
+            31.517597,
+            5.07876,
+            40.098698
+          ],
+          "size": [
+            70.010696,
+            32.378759,
+            70.014296
+          ]
+        },
+        "scale": 0.03427871,
+        "footprintWorld": 2.4,
+        "centreCs": [
+          3.1345,
+          0.1144,
+          0.386
+        ],
+        "offsetY": -0.003923,
+        "minYWorld": -0.93973
+      },
+      "textures": {
+        "t3003_tex1": {
+          "source": "DSDB/images/t3003_tex1.img",
+          "sourceSha256": "860fc3a2b04087af66d853f3775ca9801e7886a6d7a0a1e3480a3fc67eea46fa",
+          "embeddedPng": "cs_island_02_t3003_tex1.png",
+          "embeddedSize": [
+            1024,
+            1024
+          ],
+          "embeddedSha256": "580b88213c2241b64b603b2a387d2784ae05dd59a44906443169ad9c6538000e",
+          "role": "diffuse atlas (raw engine UV)"
+        },
+        "t3003_obj1": {
+          "source": "DSDB/images/t3003_obj1.img",
+          "sourceSha256": "5765b88d19448d63fb6986bbb6132df77acf63cf9c81088bce946295c707493a",
+          "embeddedPng": "cs_island_02_t3003_obj1.png",
+          "embeddedSize": [
+            512,
+            512
+          ],
+          "embeddedSha256": "6818f7eb136b0cc3d3824cb64b4edaec5fcc2af9ae1a963a0d02d1f88cdef1a7",
+          "role": "diffuse atlas (raw engine UV)"
+        }
+      },
+      "textureSet": {
+        "t3002_nil": {
+          "source": "DSDB/images/t3002_nil.img",
+          "sha256": "4f5647077dc3f314d6404f2713ecd55dd8dafda3041c6ed55f2206d125ef0cf7",
+          "usedByThisIsland": false
+        },
+        "t3002_clo1": {
+          "source": "DSDB/images/t3002_clo1.img",
+          "sha256": "f0ffadda934be298314276d8c55954ddef6538e9d45264b768bf181e271d6f3f",
+          "usedByThisIsland": false
+        },
+        "t3002_env": {
+          "source": "DSDB/images/t3002_env.img",
+          "sha256": "0896e1ea4dcf2f07bbbeb8d785e3fb2e2376cb904d1fbaae566a6e1e283fec47",
+          "usedByThisIsland": false
+        },
+        "t3003_lgt1": {
+          "source": "DSDB/images/t3003_lgt1.img",
+          "sha256": "2b73777ea97dfce00e293e9d8f8045b31257d3b8451bc6365798cf27e55cb4a6",
+          "usedByThisIsland": false
+        },
+        "t3003_tex1": {
+          "source": "DSDB/images/t3003_tex1.img",
+          "sha256": "860fc3a2b04087af66d853f3775ca9801e7886a6d7a0a1e3480a3fc67eea46fa",
+          "usedByThisIsland": true
+        },
+        "t3003_obj1": {
+          "source": "DSDB/images/t3003_obj1.img",
+          "sha256": "5765b88d19448d63fb6986bbb6132df77acf63cf9c81088bce946295c707493a",
+          "usedByThisIsland": true
+        }
+      },
+      "materials": [
+        {
+          "name": "cs_island_02_obj1_opaque",
+          "texture": "t3003_obj1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_02_tex1_mask",
+          "texture": "t3003_tex1",
+          "alphaMode": "MASK",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_02_tex1_opaque",
+          "texture": "t3003_tex1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_02_tex1_fade",
+          "role": "fade-overlay",
+          "alphaMode": "BLEND",
+          "doubleSided": true
+        }
+      ],
+      "baseMaterials": [
+        "cs_island_02_obj1_opaque",
+        "cs_island_02_tex1_mask",
+        "cs_island_02_tex1_opaque"
+      ],
+      "fadeMaterials": [
+        "cs_island_02_tex1_fade"
+      ],
+      "fade": {
+        "semantics": "fade is an OVERLAY on top of the fully opaque base primitives (no faces removed; the island body stays opaque and cannot show holes). Overlay primitives share the base POSITION accessors and duplicate only the underside INDICES (triangle centroid y < 0).",
+        "bandFraction": 0.35,
+        "bandTopY": -0.61083,
+        "minYWorld": -0.93973,
+        "topY": 0.0,
+        "attributes": "POSITION (shared with base) + TEXCOORD_1 (u=0.5, v=clamp((yTop-y)/(yTop-yBottom),0,1))",
+        "gradientTexture": "shared embedded 4x256 RGBA PNG: white RGB, alpha 0 at v=0 -> 1 at v=1; the fade starts late (alpha 0 for v<0.55, smooth ramp over the last 45%)",
+        "materials": "emissiveTexture = gradient PNG sampled with the overlay TEXCOORD_0 (which carries the same gradient UVs; white RGB x emissiveFactor = exactly the app/theme background colour, runtime theme overrides emissiveFactor); baseColorTexture = same gradient PNG sampled with TEXCOORD_1 so blending alpha = gradient alpha; baseColorFactor [0,0,0,1]; alphaMode BLEND; doubleSided. Fade materials are emitted only for roles with bottom-band faces (no unused materials)."
+      },
+      "validation": {
+        "worstEdgeWorld": 0.11139,
+        "primitives": [
+          {
+            "primitive": 0,
+            "material": "cs_island_02_obj1_opaque",
+            "vertices": 14714,
+            "triangles": 17911,
+            "indexComponentType": 5123,
+            "maxIndex": 14713,
+            "worstEdgeWorld": 0.11139
+          },
+          {
+            "primitive": 1,
+            "material": "cs_island_02_tex1_mask",
+            "vertices": 968,
+            "triangles": 601,
+            "indexComponentType": 5123,
+            "maxIndex": 967,
+            "worstEdgeWorld": 0.10017
+          },
+          {
+            "primitive": 2,
+            "material": "cs_island_02_tex1_opaque",
+            "vertices": 15810,
+            "triangles": 9064,
+            "indexComponentType": 5123,
+            "maxIndex": 15809,
+            "worstEdgeWorld": 0.10395
+          },
+          {
+            "primitive": 3,
+            "material": "cs_island_02_tex1_fade",
+            "vertices": 15810,
+            "triangles": 1864,
+            "indexComponentType": 5123,
+            "maxIndex": 4674,
+            "worstEdgeWorld": 0.09925
+          }
+        ],
+        "baseTriangles": 27576,
+        "overlayTriangles": 1864,
+        "overlayIndexRatio": 0.0676
+      },
+      "meshAlphaDecisions": [
+        {
+          "mesh": 9,
+          "material": 4,
+          "diffuseTexture": "t3003_tex1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 10,
+          "material": 4,
+          "diffuseTexture": "t3003_tex1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0811,
+          "softAlphaFraction": 0.0006
+        },
+        {
+          "mesh": 11,
+          "material": 5,
+          "diffuseTexture": "t3003_tex1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "MASK",
+          "transparentFraction": 0.1231,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 12,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 13,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 14,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 15,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 16,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 17,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 18,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 19,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 20,
+          "material": 6,
+          "diffuseTexture": "t3003_obj1",
+          "lightmapTexture": "t3003_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        }
+      ],
+      "nodes": [
+        "Island"
+      ],
+      "glbBytes": 1455212,
+      "glbSha256": "518ca27d1760c1e45531fcf7b144d714c79bf4c7a2e96b8f0c5529c764fc8f33"
+    },
+    {
+      "index": 3,
+      "id": "t3004f",
+      "debugId": "CS_ISLAND_3",
+      "asset": "digifarm/cs_islands/cs_island_03.glb",
+      "fieldModel": "DSDB/t3004f.geom",
+      "fieldGeomSha256": "77ee04d9a62c366a352248b9aeda4cd4871511c4b1ddcd7e4d9dcf810d95bf9a",
+      "fieldSkelSha256": "a0c4788368b0eb5d192d81a3f3754cdd1887b5770968450837c49c365dbe5c79",
+      "fieldNameSha256": "ac87eeb4c3d9cc7468453c45274a76bae773c066c8ccfdebaee5226f9fad04ac",
+      "collisionFloor": {
+        "source": "DSDB/t3004c.geom mesh0",
+        "sha256": "c61c93295dd0f624311b7013274d1883e8bc79c370d16c4a54188656e8614ef4",
+        "centreCs": [
+          2.4174995000000017,
+          -11.3833
+        ],
+        "floor_y_cs": 0.059697,
+        "floor_y_max_cs": 0.277648,
+        "boundsCs": {
+          "min": [
+            -27.3587,
+            0.0,
+            -39.266598
+          ],
+          "max": [
+            32.193699,
+            0.277648,
+            16.499998
+          ]
+        },
+        "vertexCount": 578
+      },
+      "geometry": {
+        "includedMeshes": 26,
+        "excludedBackgroundMeshes": 10,
+        "boundsCs": {
+          "min": [
+            -46.499996,
+            -31.999998,
+            -42.367001
+          ],
+          "max": [
+            46.499996,
+            8.356959,
+            36.166698
+          ],
+          "size": [
+            92.999992,
+            40.356957,
+            78.533699
+          ]
+        },
+        "scale": 0.02580645,
+        "footprintWorld": 2.4,
+        "centreCs": [
+          2.4175,
+          0.0597,
+          -11.3833
+        ],
+        "offsetY": -0.001541,
+        "minYWorld": -0.82735
+      },
+      "textures": {
+        "t3002_tex1": {
+          "source": "DSDB/images/t3002_tex1.img",
+          "sourceSha256": "a6603d4d9f4c9354a646a2c533acbc80c5e675d788369ce3f4d3b7e66e6fb2d4",
+          "embeddedPng": "cs_island_03_t3002_tex1.png",
+          "embeddedSize": [
+            1024,
+            1024
+          ],
+          "embeddedSha256": "f0e1b067a5c2bd1e7f7d483ed8dc8866f9711d3774833cd0cef8fa17b7330b0a",
+          "role": "diffuse atlas (raw engine UV)"
+        },
+        "t3004_obj1": {
+          "source": "DSDB/images/t3004_obj1.img",
+          "sourceSha256": "7c6064dd2a198bdf3626bac4b8dd18e111eaff3d3f8c25501138cdf4de959733",
+          "embeddedPng": "cs_island_03_t3004_obj1.png",
+          "embeddedSize": [
+            512,
+            512
+          ],
+          "embeddedSha256": "40e4ec73a685bda444ced797ae8ecabf918be70226be05969b9543085dedc5ac",
+          "role": "diffuse atlas (raw engine UV)"
+        }
+      },
+      "textureSet": {
+        "t3002_nil": {
+          "source": "DSDB/images/t3002_nil.img",
+          "sha256": "4f5647077dc3f314d6404f2713ecd55dd8dafda3041c6ed55f2206d125ef0cf7",
+          "usedByThisIsland": false
+        },
+        "t3002_clo1": {
+          "source": "DSDB/images/t3002_clo1.img",
+          "sha256": "f0ffadda934be298314276d8c55954ddef6538e9d45264b768bf181e271d6f3f",
+          "usedByThisIsland": false
+        },
+        "t3002_env": {
+          "source": "DSDB/images/t3002_env.img",
+          "sha256": "0896e1ea4dcf2f07bbbeb8d785e3fb2e2376cb904d1fbaae566a6e1e283fec47",
+          "usedByThisIsland": false
+        },
+        "t3004_lgt1": {
+          "source": "DSDB/images/t3004_lgt1.img",
+          "sha256": "653ace07dc372371a0d4fb394aac6162436fbb2754dc09e7713775c0198a4766",
+          "usedByThisIsland": false
+        },
+        "t3002_tex1": {
+          "source": "DSDB/images/t3002_tex1.img",
+          "sha256": "a6603d4d9f4c9354a646a2c533acbc80c5e675d788369ce3f4d3b7e66e6fb2d4",
+          "usedByThisIsland": true
+        },
+        "t3004_obj1": {
+          "source": "DSDB/images/t3004_obj1.img",
+          "sha256": "7c6064dd2a198bdf3626bac4b8dd18e111eaff3d3f8c25501138cdf4de959733",
+          "usedByThisIsland": true
+        }
+      },
+      "materials": [
+        {
+          "name": "cs_island_03_tex1_mask",
+          "texture": "t3002_tex1",
+          "alphaMode": "MASK",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_03_tex1_opaque",
+          "texture": "t3002_tex1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_03_obj1_opaque",
+          "texture": "t3004_obj1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_03_tex1_fade",
+          "role": "fade-overlay",
+          "alphaMode": "BLEND",
+          "doubleSided": true
+        }
+      ],
+      "baseMaterials": [
+        "cs_island_03_obj1_opaque",
+        "cs_island_03_tex1_mask",
+        "cs_island_03_tex1_opaque"
+      ],
+      "fadeMaterials": [
+        "cs_island_03_tex1_fade"
+      ],
+      "fade": {
+        "semantics": "fade is an OVERLAY on top of the fully opaque base primitives (no faces removed; the island body stays opaque and cannot show holes). Overlay primitives share the base POSITION accessors and duplicate only the underside INDICES (triangle centroid y < 0).",
+        "bandFraction": 0.35,
+        "bandTopY": -0.53778,
+        "minYWorld": -0.82735,
+        "topY": 0.0,
+        "attributes": "POSITION (shared with base) + TEXCOORD_1 (u=0.5, v=clamp((yTop-y)/(yTop-yBottom),0,1))",
+        "gradientTexture": "shared embedded 4x256 RGBA PNG: white RGB, alpha 0 at v=0 -> 1 at v=1; the fade starts late (alpha 0 for v<0.55, smooth ramp over the last 45%)",
+        "materials": "emissiveTexture = gradient PNG sampled with the overlay TEXCOORD_0 (which carries the same gradient UVs; white RGB x emissiveFactor = exactly the app/theme background colour, runtime theme overrides emissiveFactor); baseColorTexture = same gradient PNG sampled with TEXCOORD_1 so blending alpha = gradient alpha; baseColorFactor [0,0,0,1]; alphaMode BLEND; doubleSided. Fade materials are emitted only for roles with bottom-band faces (no unused materials)."
+      },
+      "validation": {
+        "worstEdgeWorld": 0.08845,
+        "primitives": [
+          {
+            "primitive": 0,
+            "material": "cs_island_03_tex1_mask",
+            "vertices": 389,
+            "triangles": 218,
+            "indexComponentType": 5123,
+            "maxIndex": 388,
+            "worstEdgeWorld": 0.07543
+          },
+          {
+            "primitive": 1,
+            "material": "cs_island_03_tex1_opaque",
+            "vertices": 25742,
+            "triangles": 14212,
+            "indexComponentType": 5123,
+            "maxIndex": 25741,
+            "worstEdgeWorld": 0.08845
+          },
+          {
+            "primitive": 2,
+            "material": "cs_island_03_obj1_opaque",
+            "vertices": 18424,
+            "triangles": 20752,
+            "indexComponentType": 5123,
+            "maxIndex": 18423,
+            "worstEdgeWorld": 0.08386
+          },
+          {
+            "primitive": 3,
+            "material": "cs_island_03_tex1_fade",
+            "vertices": 25742,
+            "triangles": 1682,
+            "indexComponentType": 5123,
+            "maxIndex": 8811,
+            "worstEdgeWorld": 0.08085
+          }
+        ],
+        "baseTriangles": 35182,
+        "overlayTriangles": 1682,
+        "overlayIndexRatio": 0.0478
+      },
+      "meshAlphaDecisions": [
+        {
+          "mesh": 9,
+          "material": 4,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1248,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 10,
+          "material": 4,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1274,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 11,
+          "material": 4,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1826,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 12,
+          "material": 5,
+          "diffuseTexture": "t3002_tex1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "MASK",
+          "transparentFraction": 0.1239,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 13,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 14,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 15,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 16,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 17,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 18,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 19,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 20,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 21,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 22,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 23,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 24,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 25,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 26,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 27,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 28,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 29,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 30,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 31,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 32,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 33,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 34,
+          "material": 6,
+          "diffuseTexture": "t3004_obj1",
+          "lightmapTexture": "t3004_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        }
+      ],
+      "nodes": [
+        "Island"
+      ],
+      "glbBytes": 1786512,
+      "glbSha256": "66ea9116b2c2702d1a748d85eba779009164aff89300ec8ce56501edb1ef0eb0"
+    },
+    {
+      "index": 4,
+      "id": "t3005f",
+      "debugId": "CS_ISLAND_4",
+      "asset": "digifarm/cs_islands/cs_island_04.glb",
+      "fieldModel": "DSDB/t3005f.geom",
+      "fieldGeomSha256": "13805e8d15adff7877fbc3f59b2d1a4d3555027ee8b4da73d9915f2d5fd659bf",
+      "fieldSkelSha256": "00a94bd3a5a7bc2c0df2ad90071e34496007c53193b6ea1fda06872f1871d020",
+      "fieldNameSha256": "51e3b501e8b6ca5d4ccf1e1b8f0c0348173843712fee82f872355890afd750cd",
+      "collisionFloor": {
+        "source": "DSDB/t3005c.geom mesh0",
+        "sha256": "50824a570ee5a6da585aee55fea0aa1b3522eb35de2c6429b3bdd00a12617c09",
+        "centreCs": [
+          -0.025000499999999093,
+          0.75
+        ],
+        "floor_y_cs": -3.1e-05,
+        "floor_y_max_cs": 0.261663,
+        "boundsCs": {
+          "min": [
+            -28.049999,
+            -0.01291,
+            -29.999998
+          ],
+          "max": [
+            27.999998,
+            0.261663,
+            31.499998
+          ]
+        },
+        "vertexCount": 264
+      },
+      "geometry": {
+        "includedMeshes": 14,
+        "excludedBackgroundMeshes": 10,
+        "boundsCs": {
+          "min": [
+            -45.999996,
+            -25.500099,
+            -46.443897
+          ],
+          "max": [
+            46.744797,
+            4.7867,
+            45.999996
+          ],
+          "size": [
+            92.744793,
+            30.286799,
+            92.443893
+          ]
+        },
+        "scale": 0.02587746,
+        "footprintWorld": 2.4,
+        "centreCs": [
+          -0.025,
+          -0.0,
+          0.75
+        ],
+        "offsetY": 1e-06,
+        "minYWorld": -0.65988
+      },
+      "textures": {
+        "t3005_tex1": {
+          "source": "DSDB/images/t3005_tex1.img",
+          "sourceSha256": "da0c33423d8d3c03ccd93a11b0309d8a8eb774cacd854233d91c95800f498109",
+          "embeddedPng": "cs_island_04_t3005_tex1.png",
+          "embeddedSize": [
+            1024,
+            1024
+          ],
+          "embeddedSha256": "c35b5c4b599cc8ad46ff5104bd0fd8fa48cced3bcd7cf170dc7ad6daf0e9204e",
+          "role": "diffuse atlas (raw engine UV)"
+        },
+        "t3005_obj1": {
+          "source": "DSDB/images/t3005_obj1.img",
+          "sourceSha256": "cd994918ef90408bc531e8344db950adc6b864623514b3a0d3fec7a281b9c322",
+          "embeddedPng": "cs_island_04_t3005_obj1.png",
+          "embeddedSize": [
+            512,
+            512
+          ],
+          "embeddedSha256": "6019a33d8fccee25f84f8aee3c76caa85c8052af77dc7c90c814542498cd0aab",
+          "role": "diffuse atlas (raw engine UV)"
+        }
+      },
+      "textureSet": {
+        "t3002_nil": {
+          "source": "DSDB/images/t3002_nil.img",
+          "sha256": "4f5647077dc3f314d6404f2713ecd55dd8dafda3041c6ed55f2206d125ef0cf7",
+          "usedByThisIsland": false
+        },
+        "t3002_clo1": {
+          "source": "DSDB/images/t3002_clo1.img",
+          "sha256": "f0ffadda934be298314276d8c55954ddef6538e9d45264b768bf181e271d6f3f",
+          "usedByThisIsland": false
+        },
+        "t3002_env": {
+          "source": "DSDB/images/t3002_env.img",
+          "sha256": "0896e1ea4dcf2f07bbbeb8d785e3fb2e2376cb904d1fbaae566a6e1e283fec47",
+          "usedByThisIsland": false
+        },
+        "t3005_lgt1": {
+          "source": "DSDB/images/t3005_lgt1.img",
+          "sha256": "ff7edb07561c656570e47096759725bea7321cb572e35fa496735037ea9abaaf",
+          "usedByThisIsland": false
+        },
+        "t3005_tex1": {
+          "source": "DSDB/images/t3005_tex1.img",
+          "sha256": "da0c33423d8d3c03ccd93a11b0309d8a8eb774cacd854233d91c95800f498109",
+          "usedByThisIsland": true
+        },
+        "t3005_obj1": {
+          "source": "DSDB/images/t3005_obj1.img",
+          "sha256": "cd994918ef90408bc531e8344db950adc6b864623514b3a0d3fec7a281b9c322",
+          "usedByThisIsland": true
+        }
+      },
+      "materials": [
+        {
+          "name": "cs_island_04_obj1_opaque",
+          "texture": "t3005_obj1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_04_tex1_mask",
+          "texture": "t3005_tex1",
+          "alphaMode": "MASK",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_04_tex1_opaque",
+          "texture": "t3005_tex1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_04_tex1_fade",
+          "role": "fade-overlay",
+          "alphaMode": "BLEND",
+          "doubleSided": true
+        }
+      ],
+      "baseMaterials": [
+        "cs_island_04_obj1_opaque",
+        "cs_island_04_tex1_mask",
+        "cs_island_04_tex1_opaque"
+      ],
+      "fadeMaterials": [
+        "cs_island_04_tex1_fade"
+      ],
+      "fade": {
+        "semantics": "fade is an OVERLAY on top of the fully opaque base primitives (no faces removed; the island body stays opaque and cannot show holes). Overlay primitives share the base POSITION accessors and duplicate only the underside INDICES (triangle centroid y < 0).",
+        "bandFraction": 0.35,
+        "bandTopY": -0.42892,
+        "minYWorld": -0.65988,
+        "topY": 0.0,
+        "attributes": "POSITION (shared with base) + TEXCOORD_1 (u=0.5, v=clamp((yTop-y)/(yTop-yBottom),0,1))",
+        "gradientTexture": "shared embedded 4x256 RGBA PNG: white RGB, alpha 0 at v=0 -> 1 at v=1; the fade starts late (alpha 0 for v<0.55, smooth ramp over the last 45%)",
+        "materials": "emissiveTexture = gradient PNG sampled with the overlay TEXCOORD_0 (which carries the same gradient UVs; white RGB x emissiveFactor = exactly the app/theme background colour, runtime theme overrides emissiveFactor); baseColorTexture = same gradient PNG sampled with TEXCOORD_1 so blending alpha = gradient alpha; baseColorFactor [0,0,0,1]; alphaMode BLEND; doubleSided. Fade materials are emitted only for roles with bottom-band faces (no unused materials)."
+      },
+      "validation": {
+        "worstEdgeWorld": 0.08031,
+        "primitives": [
+          {
+            "primitive": 0,
+            "material": "cs_island_04_obj1_opaque",
+            "vertices": 29452,
+            "triangles": 33101,
+            "indexComponentType": 5123,
+            "maxIndex": 29451,
+            "worstEdgeWorld": 0.06813
+          },
+          {
+            "primitive": 1,
+            "material": "cs_island_04_tex1_mask",
+            "vertices": 239,
+            "triangles": 126,
+            "indexComponentType": 5123,
+            "maxIndex": 238,
+            "worstEdgeWorld": 0.07319
+          },
+          {
+            "primitive": 2,
+            "material": "cs_island_04_tex1_opaque",
+            "vertices": 20267,
+            "triangles": 10849,
+            "indexComponentType": 5123,
+            "maxIndex": 20266,
+            "worstEdgeWorld": 0.08031
+          },
+          {
+            "primitive": 3,
+            "material": "cs_island_04_tex1_fade",
+            "vertices": 20267,
+            "triangles": 3688,
+            "indexComponentType": 5123,
+            "maxIndex": 17514,
+            "worstEdgeWorld": 0.07817
+          }
+        ],
+        "baseTriangles": 44076,
+        "overlayTriangles": 3688,
+        "overlayIndexRatio": 0.0837
+      },
+      "meshAlphaDecisions": [
+        {
+          "mesh": 9,
+          "material": 4,
+          "diffuseTexture": "t3005_tex1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.2579,
+          "softAlphaFraction": 0.0016
+        },
+        {
+          "mesh": 10,
+          "material": 4,
+          "diffuseTexture": "t3005_tex1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 11,
+          "material": 4,
+          "diffuseTexture": "t3005_tex1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 12,
+          "material": 5,
+          "diffuseTexture": "t3005_tex1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "MASK",
+          "transparentFraction": 0.1488,
+          "softAlphaFraction": 0.004
+        },
+        {
+          "mesh": 13,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 14,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 15,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 16,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 17,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 18,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 19,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 20,
+          "material": 6,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": "t3005_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 21,
+          "material": 7,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": null,
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 22,
+          "material": 7,
+          "diffuseTexture": "t3005_obj1",
+          "lightmapTexture": null,
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        }
+      ],
+      "nodes": [
+        "Island"
+      ],
+      "glbBytes": 1920076,
+      "glbSha256": "cf63d68cd5fec5192ad941874ae1560d8252177f74e88f3f865af75f9e4bf079"
+    },
+    {
+      "index": 5,
+      "id": "t3006f",
+      "debugId": "CS_ISLAND_5",
+      "asset": "digifarm/cs_islands/cs_island_05.glb",
+      "fieldModel": "DSDB/t3006f.geom",
+      "fieldGeomSha256": "e37c9b411bbba1baa939b290dd879aa76e8674927bee229ca33268bf89cbcf8f",
+      "fieldSkelSha256": "3f555c02b8bd2c0cec385fa48c0c16681216711a4c1c5dc4dffc39a56bbd2edf",
+      "fieldNameSha256": "1ac5f4dc2bcbc054405b117bf5ac671b697137e3abb218677e3d73af67f321a9",
+      "collisionFloor": {
+        "source": "DSDB/t3006c.geom mesh0",
+        "sha256": "a15ac41cb5e9b0b954407b6a923c0dc176c4d939b7ba56d099c4c7286ff1a452",
+        "centreCs": [
+          -0.4020994999999985,
+          -3.0335990000000006
+        ],
+        "floor_y_cs": 0.088006,
+        "floor_y_max_cs": 0.326301,
+        "boundsCs": {
+          "min": [
+            -34.901798,
+            -1e-06,
+            -34.033596
+          ],
+          "max": [
+            34.097599,
+            0.326301,
+            27.966398
+          ]
+        },
+        "vertexCount": 1707
+      },
+      "geometry": {
+        "includedMeshes": 13,
+        "excludedBackgroundMeshes": 10,
+        "boundsCs": {
+          "min": [
+            -61.383797,
+            -29.999998,
+            -47.033596
+          ],
+          "max": [
+            64.429893,
+            6.70029,
+            50.966396
+          ],
+          "size": [
+            125.81369000000001,
+            36.700288,
+            97.999992
+          ]
+        },
+        "scale": 0.01907583,
+        "footprintWorld": 2.4,
+        "centreCs": [
+          -0.4021,
+          0.088,
+          -3.0336
+        ],
+        "offsetY": -0.001679,
+        "minYWorld": -0.57395
+      },
+      "textures": {
+        "t3006_tex1": {
+          "source": "DSDB/images/t3006_tex1.img",
+          "sourceSha256": "d199ebd94e04bfe01442c824048d50e64c4166e06ee47a71b3acc25653372b71",
+          "embeddedPng": "cs_island_05_t3006_tex1.png",
+          "embeddedSize": [
+            1024,
+            1024
+          ],
+          "embeddedSha256": "3a02cbc67fd4b3f1b7cd37be5c45f025e770457e40f75e3330f147e2abdd1049",
+          "role": "diffuse atlas (raw engine UV)"
+        },
+        "t3006_obj1": {
+          "source": "DSDB/images/t3006_obj1.img",
+          "sourceSha256": "747adff967d02fe75dc66c258ea109ed65b4d6e2b7e736be0a6af5f711c0989f",
+          "embeddedPng": "cs_island_05_t3006_obj1.png",
+          "embeddedSize": [
+            512,
+            512
+          ],
+          "embeddedSha256": "3dc6769e322d41d8d6ec5421855791a68980d2cce03573e5aa745a0f3bb6215e",
+          "role": "diffuse atlas (raw engine UV)"
+        }
+      },
+      "textureSet": {
+        "t3002_nil": {
+          "source": "DSDB/images/t3002_nil.img",
+          "sha256": "4f5647077dc3f314d6404f2713ecd55dd8dafda3041c6ed55f2206d125ef0cf7",
+          "usedByThisIsland": false
+        },
+        "t3002_clo1": {
+          "source": "DSDB/images/t3002_clo1.img",
+          "sha256": "f0ffadda934be298314276d8c55954ddef6538e9d45264b768bf181e271d6f3f",
+          "usedByThisIsland": false
+        },
+        "t3002_env": {
+          "source": "DSDB/images/t3002_env.img",
+          "sha256": "0896e1ea4dcf2f07bbbeb8d785e3fb2e2376cb904d1fbaae566a6e1e283fec47",
+          "usedByThisIsland": false
+        },
+        "t3006_lgt1": {
+          "source": "DSDB/images/t3006_lgt1.img",
+          "sha256": "8bc4a8817baac675dccd948fb312e01142a913546e04039c999b1f28abfab06c",
+          "usedByThisIsland": false
+        },
+        "t3006_tex1": {
+          "source": "DSDB/images/t3006_tex1.img",
+          "sha256": "d199ebd94e04bfe01442c824048d50e64c4166e06ee47a71b3acc25653372b71",
+          "usedByThisIsland": true
+        },
+        "t3006_obj1": {
+          "source": "DSDB/images/t3006_obj1.img",
+          "sha256": "747adff967d02fe75dc66c258ea109ed65b4d6e2b7e736be0a6af5f711c0989f",
+          "usedByThisIsland": true
+        }
+      },
+      "materials": [
+        {
+          "name": "cs_island_05_obj1_opaque",
+          "texture": "t3006_obj1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_05_tex1_mask",
+          "texture": "t3006_tex1",
+          "alphaMode": "MASK",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_05_tex1_opaque",
+          "texture": "t3006_tex1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        },
+        {
+          "name": "cs_island_05_tex1_fade",
+          "role": "fade-overlay",
+          "alphaMode": "BLEND",
+          "doubleSided": true
+        }
+      ],
+      "baseMaterials": [
+        "cs_island_05_obj1_opaque",
+        "cs_island_05_tex1_mask",
+        "cs_island_05_tex1_opaque"
+      ],
+      "fadeMaterials": [
+        "cs_island_05_tex1_fade"
+      ],
+      "fade": {
+        "semantics": "fade is an OVERLAY on top of the fully opaque base primitives (no faces removed; the island body stays opaque and cannot show holes). Overlay primitives share the base POSITION accessors and duplicate only the underside INDICES (triangle centroid y < 0).",
+        "bandFraction": 0.35,
+        "bandTopY": -0.37307,
+        "minYWorld": -0.57395,
+        "topY": 0.0,
+        "attributes": "POSITION (shared with base) + TEXCOORD_1 (u=0.5, v=clamp((yTop-y)/(yTop-yBottom),0,1))",
+        "gradientTexture": "shared embedded 4x256 RGBA PNG: white RGB, alpha 0 at v=0 -> 1 at v=1; the fade starts late (alpha 0 for v<0.55, smooth ramp over the last 45%)",
+        "materials": "emissiveTexture = gradient PNG sampled with the overlay TEXCOORD_0 (which carries the same gradient UVs; white RGB x emissiveFactor = exactly the app/theme background colour, runtime theme overrides emissiveFactor); baseColorTexture = same gradient PNG sampled with TEXCOORD_1 so blending alpha = gradient alpha; baseColorFactor [0,0,0,1]; alphaMode BLEND; doubleSided. Fade materials are emitted only for roles with bottom-band faces (no unused materials)."
+      },
+      "validation": {
+        "worstEdgeWorld": 0.06975,
+        "primitives": [
+          {
+            "primitive": 0,
+            "material": "cs_island_05_obj1_opaque",
+            "vertices": 34836,
+            "triangles": 36029,
+            "indexComponentType": 5123,
+            "maxIndex": 34835,
+            "worstEdgeWorld": 0.06199
+          },
+          {
+            "primitive": 1,
+            "material": "cs_island_05_tex1_mask",
+            "vertices": 753,
+            "triangles": 404,
+            "indexComponentType": 5123,
+            "maxIndex": 752,
+            "worstEdgeWorld": 0.05396
+          },
+          {
+            "primitive": 2,
+            "material": "cs_island_05_tex1_opaque",
+            "vertices": 31713,
+            "triangles": 17790,
+            "indexComponentType": 5123,
+            "maxIndex": 31712,
+            "worstEdgeWorld": 0.06975
+          },
+          {
+            "primitive": 3,
+            "material": "cs_island_05_tex1_fade",
+            "vertices": 31713,
+            "triangles": 2941,
+            "indexComponentType": 5123,
+            "maxIndex": 8462,
+            "worstEdgeWorld": 0.06546
+          }
+        ],
+        "baseTriangles": 54223,
+        "overlayTriangles": 2941,
+        "overlayIndexRatio": 0.0542
+      },
+      "meshAlphaDecisions": [
+        {
+          "mesh": 9,
+          "material": 4,
+          "diffuseTexture": "t3006_tex1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1246,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 10,
+          "material": 4,
+          "diffuseTexture": "t3006_tex1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1254,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 11,
+          "material": 4,
+          "diffuseTexture": "t3006_tex1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.1559,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 12,
+          "material": 5,
+          "diffuseTexture": "t3006_tex1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "MASK",
+          "transparentFraction": 0.0256,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 13,
+          "material": 5,
+          "diffuseTexture": "t3006_tex1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "MASK",
+          "transparentFraction": 0.0202,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 14,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 15,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 16,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 17,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 18,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 19,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 20,
+          "material": 6,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": "t3006_lgt1",
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        },
+        {
+          "mesh": 21,
+          "material": 7,
+          "diffuseTexture": "t3006_obj1",
+          "lightmapTexture": null,
+          "alphaMode": "OPAQUE",
+          "transparentFraction": 0.0,
+          "softAlphaFraction": 0.0
+        }
+      ],
+      "nodes": [
+        "Island"
+      ],
+      "glbBytes": 2216012,
+      "glbSha256": "8c5b423f2ef645ace2727a9f0cf4b190f1add0f70f94e59ab58e077cf9f0ab5c"
+    }
+  ]
+}

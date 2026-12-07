@@ -51,6 +51,7 @@ import com.tamerslab.rendering.sprite3d.cameraAssistedSpriteYaw
 import com.tamerslab.ui.theme.DeepPurpleBgAlt
 import com.tamerslab.ui.theme.AppTheme
 import com.tamerslab.ui.theme.LocalAppTheme
+import com.tamerslab.rendering.CsIslandThemeRecolor
 import com.tamerslab.rendering.EnvironmentThemeController
 import androidx.compose.ui.graphics.Color
 import java.nio.ByteBuffer
@@ -292,6 +293,9 @@ class Digifarm3dSceneView(
     private val engine: Engine
     private val viewer: ModelViewer
     private val environmentThemes: EnvironmentThemeController
+    // TEMPORARY debug-only CS farm option (remove with the placeholder islands): recolors the
+    // placeholder island textures with the app theme. Stays null for every ordinary asset.
+    private var csIslandThemeRecolor: CsIslandThemeRecolor? = null
     private var sceneTheme = initialTheme
     internal val appliedEnvironmentTheme get() = environmentThemes.appliedTheme
     internal val environmentThemeFailure get() = environmentThemes.failure
@@ -471,8 +475,16 @@ class Digifarm3dSceneView(
     /** Rebuilt only when [floatingCubes] changes; see [CubeCollisionScratch]. */
     private var cubeCollisionScratch: CubeCollisionScratch? = null
     private var islandFloatOffsetY = 0f
+    /**
+     * TEMPORARY debug-only CS farm option: the placeholder islands are ~1.37x wider than the
+     * shipped Links island, so the same absolute bob amplitude would read weaker relative to
+     * the island. Scale the amplitude by the island width so the relative motion matches the
+     * shipped island. Stays 1f for every ordinary asset.
+     */
+    private var islandBobScale = 1f
     private var floatingStartNanos = 0L
     private val tmpCubeBox = com.google.android.filament.Box()
+    private val tmpIslandBox = com.google.android.filament.Box()
 
     // One generated GLB per resident contains the activity and walking poses plus a
     // contact shadow. Pose changes toggle renderable layers without rebuilding.
@@ -514,6 +526,8 @@ class Digifarm3dSceneView(
             updateResidentTransforms(frameTimeNanos)
             viewer.render(frameTimeNanos)
             environmentThemes.onFrame(viewer.progress >= 1f)
+            // TEMPORARY debug-only CS farm option: deferred recolor bind for the placeholder island.
+            csIslandThemeRecolor?.onFrame(viewer.progress >= 1f)
             notifyCameraChangeIfMoved(frameTimeNanos)
             reportSceneSettledIfReady(frameTimeNanos)
             scheduleFrame(0L)
@@ -760,6 +774,8 @@ class Digifarm3dSceneView(
         val linear = Colors.toLinear(Colors.RgbType.SRGB, c.red, c.green, c.blue)
         backgroundSkybox?.setColor(linear[0], linear[1], linear[2], 1f)
         environmentThemes.setTheme(theme)
+        // TEMPORARY debug-only CS farm option: recolor the placeholder island with the new theme.
+        csIslandThemeRecolor?.setTheme(theme)
     }
 
     /**
@@ -774,10 +790,13 @@ class Digifarm3dSceneView(
         floatingCubes = emptyList()
         cubeCollisionScratch = null
         floatingIsland = null
+        islandBobScale = 1f
         pulsingGlows = emptyList()
         islandFloatOffsetY = 0f
         floatingStartNanos = 0L
         environmentThemes.clearEnvironment()
+        // TEMPORARY debug-only CS farm option: drop the placeholder textures before the model dies.
+        csIslandThemeRecolor?.clear()
         runCatching { viewer.destroyModel() }
         loadGen += 1
         requestedAssetName = assetName
@@ -837,7 +856,15 @@ class Digifarm3dSceneView(
                     // resident position.
                     viewer.clearRootTransform()
                     collectFloatingBlocks(checkNotNull(viewer.asset))
-                    collectPulsingGlows(checkNotNull(viewer.asset))
+                    // TEMPORARY debug-only CS farm option: the placeholder islands recolor their
+                    // own emissive maps and must not run the shipped Links island glow pulse.
+                    if (assetName.startsWith(CS_ISLAND_ASSET_PREFIX)) {
+                        val placeholder = csIslandThemeRecolor
+                            ?: CsIslandThemeRecolor(engine, sceneTheme).also { csIslandThemeRecolor = it }
+                        placeholder.bind(checkNotNull(viewer.asset), bytes)
+                    } else {
+                        collectPulsingGlows(checkNotNull(viewer.asset))
+                    }
                     environmentThemes.bind(checkNotNull(viewer.asset), assetName)
                     Log.i(logTag, "Digifarm asset loaded: $assetName (${bytes.size} bytes)")
                 }.onFailure { failure ->
@@ -917,20 +944,7 @@ class Digifarm3dSceneView(
                 )
             }
         }
-        val islandEntity = asset.getFirstEntityByName("Island")
-        floatingIsland = if (islandEntity != 0) {
-            val instance = manager.getInstance(islandEntity)
-            if (instance != 0) {
-                val base = manager.getTransform(instance, FloatArray(16))
-                FloatingIsland(instance, base, base.copyOf())
-            } else {
-                Log.w(logTag, "Island transform missing; island bob disabled")
-                null
-            }
-        } else {
-            Log.w(logTag, "Island node missing; island bob disabled")
-            null
-        }
+        floatingIsland = bindIslandBob(asset)
         floatingBlocks = groups
         floatingCubes = cubes
         cubeCollisionScratch = null
@@ -938,6 +952,47 @@ class Digifarm3dSceneView(
         floatingStartNanos = 0L
         Log.i(logTag, "Loaded ${groups.size}/6 floating voxel groups")
         Log.i(logTag, "Loaded ${cubes.size}/14 individually floating cubes")
+    }
+
+    /**
+     * Binds the gentle up/down island bob. The shipped asset exposes the node `Island`; the
+     * temporary CS placeholder assets use the same node, but fall back to the asset root when a
+     * placeholder asset ever loads without it, so the island never silently stops bobbing.
+     */
+    private fun bindIslandBob(asset: FilamentAsset): FloatingIsland? {
+        val manager = engine.transformManager
+        val islandEntity = asset.getFirstEntityByName("Island")
+        val candidates = ArrayList<Pair<String, Int>>(2)
+        if (islandEntity != 0) candidates += "Island" to islandEntity
+        if (requestedAssetName?.startsWith(CS_ISLAND_ASSET_PREFIX) == true) {
+            candidates += "asset root" to asset.root
+        }
+        for ((label, entity) in candidates) {
+            val instance = manager.getInstance(entity)
+            if (instance == 0) continue
+            val base = manager.getTransform(instance, FloatArray(16))
+            islandBobScale = if (label == "Island") bobScaleFor(asset, entity) else CS_ISLAND_BOB_SCALE
+            Log.i(logTag, "Island bob bound to $label (bobScale=$islandBobScale)")
+            return FloatingIsland(instance, base, base.copyOf())
+        }
+        Log.w(logTag, "Island transform missing; island bob disabled")
+        return null
+    }
+
+    /**
+     * TEMPORARY debug-only CS farm option: the placeholder islands are wider than the shipped
+     * Links island, so the same absolute bob amplitude reads weaker relative to the island.
+     * Keep the shipped *relative* motion by scaling the amplitude with the island width.
+     * Ordinary assets always return 1f, so the shipped farm animation stays byte-identical.
+     */
+    private fun bobScaleFor(asset: FilamentAsset, islandEntity: Int): Float {
+        val name = requestedAssetName ?: return 1f
+        if (!name.startsWith(CS_ISLAND_ASSET_PREFIX)) return 1f
+        val renderable = engine.renderableManager.getInstance(islandEntity)
+        if (renderable == 0) return CS_ISLAND_BOB_SCALE
+        val box = engine.renderableManager.getAxisAlignedBoundingBox(renderable, tmpIslandBox)
+        val halfWidth = box.halfExtent[0].coerceAtLeast(0.05f)
+        return (halfWidth / SHIPPED_ISLAND_HALF_WIDTH).coerceIn(1f, CS_ISLAND_BOB_SCALE_MAX)
     }
 
     private fun updateFloatingBlocks(frameTimeNanos: Long) {
@@ -968,7 +1023,8 @@ class Digifarm3dSceneView(
             manager.setTransform(cube.transformInstance, cube.animated)
         }
         floatingIsland?.let { island ->
-            islandFloatOffsetY = (sin(elapsed * ISLAND_FLOAT_SPEED) * ISLAND_FLOAT_AMPLITUDE).toFloat()
+            islandFloatOffsetY =
+                (sin(elapsed * ISLAND_FLOAT_SPEED) * ISLAND_FLOAT_AMPLITUDE * islandBobScale).toFloat()
             island.animated[13] = island.base[13] + islandFloatOffsetY
             manager.setTransform(island.transformInstance, island.animated)
         }
@@ -1386,6 +1442,8 @@ class Digifarm3dSceneView(
         unregisterThermalStatusListener()
         destroyResidents()
         environmentThemes.release()
+        // TEMPORARY debug-only CS farm option: free the placeholder textures before the Engine dies.
+        csIslandThemeRecolor?.release()
         releaseBackgroundSkybox()
         // ModelViewer registers its own detach listener and owns destruction
         // of the Engine. Marking the view released here prevents another frame
@@ -1403,6 +1461,8 @@ class Digifarm3dSceneView(
         // ModelViewer's detach listener destroys the Engine.
         destroyResidents()
         environmentThemes.release()
+        // TEMPORARY debug-only CS farm option: free the placeholder textures before the Engine dies.
+        csIslandThemeRecolor?.release()
         releaseBackgroundSkybox()
         super.onDetachedFromWindow()
     }
@@ -2228,6 +2288,15 @@ class Digifarm3dSceneView(
          */
         private const val FARM_EMISSION_PEAK_CEILING = 1.62f
         private val BLOCKS_PER_GROUP = intArrayOf(3, 3, 2, 2, 2, 2)
+
+        // TEMPORARY debug-only CS farm option (remove together with the placeholder islands).
+        /** Asset folder of the Cyber Sleuth placeholder islands; see DebugFarmIsland. */
+        private const val CS_ISLAND_ASSET_PREFIX = "digifarm/cs_islands/"
+        /** Shipped Links island half-width, used to normalise the placeholder bob amplitude. */
+        private const val SHIPPED_ISLAND_HALF_WIDTH = 0.95f
+        /** Fallback relative bob scale for the placeholder islands (~2.6 / 1.9 footprint). */
+        private const val CS_ISLAND_BOB_SCALE = 1.37f
+        private const val CS_ISLAND_BOB_SCALE_MAX = 2f
 
         // Orbit around the single island. Elevation stays above the horizon.
         /** How long the fully-streamed scene must hold before the boot cover may lift. */
