@@ -72,9 +72,14 @@ class GameplayRepository(
 
     suspend fun cancelAdventure(characterId: Long) = db.adventureDao().deleteAdventure(characterId)
 
+    /**
+     * True only when a finished adventure is one the player can see and collect. Counting the raw
+     * table also counted adventures of partners that are away in a linked game save, so Home kept
+     * announcing a reward the Adventure screen does not list and `claimAdventure` refuses.
+     */
     suspend fun hasFinishedAdventures(): Boolean {
         val now = Instant.now().epochSecond
-        return db.adventureDao().getAdventureCharacters().first().any { it.finishesAdventure <= now }
+        return db.adventureDao().countCollectableFinishedAdventures(now) > 0
     }
 
     suspend fun clearSpecialMission(missionId: Long): SpecialMissionReward {

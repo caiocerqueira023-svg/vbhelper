@@ -1,7 +1,10 @@
 package com.tamerslab.home.ui
 
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -262,9 +265,12 @@ fun rememberPartnerOverviewState(
     }
 
     var adventureMissionsFinished by remember { mutableStateOf(false) }
-    LaunchedEffect(true) {
-        homeScreenController.didAdventureMissionsFinish {
-            adventureMissionsFinished = it
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            homeScreenController.didAdventureMissionsFinish {
+                adventureMissionsFinished = it
+            }
         }
     }
 

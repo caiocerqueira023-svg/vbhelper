@@ -10,7 +10,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -202,7 +205,9 @@ fun HomeScreen(
             ?: flowOf(emptyList())
     ).collectAsStateWithLifecycle(initialValue = emptyList())
 
-    var adventureMissionsFinished by rememberSaveable { mutableStateOf(false) }
+    // Not saveable: a restored `true` outlives the adventure it was about. The resume query below
+    // re-reads the truth every time Home is shown.
+    var adventureMissionsFinished by remember { mutableStateOf(false) }
     var collectedItem by remember { mutableStateOf<ItemDtos.PurchasedItem?>(null) }
     var collectedCurrency by remember { mutableStateOf<Int?>(null) }
     var selectedTransformationId by rememberSaveable(activeMon?.id) { mutableStateOf<Long?>(null) }
@@ -220,11 +225,14 @@ fun HomeScreen(
         }
     }
 
-    LaunchedEffect(true) {
-        homeScreenController
-            .didAdventureMissionsFinish {
-                adventureMissionsFinished = it
-            }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            homeScreenController
+                .didAdventureMissionsFinish {
+                    adventureMissionsFinished = it
+                }
+        }
     }
 
     Scaffold (

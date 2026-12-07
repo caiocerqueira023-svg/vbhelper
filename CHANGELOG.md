@@ -106,6 +106,13 @@ milestones rather than strict SemVer.
 
 ### Fixed
 
+- **The "a partner has completed an adventure" notice no longer appears with nothing to collect.**
+  Home counted the raw `Adventure` table, so a finished adventure belonging to a partner that is away
+  in a linked game save raised the dialog even though the Adventure screen does not list that partner
+  and `claimAdventure` refuses it. The notice now uses
+  `AdventureDao.countCollectableFinishedAdventures`, which applies the same joins as the Adventure
+  list plus its away filter, and both home surfaces re-read it on every resume instead of once per
+  composition, so a stale `true` can no longer outlive the adventure it was about.
 - **Away Digimon no longer take part in normal activities, and the Away tab lists one save per game.**
   The participation gate now marks individuals resident in a linked game save unavailable
   (`EligibilityReason.AWAY`): they leave the Digifarm, the active partner, favorites, battles, chat,

@@ -21,6 +21,22 @@ interface AdventureDao {
     """)
     fun getAdventureCount(): Int
 
+    /**
+     * Finished adventures the player can actually see and collect. It mirrors
+     * [getAdventureCharacters] (same joins) plus the Adventure screen's away filter: a partner
+     * living in a linked game save is listed nowhere and `requireOwned` refuses to claim it, so its
+     * adventure must not raise the Home notice either.
+     */
+    @Query("""
+        SELECT COUNT(*) FROM Adventure a
+        JOIN UserCharacter uc ON uc.id = a.characterId
+        JOIN CardCharacter c ON uc.charId = c.id
+        JOIN DisplaySprite s ON s.cardCharacterId = c.id
+        WHERE a.finishesAdventure <= :now
+          AND NOT EXISTS (SELECT 1 FROM GameEndpointPresence p WHERE p.individualId = uc.individualId)
+    """)
+    suspend fun countCollectableFinishedAdventures(now: Long): Int
+
     @Query(
         """
         SELECT
