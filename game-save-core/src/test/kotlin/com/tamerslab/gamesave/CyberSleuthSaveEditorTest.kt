@@ -123,7 +123,7 @@ class CyberSleuthSaveEditorTest {
         }
     }
 
-    @Test fun insertionMarksTheFieldGuideAndScanAsObtained() {
+    @Test fun insertionMarksTheFieldGuideAsObtainedWithoutFabricatingScan() {
         val species = 143
         val guideIndex = 142
         val original = CyberSleuthFixtures.switchImage()
@@ -145,10 +145,71 @@ class CyberSleuthSaveEditorTest {
             for (block in 0..1) {
                 val story = CyberSleuthLayout.storyBase(block, CyberSleuthPlatform.SWITCH)
                 assertEquals(species, CyberSleuthLayout.u16(plain, story + guideIndex * 4))
-                assertEquals(200, CyberSleuthLayout.u16(plain, story + guideIndex * 4 + 2))
+                assertEquals(0, CyberSleuthLayout.u16(plain, story + guideIndex * 4 + 2))
             }
             assertEquals(species.toLong(), CyberSleuthLayout.u32(plain, 0x9CC + guideIndex * 8))
             assertEquals(2, CyberSleuthLayout.u16(plain, 0x9CC + guideIndex * 8 + 4))
+        } finally {
+            plain.fill(0)
+        }
+    }
+
+    @Test fun insertionWritesTheGuideStateIntoTheEntryOwningTheSpecies() {
+        // Mods change the guide's slot count and ordering: the scan slot for the species sits at
+        // index 9 while the seen entry whose entryId is the species sits at index 300. The state
+        // must follow the entryId, never the scan index, entry 9 (claimed by another Digimon)
+        // must stay untouched, and the species' scan progress must not be fabricated.
+        val species = 143
+        val original = CyberSleuthFixtures.switchImage()
+        for (block in 0..1) {
+            val story = CyberSleuthLayout.storyBase(block, CyberSleuthPlatform.SWITCH)
+            CyberSleuthLayout.putU16(original, story + 9 * 4, species)
+            CyberSleuthLayout.putU16(original, story + 9 * 4 + 2, 37)
+        }
+        CyberSleuthLayout.putU32(original, 0x9CC + 300 * 8, species.toLong())
+        CyberSleuthLayout.putU16(original, 0x9CC + 300 * 8 + 4, 0)
+        CyberSleuthLayout.putU32(original, 0x9CC + 9 * 8, 77L)
+        CyberSleuthLayout.putU16(original, 0x9CC + 9 * 8 + 4, 3)
+
+        val generated = CyberSleuthFixtures.record(speciesId = species.toLong(),
+            name = "Agumon (Blk)", level = 7, uniqueId = 0)
+        val insertion = editor.insertGenerated(original, CyberSleuthFixtures.revisionOf(original),
+            base64(generated), SaveContainer.BANK)
+        val plain = CyberSleuthFixtures.plainOf(insertion.candidateBytes)
+        try {
+            assertEquals(2, CyberSleuthLayout.u16(plain, 0x9CC + 300 * 8 + 4))
+            assertEquals(77L, CyberSleuthLayout.u32(plain, 0x9CC + 9 * 8))
+            assertEquals(3, CyberSleuthLayout.u16(plain, 0x9CC + 9 * 8 + 4))
+            for (block in 0..1) {
+                val story = CyberSleuthLayout.storyBase(block, CyberSleuthPlatform.SWITCH)
+                assertEquals(37, CyberSleuthLayout.u16(plain, story + 9 * 4 + 2))
+            }
+        } finally {
+            plain.fill(0)
+        }
+    }
+
+    @Test fun insertionNeverTouchesAnEntryClaimedByAnotherDigimon() {
+        // The scan slot for the species exists, but the positional seen entry belongs to another
+        // Digimon (entryId 77) and the species is registered nowhere in the guide. Writing there
+        // would corrupt another entry, so the guide must stay untouched.
+        val species = 143
+        val original = CyberSleuthFixtures.switchImage()
+        for (block in 0..1) {
+            val story = CyberSleuthLayout.storyBase(block, CyberSleuthPlatform.SWITCH)
+            CyberSleuthLayout.putU16(original, story + 9 * 4, species)
+        }
+        CyberSleuthLayout.putU32(original, 0x9CC + 9 * 8, 77L)
+        CyberSleuthLayout.putU16(original, 0x9CC + 9 * 8 + 4, 1)
+
+        val generated = CyberSleuthFixtures.record(speciesId = species.toLong(),
+            name = "Agumon (Blk)", level = 7, uniqueId = 0)
+        val insertion = editor.insertGenerated(original, CyberSleuthFixtures.revisionOf(original),
+            base64(generated), SaveContainer.BANK)
+        val plain = CyberSleuthFixtures.plainOf(insertion.candidateBytes)
+        try {
+            assertEquals(77L, CyberSleuthLayout.u32(plain, 0x9CC + 9 * 8))
+            assertEquals(1, CyberSleuthLayout.u16(plain, 0x9CC + 9 * 8 + 4))
         } finally {
             plain.fill(0)
         }

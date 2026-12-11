@@ -53,8 +53,6 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
     private const val FIELD_GUIDE_COUNT = 400
     /** SeenData state 2 = obtained in the reference editor's enum. */
     private const val FIELD_GUIDE_OBTAINED = 2
-    /** ScanData stores 0..200; 200 is a completed scan. */
-    private const val SCAN_COMPLETE = 200
 
     override fun read(bytes: ByteArray): SaveObservation = CyberSleuthSaveReader().read(bytes)
 
@@ -244,33 +242,55 @@ object CyberSleuthSaveEditor : NativeSaveEditor {
     }
 
     /**
-     * Mark an inserted/replaced species as obtained in the Field Guide and complete its scan slot.
-     * The guide arrays are fixed 400-entry lists; the scan list has the species at the same index in
-     * each story block, so both the seen flag and both scan entries are updated when present. A
-     * species without a scan slot (mods that did not add one) is left alone rather than guessed.
+     * Mark an inserted/replaced species as obtained in the Field Guide.
+     *
+     * The seen array is keyed by its own `entryId` field and the scan list by `speciesId`; mods
+     * change both the entry count and the ordering (the reference cheat counts 351 guide slots
+     * against 346 scan slots on retail), so a positional index from one array must never be trusted
+     * for a write into the other. The seen state is therefore written only into the entry whose
+     * entryId is the species, and the scan index is used only to claim an entry no Digimon owns yet
+     * (entryId 0). An entry claimed by a different id belongs to another Digimon and is never
+     * touched, so a transfer can no longer mutate an unrelated guide entry. Scan data is never
+     * written: a transfer registers ownership, it must not fabricate encounter progress, so the
+     * player never receives a free 200% scan for a species that arrived over a transfer. A species
+     * without a scan slot (mods that did not add one) is left alone rather than guessed.
      */
     private fun markFieldGuide(plain: ByteArray, platform: CyberSleuthPlatform, speciesId: Long) {
         if (speciesId !in 1L..65535L) return
-        val species = speciesId.toInt()
-        var guideIndex = -1
+        val seen = seenEntryForSpecies(plain, platform, speciesId) ?: return
+        // An unclaimed slot becomes a well-formed entry: the id is what the game keys the state on.
+        if (CyberSleuthLayout.u32(plain, seen) == 0L) CyberSleuthLayout.putU32(plain, seen, speciesId)
+        val state = CyberSleuthLayout.u16(plain, seen + 4)
+        if (state < FIELD_GUIDE_OBTAINED) CyberSleuthLayout.putU16(plain, seen + 4, FIELD_GUIDE_OBTAINED)
+    }
+
+    /**
+     * The seen-data offset for a species, or null when this editor must not touch the guide. A
+     * registered species is found by key regardless of how a mod reordered the guide relative to
+     * the scan list; the scan index only ever claims an unclaimed (entryId 0) slot.
+     */
+    private fun seenEntryForSpecies(plain: ByteArray, platform: CyberSleuthPlatform, speciesId: Long): Int? {
+        for (index in 0 until FIELD_GUIDE_COUNT) {
+            val at = FIELD_GUIDE_BASE + index * 8
+            if (at + 8 > plain.size) break
+            if (CyberSleuthLayout.u32(plain, at) == speciesId) return at
+        }
+        val guideIndex = scanIndexForSpecies(plain, platform, speciesId.toInt()) ?: return null
+        val at = FIELD_GUIDE_BASE + guideIndex * 8
+        if (at + 8 > plain.size) return null
+        return if (CyberSleuthLayout.u32(plain, at) == 0L) at else null
+    }
+
+    private fun scanIndexForSpecies(plain: ByteArray, platform: CyberSleuthPlatform, species: Int): Int? {
         for (block in 0 until CyberSleuthLayout.STORY_BLOCK_COUNT) {
             val story = CyberSleuthLayout.storyBase(block, platform)
             for (index in 0 until FIELD_GUIDE_COUNT) {
-                if (CyberSleuthLayout.u16(plain, story + index * 4) == species) {
-                    guideIndex = index
-                    break
-                }
+                val at = story + index * 4
+                if (at + 4 > plain.size) break
+                if (CyberSleuthLayout.u16(plain, at) == species) return index
             }
-            if (guideIndex >= 0) break
         }
-        if (guideIndex < 0 || FIELD_GUIDE_BASE + guideIndex * 8 + 8 > plain.size) return
-        val seen = FIELD_GUIDE_BASE + guideIndex * 8
-        val state = CyberSleuthLayout.u16(plain, seen + 4)
-        if (state < FIELD_GUIDE_OBTAINED) CyberSleuthLayout.putU16(plain, seen + 4, FIELD_GUIDE_OBTAINED)
-        for (block in 0 until CyberSleuthLayout.STORY_BLOCK_COUNT) {
-            val at = CyberSleuthLayout.storyBase(block, platform) + guideIndex * 4
-            if (CyberSleuthLayout.u16(plain, at) == species) CyberSleuthLayout.putU16(plain, at + 2, SCAN_COMPLETE)
-        }
+        return null
     }
 
     /** Use the explicit story block when the caller selected one; otherwise infer from the destination. */
