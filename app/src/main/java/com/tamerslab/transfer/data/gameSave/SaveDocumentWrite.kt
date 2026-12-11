@@ -19,8 +19,10 @@ interface SaveDocumentWrite {
      * @param expectedRevision the exact source revision the candidate was built from. Local SAF
      * writers keep the existing file-based preflight; the PC companion sends it as an If-Match hash
      * so a PC save changed meanwhile is never overwritten.
+     * @return the SHA-256 the provider read back after the write when it can prove the exact bytes
+     * that landed, or null when only a caller-side reread can verify it (local SAF).
      */
-    suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String? = null)
+    suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String? = null): String?
 }
 
 /** Local SAF writer. The coordinator must durably back up and preflight before calling write. */
@@ -36,7 +38,7 @@ class AndroidSaveDocumentWrite(context: Context) : SaveDocumentWrite {
         }
     }
 
-    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) = withContext(Dispatchers.IO) {
+    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?): String? = withContext(Dispatchers.IO) {
         // Every registered native format writes its own exact candidate size: 64 KiB NDS images,
         // 843 KiB Cyber Sleuth PC/Switch files and ~3 MB Time Stranger containers. Never assume the
         // World DS size here; the journal already bound the exact candidate revision to these bytes.
@@ -52,6 +54,7 @@ class AndroidSaveDocumentWrite(context: Context) : SaveDocumentWrite {
             }
             output.flush()
         }
+        null
     }
 
     private companion object {
@@ -70,7 +73,7 @@ class LinkedSaveDocumentWrite(private val local: AndroidSaveDocumentWrite,
     override fun verifiesRevisionOnWrite(documentUri: String): Boolean =
         documentUri.startsWith("companion://")
 
-    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) =
+    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?): String? =
         if (documentUri.startsWith("companion://")) companion.write(documentUri, bytes, expectedRevision)
         else local.write(documentUri, bytes, expectedRevision)
 }

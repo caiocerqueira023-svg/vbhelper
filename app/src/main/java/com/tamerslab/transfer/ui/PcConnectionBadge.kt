@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,35 +43,41 @@ internal fun PcConnectionBadge(onManage: () -> Unit, modifier: Modifier = Modifi
     val context = LocalContext.current
     val app = context.applicationContext as TamersLabApplication
     val lifecycleOwner = LocalLifecycleOwner.current
-    var connections by remember { mutableStateOf<List<CompanionConnection>>(emptyList()) }
-    var polled by remember { mutableStateOf(false) }
-    var probeFailed by remember { mutableStateOf(false) }
+    var connections by remember { mutableStateOf<List<CompanionConnection>?>(null) }
     var online by remember { mutableStateOf<Boolean?>(null) }
+    var misses by remember { mutableIntStateOf(0) }
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (true) {
                 try {
                     val found = app.container.localCompanion.connections()
                     connections = found
-                    online = if (found.isEmpty()) null
-                        else app.container.localCompanion.anyReachable(found.map { it.connectionId })
-                    probeFailed = false
+                    if (found.isEmpty()) {
+                        online = null
+                        misses = 0
+                    } else if (app.container.localCompanion.anyReachable(found.map { it.connectionId })) {
+                        misses = 0
+                        online = true
+                    } else {
+                        // One missed probe is usually Wi-Fi power-save or a disk walk on the PC;
+                        // only a second consecutive miss flips the badge to offline.
+                        misses++
+                        if (misses >= 2) online = false
+                    }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    probeFailed = true
-                    online = false
-                } finally {
-                    polled = true
+                    misses++
+                    if (connections == null || misses >= 2) online = false
                 }
                 delay(5_000)
             }
         }
     }
-    val paired = connections.isNotEmpty()
+    val paired = connections?.isNotEmpty() == true
     val state = when {
-        !paired && probeFailed -> ConnectionState.OFFLINE
-        !paired -> if (polled) ConnectionState.UNPAIRED else ConnectionState.CHECKING
+        connections == null -> if (online == false) ConnectionState.OFFLINE else ConnectionState.CHECKING
+        !paired -> ConnectionState.UNPAIRED
         online == true -> ConnectionState.CONNECTED
         online == false -> ConnectionState.OFFLINE
         else -> ConnectionState.CHECKING

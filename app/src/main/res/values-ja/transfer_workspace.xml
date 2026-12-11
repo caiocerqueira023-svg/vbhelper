@@ -32,6 +32,10 @@
     <string name="transfer_workspace_open">ã‚»ãƒ¼ãƒ–ã‚’é–‹ã</string>
     <string name="transfer_workspace_open_hint">ã‚²ãƒ¼ãƒ ã®ã‚»ãƒ¼ãƒ–ã‚’é–‹ãã¨ã€ãƒ‡ã‚¸ãƒ¢ãƒ³ã‚’ç¢ºèªã§ãã¾ã™ã€‚</string>
     <string name="transfer_workspace_choose_save">ã‚»ãƒ¼ãƒ–ã‚’é¸æŠž</string>
+    <string name="transfer_workspace_choose_save_body">リンク済みのセーブを選ぶか、この端末のセーブを開きます。</string>
+    <string name="transfer_workspace_save_on_pc">このPC</string>
+    <string name="transfer_workspace_save_on_device">この端末</string>
+    <string name="transfer_workspace_choose_slot_body">複数のセーブスロットが使用中です。編集するスロットを選択してください。</string>
     <string name="transfer_workspace_manage">ã‚»ãƒ¼ãƒ–ã®ç®¡ç†</string>
     <string name="transfer_workspace_vault_tools">Storageã®ãƒ„ãƒ¼ãƒ«</string>
     <string name="transfer_workspace_no_records">ã“ã®å ´æ‰€ã«ã¯ãƒ‡ã‚¸ãƒ¢ãƒ³ãŒã„ã¾ã›ã‚“ã€‚</string>

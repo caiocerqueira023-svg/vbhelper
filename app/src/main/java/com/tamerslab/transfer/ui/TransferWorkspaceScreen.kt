@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -99,6 +100,14 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
         TransferGameCatalog.identify(it.observation?.gameId, it.source.displayName) == game }
         // A paired PC save is the live source for this game; keep it ahead of local copies.
         .sortedByDescending { it.source.documentUri.startsWith("companion://") }
+    // The games have several save slots, so the companion can expose files that hold no current
+    // save. Only a slot the app could actually read counts as being in use.
+    val pcSlots = gameSources.filter { it.source.documentUri.startsWith("companion://") }
+    val activePcSlots = pcSlots.filter { it.observation != null }
+    val saveChoices = if (pcSlots.isEmpty()) gameSources else activePcSlots
+    // With a PC save the chooser only appears when more than one slot is in use; with local
+    // saves the previous rule (>1 linked save) still applies.
+    val showSaveChooser = if (pcSlots.isEmpty()) gameSources.size > 1 else activePcSlots.size > 1
     val source = gameSources.firstOrNull { it.source.sourceId == selectedSourceId }
         ?: gameSources.firstOrNull { it.source.lastError == null && it.observation != null }
         ?: gameSources.firstOrNull()
@@ -214,7 +223,7 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
                 leading = { game?.let { TransferOriginIcon(it, Modifier.size(40.dp)) } },
                 refreshing = opening || sourceId in refreshing,
                 onRefresh = { sourceId?.let { scope.launch { repository.refresh(it) } } },
-                onSwitchSaves = if (gameSources.size > 1) ({ choosingSave = true }) else null,
+                onSwitchSaves = if (showSaveChooser) ({ choosingSave = true }) else null,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
@@ -293,12 +302,36 @@ internal fun TransferWorkspaceScreen(game: TransferGame?, startInStorage: Boolea
     if (showPcSync) PcPairingDialog { showPcSync = false }
     if (choosingSave) AlertDialog(onDismissRequest = { choosingSave = false },
         title = { Text(stringResource(R.string.transfer_workspace_choose_save)) }, text = {
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
-                gameSources.forEach { view -> item(key = view.source.sourceId) {
-                    TextButton(onClick = { selectedSourceId = view.source.sourceId; choosingSave = false }) { Text(view.source.label) }
-                } }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(if (pcSlots.isEmpty()) R.string.transfer_workspace_choose_save_body
+                    else R.string.transfer_workspace_choose_slot_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
+                    saveChoices.forEach { view -> item(key = view.source.sourceId) {
+                        val onPc = view.source.documentUri.startsWith("companion://")
+                        TextButton(onClick = { selectedSourceId = view.source.sourceId; choosingSave = false },
+                            modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(view.source.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                // Make clear which save lives on the PC and which one is on this device.
+                                Text(stringResource(if (onPc) R.string.transfer_workspace_save_on_pc
+                                    else R.string.transfer_workspace_save_on_device),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            if (view.source.sourceId == sourceId) Icon(Icons.Default.Check, null,
+                                tint = MaterialTheme.colorScheme.primary)
+                        }
+                    } }
+                }
             }
-        }, confirmButton = { TextButton(onClick = { choosingSave = false; picker.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.transfer_workspace_open)) } },
+        }, confirmButton = {
+            // Opening a local file only makes sense when no PC slot is driving the chooser.
+            if (pcSlots.isEmpty()) TextButton(onClick = { choosingSave = false; picker.launch(arrayOf("*/*")) }) {
+                Text(stringResource(R.string.transfer_workspace_open))
+            } else TextButton(onClick = { choosingSave = false }) { Text(stringResource(R.string.transfer_close)) }
+        },
         dismissButton = { TextButton(onClick = { choosingSave = false }) { Text(stringResource(R.string.transfer_close)) } })
     (movingRecord ?: observation?.records?.singleOrNull { it.recordKey == detailKey })?.let { record ->
         val blocker = source?.let { app.container.experimentalGameMoves.blocker(it, record) }

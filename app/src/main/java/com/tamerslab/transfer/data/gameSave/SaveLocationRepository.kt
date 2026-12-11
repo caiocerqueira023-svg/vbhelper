@@ -5,8 +5,6 @@ import android.provider.DocumentsContract
 import androidx.room.withTransaction
 import com.tamerslab.data.database.AppDatabase
 import com.tamerslab.domain.transfer.*
-import com.tamerslab.gamesave.CyberSleuthSaveReader
-import com.tamerslab.gamesave.TimeStrangerSaveReader
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
@@ -41,13 +39,14 @@ class SaveLocationRepository(private val db: AppDatabase, private val local: And
                     try {
                         val found = if (location.kind == "TREE") local.discover(Uri.parse(location.locator))
                             else pc.discover(requireNotNull(Uri.parse(location.locator).host))
-                        val candidates = if (location.kind == "PC") selectOnePcSavePerGame(found.documents) else found.documents
+                        // Every save file the companion exposes stays available: a game can have
+                        // several slots on the PC. Newest first keeps the file the game itself
+                        // would open ahead when the workspace picks a source on its own.
                         val ignored = dao.exclusions(location.locationId).toSet()
-                        val selected = candidates.filterNot { it.key in ignored }
-                        selected.forEach {
+                        found.documents.filterNot { it.key in ignored }
+                            .sortedByDescending { it.modifiedAt }.forEach {
                             try { link(it) } catch (_: SaveDiscoverySuppressedException) { /* Explicit unlink wins an overlapping scan. */ }
                         }
-                        if (location.kind == "PC") pruneUnselectedPcSaves(location, selected.map { it.key }.toSet())
                         dao.locationHealth(location.locationId, System.currentTimeMillis(), null, found.truncated)
                     } catch (_: TimeoutCancellationException) { dao.locationHealth(location.locationId, System.currentTimeMillis(), "TIMEOUT", false) }
                     catch (cancelled: CancellationException) { throw cancelled }
@@ -66,24 +65,4 @@ class SaveLocationRepository(private val db: AppDatabase, private val local: And
         if (location.kind == "PC") dao.forgetConnection(requireNotNull(Uri.parse(location.locator).host))
     }
 
-    /** One PC save per game: the PC companion is a live mirror, not an archive of save slots. */
-    private fun selectOnePcSavePerGame(documents: List<SaveDocument>): List<SaveDocument> =
-        documents.groupBy(::pcGameKey).values.mapNotNull { group ->
-            group.maxWithOrNull(compareBy<SaveDocument>({ it.modifiedAt }, { it.name }))
-        }
-
-    private fun pcGameKey(document: SaveDocument): String = when (document.size) {
-        CyberSleuthSaveReader.FILE_BYTES_PC.toLong(), CyberSleuthSaveReader.FILE_BYTES_SWITCH.toLong() -> "cyber-sleuth"
-        TimeStrangerSaveReader.FILE_BYTES.toLong() -> "time-stranger"
-        else -> "file:${document.size}"
-    }
-
-    /** Removes stale PC mirror rows when the active slot moved to a newer file. */
-    private suspend fun pruneUnselectedPcSaves(location: LinkedSaveLocation, selected: Set<String>) {
-        val connectionId = requireNotNull(Uri.parse(location.locator).host)
-        val prefix = "companion://$connectionId/"
-        db.linkedGameSaveDao().all()
-            .filter { it.documentUri.startsWith(prefix) && it.documentKey !in selected }
-            .forEach { stale -> db.linkedGameSaveDao().unlink(stale.sourceId) }
-    }
 }

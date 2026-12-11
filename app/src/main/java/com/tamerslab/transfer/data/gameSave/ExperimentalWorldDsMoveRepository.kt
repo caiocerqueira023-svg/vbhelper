@@ -190,11 +190,15 @@ class ExperimentalWorldDsMoveRepository(
                         capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
                     operation = operation.copy(phase = "WRITING"); admissions.update(operation)
                     try {
-                        writer.write(source.documentUri, candidate, operation.sourceRevision)
-                        capture().use { reread ->
-                            check(reread.observation.contentRevision == operation.candidateRevision)
-                            check(requireNotNull(reread.container).contentEquals(candidate))
-                            check(requireNotNull(reread.observation.records.singleOrNull { it.recordKey == recordKey }).container == SaveContainer.PARTY)
+                        val confirmed = writer.write(source.documentUri, candidate, operation.sourceRevision)
+                        // A companion read-back hash equal to the candidate revision proves the exact
+                        // bytes landed, so only local writers (null) need the full reread.
+                        if (confirmed != operation.candidateRevision) {
+                            capture().use { reread ->
+                                check(reread.observation.contentRevision == operation.candidateRevision)
+                                check(requireNotNull(reread.container).contentEquals(candidate))
+                                check(requireNotNull(reread.observation.records.singleOrNull { it.recordKey == recordKey }).container == SaveContainer.PARTY)
+                            }
                         }
                         operation = operation.copy(phase = "ACKNOWLEDGED"); admissions.update(operation)
                     } catch (cancelled: CancellationException) { throw cancelled }
@@ -254,15 +258,17 @@ class ExperimentalWorldDsMoveRepository(
                         capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Source changed before write" } }
                     operation = operation.copy(phase = "WRITING"); journal.update(operation)
                     try {
-                        writer.write(source.documentUri, candidate, operation.sourceRevision)
-                        capture().use { reread ->
-                            check(reread.observation.contentRevision == operation.candidateRevision)
-                            check(requireNotNull(reread.container).contentEquals(candidate))
-                            val editedCopy = record.nativeParameters?.saveBlock
-                            check(reread.observation.records.none {
-                                it.nativeIdentity == record.nativeIdentity &&
-                                    (editedCopy == null || it.nativeParameters?.saveBlock == editedCopy)
-                            })
+                        val confirmed = writer.write(source.documentUri, candidate, operation.sourceRevision)
+                        if (confirmed != operation.candidateRevision) {
+                            capture().use { reread ->
+                                check(reread.observation.contentRevision == operation.candidateRevision)
+                                check(requireNotNull(reread.container).contentEquals(candidate))
+                                val editedCopy = record.nativeParameters?.saveBlock
+                                check(reread.observation.records.none {
+                                    it.nativeIdentity == record.nativeIdentity &&
+                                        (editedCopy == null || it.nativeParameters?.saveBlock == editedCopy)
+                                })
+                            }
                         }
                         operation = operation.copy(phase = "SOURCE_VERIFIED"); journal.update(operation)
                         val snapshot = acquire(operation, original)

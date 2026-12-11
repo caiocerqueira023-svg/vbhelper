@@ -51,7 +51,29 @@ class ReadOnlyCompanionServer(private val identity: CompanionIdentity, directori
     override fun close() { server.stop(0); executor.shutdownNow() }
 
     private data class Found(val id: String, val path: Path, val root: Path, val size: Long, val modifiedAt: Long)
+
+    /**
+     * Every request used to walk the save folders again, including the phone's five-second
+     * connectivity probe, which made a listing and each save read I/O-bound. A very short cache
+     * keeps the listing responsive without hiding a save the game just wrote.
+     */
+    private val discoveryLock = Any()
+    private var discoveryCache: Pair<Long, Pair<List<Found>, Boolean>>? = null
+
+    private fun invalidateDiscovery() { synchronized(discoveryLock) { discoveryCache = null } }
+
     private fun discover(): Pair<List<Found>, Boolean> {
+        val now = System.nanoTime() / 1_000_000
+        synchronized(discoveryLock) {
+            discoveryCache?.takeIf { now - it.first <= DISCOVERY_TTL_MS }?.let { return it.second }
+        }
+        // Walk outside the lock so a slow disk never blocks the phone's connectivity probe behind it.
+        val fresh = discoverFresh()
+        synchronized(discoveryLock) { discoveryCache = System.nanoTime() / 1_000_000 to fresh }
+        return fresh
+    }
+
+    private fun discoverFresh(): Pair<List<Found>, Boolean> {
         val found = mutableListOf<Found>()
         var visited = 0
         var truncated = false
@@ -151,6 +173,7 @@ class ReadOnlyCompanionServer(private val identity: CompanionIdentity, directori
                 require(body.isNotEmpty()) { "Empty save" }
                 backup(current, real)
                 writeAtomically(real, body)
+                invalidateDiscovery()
                 val readBack = Files.readAllBytes(real)
                 try {
                     require(CompanionProtocol.sha256(readBack) == CompanionProtocol.sha256(body)) {
@@ -201,6 +224,7 @@ class ReadOnlyCompanionServer(private val identity: CompanionIdentity, directori
 
     private companion object {
         val SAVE_PATH = Regex("/v1/saves/[0-9a-f]{64}")
+        const val DISCOVERY_TTL_MS = 750L
     }
 }
 

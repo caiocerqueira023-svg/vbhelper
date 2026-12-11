@@ -32,6 +32,10 @@
     <string name="transfer_workspace_open">Open save</string>
     <string name="transfer_workspace_open_hint">Open a game save to see its Digimon.</string>
     <string name="transfer_workspace_choose_save">Choose a save</string>
+    <string name="transfer_workspace_choose_save_body">Pick a linked save or open one from this device.</string>
+    <string name="transfer_workspace_save_on_pc">On this PC</string>
+    <string name="transfer_workspace_save_on_device">On this device</string>
+    <string name="transfer_workspace_choose_slot_body">More than one save slot is in use. Choose the slot you want to edit.</string>
     <string name="transfer_workspace_manage">Manage saves</string>
     <string name="transfer_workspace_vault_tools">Storage tools</string>
     <string name="transfer_workspace_no_records">No Digimon in this part of the save.</string>

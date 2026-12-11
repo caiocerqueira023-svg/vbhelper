@@ -67,23 +67,34 @@ object CompanionProtocol {
         return output.toByteArray()
     }
 
-    /** Pin is the peer identity; DNS names/addresses are only locators for a locally paired endpoint. */
-    fun connection(pairing: CompanionPairing, path: String): HttpsURLConnection {
-        require(path == "/v1/sources" || path.matches(Regex("/v1/saves/[0-9a-f]{64}")))
-        val addresses = InetAddress.getAllByName(pairing.host)
-        require(addresses.isNotEmpty() && addresses.all(::local)) { "Only local-network endpoints are supported" }
-        val address = addresses.first().hostAddress!!.substringBefore('%')
+    /**
+     * One pinned TLS context per companion certificate. Sharing it keeps the JVM's keep-alive
+     * connection pool working across the listing, read and write of a single transfer instead of
+     * renegotiating TLS (and rebuilding the EC trust manager) on every request.
+     */
+    private val sslContexts = java.util.concurrent.ConcurrentHashMap<String, SSLContext>()
+
+    private fun sslContext(pin: String): SSLContext = sslContexts.computeIfAbsent(pin) { expected ->
         val trust = object : X509TrustManager {
             override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
             override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = error("Client certificates are not used")
             override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
                 require(chain.isNotEmpty())
                 chain[0].checkValidity()
-                if (!MessageDigest.isEqual(sha256(chain[0].encoded).toByteArray(), pairing.pin.toByteArray()))
+                if (!MessageDigest.isEqual(sha256(chain[0].encoded).toByteArray(), expected.toByteArray()))
                     throw java.security.cert.CertificateException("Companion identity mismatch")
             }
         }
-        val ssl = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), SecureRandom()) }
+        SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), SecureRandom()) }
+    }
+
+    /** Pin is the peer identity; DNS names/addresses are only locators for a locally paired endpoint. */
+    fun connection(pairing: CompanionPairing, path: String): HttpsURLConnection {
+        require(path == "/v1/sources" || path.matches(Regex("/v1/saves/[0-9a-f]{64}")))
+        val addresses = InetAddress.getAllByName(pairing.host)
+        require(addresses.isNotEmpty() && addresses.all(::local)) { "Only local-network endpoints are supported" }
+        val address = addresses.first().hostAddress!!.substringBefore('%')
+        val ssl = sslContext(pairing.pin)
         return URI("https", null, address, pairing.port, path, null, null).toURL().openConnection().let { it as HttpsURLConnection }.apply {
             sslSocketFactory = ssl.socketFactory
             hostnameVerifier = javax.net.ssl.HostnameVerifier { _, session ->

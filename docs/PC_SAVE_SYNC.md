@@ -13,9 +13,18 @@ closes the app, opens the game, and the change is already there. No manual file 
    If the game is installed somewhere unusual, pass `--save-dir "<folder>"` or drag the folder onto
    the batch file.
 3. Scan the QR code shown in the companion window from the phone (Connect local PC → Scan QR code), or paste the printed pairing link. The phone discovers the save files.
-4. Link the active save. It is now a **writable** source.
+4. Open a save. Every save file found in the companion's folders is listed and selectable (for
+   example `PC · 0001.bin` and `PC · 0002.bin` for the two Cyber Sleuth slots); the opened save is a
+   **writable** source.
 5. Close the game, send/move a Digimon in the app, then open the game. The PC file was replaced
    atomically.
+6. Play on the PC and save: the app polls the cheap listing (size + modification time) and reloads
+   the linked save automatically when the file changes, so the Transfer screen and the Away roster
+   follow the game without a manual refresh.
+7. A game synced to the PC opens its PC save directly and shows **no save chooser** while only one
+   slot holds a readable save. If the game has more than one slot in use, **Choose a save** lists
+   those in-use slots so you can pick the one to edit. Every save file the companion exposes stays
+   listed in Transfer, so an older slot can still be refreshed, renamed or unlinked there.
 
 ## Safety model
 
@@ -29,8 +38,11 @@ closes the app, opens the game, and the change is already there. No manual file 
 - **Game guard**: recognized running game processes block writes (HTTP 423). Use `--read-only` to
   turn writes off entirely; `--game-process <exe>` adds another executable name.
 - **Atomic replacement**: the candidate is written to a temporary file in the same directory,
-  flushed, and moved over the original. The app rereads the remote file after the write and verifies
-  the exact revision before acknowledging the transfer.
+  flushed, and moved over the original. On success the companion returns the SHA-256 of the file it
+  read back (`X-Content-SHA256`); when that equals the candidate revision the app acknowledges the
+  transfer without downloading the save again. Local SAF writes still reread and verify.
+- **Short-lived discovery cache**: the companion caches its save-folder walk for 750 ms (invalidated
+  on write), so connectivity probes and the reads of one transfer do not re-walk the disk.
 
 ## Protocol
 

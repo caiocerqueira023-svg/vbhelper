@@ -884,11 +884,17 @@ class ExperimentalWorldDsSendRepository(
                         capture().use { check(it.observation.contentRevision == operation.sourceRevision) { "Destination changed before write" } }
                     operation = operation.copy(phase = "WRITING"); journal.update(operation)
                     try {
-                        writer.write(source.documentUri, candidate, operation.sourceRevision)
-                        capture().use { reread ->
-                            check(reread.observation.contentRevision == operation.candidateRevision)
-                            check(requireNotNull(reread.container).contentEquals(candidate))
-                            check(reread.observation.records.any { it.nativeIdentity == operation.record.nativeIdentity })
+                        val confirmed = writer.write(source.documentUri, candidate, operation.sourceRevision)
+                        // The companion answers with the SHA-256 it read back after replacing the file;
+                        // when that equals the candidate revision the remote bytes are exactly ours,
+                        // so the full verification download is redundant. Local SAF writers return null
+                        // and keep the reread.
+                        if (confirmed != operation.candidateRevision) {
+                            capture().use { reread ->
+                                check(reread.observation.contentRevision == operation.candidateRevision)
+                                check(requireNotNull(reread.container).contentEquals(candidate))
+                                check(reread.observation.records.any { it.nativeIdentity == operation.record.nativeIdentity })
+                            }
                         }
                         operation = operation.copy(phase = "DESTINATION_VERIFIED"); journal.update(operation)
                         commit(operation, original, candidate)

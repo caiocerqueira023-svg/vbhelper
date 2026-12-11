@@ -95,9 +95,6 @@ object SpeciesNameResolver {
         Regex("\\(DLC\\)") to "",
         Regex("\\(Giant\\)") to "",
         Regex("\\(Detached\\)") to "",
-        // Cyber Sleuth ships five "NX" variants (Alphamon, Crusadermon, Gallantmon, Leopardmon,
-        // Omnimon) that are the same Digimon as their base form; show the counterpart's artwork.
-        Regex("\\bNX\\b") to "",
     )
 
     private val parenthetical: Regex = Regex("\\s*\\([^)]*\\)\\s*$")

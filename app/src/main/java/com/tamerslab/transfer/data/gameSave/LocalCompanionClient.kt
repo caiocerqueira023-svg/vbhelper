@@ -74,13 +74,27 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
 
     suspend fun connections() = dao.connections()
 
-    suspend fun isReachable(connectionId: String): Boolean = withTimeoutOrNull(4_000) {
-        val connection = dao.connection(connectionId) ?: return@withTimeoutOrNull false
-        runCatching { listing(pairing(connection)) }.isSuccess
-    } ?: false
+    /**
+     * A LAN probe, not a save read: it must survive the first TLS handshake after the phone wakes
+     * or the companion briefly waits on a disk walk. Four seconds was short enough to report a
+     * perfectly reachable PC as offline.
+     */
+    suspend fun isReachable(connectionId: String): Boolean = withContext(Dispatchers.IO) {
+        withTimeoutOrNull(8_000) {
+            val connection = dao.connection(connectionId) ?: return@withTimeoutOrNull false
+            runCatching { listing(pairing(connection)) }.isSuccess
+        } ?: false
+    }
 
-    suspend fun anyReachable(connectionIds: Collection<String>): Boolean =
-        connectionIds.any { isReachable(it) }
+    /** Probes every previously paired companion at once so one stale pairing cannot hide a live one. */
+    suspend fun anyReachable(connectionIds: Collection<String>): Boolean = withContext(Dispatchers.IO) {
+        coroutineScope { connectionIds.distinct().map { id -> async { isReachable(id) } }.awaitAll().any { it } }
+    }
+
+    /** `companion://<connectionId>/<remoteSourceId>` -> connectionId. */
+    fun connectionId(documentUri: String): String? = runCatching {
+        Uri.parse(documentUri).takeIf { it.scheme == "companion" }?.host
+    }.getOrNull()
 
     suspend fun discover(id: String): SaveFolderResult = withContext(Dispatchers.IO) {
         val connection = dao.connection(id) ?: throw SecurityException("Companion was forgotten")
@@ -108,7 +122,7 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
     override fun canWrite(documentUri: String, grantUri: String): Boolean =
         documentUri.startsWith("companion://")
 
-    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?) = withContext(Dispatchers.IO) {
+    override suspend fun write(documentUri: String, bytes: ByteArray, expectedRevision: String?): String? = withContext(Dispatchers.IO) {
         require(bytes.isNotEmpty() && bytes.size <= CompanionProtocol.MAX_SAVE_BYTES) { "Unsupported native save size" }
         val expected = expectedRevision?.lowercase()
         require(expected != null && expected.matches(Regex("[0-9a-f]{64}"))) { "The source hash is required for a PC write" }
@@ -126,7 +140,8 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
         try {
             remote.outputStream.use { it.write(bytes) }
             when (val status = remote.responseCode) {
-                200, 204 -> Unit
+                200, 204 -> remote.getHeaderField(CompanionProtocol.RESULT_HASH_HEADER)
+                    ?.trim()?.lowercase()?.takeIf { it.matches(HEX_SHA256) }
                 403 -> throw CompanionSyncException(status, "This PC companion is read-only")
                 409 -> throw CompanionSyncException(status, "The PC save changed since it was read; refresh and retry")
                 423 -> throw CompanionSyncException(status, "Close the game on the PC before syncing")
@@ -139,18 +154,26 @@ class LocalCompanionClient(private val db: AppDatabase, private val tokens: Comp
     private suspend fun <T> request(pairing: CompanionPairing, path: String, consume: (HttpsURLConnection) -> T): T = withTimeout(30_000) {
         withContext(Dispatchers.IO) { coroutineScope {
             val connection = CompanionProtocol.connection(pairing, path)
+            var completed = false
             val watcher = launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
-                try { awaitCancellation() } finally { connection.disconnect() }
+                try { awaitCancellation() } finally { if (!completed) connection.disconnect() }
             }
             try {
                 when (connection.responseCode) {
-                    200 -> consume(connection)
+                    // Success leaves the socket in the JVM keep-alive pool: the next request of the
+                    // same transfer reuses TLS instead of paying another handshake.
+                    200 -> consume(connection).also { completed = true }
                     401, 403 -> throw SecurityException("Companion pairing or local access required")
                     else -> throw IOException("Companion source unavailable")
                 }
-            } finally { connection.disconnect(); watcher.cancelAndJoin() }
+            } finally {
+                if (!completed) connection.disconnect()
+                watcher.cancelAndJoin()
+            }
         } }
     }
+
+    private companion object { val HEX_SHA256 = Regex("[0-9a-f]{64}") }
 }
 
 class LinkedSaveDocuments(private val local: AndroidSaveDocuments, private val pc: LocalCompanionClient) : SaveDocumentAccess {
