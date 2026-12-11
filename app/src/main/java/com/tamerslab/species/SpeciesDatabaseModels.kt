@@ -2,8 +2,15 @@ package com.tamerslab.species
 
 data class SpeciesDatabaseDto(
     val version: Int = 0,
-    val species: Map<String, Map<String, SpeciesEntryDto>> = emptyMap()
+    /** DIM/BEM rosters: card dimId -> one-based character slot -> species. */
+    val species: Map<String, Map<String, SpeciesEntryDto>> = emptyMap(),
+    /** Species without a card-slot binding, keyed by a stable name slug. */
+    val noDim: Map<String, SpeciesEntryDto> = emptyMap()
 )
+
+/** Card-bound entries first, then the general library. Callers de-duplicate by name. */
+val SpeciesDatabaseDto.allEntries: Sequence<SpeciesEntryDto>
+    get() = species.values.asSequence().flatMap { it.values.asSequence() } + noDim.values.asSequence()
 
 data class SpeciesEntryDto(
     val name: String,

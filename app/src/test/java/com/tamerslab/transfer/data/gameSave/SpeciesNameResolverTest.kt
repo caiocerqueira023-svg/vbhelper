@@ -56,12 +56,16 @@ class SpeciesNameResolverTest {
             SpeciesNameResolver.resolve(catalog, "Gabumon (Bond of Friendship)")?.id)
     }
 
-    @Test fun resolvesCyberSleuthNxVariantsToTheirCounterparts() {
-        assertEquals("digimon.alphamon", SpeciesNameResolver.resolve(catalog, "Alphamon NX")?.id)
-        assertEquals("digimon.omegamon", SpeciesNameResolver.resolve(catalog, "Omnimon NX")?.id)
-        assertEquals("digimon.dukemon", SpeciesNameResolver.resolve(catalog, "Gallantmon NX")?.id)
-        assertEquals("digimon.lordknightmon", SpeciesNameResolver.resolve(catalog, "Crusadermon NX")?.id)
-        assertEquals("digimon.duftmon", SpeciesNameResolver.resolve(catalog, "Leopardmon NX")?.id)
+    @Test fun resolvesCyberSleuthNxVariantsToTheirOwnIdentity() {
+        assertEquals("digimon.alphamonnx", SpeciesNameResolver.resolve(catalog, "Alphamon NX")?.id)
+        assertEquals("digimon.omegamonnx", SpeciesNameResolver.resolve(catalog, "Omnimon NX")?.id)
+        assertEquals("digimon.dukemonnx", SpeciesNameResolver.resolve(catalog, "Gallantmon NX")?.id)
+        assertEquals("digimon.lordknightmonnx", SpeciesNameResolver.resolve(catalog, "Crusadermon NX")?.id)
+        assertEquals("digimon.duftmonnx", SpeciesNameResolver.resolve(catalog, "Leopardmon NX")?.id)
+        assertEquals("Omnimon NX", SpeciesNameResolver.resolve(catalog, "Omnimon NX")?.name)
+        // The base names keep their own identity instead of being swallowed by the variant.
+        assertEquals("digimon.alphamon", SpeciesNameResolver.resolve(catalog, "Alphamon")?.id)
+        assertEquals("digimon.omegamon", SpeciesNameResolver.resolve(catalog, "Omnimon")?.id)
     }
 
     @Test fun ambiguousOrUnknownNamesStayUnresolved() {

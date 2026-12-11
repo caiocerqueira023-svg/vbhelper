@@ -26,9 +26,8 @@ object ArenaSpeciesIndex {
         val preferredSpecies = choices + db.speciesCustomizationDao().getCatalog()
             .filter { it.speciesKey in choices }.mapNotNull { it.originalKey }
         val bundled = metadata.species.flatMap { (card, entries) ->
-            val number = card.toIntOrNull()
-            // Bucket zero is a general species encyclopedia, not a physical DIM slot map.
-            if (number == null || number == 0) emptyList() else entries.mapNotNull { (slot, entry) ->
+            val number = card.toIntOrNull() ?: return@flatMap emptyList()
+            entries.mapNotNull { (slot, entry) ->
                 val index = slot.toIntOrNull()?.takeIf { it > 0 } ?: return@mapNotNull null
                 val id = String.format(Locale.ROOT, "dim%03d_mon%02d", number, index)
                 val hasPreferred = BattleSpeciesIdentity.normalize(entry.name) in preferredSpecies

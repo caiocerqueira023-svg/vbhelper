@@ -3,6 +3,7 @@ package com.tamerslab.transfer.data.gameSave
 import com.google.gson.Gson
 import com.tamerslab.species.CanonicalSpeciesCatalog
 import com.tamerslab.species.CanonicalSpeciesDatabaseDto
+import com.tamerslab.species.CanonicalSpeciesDto
 import java.io.File
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -29,18 +30,29 @@ class BlockedSpeciesSupportTest {
         }
     }
 
+    /** Story tables publish the 2006 Falcomon/Yatagaramon forms, so test the identity the transfer actually uses. */
+    private fun storyCandidates(catalog: CanonicalSpeciesCatalog, name: String): List<CanonicalSpeciesDto> =
+        listOfNotNull(
+            StorySpeciesForms.overrideName(name)?.let(catalog::resolve),
+            catalog.resolve(name)
+        ).distinctBy { it.id }
+
     @Test
     fun `reported partners are mapped into at least one story title`() {
         val catalog = catalog()
         val ds1 = WorldDsSpeciesTable.parse(asset("world_ds_species.json").readText())
         val ds2 = Ds2SpeciesTable.parse(asset("ds2_species.json").readText())
         val le = LeSpeciesTable.parse(asset("le_species.json").readText())
+        val ds1Ids = WorldDsSpeciesCrosswalk.dsIdsByCanonical(ds1, catalog)
+        val ds2Ids = WorldDsSpeciesCrosswalk.ds2IdsByCanonical(ds2, catalog)
+        val leIds = WorldDsSpeciesCrosswalk.leIdsByCanonical(le, catalog)
         for (name in names()) {
-            val canonical = requireNotNull(catalog.resolve(name))
-            val inDs1 = WorldDsSpeciesCrosswalk.dsIdsByCanonical(ds1, catalog)[canonical.id] != null
-            val inDs2 = WorldDsSpeciesCrosswalk.ds2IdsByCanonical(ds2, catalog)[canonical.id] != null
-            val inLe = WorldDsSpeciesCrosswalk.leIdsByCanonical(le, catalog)[canonical.id] != null
-            assertTrue("$name is mapped into no story title", inDs1 || inDs2 || inLe)
+            val candidates = storyCandidates(catalog, name)
+            assertTrue("$name does not resolve", candidates.isNotEmpty())
+            val mapped = candidates.any { canonical ->
+                ds1Ids[canonical.id] != null || ds2Ids[canonical.id] != null || leIds[canonical.id] != null
+            }
+            assertTrue("$name is mapped into no story title", mapped)
         }
     }
 

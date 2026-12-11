@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "speciesRevision": "eeaaf16685cf7515453ac307606e7e272cddfa18",
   "spriteRevision": "5d1a43a97762765a6be13852cfc21be647ff8287",
-  "speciesSource": "https://raw.githubusercontent.com/TamerCaio/vbhelper-species-db/eeaaf16685cf7515453ac307606e7e272cddfa18/species.json",
+  "speciesSource": "https://raw.githubusercontent.com/caiocerqueira023-svg/vbhelper-species-db/eeaaf16685cf7515453ac307606e7e272cddfa18/species.json",
   "spriteSource": "https://raw.githubusercontent.com/tero0x/dmc-sprites/5d1a43a97762765a6be13852cfc21be647ff8287/sprites.json",
   "spriteSources": [
     {
@@ -101,7 +101,9 @@
         "Asteroeidis",
         "Lónkhē Adistakto"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:16"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-f9e8063d12e6d6889b6f7588",
         "setIds": [
@@ -4138,6 +4140,7 @@
         "Minimal Flash"
       ],
       "cardSlots": [
+        "0:2",
         "124:19",
         "138:2"
       ],
@@ -5448,6 +5451,7 @@
         "Jinrai Kaitengeki"
       ],
       "cardSlots": [
+        "0:8",
         "124:22",
         "138:10"
       ],
@@ -5635,6 +5639,7 @@
         "Core Electrical Fist"
       ],
       "cardSlots": [
+        "0:4",
         "124:21",
         "138:6"
       ],
@@ -7571,7 +7576,9 @@
         "Crack Haken",
         "Dynamic Scyther"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:12"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-8b01db8af050f2c40903a681",
         "setIds": [
@@ -10052,7 +10059,9 @@
         "Ripple Edge",
         "Liquid Veil"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:10"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-867e0cc34c19262c04207814",
         "setIds": [
@@ -10177,6 +10186,7 @@
         "Seidenki"
       ],
       "cardSlots": [
+        "0:1",
         "124:18",
         "138:1"
       ],
@@ -11962,7 +11972,9 @@
         "Insec Mind",
         "Defibrilla-shock"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:5"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-9fbaec8cf89ab3e84cb9728b",
         "setIds": [
@@ -19448,6 +19460,7 @@
         "Shinden Shouraikou"
       ],
       "cardSlots": [
+        "0:14",
         "124:23",
         "138:18"
       ],
@@ -26051,7 +26064,9 @@
         "Unchi Nage",
         "Paralyze Lick"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:7"
+      ],
       "dotSprites": {
         "defaultSetId": null,
         "setIds": []
@@ -29391,7 +29406,9 @@
         "Crimson Spores",
         "Killing Cadence"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:13"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-262e1ce04555f91aec50759a",
         "setIds": [
@@ -30357,6 +30374,7 @@
         "Petit Impulse"
       ],
       "cardSlots": [
+        "0:3",
         "124:20",
         "138:3"
       ],
@@ -32266,7 +32284,9 @@
         "Lightning Rush",
         "Heartbeat Impulse"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:6"
+      ],
       "dotSprites": {
         "defaultSetId": null,
         "setIds": []
@@ -33860,7 +33880,9 @@
         "Kamala Karma",
         "Samādhi Śānti"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:15"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-e0cefe3bf891dba063014ce7",
         "setIds": [
@@ -33976,7 +33998,9 @@
         "Wild Pitch",
         "Round Jail"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:9"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-48a10bcc661f1aeaf031470f",
         "setIds": [
@@ -34802,7 +34826,9 @@
         "Gokuen Hakaishū",
         "Garaien Saiha"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:17"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-3c0a684c4baa9569d5be9b66",
         "setIds": [
@@ -37287,7 +37313,9 @@
         "Howling Blast",
         "Upbeat Twister"
       ],
-      "cardSlots": [],
+      "cardSlots": [
+        "0:11"
+      ],
       "dotSprites": {
         "defaultSetId": "dot-37128da7437624c7e9f90b94",
         "setIds": [

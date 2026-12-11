@@ -30,8 +30,9 @@ class SpeciesRepository(
     private val canonicalCatalogLoader: (suspend () -> CanonicalSpeciesCatalog?)? = null
 ) {
     companion object {
+        // The fork is now the canonical species database source.
         const val SPECIES_DB_URL =
-            "https://raw.githubusercontent.com/TamerCaio/vbhelper-species-db/main/species.json"
+            "https://raw.githubusercontent.com/caiocerqueira023-svg/vbhelper-species-db/main/species.json"
         /** Freshness window for the in-memory species database. */
         const val DATABASE_CACHE_TTL_MILLIS = 24 * 60 * 60 * 1000L
 
@@ -63,12 +64,35 @@ class SpeciesRepository(
     private var conversationExamplesCache: List<SpeciesConversationEntry>? = null
     internal var clock: () -> Long = System::currentTimeMillis
 
-    /** Only explicitly official cards may identify species by their card number/slot. */
+    /**
+     * Explicit official cards identify by card number/slot. Unclassified imports run sprite
+     * recognition first, then fall back to the official roster when the card has exactly the
+     * roster's character count. That fallback is what identifies every slot of an uploaded
+     * official DIM/BEM before the origin prompt is answered; it is skipped for custom cards
+     * whose character count differs. BEM 124 ships tint masks, so its sprites cannot match.
+     */
     suspend fun matchSpeciesForCard(cardId: Long): Int {
-        val card = database?.cardDao()?.getCardById(cardId) ?: return 0
-        return if (card.officialStatus == OfficialStatus.OFFICIAL) matchOfficialSpeciesForCard(cardId)
-        else matchCustomSpeciesForCard(cardId)
+        val database = database ?: return 0
+        val card = database.cardDao().getCardById(cardId) ?: return 0
+        return when (card.officialStatus) {
+            OfficialStatus.OFFICIAL -> matchOfficialSpeciesForCard(cardId)
+            OfficialStatus.CUSTOM -> matchCustomSpeciesForCard(cardId)
+            OfficialStatus.UNKNOWN -> {
+                val custom = matchCustomSpeciesForCard(cardId)
+                val characters = database.characterDao().getCharactersForCard(cardId)
+                val roster = (cachedDatabaseSnapshot() ?: assetDatabase())
+                    ?.let { findSpeciesForCard(it, card.cardId, card.isBEm) }
+                if (hasMatchingOfficialRoster(roster, characters.size)) {
+                    maxOf(custom, matchOfficialSpeciesForCard(cardId))
+                } else {
+                    custom
+                }
+            }
+        }
     }
+
+    internal fun hasMatchingOfficialRoster(roster: Map<String, SpeciesEntryDto>?, characterCount: Int): Boolean =
+        roster != null && roster.size == characterCount
 
     suspend fun matchCustomSpeciesForCard(cardId: Long): Int = withContext(Dispatchers.IO) {
         val db = database ?: return@withContext 0
@@ -266,10 +290,7 @@ class SpeciesRepository(
     suspend fun getAllSpeciesEntries(): List<SpeciesEntryDto> {
         val canonical = getCanonicalCatalog()
         val base = fetchDatabase()
-            ?.species
-            ?.values
-            ?.asSequence()
-            ?.flatMap { it.values.asSequence() }
+            ?.allEntries
             ?.filter { it.name.isNotBlank() }
             ?.distinctBy { it.name.lowercase(Locale.ROOT) }
             ?.toList()
@@ -340,7 +361,7 @@ class SpeciesRepository(
 
     /** Ordinary custom-card identification selects an existing catalog record, never arbitrary reference overrides. */
     suspend fun identifySpecies(cardCharacterId: Long, name: String): Boolean {
-        val base = ((cachedDatabaseSnapshot() ?: assetDatabase())?.species?.values?.flatMap { it.values }.orEmpty() +
+        val base = (((cachedDatabaseSnapshot() ?: assetDatabase())?.allEntries?.toList().orEmpty()) +
             getCanonicalCatalog()?.data?.species.orEmpty().map { it.asEntry() }).distinctBy { it.name.lowercase(Locale.ROOT) }
         val entries = customization?.mergeCatalog(base) ?: base
         val matched = entries.firstOrNull {
@@ -360,10 +381,7 @@ class SpeciesRepository(
         // is authoritative and must not wait on a network fetch to be saved.
         val matched = runCatching {
             cachedDatabaseSnapshot()
-                ?.species
-                ?.values
-                ?.asSequence()
-                ?.flatMap { it.values.asSequence() }
+                ?.allEntries
                 ?.firstOrNull { entry ->
                     normalizeSpeciesName(entry.name) == normalizeSpeciesName(name)
                 }
@@ -541,13 +559,21 @@ class SpeciesRepository(
             val extracted = extractBalancedRootObject(normalizedJson)
             gson.fromJson(extracted, SpeciesDatabaseDto::class.java)
         }
-        return parsed.copy(species = parsed.species.mapValues { (_, slots) -> slots.mapValues { (_, entry) ->
-            val rawMoves = (entry.specialMoves as List<String>?).orEmpty()
-            val rawProfile = entry.profile as String?
-            val rawNotes = (entry.sourceNotes as List<String>?).orEmpty()
-            entry.copy(profile = rawProfile?.let(ResearchText::description), specialMoves = ResearchText.moves(rawMoves),
-                sourceNotes = (rawNotes + rawProfile?.let(ResearchText::productionNotes).orEmpty()).distinct())
-        } })
+        fun normalizeSlots(slots: Map<String, SpeciesEntryDto>): Map<String, SpeciesEntryDto> =
+            slots.mapValues { (_, entry) ->
+                val rawMoves = (entry.specialMoves as List<String>?).orEmpty()
+                val rawProfile = entry.profile as String?
+                val rawNotes = (entry.sourceNotes as List<String>?).orEmpty()
+                entry.copy(
+                    profile = rawProfile?.let(ResearchText::description),
+                    specialMoves = ResearchText.moves(rawMoves),
+                    sourceNotes = (rawNotes + rawProfile?.let(ResearchText::productionNotes).orEmpty()).distinct()
+                )
+            }
+        return parsed.copy(
+            species = parsed.species.mapValues { (_, slots) -> normalizeSlots(slots) },
+            noDim = normalizeSlots(parsed.noDim)
+        )
     }
 
     private fun sanitizeJson(rawJson: String): String {

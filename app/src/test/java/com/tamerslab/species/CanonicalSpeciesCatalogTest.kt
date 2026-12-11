@@ -37,6 +37,21 @@ class CanonicalSpeciesCatalogTest {
         assertFalse(catalog.isExpandedReady(collaboration.id))
     }
 
+    @Test fun bundledNxFormsKeepTheirOwnIdentityAndBorrowTheCounterpartArtwork() {
+        val base = species("digimon.omegamon", "Omegamon").copy(aliases = listOf("Omnimon"))
+        val catalog = CanonicalSpeciesCatalog(database(listOf(base)))
+        val nx = requireNotNull(catalog.resolve("Omnimon NX"))
+        assertEquals("digimon.omegamonnx", nx.id)
+        assertEquals("Omnimon NX", nx.name)
+        assertEquals(base.dotSprites, nx.dotSprites)
+        assertEquals(base.cardSlots, nx.cardSlots)
+        // The variant never claims the base name, and the base name never resolves to the variant.
+        assertEquals("digimon.omegamon", catalog.resolve("Omnimon")?.id)
+        assertFalse(nx.aliases.contains("Omnimon"))
+        // Idempotent: rebuilding from an already augmented catalog adds nothing.
+        assertEquals(catalog.data.species.size, CanonicalSpeciesCatalog(catalog.data).data.species.size)
+    }
+
     @Test fun ambiguousAliasDoesNotSilentlyChooseADifferentSpecies() {
         val one = species().copy(aliases = listOf("Shared name"))
         val two = species("digimon.other", "Othermon").copy(aliases = listOf("Shared name"))
@@ -119,6 +134,12 @@ class CanonicalSpeciesCatalogTest {
         assertEquals("Bandai", catalog.setsById[agumon.dotSprites.defaultSetId]!!.author)
         assertFalse(catalog.isExpandedReady(catalog.resolve("Medal")!!.id))
         assertEquals(catalog.resolve("Omegamon")!!.id, catalog.resolve("Omnimon")!!.id)
+        // The NX forms are their own identity but must ship the counterpart's artwork.
+        val omegamonNx = requireNotNull(catalog.resolve("Omnimon NX"))
+        assertEquals("digimon.omegamonnx", omegamonNx.id)
+        assertEquals(catalog.resolve("Omegamon")!!.dotSprites, omegamonNx.dotSprites)
+        assertEquals(catalog.resolve("Omegamon")!!.cardSlots, omegamonNx.cardSlots)
+        assertEquals("digimon.omegamon", catalog.resolve("Omnimon")!!.id)
         for ((canonical, alias) in listOf("Diablomon" to "Diaboromon", "Armagemon" to "Armageddemon",
             "Anubimon" to "Anubismon", "Chrysalimon" to "Kurisarimon", "Holy Angemon" to "MagnaAngemon",
             "Zeke Greymon" to "Zeig Greymon", "Koemon" to "Monmon", "Red Vegimon" to "Red Vegiemon")) {

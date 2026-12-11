@@ -14,7 +14,7 @@ class TamerRosterAssetsTest {
         val root = File("src/main/assets")
         val metadata = Gson().fromJson(File(root, "species.json").readText(), SpeciesDatabaseDto::class.java)
         val sprites = File(root, "battle_sprites/extracted_assets/sprites")
-        return metadata.species.filterKeys { it != "0" }.flatMap { (card, entries) ->
+        return metadata.species.flatMap { (card, entries) ->
             entries.mapNotNull { (slot, entry) ->
                 val id = "dim${card.padStart(3, '0')}_mon${slot.padStart(2, '0')}"
                 if (!File(sprites, "$id/${id}_01.png").exists() || !File(sprites, "$id/${id}_11.png").exists()) return@mapNotNull null

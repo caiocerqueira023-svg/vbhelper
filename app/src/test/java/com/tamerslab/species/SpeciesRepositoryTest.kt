@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -242,6 +243,15 @@ class SpeciesRepositoryTest {
         val charBem22 = repo.findCharacterEntry(cardSpeciesPadded, charaIndex = 22)
         assertNotNull(charBem22)
         assertEquals("UltimateMon", charBem22!!.name)
+    }
+
+    @Test
+    fun officialRosterFallbackOnlyAppliesToTheSameCharacterCount() {
+        val repo = createRepository()
+        val roster = (1..17).associate { it.toString() to SpeciesEntryDto("Mon$it") }
+        assertTrue(repo.hasMatchingOfficialRoster(roster, 17))
+        assertFalse(repo.hasMatchingOfficialRoster(roster, 4))
+        assertFalse(repo.hasMatchingOfficialRoster(null, 17))
     }
 
     @Test

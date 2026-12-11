@@ -12,7 +12,7 @@ object AssetSpeciesNames {
         val index = names ?: synchronized(this) {
             names ?: context.applicationContext.assets.open("species.json").bufferedReader().use {
                 Gson().fromJson(it, SpeciesDatabaseDto::class.java).species.flatMap { (card, entries) ->
-                    val number = card.toIntOrNull()?.takeIf { value -> value > 0 } ?: return@flatMap emptyList()
+                    val number = card.toIntOrNull()?.takeIf { value -> value >= 0 } ?: return@flatMap emptyList()
                     entries.mapNotNull { (slot, entry) ->
                         val position = slot.toIntOrNull()?.takeIf { value -> value > 0 } ?: return@mapNotNull null
                         String.format(Locale.ROOT, "dim%03d_mon%02d", number, position) to entry.name

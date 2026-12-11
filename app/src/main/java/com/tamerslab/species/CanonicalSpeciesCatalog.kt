@@ -55,7 +55,9 @@ data class DotSpriteSetDto(
     val provider: String = "dmc-sprites",
 )
 
-class CanonicalSpeciesCatalog(val data: CanonicalSpeciesDatabaseDto) {
+class CanonicalSpeciesCatalog(database: CanonicalSpeciesDatabaseDto) {
+    /** Shipped identities plus the app-local forms that borrow a counterpart's artwork. */
+    val data: CanonicalSpeciesDatabaseDto = BundledSpeciesForms.augment(database)
     val speciesById = data.species.associateBy { it.id }
     val setsById = data.spriteSets.associateBy { it.id }
     val setsBySpriteId = data.spriteSets.associateBy { it.spriteId }
@@ -104,7 +106,7 @@ class CanonicalSpeciesCatalog(val data: CanonicalSpeciesDatabaseDto) {
      */
     fun bundledVbAssetIds(species: CanonicalSpeciesDto): List<String> {
         val bound = species.cardSlots.mapNotNull { slot ->
-            val card = slot.substringBefore(':', "").toIntOrNull()?.takeIf { it > 0 } ?: return@mapNotNull null
+            val card = slot.substringBefore(':', "").toIntOrNull()?.takeIf { it >= 0 } ?: return@mapNotNull null
             val mon = slot.substringAfter(':', "").toIntOrNull()?.takeIf { it > 0 } ?: return@mapNotNull null
             card to mon
         }.filterNot { (card, _) -> card == TINT_MASK_VB_CARD }.distinct()

@@ -107,6 +107,18 @@ class TamersLabApplication : Application() {
             catch (failure: Exception) { Log.e("LinkedGameSave", "Could not refresh linked saves at startup", failure) }
         }
         applicationScope.launch {
+            val watcher = com.tamerslab.transfer.data.gameSave.PcSaveWatcher(
+                linkedPcSources = { container.db.linkedGameSaveDao().all() },
+                connectionOf = container.localCompanion::connectionId,
+                listSaves = { connectionId -> container.localCompanion.discover(connectionId).documents },
+                refresh = { sourceId -> container.linkedGameSaves.refresh(sourceId) },
+                lastError = { sourceId -> container.db.linkedGameSaveDao().get(sourceId)?.lastError },
+            )
+            try { watcher.run() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) { Log.e("PcSaveWatcher", "PC save watch stopped", failure) }
+        }
+        applicationScope.launch {
             val gate = requireNotNull(container.db.participation)
             gate.observe().collect {
                 try { container.db.withTransaction { gate.reconcileLocked() } }

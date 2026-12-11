@@ -184,7 +184,7 @@ def cached_download(url, path, offline, limit):
 def build(cache_dir, offline):
     cache_dir.mkdir(parents=True, exist_ok=True)
     sprite_url = f"https://raw.githubusercontent.com/tero0x/dmc-sprites/{SPRITE_REVISION}/sprites.json"
-    species_url = f"https://raw.githubusercontent.com/TamerCaio/vbhelper-species-db/{SPECIES_REVISION}/species.json"
+    species_url = f"https://raw.githubusercontent.com/caiocerqueira023-svg/vbhelper-species-db/{SPECIES_REVISION}/species.json"
     sprite_input = cached_download(sprite_url, cache_dir / f"sprites-{SPRITE_REVISION}.json", offline, 16 * 1024 * 1024)
     species_input = cached_download(species_url, cache_dir / f"species-{SPECIES_REVISION}.json", offline, 16 * 1024 * 1024)
     archive = cached_download(f"https://codeload.github.com/tero0x/dmc-sprites/zip/{SPRITE_REVISION}",
@@ -206,8 +206,7 @@ def build(cache_dir, offline):
         for slot, entry in slots.items():
             key = canonical_key(entry["name"], aliases)
             groups[key].append(entry)
-            if card != "0":  # Group zero is the reference catalog, not a physical card.
-                bindings[key].append(f"{card}:{slot}")
+            bindings[key].append(f"{card}:{slot}")
     learned = documented_aliases(groups, {compact(k): v for k, v in artwork_alias_names.items()}, supplement["namePairs"])
     artwork_alias_names = learned | artwork_alias_names
     artwork_aliases = {compact(k): compact(v) for k, v in artwork_alias_names.items()}
