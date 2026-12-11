@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DWILD: CODE — V-Pet transfer protocol</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2430;--line:#2b3440;--text:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;padding:40px 24px 80px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px}
+  .sub{color:var(--dim);font-size:13.5px;margin-bottom:28px}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.09em;color:var(--acc);margin:38px 0 14px;font-weight:600}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h3{margin:0 0 6px;font-size:14px}
+  .card p{margin:0;color:var(--dim);font-size:13px}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  code{background:#0b1017;border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:#a5d6ff}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border-radius:10px;overflow:hidden}
+  th{text-align:left;padding:9px 12px;background:var(--panel2);color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td.mono{font-family:var(--mono);font-size:12px;color:#a5d6ff;white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
+  .tag.ok{color:var(--ok);border-color:#1f4d2b}.tag.warn{color:var(--warn);border-color:#4d3d16}
+  /* memory map */
+  .mem{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px}
+  .row{display:flex;align-items:center;gap:10px}
+  .bar{height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#0d1117;font-weight:700;font-size:11.5px;overflow:hidden}
+  .lbl{width:96px;color:var(--dim);flex:none;font-size:11.5px}
+  .sz{color:var(--dim);font-size:11.5px}
+  /* flow */
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;position:relative}
+  .step b{display:block;font-size:12.5px;margin-bottom:4px}
+  .step span{color:var(--dim);font-size:12px}
+  .step i{position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 5px;color:var(--acc);font-style:normal;font-size:11px;font-family:var(--mono)}
+  .arrow{align-self:center;color:var(--acc);font-size:18px}
+  ul{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:13px}
+  li{margin:4px 0}
+  .ev{font-family:var(--mono);font-size:11px;color:#6e7681;word-break:break-all}
+  .note{border-left:2px solid var(--warn);padding-left:12px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>DWILD: CODE — how it does V-Pet transfers</h1>
+<div class="sub">Static analysis of <span class="mono">dwild-android.apk</span> · SHA-256 <span class="ev">9a036f0f…a5987090</span> · package <span class="mono">com.dwildcode.app</span> v0.1.8 (1008)</div>
+
+<h2>1 · What this APK actually is</h2>
+<div class="grid g3">
+  <div class="card"><h3>Thin Tauri shell</h3><p>Rust core (<span class="mono">libdwild_lib.so</span>, tao 0.37.2) + a Kotlin plugin. 1616 classes, no game code in the APK.</p></div>
+  <div class="card"><h3>Game is remote</h3><p>WebView loads <span class="mono">https://play.dwildcode.workers.dev</span>; updater pulls <span class="mono">/app/latest.json</span> (minisign-signed, <span class="mono">requireSignedVersion</span>).</p></div>
+  <div class="card"><h3>Its job is I/O</h3><p>One Tauri plugin, <span class="mono">com.dwildcode.vpet.VpetPlugin</span>, bridges the web UI to three physical link types.</p></div>
+</div>
+
+<h2>2 · The three physical links</h2>
+<table>
+<tr><th>Link</th><th>Manager</th><th>How it connects</th></tr>
+<tr><td><b>NFC “Vital Bracelet”</b></td><td class="mono">xv</td><td>Reader mode, ISO 14443-A (<span class="mono">NfcA</span>), page-level READ/WRITE + optional password auth</td></tr>
+<tr><td><b>BLE “BT-Com”</b></td><td class="mono">c9 (GATT)</td><td>Scan → pick device by id → GATT connect, notify (CCCD <span class="mono">0x2902</span>), write bytes, events pushed to JS</td></tr>
+<tr><td><b>USB “A-Com”</b></td><td class="mono">f90 / h90</td><td>USB serial: CH340, CP210x or USB-CDC; runtime USB permission via broadcast</td></tr>
+</table>
+<p class="note">Both BLE and USB expose the same abstraction: <code>open → {handle}</code>, <code>write {handle, text}</code> (UTF-8), plus an <code>onEvent</code> callback channel back into the web view.</p>
+
+<h2>3 · NFC transfer protocol (the part that matters)</h2>
+
+<div class="flow">
+  <div class="step"><i>nfc_wait</i><b>Hold tag → session</b><span>reader mode, <code>presence 1000 ms</code>; needs 7-byte UID and 16-byte header starting <code>"BANT"</code></span></div>
+  <div class="arrow">→</div>
+  <div class="step"><i>nfc_read</i><b>Dump 864 bytes</b><span>54 × READ of 4 pages, packed into one 864-byte image, returned as hex</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><i>nfc_op</i><b>Arm the operation</b><span>4-byte op code written to page 6 — tells the device what the image is for</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><i>nfc_write</i><b>Push 864 bytes</b><span>216 × 4-byte page writes into pages 8–223</span></div>
+</div>
+
+<h2>4 · Memory map of the bracelet</h2>
+<div class="mem">
+  <div class="row"><span class="lbl">page 0–3</span><div class="bar" style="flex:0 0 60px;background:#30363d;color:#8b949e">UID</div><span class="sz">never touched by the app; only its 7-byte length is checked</span></div>
+  <div class="row"><span class="lbl">page 4–7</span><div class="bar" style="flex:0 0 120px;background:#1f6feb">&quot;BANT&quot; hdr</div><span class="sz">16-byte header; bytes 0–3 = <code>42 41 4E 54</code>. Read once as the handshake.</span></div>
+  <div class="row"><span class="lbl">page 6</span><div class="bar" style="flex:0 0 90px;background:#9e6a03">operation</div><span class="sz">4-byte op code, rewritten per action (<code>nfc_op</code>)</span></div>
+  <div class="row"><span class="lbl">page 8</span><div class="bar" style="flex:1;background:#238636;color:#fff">application image — 864 bytes / 216 pages (read and written as one blob)</div><span class="sz">216 pages</span></div>
+  <div class="row"><span class="lbl">page 223</span><div class="bar" style="flex:0 0 40px;background:#30363d"></div><span class="sz">last page written</span></div>
+</div>
+
+<h2>5 · Command surface exposed to the web app</h2>
+<table>
+<tr><th>Tauri command</th><th>Arguments</th><th>Native behaviour</th></tr>
+<tr><td class="mono">nfc_wait</td><td class="mono">{ms}</td><td>reader mode + tag acquisition; returns <code>{tag, uid, header}</code> or error <code>notvb</code></td></tr>
+<tr><td class="mono">nfc_header</td><td class="mono">{tag}</td><td>READ page 4 → 16 bytes hex</td></tr>
+<tr><td class="mono">nfc_read</td><td class="mono">{tag}</td><td>READ pages 8–223 → <code>{pages: 1728 hex chars}</code></td></tr>
+<tr><td class="mono">nfc_write</td><td class="mono">{tag, pages}</td><td>WRITE pages 8–223 from hex (must be exactly 864 bytes)</td></tr>
+<tr><td class="mono">nfc_op</td><td class="mono">{tag, data}</td><td>WRITE 4 bytes → page 6 (must be exactly 4 bytes)</td></tr>
+<tr><td class="mono">nfc_auth</td><td class="mono">{tag, password}</td><td>NTAG <code>PWD_AUTH (0x1B)</code>, 4-byte password → reply must be 2 bytes</td></tr>
+<tr><td class="mono">nfc_state / nfc_cancel / nfc_close</td><td class="mono">— / — / {tag}</td><td>adapter state, abort a pending wait, drop the held tag session</td></tr>
+</table>
+
+<h2>6 · Wire-level details</h2>
+<table>
+<tr><th>Primitive</th><th>APDU-ish frame</th><th>Reply</th></tr>
+<tr><td>READ</td><td class="mono">30 &lt;page&gt;</td><td class="mono">16 bytes (4 pages)</td></tr>
+<tr><td>WRITE</td><td class="mono">A2 &lt;page&gt; b0 b1 b2 b3</td><td class="mono">0A (ACK)</td></tr>
+<tr><td>PWD_AUTH</td><td class="mono">1B p0 p1 p2 p3</td><td class="mono">2 bytes (PACK)</td></tr>
+<tr><td>Handshake</td><td class="mono">30 04</td><td class="mono">…must start "BANT" (0x42414E54)</td></tr>
+</table>
+<ul>
+  <li>Every frame is retried up to <b>5 times</b> (<code>"reading page N failed 5 times"</code>) before the whole call fails; session timeout 1000 ms.</li>
+  <li>Only <b>one tag session</b> at a time; the handle is a monotonic int and per-tag operations are serialised on the held <code>NfcA</code>.</li>
+  <li>Error taxonomy surfaced to JS: <code>notvb</code> (not a bracelet), <code>lost</code>, <code>closed</code>, <code>auth</code>, <code>io</code>, <code>cancelled</code>, <code>off</code> / <code>none</code> (NFC state).</li>
+</ul>
+
+<h2>7 · So what is a “transfer”?</h2>
+<div class="grid g2">
+  <div class="card"><h3>Mechanically</h3><p>A transfer is a <b>whole-image clone</b>: <code>nfc_read</code> 864 bytes out of the source bracelet, then <code>nfc_op</code> + <code>nfc_write</code> 864 bytes into the destination — plus an op code on page 6 that tells the receiving firmware what to make of the blob.</p></div>
+  <div class="card"><h3>What the app deliberately does not do</h3><p>It never parses or validates those 864 bytes. Parity checks, party membership, Digimon identity — all of that is the <b>remote web app's</b> job, not the APK's.</p></div>
+</div>
+
+<h2>8 · Known unknowns</h2>
+<ul>
+  <li><b>Payload semantics.</b> Which byte is species / stage / stats / timers, and the <b>operation-code table</b>, live in the JS bundle served from <span class="mono">play.dwildcode.workers.dev</span> — not in the APK. Not analysed here.</li>
+  <li><b>Hardware identity.</b> Error strings call the tag a “Vital Bracelet”, but the code only ever speaks <span class="mono">NfcA</span> (NTAG-class READ/WRITE/PWD_AUTH). What the physical puck actually is was <i>not</i> established.</li>
+  <li><b>Battery/digivice logic</b> (evolution timers, notes, home-screen widget) is in the same remote bundle; the APK only provides the widget rendering bridge.</li>
+  <li>No runtime observation was performed — nothing was executed, and no real bracelet was read.</li>
+</ul>
+
+<div class="sub" style="margin-top:34px">Static decompilation (JADX 0.7.1 via REA). Evidence: <span class="ev">ev_0ca56d37…</span> (package), <span class="ev">ev_5293fb73…</span> (VpetPlugin), <span class="ev">ev_6c41244f…</span> (page write), <span class="ev">ev_9dcb95e7…</span> (page read). Decompiler output does not establish runtime behaviour.</div>
+
+</div></body></html>

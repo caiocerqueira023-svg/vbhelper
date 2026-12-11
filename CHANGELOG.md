@@ -6,6 +6,23 @@ milestones rather than strict SemVer.
 
 ## [Unreleased] â€” Alpha 0.7.0
 
+### Fixed
+
+- **Species database: DIM 000 is Impulse City, not the general encyclopedia.** The bundled
+  `species.json` now maps card `0` to the 17 official Impulse City characters (Dokimon through
+  Shroudmon, matching the `dim000_mon01..17` sprite folders). The 1,014 species that were incorrectly
+  stored under card 0 moved to a new top-level `noDim` library, and the app now reads `noDim` for the
+  species picker, manual identification and arena metadata. Card 0 is also included again when
+  resolving DIM sprites. 43 species from the Omnipet Digimon Database that were absent from the file
+  were added to `noDim` (D-Reaper/ADR/Eater/Ex-Eraser/Vitium/VR-* families, Rapidmon, Suzumon and
+  others), with the remaining ~1,500 Omnipet names matched by English, dub or romanized spelling.
+- **Official DIM/BEM baby slots now identify on upload.** Unclassified imports run sprite recognition
+  first and then fall back to the official card roster when the card has exactly that roster's
+  character count. Baby I/Baby II slots of official cards therefore resolve even before the origin
+  prompt is answered, including BEM 124 whose shipped sprites are tint masks that cannot be matched.
+  The missing `dim000_mon01_01.png` (Dokimon's first pose) was restored, and Impulse City is bound to
+  card slot `0` in the canonical catalog instead of being treated as the old reference list.
+
 ### Added
 
 - **Dot sprite library strengthened with the Omnipet Digimon Database color sheets.** The bundled
@@ -106,6 +123,35 @@ milestones rather than strict SemVer.
 
 ### Fixed
 
+- **Every save file the PC companion exposes is linked again.** PC discovery used to keep only the
+  newest file per game and unlink the others, so older slots disappeared from Transfer. All candidate
+  files from the companion's folders are linked again (`PC · 0001.bin`, `PC · 0002.bin`, ...). A
+  game synced to the PC opens its PC save directly and offers no save chooser while only one slot
+  holds a readable save; when more than one slot is in use, **Choose a save** lists exactly those
+  slots so the player edits the right one. Local saves stay in the list when no PC save is linked
+  for that game.
+- **PC sync shows the real connection state and keeps the app save current.** The badge probed a
+  companion with a four-second cap on the caller thread and flipped to *offline* after a single miss,
+  so a reachable PC (Wi-Fi power-save, first TLS handshake, a save-folder walk) looked disconnected.
+  Probes now run on IO with an eight-second bound, all paired companions are probed concurrently, and
+  only a second consecutive miss turns the badge red. The companion also caches its save-folder
+  discovery for 750 ms instead of walking the disk on every request, so the five-second probe no
+  longer competes with save reads. A new `PcSaveWatcher` polls the cheap listing (size + mtime) and
+  refreshes a linked PC source when the file changes, so a save written by the game reaches the app
+  without a manual refresh.
+- **Transferring to a PC-synced save no longer re-downloads the whole save to verify itself.** The
+  companion's PUT already answers with the SHA-256 it read back after the atomic replacement; the
+  app now compares that hash with the candidate revision and skips the full verification read when
+  they match. Local SAF writes keep the reread. The TLS context is shared per pairing (so the
+  listing, read and write of one transfer reuse the keep-alive socket) and the resolution cache is
+  reused instead of rebuilding the pinned trust manager per request.
+- **NX Digimon keep their own identity and borrow only their counterpart's sprites.** Cyber Sleuth
+  Complete Edition ships five "NX" forms (Alphamon, Omnimon, Gallantmon, Crusadermon, Leopardmon)
+  with their own save ids, stats and names, but the transfer resolver collapsed them into the base
+  Digimon, so the app showed an imported "Omnimon NX" as Omegamon. The bundled catalog now carries
+  each NX form as its own identity (`digimon.omegamonnx`, ...) whose Dot sets and VB card slots are
+  the counterpart's, so the artwork is identical while the name, id and portrait entry stay the
+  variant's own. Base names still resolve to the base Digimon; nothing is ambiguous.
 - **The "a partner has completed an adventure" notice no longer appears with nothing to collect.**
   Home counted the raw `Adventure` table, so a finished adventure belonging to a partner that is away
   in a linked game save raised the dialog even though the Adventure screen does not list that partner
